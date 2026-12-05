@@ -673,6 +673,8 @@ svg.exa .xfr{fill:none;stroke:var(--px-acc);stroke-width:2.6;stroke-linecap:roun
 svg.exa .xring{fill:none;stroke:var(--px-eq);stroke-width:1.6}
 svg.exa .xcr{stroke:var(--px-eq);stroke-width:1.9;stroke-linecap:round}svg.exa .xcrf{opacity:.6}
 svg.exa .xped{stroke:var(--px-shoe);stroke-width:2.2;stroke-linecap:round}
+svg.exa .xpk{stroke:rgba(0,0,0,.35);stroke-width:.35}svg.exa .xpk-r{fill:#d6312b}svg.exa .xpk-b{fill:#2457b5}svg.exa .xpk-y{fill:#f0c419}svg.exa .xpk-g{fill:#2f9a4a}svg.exa .xpk-w{fill:#eef1f4}svg.exa .xpk-k{fill:#2a2e33}svg.exa .xpk-c{fill:#b9c2cc}
+svg.exa .xpe{fill:#000;opacity:.3}svg.exa .xpl2{fill:none;stroke:rgba(255,255,255,.35);stroke-width:.45}svg.exa .xsl{fill:#c3cbd3;stroke:#6f7b87;stroke-width:.3}svg.exa .xsl2{stroke:#aab4be;stroke-width:2.2;stroke-linecap:round}
 .pg-day li{display:flex;align-items:center;gap:8px}
 .pg-day li svg.exa{width:44px;height:37px;flex:none;border-radius:6px}
 .ed{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
@@ -914,6 +916,10 @@ body.xsk5{--px-skin:#7a4b32;--px-skin2:#5a3524;--px-def:#6b402a;--px-line:#3a211
 #xv svg.exa .xgh,#fx svg.exa .xgh{display:inline}
 #xv.xv-nogh svg.exa .xgh{display:none}#xv.xv-notr svg.exa .xtr{display:none}
 svg.exa .xtr{fill:none;stroke:var(--px-arrow);stroke-width:1.1;stroke-dasharray:1.5 2;opacity:.85}
+.xv-br{margin:0;text-align:center;font-size:15px;min-height:1.3em;display:flex;justify-content:center;align-items:center;gap:8px}
+.xv-br::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;background:var(--muted)}
+.xv-br[data-b="in"]::before{background:#2f7fc1;box-shadow:0 0 0 3px rgba(47,127,193,.25)}.xv-br[data-b="hold"]::before{background:#d29a13;box-shadow:0 0 0 3px rgba(210,154,19,.25)}.xv-br[data-b="out"]::before{background:#2b9a5a;box-shadow:0 0 0 3px rgba(43,154,90,.25)}
+.xv-kgf{display:flex;flex-direction:column;gap:4px}.xv-kgf .meta{margin:0}
 .xv-ang{margin:-6px 0 0;text-align:center;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:1.3em}#xv.xv-nomus svg.exa .xk,#xv.xv-nomus svg.exa .xst{display:none}
 .xv-ph{margin:0;text-align:center;font-size:17px;font-weight:600;min-height:1.4em}
 .xv-ph::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;background:var(--muted)}
@@ -2525,12 +2531,15 @@ h2.sect[id]{scroll-margin-top:12px}
   <div id="xv-an"></div>
   <p class="xv-ph" id="xv-ph" aria-live="off"></p>
   <p class="xv-ang" id="xv-ang" aria-live="off"></p>
+  <p class="xv-br" id="xv-br" aria-live="off"></p>
   <div class="xv-ctl"><button class="primary" type="button" id="xv-play">Pausa</button><div class="chseg" role="group" aria-label="Velocidad" id="xv-sp"></div></div>
   <label for="xv-t" class="label">Recorrer el movimiento</label><input type="range" id="xv-t" min="0" max="1000" value="0">
-  <div class="xv-opt"><label class="toggle" for="xv-mus">Resaltar los músculos que trabajan<input type="checkbox" id="xv-mus" checked></label><label class="toggle" for="xv-gh">Mostrar la posición final de fondo<input type="checkbox" id="xv-gh" checked></label><label class="toggle" for="xv-tr">Mostrar la trayectoria de la carga<input type="checkbox" id="xv-tr" checked></label></div>
+  <div class="xv-opt"><label class="toggle" for="xv-mus">Resaltar los músculos que trabajan<input type="checkbox" id="xv-mus" checked></label><label class="toggle" for="xv-gh">Mostrar la posición final de fondo<input type="checkbox" id="xv-gh" checked></label><label class="toggle" for="xv-tr">Mostrar la trayectoria de la carga<input type="checkbox" id="xv-tr" checked></label><label class="toggle" for="xv-hv">Repetición pesada (se frena en el punto difícil)<input type="checkbox" id="xv-hv"></label></div>
+  <div class="xv-kgf" id="xv-kgf" hidden><div class="field"><label for="xv-kg">Ver la barra cargada con (kg)</label><input type="number" id="xv-kg" inputmode="decimal" step="2.5" min="0" max="500"></div><p class="meta" id="xv-kgt" aria-live="polite"></p></div>
   <div class="xv-look"><span class="label">Cómo se ve el cuerpo</span><div class="chseg" role="group" aria-label="Contextura" id="xv-body"></div>
     <div class="xv-sk" role="group" aria-label="Tono de piel" id="xv-sk"></div></div>
   <ul class="fx-cues" id="xv-cues" aria-label="Claves de técnica"></ul>
+  <p class="note" id="xv-bnote" hidden>Aguantar el aire en series pesadas sube mucho la presión. Si tenés presión alta o algún problema del corazón, consultalo con tu médico antes.</p>
   <p class="meta"><a id="xv-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p>
 </div></div>
 <div id="fx" role="dialog" aria-modal="true" aria-labelledby="fx-n" hidden><div class="in">
@@ -3963,7 +3972,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     FX.kg=typeof e.kg==="number"?e.kg:p&&p.kg?p.kg:0;FX.r=typeof e.r==="number"?e.r:repLow(x[1])||8;FX.rir=typeof e.rir==="number"?e.rir:rirTarget(!!x[2]);FX.taps=[];
     $("fx-pos").textContent="Ejercicio "+(FX.i+1)+" de "+I.info.ex.length;$("fx-n").textContent=x[0];var an=$("fx-an");an.textContent="";var a=exAnim(x[0],x[3],x[4]);if(a)an.appendChild(a);$("fx-vid").href=xVid(x[0]);var cu=$("fx-cues");cu.textContent="";exCues(x[0]).forEach(function(c){cu.appendChild(el("li",c));});FX.bar=!!(XK[exKind(x[0])]&&(XK[exKind(x[0])].ld||[]).some(function(l){return l[0]==="bar";}));
     $("fx-meta").textContent=x[1]+" · series hechas: "+(e.sets||0)+" de "+setsOf(x[1]);$("fx-sug").textContent=(typeof e.kg!=="number"&&p&&p.kg?"Precargado de tu sesión del "+fd(p.k)+": "+dec0(p.kg)+" kg por "+p.r+". No se guarda hasta que tocás «Serie hecha». ":"")+(suggest(x,I.k)||"");$("fx-vl").textContent="";$("fx-pad").textContent="Tocá para empezar";fxShow();}
-  function fxShow(){$("fx-kg").firstChild.nodeValue=dec0(FX.kg)+" ";var C=plCfg(),pl=$("fx-pl");if(FX.bar&&FX.kg>C.bar+(C.col?5:0)){var R=platesFor(FX.kg,C.bar,C.col,C.set);pl.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");pl.hidden=false;}else pl.hidden=true;$("fx-r").firstChild.nodeValue=FX.r+" ";
+  function fxPlates(R){var a=$("fx-an")&&$("fx-an").querySelector("svg.exa");if(!a)return;var C=plCfg();if(a.__plk!==(R?R.list.join("+")+(C.col?"c":""):"")){a.__plk=R?R.list.join("+")+(C.col?"c":""):"";xSetLoad(a,R?R.list:null,C.col);}if(a.__ex)a.__ex.kg=FX.bar?FX.kg:0;}
+  function fxShow(){$("fx-kg").firstChild.nodeValue=dec0(FX.kg)+" ";var C=plCfg(),pl=$("fx-pl");if(FX.bar&&FX.kg>C.bar+(C.col?5:0)){var R=platesFor(FX.kg,C.bar,C.col,C.set);pl.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");pl.hidden=false;}else pl.hidden=true;fxPlates(!pl.hidden?R:null);$("fx-r").firstChild.nodeValue=FX.r+" ";
     var rb=$("fx-rir");if(!rb.childNodes.length)[0,1,2,3,4].forEach(function(v){var b=el("button",v===4?"4+":String(v));b.type="button";b.dataset.v=v;b.setAttribute("aria-label","Me quedaban "+(v===4?"4 o más":v));b.addEventListener("click",function(){FX.rir=v;fxShow();});rb.appendChild(b);});
     rb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.v===Math.min(4,FX.rir)?"true":"false");});
     var I=fxInfo();$("fx-prev").disabled=FX.i===0;$("fx-next").disabled=FX.i>=I.info.ex.length-1;}
@@ -4665,8 +4675,25 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function xvPhase(ph){var F=XV.F;if(F.fn||F.m==="lp")return ["c","Movimiento continuo"];var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ecc1=tp[0]>=tp[1],E=["e","Excéntrica: el músculo se alarga bajo carga, controlá"],C=["k","Concéntrica: el músculo se acorta, con fuerza"];
     if(ph<h)return ["h","Pausa en la posición inicial"];if(ph<h+tp[0])return ecc1?E:C;if(ph<2*h+tp[0])return ["h","Pausa"];if(ph<2*h+tp[0]+tp[1])return ecc1?C:E;return ["h","Pausa en la posición inicial"];}
   function xvAng(a,b,c){var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]],d=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]))||1);return Math.round(Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI);}
+
+  /* ---------- v31.25: discos reales, repetición pesada y respiración ---------- */
+  function xvHasBar(F){return (F.ld||[]).some(function(l){return l[0]==="bar";});}
+  function xvHeavy(F){if(F.fn||F.m==="lp")return F;var tp=F.tp||[0.36,0.24],ec=tp[0]>=tp[1];return Object.assign({},F,{_g:1,tp:ec?[0.32,0.46]:[0.46,0.32]});}
+  function xvBreath(ph){var F=XV.F;if(F.fn||F.m==="lp")return ["n","Respirá parejo, sin aguantar el aire"];
+    var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ec=tp[0]>=tp[1],br=xvHasBar(F)||/^(legpress|hipthrust|dip|pullup)$/.test(XV.kind||""),seg,u=0;
+    if(ph<h)seg=0;else if(ph<h+tp[0]){seg=1;u=(ph-h)/tp[0];}else if(ph<2*h+tp[0])seg=2;else if(ph<2*h+tp[0]+tp[1]){seg=3;u=(ph-2*h-tp[0])/tp[1];}else seg=4;
+    var con=ec?seg===3:seg===1,ecc=ec?seg===1:seg===3;
+    if(!br){if(con)return ["out","Soltá el aire mientras hacés fuerza"];if(ecc)return ["in","Tomá aire mientras volvés"];return ["n","Respirá tranquilo"];}
+    if(ec){if(seg===0)return ["in","Tomá aire hondo y apretá el abdomen, como para recibir un golpe"];if(seg===1)return ["hold","Bajá con el aire adentro y el tronco firme"];if(seg===2)return ["hold","Abajo, seguí con el aire adentro"];
+      if(seg===3)return u<0.62?["hold","Empujá sin soltar el aire"]:["out","Pasado lo más duro, soltá el aire"];return ["out","Arriba: soltá, respirá y volvé a tomar aire"];}
+    if(seg===0)return ["in","Antes de tirar: aire hondo y abdomen firme"];if(seg===1)return u<0.62?["hold","Tirá sin soltar el aire"]:["out","Pasado lo más duro, soltá el aire"];
+    if(seg===2)return ["out","Arriba: soltá el aire"];if(seg===3)return ["hold","Bajá controlando, con el tronco firme"];return ["in","Abajo: tomá aire de nuevo antes de la próxima"];}
+  function xvKg(){var box=$("xv-kgf");if(!XV.svg||box.hidden)return;var kg=num("xv-kg"),C=plCfg(),t=$("xv-kgt");
+    if(kg>C.bar+(C.col?5:0)){var R=platesFor(kg,C.bar,C.col,C.set);xSetLoad(XV.svg,R.list,C.col);t.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");}
+    else{xSetLoad(XV.svg,null);t.textContent=kg>0?"Con "+fk(kg)+" kg va la barra sola.":"Poné un peso para ver los discos con sus colores.";}}
   function xvShow(ph){xDraw(XV.svg,ph);var p=xvPhase(ph),e=$("xv-ph");e.textContent=p[1]+(p[0]==="c"?"":" · repetición "+(XV.rep+1));e.setAttribute("data-p",p[0]);
-    var j=xPose(xAt(XV.F,ph));$("xv-ang").textContent="Ángulos (180° = estirado): rodilla "+xvAng(j.h1,j.kn,j.an)+"° · cadera "+xvAng(j.sh,j.hp,j.kn)+"° · codo "+xvAng(j.s1,j.el,j.wr)+"°";}
+    var j=xPose(xAt(XV.F,ph));$("xv-ang").textContent="Ángulos (180° = estirado): rodilla "+xvAng(j.h1,j.kn,j.an)+"° · cadera "+xvAng(j.sh,j.hp,j.kn)+"° · codo "+xvAng(j.s1,j.el,j.wr)+"°";
+    var b=xvBreath(ph),be=$("xv-br");if(be.getAttribute("data-b")!==b[0]||be.textContent!=="Respiración: "+b[1]){be.textContent="Respiración: "+b[1];be.setAttribute("data-b",b[0]);}}
   function xvTrace(F,s){var L=(F.ld||[]).filter(function(l){return l[0]==="bar"||l[0]==="db"||l[0]==="ball";})[0];if(!L||F.fn)return;var pts=[],i;
     for(i=0;i<=60;i++){var j=xPose(xAt(F,i/60)),q=j[L[1]];if(L[3])q=xA(q,L[3]);pts.push(q);}
     var tr=sv("path",{d:xPath(pts),"class":"xtr"});var fig=s.querySelector(".xv");if(fig)s.insertBefore(tr,fig);else s.appendChild(tr);}
@@ -4674,8 +4701,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(XV.play&&!document.hidden){XV.t+=dt*XV.sp;var ph=(XV.t%XV.T)/XV.T;if(ph<XV.prevPh)XV.rep++;XV.prevPh=ph;xvShow(ph);$("xv-t").value=Math.round(ph*1000);}
     requestAnimationFrame(xvTick);}
   function xvPlay(on){XV.play=on;var b=$("xv-play");b.textContent=on?"Pausa":"Reproducir";b.setAttribute("aria-pressed",on?"false":"true");}
-  function xvOpen(ex){var kd=exKind(ex.name);if(!kd||!XK[kd])return;var F=XK[kd];XV.F=F;XV.T=F.T||3400;XV.t=0;XV.rep=0;XV.prevPh=0;XV.last=0;
-    var box=$("xv-an");box.textContent="";var s=xBuild(F,ex.name,ex.mus,ex.sec);s.setAttribute("data-kind",kd);box.appendChild(s);XV.svg=s;xvTrace(F,s);
+  function xvOpen(ex){var kd=exKind(ex.name);if(!kd||!XK[kd])return;var F=XK[kd];XV.kind=kd;XV.F0=F;if($("xv-hv").checked)F=xvHeavy(F);XV.F=F;XV.T=(XV.F0.T||3400)*(F._g?1.35:1);XV.t=0;XV.rep=0;XV.prevPh=0;XV.last=0;
+    var box=$("xv-an");box.textContent="";var s=xBuild(F,ex.name,ex.mus,ex.sec);s.setAttribute("data-kind",kd);box.appendChild(s);XV.svg=s;xvTrace(F,s);var hb=xvHasBar(F);$("xv-kgf").hidden=!hb;$("xv-bnote").hidden=!(hb||/^(legpress|hipthrust|dip|pullup)$/.test(kd));if(hb){$("xv-kg").value=ex.kg>0?ex.kg:"";xvKg();}
     $("xv-n").textContent=ex.name;$("xv-mu").textContent=ex.mus?"Trabaja: "+ex.mus+(ex.sec&&ex.sec.length?" · también "+ex.sec.join(", "):""):"";
     var cu=$("xv-cues");cu.textContent="";exCues(ex.name).forEach(function(c){cu.appendChild(el("li",c));});$("xv-vid").href=xVid(ex.name);
     var spb=$("xv-sp");spb.textContent="";[[0.25,"×0,25"],[0.5,"×0,5"],[1,"×1"]].forEach(function(o){var b=el("button",o[1]);b.type="button";b.setAttribute("aria-label","Velocidad "+o[1]);b.setAttribute("aria-pressed",o[0]===XV.sp?"true":"false");
@@ -4874,8 +4901,28 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function xAt(F,ph){var K=F.K;if(F.fn)return xFill(Object.assign({},XDEF,F.b||{},F.fn(ph)));
     if(F.m==="lp"){var n=K.length,x=ph*n,i=Math.floor(x)%n;return xMix(F,K[i],K[(i+1)%n],xSm(x-Math.floor(x)));}
     var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,e,dir=0;
-    if(ph<h)e=0;else if(ph<h+tp[0]){e=xSm((ph-h)/tp[0]);dir=1;}else if(ph<2*h+tp[0])e=1;else if(ph<2*h+tp[0]+tp[1]){e=1-xSm((ph-2*h-tp[0])/tp[1]);dir=-1;}else e=0;
+    var cc=tp[0]<tp[1],sm=function(u,k){return F._g&&k?xGrind(u):xSm(u);};if(ph<h)e=0;else if(ph<h+tp[0]){e=sm((ph-h)/tp[0],!cc);dir=1;}else if(ph<2*h+tp[0])e=1;else if(ph<2*h+tp[0]+tp[1]){e=1-sm((ph-2*h-tp[0])/tp[1],cc);dir=-1;}else e=0;
     var P;if(K.length>2){var ee=e*(K.length-1),i2=Math.min(K.length-2,Math.floor(ee));P=xMix(F,K[i2],K[i2+1],ee-i2);}else P=xMix(F,K[0],K[1],e);P._dir=dir;return P;}
+  /* Repetición pesada: arranca rápido desde abajo, se frena en el punto de estancamiento (≈40% del recorrido) y acelera al final.
+     Tabla de avance: integral de una velocidad con un pozo gaussiano, normalizada. */
+  var XGR=null;function xGrind(u){if(!XGR){XGR=[0];var a=0,n=80,i;for(i=1;i<=n;i++){var x=(i-0.5)/n,v=Math.pow(Math.sin(Math.PI*x),0.55)*(1-0.9*Math.exp(-Math.pow((x-0.42)/0.12,2)));a+=v;XGR.push(a);}XGR=XGR.map(function(y){return y/a;});}
+    u=Math.max(0,Math.min(1,u))*80;var i0=Math.floor(u);if(i0>=80)return 1;var t=u-i0,y=XGR[i0]+(XGR[i0+1]-XGR[i0])*t;return y;}
+  /* Discos reales: diámetro y espesor (mm) y color de competencia. Vista de costado con un poco de perspectiva:
+     el disco de adentro queda más lejos y se corre hacia atrás y arriba. */
+  var XPLD={"25":[450,27,"r"],"20":[450,23,"b"],"15":[400,21,"y"],"10":[325,21,"g"],"5":[228,26,"w"],"2.5":[190,19,"k"],"1.25":[160,15,"c"],"0.5":[134,12,"c"],"0.25":[100,10,"c"]};
+  function xBarPlates(g,list,col){while(g.firstChild)g.removeChild(g.firstChild);var k=9.2/225,V=[-0.028,-0.011],st=[],d=0,i;
+    if(!list||!list.length){sv("circle",{cx:-1.6,cy:-0.6,r:9.2,"class":"xp xp2"},g);sv("circle",{r:9.2,"class":"xp"},g);sv("circle",{r:5.6,"class":"xpr"},g);sv("circle",{r:2,"class":"xu"},g);return;}
+    if(col){st.push({d:0,t:52,r:58,c:"col"});d=52;}
+    for(i=list.length-1;i>=0;i--){var P=XPLD[String(list[i])]||[200,15,"c"];st.push({d:d,t:P[1],r:P[0]/2,c:P[2],kg:list[i]});d+=P[1];}
+    var at=function(z){return [V[0]*z,V[1]*z];};
+    st.slice().reverse().forEach(function(p){var a=at(p.d+p.t),b=at(p.d),r=p.r*k;
+      if(p.c==="col"){sv("circle",{cx:a[0].toFixed(2),cy:a[1].toFixed(2),r:r.toFixed(2),"class":"xpk xpk-c"},g);sv("circle",{cx:b[0].toFixed(2),cy:b[1].toFixed(2),r:r.toFixed(2),"class":"xpk xpk-c"},g);return;}
+      sv("circle",{cx:a[0].toFixed(2),cy:a[1].toFixed(2),r:r.toFixed(2),"class":"xpk xpk-"+p.c},g);sv("circle",{cx:a[0].toFixed(2),cy:a[1].toFixed(2),r:r.toFixed(2),"class":"xpe"},g);
+      sv("circle",{cx:b[0].toFixed(2),cy:b[1].toFixed(2),r:r.toFixed(2),"class":"xpk xpk-"+p.c},g);
+      if(r>3.2)sv("circle",{cx:b[0].toFixed(2),cy:b[1].toFixed(2),r:(r-1.1).toFixed(2),"class":"xpl2"},g);});
+    var s0=at(-40);sv("circle",{cx:s0[0].toFixed(2),cy:s0[1].toFixed(2),r:1.25,"class":"xsl"},g);sv("path",{d:"M0 0 L"+s0[0].toFixed(2)+" "+s0[1].toFixed(2),"class":"xsl2"},g);}
+  /* Pone en la barra los discos de un lado (de adentro hacia afuera); sin lista vuelve al disco genérico */
+  function xSetLoad(svg,list,col){var E=svg&&svg.__E;if(!E)return;E.ld.concat(E.ld2||[]).forEach(function(x){if(x.l[0]==="bar")xBarPlates(x.n,list,col);});svg.__pl=list&&list.length?list.slice():null;}
   function xPath(pts){return "M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L");}
   /* Dibujo anatómico: cada segmento es un volumen con su perfil (adelante y atrás no son iguales: cuádriceps e isquios, gemelo,
      bíceps y tríceps, pecho y espalda, glúteo). Los músculos se dibujan encima; los que trabaja el ejercicio se encienden
@@ -4933,7 +4980,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     E.ld=(F.ld||[]).filter(function(l){return l[2]!==2;}).map(function(l){return {l:l,n:xLoad(l,svg)};});
     E.ar=F.arw?sv("path",{"class":"xar"},svg):null;
     svg.__F=F;svg.__E=E;svg.__W=lst;return svg;}
-  function xLoad(l,svg){var g=sv("g",{},svg);if(l[0]==="bar"){sv("circle",{cx:-1.6,cy:-0.6,r:9.2,"class":"xp xp2"},g);sv("circle",{r:9.2,"class":"xp"},g);sv("circle",{r:5.6,"class":"xpr"},g);sv("circle",{r:2,"class":"xu"},g);}
+  function xLoad(l,svg){var g=sv("g",{},svg);if(l[0]==="bar")xBarPlates(g,null);
     else if(l[0]==="db"){sv("circle",{r:4.6,"class":"xp"},g);sv("circle",{r:1.5,"class":"xu"},g);}
     else if(l[0]==="ball"){sv("circle",{r:6.4,"class":"xp xbl"},g);sv("path",{d:"M-6 0 Q0 -3 6 0","class":"xpr"},g);}
     else if(l[0]==="pad")sv("circle",{r:3.8,"class":"xpd"},g);
@@ -5739,7 +5786,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.24";
+  var APPV="31.25";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7370,6 +7417,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("bp-skip").addEventListener("click",function(){var A=bpAt(BP.t);BP.t=Math.min(BP.T,A.st+(BP.B[A.i]?BP.B[A.i].m*60000:0));bpTick();});
   $("bp-x").addEventListener("click",function(){if(!$("bp-end").hidden){bpClose();return;}var b=$("bp-x");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Tocá de nuevo para terminar";setTimeout(function(){b.dataset.c="";b.textContent="Terminar";},3000);return;}b.dataset.c="";b.textContent="Terminar";bpEnd(false);});
   $("bp-save").addEventListener("click",bpSave);
+  $("xv-kg").addEventListener("input",function(){safe(xvKg);});
+  $("xv-hv").addEventListener("change",function(){if(!XV.on||!XV.F0)return;var ph=(XV.t%XV.T)/XV.T;XV.F=$("xv-hv").checked?xvHeavy(XV.F0):XV.F0;XV.T=(XV.F0.T||3400)*(XV.F._g?1.35:1);XV.t=ph*XV.T;XV.svg.__F=XV.F;
+    var o=XV.svg.querySelector(".xtr");if(o)o.parentNode.removeChild(o);xvTrace(XV.F,XV.svg);xvShow(ph);});
   ["bw-cam","bw-gal"].forEach(function(id){$(id).addEventListener("change",function(){var f=$(id).files&&$(id).files[0];$(id).value="";if(f)bwPhoto(f);});});
   $("bw-read").addEventListener("click",bwRead);$("bw-rmph").addEventListener("click",function(){bwSetPhoto(null);bwSt("Quité la foto.");});
   ["bw-time","bw-km","bw-v"].forEach(function(id){$(id).addEventListener("input",bwHints);});$("bw-d").addEventListener("change",function(){if(!BW.edit)bwAddDefault();});
@@ -7467,7 +7517,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   }
   window.addEventListener("online",function(){SYNC.fail=0;flush(0);});
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Object.keys(SYNC.pend).length)flush(0);});
-  if(window.__RD_TEST__)window.RD={days:function(){return days;},cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
+  if(window.__RD_TEST__)window.RD={days:function(){return days;},cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,xSetLoad:xSetLoad,xGrind:xGrind,xvBreath:xvBreath,xvHeavy:xvHeavy,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
   connect();
 })();
 </script>
