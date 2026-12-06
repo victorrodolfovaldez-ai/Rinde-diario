@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#10151a" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Dieta, entrenamiento y salud día a día. Tus datos quedan en tu dispositivo.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rinde Diario">
@@ -676,6 +676,7 @@ svg.exa .xped{stroke:var(--px-shoe);stroke-width:2.2;stroke-linecap:round}
 svg.exa .xpk{stroke:rgba(0,0,0,.35);stroke-width:.35}svg.exa .xpk-r{fill:#d6312b}svg.exa .xpk-b{fill:#2457b5}svg.exa .xpk-y{fill:#f0c419}svg.exa .xpk-g{fill:#2f9a4a}svg.exa .xpk-w{fill:#eef1f4}svg.exa .xpk-k{fill:#2a2e33}svg.exa .xpk-c{fill:#b9c2cc}
 svg.exa .xpe{fill:#000;opacity:.3}svg.exa .xpl2{fill:none;stroke:rgba(255,255,255,.35);stroke-width:.45}svg.exa .xsl{fill:#c3cbd3;stroke:#6f7b87;stroke-width:.3}svg.exa .xsl2{stroke:#aab4be;stroke-width:2.2;stroke-linecap:round}
 svg.exa .xv.xnf{stroke:none}svg.exa .xol{fill:none;stroke:var(--px-line);stroke-width:.7;stroke-linejoin:round}
+svg.exa .xsole{fill:none;stroke:#e4e8ec;stroke-width:.85;stroke-linecap:round;opacity:.95}
 .pg-day li{display:flex;align-items:center;gap:8px}
 .pg-day li svg.exa{width:44px;height:37px;flex:none;border-radius:6px}
 .ed{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
@@ -4977,11 +4978,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var cap0=function(g,cl){var c=sv("circle",{"class":"xv xnf "+cl,fill:g.b.getAttribute("fill")},svg);svg.insertBefore(c,g.b);g.cap0={ol:OL?sv("circle",{"class":"xol"},OL):null,c:c};return g;};
     var cap=function(g,cl){g.cap={ol:OL?sv("circle",{"class":"xol"},OL):null,c:sv("circle",{"class":"xv xnf "+cl,fill:g.b.getAttribute("fill")},svg)};return g;};
     var cf=fv?"xvn":"xvf",df=!!fv;
-    olg();var fth=cap(seg("th",cf,df),cf),fsn=seg("sn",cf,df),fft=sv("path",{"class":"xv xshoe"+(fv?"":" xshoef")},svg);olg();var fua=cap0(cap(seg("ua",cf,df),cf),cf);E.F={th:fth,sn:fsn,ft:fft,ua:fua,fa:seg("fa",cf,df),hn:sv("ellipse",{rx:2.6,ry:2.3,"class":"xv "+cf},svg)};OL=null;
+    olg();var fth=cap(seg("th",cf,df),cf),fsn=seg("sn",cf,df),fft=sv("path",{"class":"xv xshoe"+(fv?"":" xshoef")},svg),fso=sv("path",{"class":"xsole"+(fv?"":" xshoef")},svg);olg();var fua=cap0(cap(seg("ua",cf,df),cf),cf);E.F={th:fth,sn:fsn,ft:fft,so:fso,ua:fua,fa:seg("fa",cf,df),hn:sv("ellipse",{rx:2.6,ry:2.3,"class":"xv "+cf},svg)};OL=null;
     E.ld2=(F.ld||[]).filter(function(l){return l[2]===2;}).map(function(l){return {l:l,n:xLoad(l,svg)};});
     olg();if(!fv){E.hpF={ol:sv("circle",{"class":"xol"},OL),c:sv("circle",{"class":"xsho xshf"},svg)};E.hpN={ol:sv("circle",{"class":"xol"},OL),c:sv("circle",{"class":"xsho"},svg)};}E.nk=seg("nk","xvn",1);E.tr=seg("tr","xvn",1);OL=null;var HG=sv("g",{"class":"xhg"},svg);E.hg=HG;E.hd=sv("ellipse",{rx:5.9,ry:6.5,"class":"xv xvn xhd"},HG);E.hr=sv("path",{"class":"xhr"},HG);if(F.helmet){E.hr.style.display="none";E.hel=sv("path",{"class":"xhel"},HG);E.hv=sv("path",{"class":"xhv"},HG);}E.ear=sv("ellipse",{rx:1.3,ry:1.8,"class":"xear"},HG);E.eye=sv("circle",{r:0.75,"class":"xeye"},HG);E.eye2=fv?sv("circle",{r:0.75,"class":"xeye"},HG):null;E.nose=fv?null:sv("path",{"class":"xv xvn"},HG);E.brow=sv("path",{"class":"xbr"},HG);E.brow2=fv?sv("path",{"class":"xbr"},HG):null;E.mo=sv("path",{"class":"xmo"},HG);
     if(F.bk){E.crn=sv("path",{"class":"xcr"},svg);E.pdn=sv("path",{"class":"xped"},svg);}
-    olg();var nth=cap(seg("th","xvn",1),"xvn"),nsn=seg("sn","xvn",1),nft=sv("path",{"class":"xv xshoe"},svg);olg();var nua=cap0(cap(seg("ua","xvn",1),"xvn"),"xvn");E.N={th:nth,sn:nsn,ft:nft,ua:nua,fa:seg("fa","xvn",1),hn:sv("ellipse",{rx:2.6,ry:2.3,"class":"xv xvn"},svg)};OL=null;
+    olg();var nth=cap(seg("th","xvn",1),"xvn"),nsn=seg("sn","xvn",1),nft=sv("path",{"class":"xv xshoe"},svg),nso=sv("path",{"class":"xsole"},svg);olg();var nua=cap0(cap(seg("ua","xvn",1),"xvn"),"xvn");E.N={th:nth,sn:nsn,ft:nft,so:nso,ua:nua,fa:seg("fa","xvn",1),hn:sv("ellipse",{rx:2.6,ry:2.3,"class":"xv xvn"},svg)};OL=null;
     E.ld=(F.ld||[]).filter(function(l){return l[2]!==2;}).map(function(l){return {l:l,n:xLoad(l,svg)};});
     E.ar=F.arw?sv("path",{"class":"xar"},svg):null;
     svg.__F=F;svg.__E=E;svg.__W=lst;return svg;}
@@ -4998,6 +4999,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function xMid(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}
   function xFoot(an,to){var dx=to[0]-an[0],dy=to[1]-an[1],L=Math.sqrt(dx*dx+dy*dy)||1,d=[dx/L,dy/L],n=[d[1],-d[0]],P=function(t,k){return [an[0]+d[0]*t+n[0]*k,an[1]+d[1]*t+n[1]*k];};
     return xSmooth([P(-2.4,1.2),P(1.5,2.2),P(L+0.6,1.1),P(L+1.4,-0.6),P(L,-1.9),P(-2.2,-1.9)],true);}
+  /* suela clara de la zapatilla */
+  function xSole(an,to){var dx=to[0]-an[0],dy=to[1]-an[1],L=Math.sqrt(dx*dx+dy*dy)||1,d=[dx/L,dy/L],n=[d[1],-d[0]],P=function(t,k){return [an[0]+d[0]*t+n[0]*k,an[1]+d[1]*t+n[1]*k];};return xSmooth([P(-2.0,-1.5),P(L*0.5,-1.55),P(L-0.1,-1.45),P(L+0.95,-0.75)],false);}
   function xDraw(svg,ph){var F=svg.__F,E=svg.__E,P=xAt(F,ph),j=xPose(P),fv=!!P.fv,o=fv?[0,0]:[1.8,-1.2],f=function(p){return [p[0]+o[0],p[1]+o[1]];};
     var tens=F.fn||F.m==="lp"?0.8+0.2*Math.sin(ph*2*Math.PI):(function(){var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,e=ph<h?0:ph<h+tp[0]?(ph-h)/tp[0]:ph<2*h+tp[0]?1:ph<2*h+tp[0]+tp[1]?1-(ph-2*h-tp[0])/tp[1]:0;return 0.62+0.38*xSm(Math.max(0,Math.min(1,e)));})();
     var put=function(g,a,b,pf,flip){var wk=g.m.some(function(m){return m.lv===2;}),bw=XBW[g.key]||1;if(bw!==1)pf=pf.map(function(r){var bl=g.key==="tr"&&r[0]>0.25&&r[0]<0.6?XBW.belly:1;return [r[0],r[1]*bw*bl,r[2]*bw];});if(wk){var kx=1+0.1*(tens-0.62);pf=pf.map(function(r){return [r[0],r[1]*kx,r[2]*kx];});}
@@ -5006,7 +5009,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(g.cap)circ(g.cap,G.at(1,1),G.at(1,-1),0.9);if(g.cap0)circ(g.cap0,G.at(0.04,1),G.at(0.04,-1),0.96);if(g.hpi){var q1=G.at(0,1),q2=G.at(0,-1),hw=Math.hypot(q1[0]-q2[0],q1[1]-q2[1])/2,lim=(E.trL||20)*(F.kit?0.5:0.22);circ({c:g.hpi},q1,q2,Math.min(0.99,lim/hw));}
       if(g.key==="th"&&!fv&&E.hpN){var H=E.N&&g===E.N.th?E.hpN:E.F&&g===E.F.th?E.hpF:null;if(H){var hq1=G.at(0,1),hq2=G.at(0,-1),hhw=Math.hypot(hq1[0]-hq2[0],hq1[1]-hq2[1])/2,hang=Math.abs(xAngD(a,b,E.trA));circ(H,hq1,hq2,hang<35?Math.min(1.0,(E.trL||20)*0.22/hhw):1.0);}}
       [g.gr,g.mg].forEach(function(L){if(!L)return;L.setAttribute("x1",ga[0].toFixed(1));L.setAttribute("y1",ga[1].toFixed(1));L.setAttribute("x2",gb[0].toFixed(1));L.setAttribute("y2",gb[1].toFixed(1));});if(g.key==="tr"){E.trL=Math.hypot(b[0]-a[0],b[1]-a[1]);E.trA=[b[0]-a[0],b[1]-a[1]];}if(g.sh)g.sh.setAttribute("d",xCover(G,g.key==="th"?(F.kit?0.62:0.4):0.22));if(g.jer)g.jer.setAttribute("d",xCover(G,g.key==="tr"?1.04:0.42));g.m.forEach(function(m){var M=XMS[m.k],t0=M[2];if(!m.lv&&g.sh){t0=Math.max(t0,g.key==="th"?0.43:0.2);}if(g.jer)t0=g.key==="tr"?9:Math.max(t0,0.42);if(F.kit&&g.key==="th")t0=Math.max(t0,0.62);if(t0>=M[3]-0.05){m.n.setAttribute("d","");return;}m.n.setAttribute("d",xRegion(G,M[1],t0,M[3]));if(m.st){var sd="",sg2=M[1]==="b"?-1:1;[0.3,0.55,0.78].forEach(function(kk){var q=[],z;for(z=0;z<=4;z++){var uu=0.12+0.76*z/4,LL=xLensW(M[1],uu),off=LL[1]+(LL[0]-LL[1])*kk;q.push(G.at(t0+(M[3]-t0)*uu,M[1]==="a"?off:off*sg2));}sd+=xSmooth(q,false)+" ";});m.st.setAttribute("d",sd);}if(m.lv)m.n.style.opacity=(m.lv===2?tens:0.35+0.25*tens).toFixed(2);});};
-    var side=function(S,h,k,a,t,s,e,w){put(S.th,h,k,XPF.th);put(S.sn,k,a,XPF.sn);S.ft.setAttribute("d",xFoot(a,t));put(S.ua,s,e,XPF.ua);put(S.fa,e,w,XPF.fa);
+    var side=function(S,h,k,a,t,s,e,w){put(S.th,h,k,XPF.th);put(S.sn,k,a,XPF.sn);S.ft.setAttribute("d",xFoot(a,t));if(S.so)S.so.setAttribute("d",xSole(a,t));put(S.ua,s,e,XPF.ua);put(S.fa,e,w,XPF.fa);
       var dx=w[0]-e[0],dy=w[1]-e[1],L=Math.sqrt(dx*dx+dy*dy)||1;var hx=w[0]+dx/L*1.7,hy=w[1]+dy/L*1.7;S.hn.setAttribute("cx",hx.toFixed(1));S.hn.setAttribute("cy",hy.toFixed(1));S.hn.setAttribute("rx","2.75");S.hn.setAttribute("ry","2.15");S.hn.setAttribute("transform","rotate("+(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+" "+hx.toFixed(1)+" "+hy.toFixed(1)+")");};
     side(E.F,f(j.h2),f(j.kn2),f(j.an2),f(j.to2),f(j.s2),f(j.el2),f(j.wr2));
     put(E.tr,j.hp,j.sh,fv?XPF.trf:XPF.tr,true);put(E.nk,j.sh,j.hd,XPF.nk,true);
@@ -5025,9 +5028,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var pn=P.lk,pf2=P.lk2,bb=B2.bb,ped=function(p){return "M"+(p[0]-2.4).toFixed(1)+" "+p[1].toFixed(1)+" L"+(p[0]+2.4).toFixed(1)+" "+p[1].toFixed(1);};
       E.crn.setAttribute("d",xD(bb,pn));E.pdn.setAttribute("d",ped(pn));E.crf.setAttribute("d",xD(bb,pf2));E.pdf.setAttribute("d",ped(pf2));}
     var HP=function(fx,ux){return [j.hd[0]+hf[0]*fx+hu[0]*ux,j.hd[1]+hf[1]*fx+hu[1]*ux];};
+    var blk=ph>0.905&&ph<0.945?0.12:1;
     if(fv){E.ear.style.display="none";E.eye.setAttribute("cx",(j.hd[0]+2.2).toFixed(1));E.eye.setAttribute("cy",(j.hd[1]+0.6).toFixed(1));E.eye2.setAttribute("cx",(j.hd[0]-2.2).toFixed(1));E.eye2.setAttribute("cy",(j.hd[1]+0.6).toFixed(1));}
     else{var er=HP(-0.8,-0.3),ey=HP(3.6,0.7);E.ear.setAttribute("cx",er[0].toFixed(1));E.ear.setAttribute("cy",er[1].toFixed(1));E.eye.setAttribute("cx",ey[0].toFixed(1));E.eye.setAttribute("cy",ey[1].toFixed(1));
       E.nose.setAttribute("d",xSmooth([HP(5.2,0.4),HP(6.9,-0.9),HP(5.4,-1.6)],true));}
+    [E.eye,E.eye2].forEach(function(e){if(!e)return;if(blk<1){var ex=+e.getAttribute("cx"),ey2=+e.getAttribute("cy");e.setAttribute("transform","translate("+ex+" "+ey2+") scale(1 "+blk+") translate("+(-ex)+" "+(-ey2)+")");}else e.removeAttribute("transform");});
     var tpp=F.tp||[0.36,0.24],eff=!F.fn&&F.m!=="lp"&&((P._dir===1&&tpp[0]<tpp[1])||(P._dir===-1&&tpp[0]>=tpp[1])),bd=eff?-0.7:0;
     if(fv){var cx=j.hd[0],cy=j.hd[1];E.brow.setAttribute("d","M"+(cx+1.2).toFixed(1)+" "+(cy-1.2-bd).toFixed(1)+" L"+(cx+3.3).toFixed(1)+" "+(cy-0.9).toFixed(1));E.brow2.setAttribute("d","M"+(cx-1.2).toFixed(1)+" "+(cy-1.2-bd).toFixed(1)+" L"+(cx-3.3).toFixed(1)+" "+(cy-0.9).toFixed(1));
       E.mo.setAttribute("d",eff?"M"+(cx-1.3).toFixed(1)+" "+(cy+3.3).toFixed(1)+" Q"+cx.toFixed(1)+" "+(cy+5.1).toFixed(1)+" "+(cx+1.3).toFixed(1)+" "+(cy+3.3).toFixed(1)+" Z":"M"+(cx-1.4).toFixed(1)+" "+(cy+3.6).toFixed(1)+" L"+(cx+1.4).toFixed(1)+" "+(cy+3.6).toFixed(1));}
@@ -5797,7 +5802,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.28";
+  var APPV="31.29";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
