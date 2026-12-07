@@ -2,6 +2,8 @@
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos y fuentes salen de la copia guardada. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
 const VERSION = 'rinde-diario-31.30';
+// Lectores de PDF y de fotos (versiones fijas): se guardan la primera vez para usarlos sin conexión
+const LIBS = 'rinde-diario-libs-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +11,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function fromNetwork(req, ms) {
@@ -37,6 +39,14 @@ self.addEventListener('fetch', e => {
       const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => hit);
       return hit || net;
     })));
+    return;
+  }
+  // Lectores de PDF y fotos desde CDN con versión fija: copia guardada primero
+  if (/^(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(url.hostname) && /@\d|\/\d+\.\d+\.\d+\//.test(url.pathname)) {
+    e.respondWith(caches.open(LIBS).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
+      if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
+      return r;
+    }))));
     return;
   }
   // Archivos propios (íconos, manifiesto): copia guardada primero
