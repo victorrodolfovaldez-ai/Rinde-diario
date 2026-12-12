@@ -1,7 +1,7 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos y fuentes salen de la copia guardada. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.34';
+const VERSION = 'rinde-diario-31.35';
 // Lectores de PDF y de fotos (versiones fijas): se guardan la primera vez para usarlos sin conexión
 const LIBS = 'rinde-diario-libs-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -51,7 +51,8 @@ self.addEventListener('fetch', e => {
   }
   // Archivos propios (íconos, manifiesto): copia guardada primero
   if (url.origin === self.location.origin) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+    // ignoreSearch: los íconos se piden con ?v=2 y en la instalación se guardan sin eso
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
       if (r && r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); }
       return r;
     })));
