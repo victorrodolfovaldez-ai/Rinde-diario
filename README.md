@@ -29,6 +29,10 @@ Instalada, se abre en pantalla completa y funciona sin conexión. Cuando se publ
 
 Abrí `index.html` en el navegador o publicala con GitHub Pages. Los datos se guardan en el navegador de cada dispositivo (`localStorage`). Para pasarlos a otro dispositivo, usá **Más → Datos y copias de seguridad → Tus datos → Descargar copia** y después **Importar**. Los enlaces viejos `#analisis` y `#semana` llevan a Salud y progreso, y `#plan` a Nutrición.
 
+## Dibujos de los ejercicios
+
+En «Técnica del ejercicio», 42 tipos de ejercicio tienen además un dibujo con las dos posiciones del movimiento (botón «Ver dibujo del ejercicio»). Son de [Everkinetic](https://github.com/everkinetic/data), con licencia CC BY-SA 4.0, adaptados. Están en la carpeta `dibujos/`; ahí también están la licencia, los cambios hechos y cómo regenerarlos (`dibujos/LEEME.md`).
+
 ## Privacidad
 
 El archivo no contiene datos personales. No subas al repositorio las copias de seguridad (`.json`): un repositorio público lo puede leer cualquiera.
