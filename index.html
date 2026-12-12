@@ -1185,7 +1185,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <details class="hb-top" id="hb-top"><summary>Lo que más comés</summary><p class="sub">Aprendido de lo que anotaste en los últimos 60 días. Tocá «Repetir» para anotarlo en la comida que sigue.</p><ul class="log hb-l" id="hb-freq"></ul></details>
       <p class="note">Las sugerencias salen de tus propios registros, no del plan. Cuanto más anotes, mejor aprende.</p>
     </div>
-<div class="tip warn tr-tip" id="tr-tip" hidden><span id="tr-tip-t"></span><button class="chip" type="button" id="tr-tip-ok">Ya me la apliqué</button></div>
+<div class="tip warn tr-tip" id="tr-tip" hidden><span id="tr-tip-t" class="sens"></span><button class="chip" type="button" id="tr-tip-ok">Ya me la apliqué</button></div>
 <p class="tip warn" id="sueno-tip" hidden></p>
 <p class="tip bad" id="lab-alert" hidden></p>
 <p class="tip fatix adv" id="fat-idx" hidden></p>
@@ -2049,8 +2049,8 @@ h2.sect[id]{scroll-margin-top:12px}
       <ul class="trt-list" id="trt-labs"></ul>
       <span class="label">Lo que dice la guía</span>
       <ul class="trt-list">
-        <li>Hematocrito: a los 3-6 meses de empezar, a los 12 y después una vez por año. Si pasa de 54%, la guía indica suspender hasta que baje y buscar apnea del sueño (ronquidos, pausas al dormir, somnolencia de día). La flebotomía o el cambio de esquema los decide el médico.</li>
-        <li>PSA: desde los 40 años o con riesgo. Derivación a urología si supera 4 ng/mL, 3 con riesgo alto, o si sube más de 1,4 en 12 meses.</li>
+        <li>Hematocrito: a los 3-6 meses de empezar, a los 12 y después una vez por año. Si pasa de 54%, la guía indica que el médico suspenda el tratamiento hasta que baje y que se busque apnea del sueño (ronquidos, pausas al dormir, somnolencia de día). La flebotomía o el cambio de esquema los decide el médico.</li>
+        <li>PSA: de 55 a 69 años, o desde los 40 si hay riesgo (antecedentes familiares o ascendencia africana). Derivación a urología si supera 4 ng/mL, 3 con riesgo alto, o si sube más de 1,4 en 12 meses.</li>
         <li>Testosterona total: con inyectables de enantato o cipionato, se mide a mitad de camino entre dos aplicaciones. Tu médico usa ese valor para ajustar el tratamiento.</li>
         <li>Presión arterial y perfil lipídico: la testosterona puede bajar el HDL y subir el hematocrito; los dos suman riesgo cardiovascular.</li>
         <li>Estradiol: se mira con síntomas (sensibilidad en el pecho, retención). No se corrige por cuenta propia.</li>
@@ -2140,7 +2140,7 @@ h2.sect[id]{scroll-margin-top:12px}
     </details>
 <div class="card trav-card" id="trav-card">
       <h2>TRT: aplicaciones y aviso</h2>
-      <p class="sub">Te recuerda cuándo te toca según el esquema que te indicó tu médico. La app no sugiere dosis ni cambios.</p>
+      <p class="sub">Te recuerda cuándo te toca según el esquema que te indicó tu médico. La app no sugiere dosis ni cambios de este tratamiento.</p>
       <label class="toggle" for="tr-on">Llevo TRT<input type="checkbox" id="tr-on"></label>
       <div id="tr-f" hidden>
         <div class="edrow">
@@ -2157,7 +2157,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <span class="label">Avisos</span>
         <label class="toggle" for="tr-notif">Notificación en el teléfono<input type="checkbox" id="tr-notif"></label>
         <p class="note" id="tr-notif-st"></p>
-        <div class="lib-btns"><a class="btnlink ghost" id="tr-gcal" href="#" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="ghost" type="button" id="tr-ics">Descargar para otro calendario (.ics)</button></div>
+        <div class="lib-btns"><a class="btnlink ghost" id="tr-gcal" href="#" aria-disabled="true" target="_blank" rel="noopener">Agregar a Google Calendar</a><button class="ghost" type="button" id="tr-ics">Descargar para otro calendario (.ics)</button></div>
         <p class="note" id="tr-cal-st"></p>
         <details class="trav-how"><summary>Cómo llega cada aviso</summary>
           <ul class="sv-tips">
@@ -2778,7 +2778,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Déficit","Sueño en déficit","B","En 14 días de déficit, dormir 5,5 h en vez de 8,5 h hizo que la grasa perdida bajara 55% y la masa magra perdida subiera 60%. Es un ensayo chico, de 10 personas, pero va en la misma línea que el resto.","Si promediás menos de 6,5 h, la pestaña Plan te sugiere dormir más antes de bajar calorías.","Nedeltcheva et al., Ann Intern Med 153:435 (2010)."],
     ["Nutrición","Grasa mínima y testosterona","B","Pasar de dietas con 40% de grasa a 20% bajó la testosterona total 10-15% en 6 estudios (206 hombres). Un metaanálisis de 2025 con 11 ensayos no encontró efecto: el piso es prudencia, no certeza. Con testosterona de afuera pesa menos, pero la grasa sigue haciendo falta para las vitaminas liposolubles.","La app pone la grasa en al menos 0,7 g por kilo o 25% de las calorías, y te avisa si a la noche venís muy bajo.","Whittaker y Wu, J Steroid Biochem Mol Biol 210:105878 (2021); Soltani et al., J Food Sci (2025)."],
     ["Nutrición","Carbohidratos y reparto por día","C","Los carbohidratos son lo que queda después de la proteína y la grasa. Con mucho volumen de pesas, 3-5 g por kilo es razonable; los días de descanso pueden bajar.","La app reparte un poco más de calorías los días de pesas, con el mismo total semanal.","Práctica de nutricionistas deportivos; Jeukendrup y Gleeson, Sport Nutrition (2019)."],
-    ["Salud y TRT","Hematocrito con testosterona","A","La testosterona estimula la fabricación de glóbulos rojos. Con hematocrito por encima de 54%, la guía de la Endocrine Society indica suspender hasta que baje y buscar apnea del sueño. Un valor inicial mayor a 48% es contraindicación relativa para empezar.","Medilo a los 3-6 meses, a los 12 y después una vez por año. La app lo pone en verde, amarillo (50-54%) o rojo y te avisa en Hoy.","Bhasin et al., J Clin Endocrinol Metab 103:1715 (2018)."],
+    ["Salud y TRT","Hematocrito con testosterona","A","La testosterona estimula la fabricación de glóbulos rojos. Con hematocrito por encima de 54%, la guía de la Endocrine Society indica que el médico suspenda el tratamiento hasta que baje y que se busque apnea del sueño. Un valor inicial mayor a 48% es contraindicación relativa para empezar.","Medilo a los 3-6 meses, a los 12 y después una vez por año. La app lo pone en verde, amarillo (50-54%) o rojo y te avisa en Hoy.","Bhasin et al., J Clin Endocrinol Metab 103:1715 (2018)."],
     ["Salud y TRT","PSA y próstata","A","Con testosterona el PSA puede subir. La guía deriva a urología si pasa de 4 ng/mL, de 3 con riesgo alto, o si sube más de 1,4 en 12 meses.","Cargá cada PSA en Análisis: la app lo compara con el del año anterior.","Bhasin et al. (2018)."],
     ["Salud y TRT","Lípidos con andrógenos","B","Los andrógenos suelen bajar el HDL; la ApoB cuenta cuántas partículas aterogénicas hay y es mejor marcador que el LDL solo.","Pedí ApoB en el perfil lipídico. La app avisa si el HDL cae más de 20% respecto de tu primer valor.","Revisiones de lípidos y testosterona; nivel de evidencia moderado."],
     ["Salud y TRT","Creatinina y cistatina C en musculosos","B","La creatinina sale del músculo: con mucha masa muscular, creatina o mucha carne sube sin que el riñón ande mal, y el filtrado calculado con ella sale bajo. La cistatina C no depende del músculo.","Si tu filtrado por creatinina da menos de 90, pedí cistatina C: la app calcula el filtrado combinado con CKD-EPI 2021.","Inker et al., N Engl J Med 385:1737 (2021); KDIGO (2024)."],
@@ -3104,7 +3104,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function setsOf(s){var m=String(s||"").match(/^\s*(\d+)/);return m?+m[1]:3;}
   function lifts(){var out=[];Object.keys(RD()).sort().forEach(function(k){RD()[k].ex.forEach(function(x){if(x[2]&&out.indexOf(x[0])<0)out.push(x[0]);});});return out;}
   var RTS=[100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68];
-  function e1rm(kg,r,rir){var t=r+(rir||0);if(!(r>0&&r<=10)||!(kg>0)||!isFinite(t))return null;if(t>12)return kg*(1+t/30);var lo=Math.floor(t),hi=Math.ceil(t),pc=RTS[lo-1]+(RTS[hi-1]-RTS[lo-1])*(t-lo);return kg/(pc/100);}
+  function e1rm(kg,r,rir){var t=r+(rir||0);if(!(r>0&&r<=10)||!(kg>0)||!isFinite(t))return null;if(t>12)return kg*(1+t/30)*(100/RTS[11])/(1+12/30);var lo=Math.floor(t),hi=Math.ceil(t),pc=RTS[lo-1]+(RTS[hi-1]-RTS[lo-1])*(t-lo);return kg/(pc/100);}
   function dlActive(k){return !!(cfg.deload&&k>=cfg.deload&&diff(cfg.deload,k)<7);}
   function repLow(s){var m=String(s||"").match(/[×x]\s*(\d+)/i);return m?+m[1]:null;}
   function rStep(v,st){return Math.round(v/st)*st;}
@@ -3593,7 +3593,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("p-trt").hidden=!trtOn();
     var w=wavg(k,7),ex=expW(k);
     $("p-prom").textContent=w.n?dec(w.v):"–";$("p-esp").textContent=ex?dec(ex):"–";
-    if(d&&cfg.prof.goal==="perder"){var a0=cfg.prof.w0,a2=d.wGoal,cur=w.n?w.v:a0,frac=Math.min(1,Math.max(0,(a0-cur)/(a0-a2)));
+    if(d&&cfg.prof.goal==="perder"){var a0=cfg.prof.w0,a2=d.wGoal,cur=w.n?w.v:a0,frac=a0>a2?Math.min(1,Math.max(0,(a0-cur)/(a0-a2))):(cur<=a2?1:0);
       $("p-fill").style.width=(frac*100)+"%";$("p-mark").style.left=((a0-d.wMid)/(a0-a2)*100)+"%";
       $("tl-0").textContent=dec(a0);$("tl-1").textContent=dec(d.wMid)+" ("+dec0(cfg.prof.bfMid)+"%)";$("tl-2").textContent=dec(a2)+" ("+dec0(cfg.prof.bfGoal)+"%)";}
     else{$("p-fill").style.width="0";$("tl-0").textContent="";$("tl-1").textContent=d?"Objetivo: "+(cfg.prof.goal==="ganar"?"ganar músculo":"mantener"):"";$("tl-2").textContent="";}
@@ -3661,7 +3661,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var heavy=function(d){for(var i=0;i<=7;i++){var x=days[shift(d,-i)];if(x&&x.g&&x.g.ex&&Object.keys(x.g.ex).some(function(n){var e=x.g.ex[n];return e&&(e.done||e.kg>0);}))return true;}return false;};
     var protKg=function(d){var s2=0,n=0;for(var i=0;i<14;i++){var x=days[shift(d,-i)];if(x&&x.e&&x.e.length){s2+=sum(x).p;n++;}}var w=wavg(d,14);return n>=5?s2/n/(w.n?w.v:cfg.prof.w0||80):null;};
     var creat=function(d){for(var i=0;i<30;i++){var x=days[shift(d,-i)];if(x&&((x.sp&&x.sp.crea)||x.supl))return true;}return false;};
-    if(M.hto){var h=M.hto.v;if(h>=54)add("bad","hematocrito "+fv(h)+"%. Por encima de 54% la guía de la Endocrine Society pide revisar el tratamiento con tu médico"+(cfg.mods.med?" antes de la próxima aplicación":"")+". Llegá bien hidratado al próximo análisis.","hto");
+    if(M.hto){var h=M.hto.v;if(h>54)add("bad","hematocrito "+fv(h)+"%. Por encima de 54% la guía de la Endocrine Society pide revisar el tratamiento con tu médico"+(cfg.mods.med?" antes de la próxima aplicación":"")+". Llegá bien hidratado al próximo análisis.","hto");
       else if(h>(sx==="f"?46:50))add("warn","Hematocrito "+fv(h)+"%, arriba del rango"+(trtOn()?" y entre 50 y 54% con testosterona: zona amarilla. Repetilo en 3 meses, bien hidratado, y comentalo con tu médico; si roncás o te despertás cansado, pedí que evalúen apnea del sueño.":". Tomá 3 litros de agua el día anterior al análisis y repetilo en 3 meses."),"hto");}
     if(M.hdl){var all=(S.labv||[]).filter(function(x){return x.k==="hdl";}).sort(function(a,b){return a.d<b.d?-1:1;});
       if(all.length>1&&M.hdl.v<all[0].v*0.8)add("warn","HDL "+fv(M.hdl.v)+" mg/dL"+(M.hdl.v<(sx==="f"?50:40)?", por debajo del rango;":":")+" bajó "+Math.round((1-M.hdl.v/all[0].v)*100)+"% desde tu primer valor ("+fv(all[0].v)+")"+(trtOn()?". Es un efecto conocido de los andrógenos; cardio, menos alcohol y comentarlo con el médico.":"."),"hdl");}
@@ -3672,7 +3672,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         var a2=sx==="f"?-0.219:-0.144,gcc=135*Math.pow(Math.min(cr/kk,1),a2)*Math.pow(Math.max(cr/kk,1),-0.544)*Math.pow(Math.min(cy/0.8,1),-0.323)*Math.pow(Math.max(cy/0.8,1),-0.778)*Math.pow(0.9961,ag)*(sx==="f"?0.963:1);
         txt+="; por cistatina C: "+Math.round(gcy)+"; combinado: "+Math.round(gcc)+" mL/min/1,73 m² (CKD-EPI 2021). El combinado es el más fiel con mucha masa muscular.";
         add(gcc<60?"bad":gcc<90?"warn":"ok",txt,"cisC");}
-      else add(gcr<60?"warn":gcr<90?"warn":"ok",txt+" mL/min/1,73 m² (CKD-EPI 2021)."+(gcr<90?" Con mucha masa muscular este número sale bajo sin que el riñón ande mal: pedí cistatina C para el filtrado combinado.":""),"crea");}
+      else add(gcr<60?"bad":gcr<90?"warn":"ok",txt+" mL/min/1,73 m² (CKD-EPI 2021)."+(gcr<90?" Con mucha masa muscular este número sale bajo sin que el riñón ande mal: pedí cistatina C para el filtrado combinado.":""),"crea");}
     if(M.glu){var g=M.glu.v;if(g>=126)add("bad","glucemia "+fv(g)+" mg/dL, rango de diabetes si se repite. Consultá y pedí HbA1c.","glu");
       else if(g>=100)add("warn","Glucemia "+fv(g)+" mg/dL: alterada en ayunas. La bajan perder grasa, caminar 10 minutos después de comer y concentrar los carbohidratos alrededor del entreno.","glu");}
     if(M.a1c){var a1=M.a1c.v;if(a1>=6.5)add("bad","HbA1c "+fv(a1)+"%, rango de diabetes. Consultá.","a1c");else if(a1>=5.7)add("warn","HbA1c "+fv(a1)+"%: rango de prediabetes. El déficit y los pasos diarios son lo que más la baja.","a1c");}
@@ -4330,7 +4330,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         if(s0.dots||s0.dotsOnly||(last&&!s0.noEnd)||pts.length===1)sv("circle",{cx:p[0],cy:p[1],r:(s0.dots||s0.dotsOnly)&&!last?3:4,"class":"dt "+(s0.cls||"")},svg);
         ttl(sv("circle",{cx:p[0],cy:p[1],r:9,"class":"hit"},svg),t0);});
       if(s0.end&&pts.length){var lp=pts[pts.length-1];stx(svg,lp[0]+7,lp[1]+3,s0.end,"lb");}});
-    var ms=o.s[o.s.length-1],mv=ms.v.filter(okv);if(mv.length){var dsc=(ms.name||o.aria||"Serie")+": de "+(ms.fmt||ffmt)(mv[0])+" a "+(ms.fmt||ffmt)(mv[mv.length-1])+" en "+mv.length+" datos.";sv("desc",{},svg).textContent=dsc;svg.setAttribute("aria-label",(o.aria?o.aria+". ":"")+dsc);}
+    var ms=o.s[o.s.length-1],mv=ms.v.filter(okv);if(mv.length){var dsc=(ms.name||o.aria||"Serie")+": de "+(ms.fmt||ffmt)(mv[0])+" a "+(ms.fmt||ffmt)(mv[mv.length-1])+" en "+mv.length+(mv.length===1?" dato.":" datos.");sv("desc",{},svg).textContent=dsc;svg.setAttribute("aria-label",(o.aria?o.aria+". ":"")+dsc);}
     svg.__tbl={h:["Fecha"].concat(o.s.map(function(s0){return s0.name||"Valor";})),r:o.x.map(function(x,i){return [x].concat(o.s.map(function(s0){return okv(s0.v[i])?(s0.fmt||ffmt)(s0.v[i]):"–";}));}).filter(function(r){return r.slice(1).some(function(c){return c!=="–";});})};
     svg.__son={v:ms.v,ref:(o.ref||[])[0]?o.ref[0].y:null};
     svg.__ix={n:n,W:W,T:T,Bt:H-B,x:function(i){return X(i);},lab:function(i){return o.x[i];},
@@ -5190,7 +5190,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* Discos: el más pesado que entra primero; si no se llega exacto, lo más cercano por debajo */
   var PLC={25:"#d32f2f",20:"#1565c0",15:"#f9a825",10:"#2e7d32",5:"#eceff1",2.5:"#37474f",1.25:"#b0bec5",0.5:"#cfd8dc"},PLH={25:46,20:46,15:40,10:32,5:24,2.5:20,1.25:16,0.5:12},PLW={25:9,20:8,15:7,10:6,5:5,2.5:4,1.25:3.5,0.5:3};
   function platesFor(total,bar,col,set){var side=(total-bar-(col?5:0))/2,out=[],r=side;if(!(side>0))return {side:Math.max(0,side),list:[],got:bar+(col&&side>=0?5:0),ok:side===0};
-    set.slice().sort(function(a,b){return b-a;}).forEach(function(p){while(r>=p-1e-9){out.push(p);r=Math.round((r-p)*1000)/1000;}});
+    var ps=set.slice().sort(function(a,b){return b-a;}),U=Math.round(side*100),pu=ps.map(function(p){return Math.round(p*100);}),best=[0],from=[-1];
+    if(U<=60000){for(var x=1;x<=U;x++){best[x]=Infinity;from[x]=-1;for(var q=0;q<pu.length;q++){var y=x-pu[q];if(y>=0&&best[y]+1<best[x]){best[x]=best[y]+1;from[x]=q;}}}
+      var hit=U;while(hit>0&&best[hit]===Infinity)hit--;var cur=hit;while(cur>0){out.push(ps[from[cur]]);cur-=pu[from[cur]];}out.sort(function(a,b){return b-a;});r=Math.round((side-hit/100)*1000)/1000;}
+    else ps.forEach(function(p){while(r>=p-1e-9){out.push(p);r=Math.round((r-p)*1000)/1000;}});
     var got=bar+(col?5:0)+2*(side-r);return {side:side,list:out,got:Math.round(got*100)/100,ok:r<1e-6};}
   function fk(v){return String(Math.round(v*100)/100).replace(".",",");}
   function plTxt(R){return R.list.length?R.list.map(function(p){return fk(p);}).join(" + "):"sin discos";}
@@ -5693,7 +5696,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(M.hdl)row(M.hdl.v<(cfg.prof.sex==="f"?50:40)?"warn":"ok","HDL "+fv(M.hdl.v)+" mg/dL.");else row(null,"Perfil lipídico: sin dato.");
     var bp=S.bp[S.bp.length-1];if(bp){var c=bpClass(bp.s,bp.di);row(c[0]==="ok"?"ok":c[0],"Presión "+bp.s+"/"+bp.di+" ("+fd(bp.d)+").");}else row(null,"Presión arterial: sin medir"+(cfg.mods.bp?".":"; activala en Más."));
     if(M.tt)row("info","Testosterona total "+fv(M.tt.v)+" ng/dL ("+fd(M.tt.d)+"). Recordá: a mitad de camino entre dos aplicaciones.");
-    var lb=$("trt-labs");if(!lb.childNodes.length)["Hemograma con hematocrito y hemoglobina","Testosterona total (y libre o SHBG si tu médico la pide)","PSA, desde los 40 años o con riesgo","Perfil lipídico, mejor con ApoB","Hepatograma: GOT, GPT y GGT","Creatinina y cistatina C","Estradiol, si hay síntomas","Presión arterial en casa, una vez por semana"].forEach(function(t){lb.appendChild(el("li",t));});}
+    var lb=$("trt-labs");if(!lb.childNodes.length)["Hemograma con hematocrito y hemoglobina","Testosterona total (y libre o SHBG si tu médico la pide)","PSA, de 55 a 69 años, o desde los 40 si hay riesgo","Perfil lipídico, mejor con ApoB","Hepatograma: GOT, GPT y GGT","Creatinina y cistatina C","Estradiol, si hay síntomas","Presión arterial en casa, una vez por semana"].forEach(function(t){lb.appendChild(el("li",t));});}
   function renderBC(){var m=$("bc-m").value||"jp",fem=cfg.prof.sex==="f",box=$("bc-in"),sig=m+fem;
     var names=m==="jp"?(fem?["Tríceps","Suprailíaco","Muslo"]:["Pecho","Abdomen","Muslo"]):["Bíceps","Tríceps","Subescapular","Suprailíaco"];
     if(box.dataset.sig!==sig){box.dataset.sig=sig;box.textContent="";names.forEach(function(n,i){var f=el("div",null,"field"),l=el("label",n+", mm"),inp=el("input");inp.type="number";inp.id="bc-p"+i;inp.inputMode="decimal";inp.step="0.5";l.htmlFor=inp.id;
@@ -6258,6 +6261,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     loadSalud(clone(S));return n;}
   function reloadStored(){var d=lsGet(LS),c=lsGet(LSC),h=lsGet(LSS),b=lsGet(LSB),pl=lsGet(LSPL);days=vDays(d);cfg=cfgDefaults();if(c)loadCfg(c);
     S={trt:[],bp:[],waist:[],lab:{},isak:[],labv:[],coach:[],coachLast:null,obs:[]};if(h)loadSalud(h);B={w:"",c:{}};if(b)loadShop(b);PL=[];if(pl)loadPlanes(pl);}
+  /* Si la app está abierta en dos ventanas (instalada y en el navegador), la que no guardó vuelve a leer los datos para no pisar lo de la otra */
+  var XTAB=null;
+  window.addEventListener("storage",function(e){if(!e||[LS,LSC,LSS,LSB,LSPL].indexOf(e.key)<0)return;clearTimeout(XTAB);
+    XTAB=setTimeout(function(){try{reloadStored();render();toast("Actualicé con lo que guardaste en otra ventana de la app.");}catch(er){}},300);});
+  /* Pide al navegador que no borre estos datos cuando le falte espacio */
+  try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(function(ok){if(!ok)return navigator.storage.persist();}).catch(function(){});}catch(e){}
   function signBackup(o){if(!(window.crypto&&crypto.subtle))return;signObj(o).then(function(t){if(MEMBK===o)try{localStorage.setItem("rendicion-respaldo-import",t);}catch(e){}});}
   function importData(o,opt){if(!o||o.app!=="rendicion-diaria")throw new Error("formato");opt=Object.assign({cfg:true,sal:true,salRep:false,dup:false,plRep:false,shop:true},opt||{});
     MEMBK=exportObj();try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(MEMBK));}catch(e){}signBackup(MEMBK);
@@ -6323,7 +6332,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var n=trashAll().length;trashSave([]);b.dataset.c="";b.textContent="Vaciar la papelera";opLog("vaciar",n+(n===1?" elemento eliminado":" elementos eliminados")+" para siempre");renderTrash();});
   function delBtn(lbl,fn){var b=el("button","×");b.type="button";b.setAttribute("aria-label",lbl);b.addEventListener("click",fn);return b;}
   function delSal(kind,x,label){var L=S[kind],ix=L.indexOf(x);if(ix<0)return;L.splice(ix,1);lsSet(LSS,S);remoteSet("salud");var tid=trashPut(kind,"",x,label);render();
-    toast("Borraste "+label+". Queda 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
+    toast("Borraste "+label+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
 
   /* Indicadores de Mi día */
   var KDN={med:"Medición",dec:"Declarado",cal:"Calculado",est:"Estimación",ref:"Referencia"};
@@ -6435,7 +6444,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     mrTot();var L=$("mr-list");L.textContent="";var R=cfg.myrec||[];if(!R.length)L.appendChild(el("li","Todavía no armaste recetas propias."));
     R.forEach(function(r){var li=el("li"),m=recMacro(r.items.map(function(x){return {i:x[0],g:x[1]};}));li.appendChild(el("span",r.t+" · "+Object.keys(r.mom).join(", ")));li.appendChild(el("span",fmt(m.k)+" kcal · "+fmt(m.p)+" g","n"));
       li.appendChild(delBtn("Borrar la receta "+r.t,function(){var prev=(cfg.myrec||[]).slice();cfg.myrec=prev.filter(function(y){return y.id!==r.id;});lsSet(LSC,cfg);remoteSet("config");var tid=trashPut("receta","",r,r.t);render();
-        toast("Borraste la receta «"+r.t+"». Queda 30 días en la papelera.",{undo:function(){cfg.myrec=prev;lsSet(LSC,cfg);remoteSet("config");trashDrop(tid);render();}});}));L.appendChild(li);});}
+        toast("Borraste la receta «"+r.t+"». Va a estar 30 días en la papelera.",{undo:function(){cfg.myrec=prev;lsSet(LSC,cfg);remoteSet("config");trashDrop(tid);render();}});}));L.appendChild(li);});}
   function mrTot(){var ok=MR.items.filter(function(x){return x.g>0;});if(!ok.length){$("mr-tot").textContent="Agregá ingredientes con el buscador.";return;}var m=recMacro(ok);
     $("mr-tot").textContent="Total: "+fmt(m.k)+" kcal · "+fmt(m.p)+" g prot. · "+fmt(m.c)+" g carb. · "+fmt(m.fa)+" g grasa (con la tabla de la app; estimación).";}
   $("mr-q").addEventListener("input",mrRes);
@@ -6478,7 +6487,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   setInterval(idleCheck,15000);
   $("curtain-go").addEventListener("click",function(){$("curtain").hidden=true;IDLE.last=Date.now();if(IDLE.ret&&IDLE.ret.focus)try{IDLE.ret.focus();}catch(e){}});
   $("curtain").addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();$("curtain-go").focus();}});
-  $("pv-blur").addEventListener("change",function(){cfg.priv=Object.assign({blur:false,idle:0},cfg.priv,{blur:$("pv-blur").checked});lsSet(LSC,cfg);remoteSet("config");renderPriv();});
+  $("pv-blur").addEventListener("change",function(){cfg.priv=Object.assign({blur:false,idle:0},cfg.priv,{blur:$("pv-blur").checked});lsSet(LSC,cfg);remoteSet("config");renderPriv();try{trSync();}catch(e){}});
   $("pv-idle").addEventListener("change",function(){cfg.priv=Object.assign({blur:false,idle:0},cfg.priv,{idle:+$("pv-idle").value});lsSet(LSC,cfg);remoteSet("config");IDLE.last=Date.now();renderPriv();});
   document.addEventListener("click",function(e){if(!document.body.classList.contains("discreto"))return;var c=e.target.closest&&e.target.closest(".card");if(!c||!c.querySelector(".sens"))return;c.classList.add("ver");clearTimeout(c._vt);c._vt=setTimeout(function(){c.classList.remove("ver");},15000);});
 
@@ -6490,7 +6499,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* Registro de fórmulas: una sola fuente de verdad, visible en Ajustes */
   var FORMULAS=[
-    {n:"1RM estimado",f:"Si repeticiones + RIR ≤ 12: kg ÷ (porcentaje de la tabla RPE para esas repeticiones ÷ 100). Si suman más de 12: kg × (1 + (reps + RIR) ÷ 30).",u:"kg",in:"kilos, repeticiones (1 a 10) y RIR",src:"Tabla RPE de Reactive Training Systems (Tuchscherer); Epley (1985) para series largas",ver:"v18",val:"Series de 1 a 10 repeticiones cerca del fallo",edge:"Con más de 10 repeticiones devuelve vacío: el error crece demasiado."},
+    {n:"1RM estimado",f:"Si repeticiones + RIR ≤ 12: kg ÷ (porcentaje de la tabla RPE para esas repeticiones ÷ 100). Si suman más de 12: kg × (1 + (reps + RIR) ÷ 30), escalado para que en 12 dé lo mismo que la tabla.",u:"kg",in:"kilos, repeticiones (1 a 10) y RIR",src:"Tabla RPE de Reactive Training Systems (Tuchscherer); Epley (1985) para series largas",ver:"v18",val:"Series de 1 a 10 repeticiones cerca del fallo",edge:"Con más de 10 repeticiones devuelve vacío: el error crece demasiado."},
     {n:"DOTS",f:"total × 500 ÷ (a·p⁴ + b·p³ + c·p² + d·p + e), con el peso corporal p acotado a 40–210 kg (hombres) o 40–150 kg (mujeres)",u:"puntos",in:"total en kg, peso corporal en kg, sexo",src:"Coeficientes DOTS publicados por la federación alemana BVDK (2019), usados por USAPL",ver:"v14",val:"Powerlifting clásico, adultos",edge:"Fuera del rango de peso usa el borde del rango."},
     {n:"Wilks (original)",f:"total × 500 ÷ (a + b·p + c·p² + d·p³ + e·p⁴ + f·p⁵)",u:"puntos",in:"total, peso corporal, sexo",src:"Robert Wilks, coeficientes de 1994 usados por la IPF hasta 2019",ver:"v14",val:"Comparación histórica; la IPF ya no la usa",edge:"Con pesos extremos el polinomio pierde validez."},
     {n:"IPF GL",f:"total × 100 ÷ (A − B · e^(−C · p)), con A, B y C según sexo y categoría (clásico, equipado, banca)",u:"puntos",in:"total, peso corporal, sexo, categoría",src:"IPF, fórmula GL vigente desde 2020",ver:"v14",val:"Competencias IPF",edge:"Sin límites de peso explícitos en la fórmula."},
@@ -6759,7 +6768,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("fd-q").value="";FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();$("fd-q").focus();});
   $("fd-del").addEventListener("click",function(){var x=FD.sel;if(!x||!x.own)return;var b=$("fd-del");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Borrar este alimento propio";},4000);return;}
     var prev=cfg.foods.slice(),gone=cfg.foods.find(function(y){return y.id===x.own;});cfg.foods=cfg.foods.filter(function(y){return y.id!==x.own;});b.dataset.c="";b.textContent="Borrar este alimento propio";fdClose();saveCfg();
-    var tid=gone?trashPut("alimento","",gone,gone.n):null;toast("Borraste «"+x.n+"». Queda 30 días en la papelera.",{undo:function(){cfg.foods=prev;saveCfg();if(tid)trashDrop(tid);}});});
+    var tid=gone?trashPut("alimento","",gone,gone.n):null;toast("Borraste «"+x.n+"». Va a estar 30 días en la papelera.",{undo:function(){cfg.foods=prev;saveCfg();if(tid)trashDrop(tid);}});});
   $("fo-save").addEventListener("click",function(){var er=$("fo-err"),n=$("fo-n").value.trim(),base=+$("fo-base").value,v=function(id){var t=$(id).value.trim();return t===""?0:+t;};
     var k=v("fo-k"),p=v("fo-p"),c=v("fo-c"),f=v("fo-f"),un=$("fo-un").value.trim(),ug=+$("fo-ug").value||null;er.hidden=true;
     var bad=!n?"Poné un nombre.":!(base>0&&base<=2000)?"Indicá cada cuántos gramos son los valores (por ejemplo 100).":!($("fo-k").value.trim())?"Falta la cantidad de calorías.":[k,p,c,f].some(function(z){return !(z>=0)||!isFinite(z);})?"Revisá los números: no pueden ser negativos.":
@@ -7691,7 +7700,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trNotifState(){if(typeof Notification==="undefined")return "none";return Notification.permission==="granted"?"granted":Notification.permission==="denied"?"denied":"default";}
   function trNotifTxt(st){if(st==="none")return "Este navegador no muestra notificaciones. Usá el calendario.";if(st==="denied")return "Las notificaciones están bloqueadas para esta página. Activalas en los ajustes del navegador o usá el calendario.";
     if(cfg.med.aviso&&st==="granted")return "Activadas. Con la app cerrada pueden llegar más tarde; para la hora exacta, sumá el calendario.";return "Pide permiso al navegador. Dentro de Claude no funciona: usá la app instalada o el calendario.";}
-  function trNotify(i){var title="Te toca la aplicación",body=trName()+(i.dd<0?": atrasada "+(-i.dd)+(i.dd===-1?" día":" días"):": hoy")+". Tocá para anotarla.";
+  function trNotify(i){var disc=!!(cfg.priv&&cfg.priv.blur),title=disc?"Rinde Diario":"Te toca la aplicación",body=disc?"Tenés un recordatorio. Tocá para verlo.":trName()+(i.dd<0?": atrasada "+(-i.dd)+(i.dd===-1?" día":" días"):": hoy")+". Tocá para anotarla.";
     var opt={body:body,tag:"rd-trt",icon:"icons/icon-192.png",badge:"icons/favicon-32.png",data:{url:"./#hoy"}};
     try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)return navigator.serviceWorker.ready.then(function(r){return r.showNotification(title,opt);});new Notification(title,opt);}catch(e){}return Promise.resolve();}
   function trMark(){try{return localStorage.getItem("rd-trt-avisado")||"";}catch(e){return "";}}
@@ -7699,7 +7708,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(hm<trHora())return false;var key=i.next+"|"+today();if(trMark()===key)return false;try{localStorage.setItem("rd-trt-avisado",key);}catch(e){}trNotify(i);trCacheMark(key);return true;}
   /* La app instalada deja el plan en la caché para que el service worker pueda avisar con la app cerrada. */
   function trSync(){try{if(!("caches" in window)||!document.querySelector('link[rel="manifest"]'))return;var i=trInfo(),on=trtOn()&&!!cfg.med.aviso&&!!i.next;
-      caches.open("rd-aviso").then(function(c){return on?c.put("./aviso.json",new Response(JSON.stringify({next:i.next,every:i.ev,hora:trHora(),name:trName(),last:i.last}),{headers:{"Content-Type":"application/json"}})):c.delete("./aviso.json");}).catch(function(){});
+      caches.open("rd-aviso").then(function(c){return on?c.put("./aviso.json",new Response(JSON.stringify({next:i.next,every:i.ev,hora:trHora(),name:trName(),last:i.last,disc:!!(cfg.priv&&cfg.priv.blur)}),{headers:{"Content-Type":"application/json"}})):c.delete("./aviso.json");}).catch(function(){});
       if(on&&navigator.serviceWorker)navigator.serviceWorker.ready.then(function(r){if(!r.periodicSync||!navigator.permissions)return;return navigator.permissions.query({name:"periodic-background-sync"}).then(function(p){if(p.state==="granted")return r.periodicSync.register("rd-trt",{minInterval:6*3600*1000});});}).catch(function(){});}catch(e){}}
   function trCacheMark(key){try{if("caches" in window)caches.open("rd-aviso").then(function(c){return c.put("./avisado.json",new Response(JSON.stringify({key:key})));}).catch(function(){});}catch(e){}}
   /* Calendario: Google Calendar con repetición, o un .ics para cualquier otro */

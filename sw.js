@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS && k !== 'rd-aviso').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function fromNetwork(req, ms) {
@@ -58,7 +58,8 @@ self.addEventListener('fetch', e => {
   }
 });
 
-// Aviso de la aplicación (TRT) con la app cerrada. La app deja en la caché «rd-aviso» la próxima fecha, el intervalo y la hora.
+// Aviso de la aplicación (TRT) con la app cerrada. Con el modo discreto, el aviso no dice qué es.
+// La caché «rd-aviso» no se borra al actualizar, así el aviso sigue llegando. La app deja en la caché «rd-aviso» la próxima fecha, el intervalo y la hora.
 // Chrome despierta al service worker unas pocas veces por día (sincronización periódica): el aviso puede llegar tarde.
 function hoyLocal() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 async function revisarAviso() {
@@ -69,7 +70,7 @@ async function revisarAviso() {
   if (hoy < a.next || hm < (a.hora || '09:00')) return;
   const key = a.next + '|' + hoy, m = await c.match('./avisado.json');
   if (m) { const x = await m.json().catch(() => ({})); if (x && x.key === key) return; }
-  await self.registration.showNotification('Te toca la aplicación', { body: (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
+  await self.registration.showNotification(a.disc ? 'Rinde Diario' : 'Te toca la aplicación', { body: a.disc ? 'Tenés un recordatorio. Tocá para verlo.' : (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
   await c.put('./avisado.json', new Response(JSON.stringify({ key })));
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'rd-trt') e.waitUntil(revisarAviso().catch(() => {})); });
