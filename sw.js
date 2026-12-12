@@ -1,9 +1,11 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.38';
+const VERSION = 'rinde-diario-31.46';
 // Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
 const LIBS = 'rinde-diario-libs-2';
+// Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
+const DIBS = 'rinde-diario-dibujos-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -11,7 +13,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS && k !== 'rd-aviso').map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS && k !== DIBS && k !== 'rd-aviso').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 function fromNetwork(req, ms) {
@@ -41,9 +43,18 @@ self.addEventListener('fetch', e => {
     }))));
     return;
   }
+  // Dibujos de los ejercicios: copia guardada primero
+  if (url.origin === self.location.origin && /\/dibujos\/[a-z0-9]+\.svg$/.test(url.pathname)) {
+    e.respondWith(caches.open(DIBS).then(c => c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
+      if (r && r.ok) c.put(req, r.clone());
+      return r;
+    }))));
+    return;
+  }
   // Archivos propios (íconos, manifiesto): copia guardada primero
   if (url.origin === self.location.origin) {
-    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
+    // ignoreSearch: los íconos se piden con ?v=2 y en la instalación se guardan sin eso
+    e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(r => {
       if (r && r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp)); }
       return r;
     })));
