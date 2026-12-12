@@ -370,7 +370,20 @@ h1.brand{margin:0;line-height:1.1}
 @media (prefers-reduced-motion: no-preference){
   .view:not([hidden]){animation:vin .2s ease-out}
   @keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  body[data-vdir="r"] .view:not([hidden]){animation:vinr .22s cubic-bezier(.2,.7,.3,1)}
+  body[data-vdir="l"] .view:not([hidden]){animation:vinl .22s cubic-bezier(.2,.7,.3,1)}
+  @keyframes vinr{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+  @keyframes vinl{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
   .toast-i{animation:vin .18s ease-out}
+  .toast-i{transition:opacity .18s ease-in,transform .18s ease-in}
+  .toast-i.out{opacity:0;transform:translateY(8px)}
+  details.abre>:not(summary){animation:vin .22s ease-out}
+  details.more>summary::after{transition:transform .2s ease,margin-top .2s ease}
+  .primary,.tile,button.pill,button.chip{transition:transform .12s ease}
+  .primary:active,.tile:active,button.pill:active,button.chip:active{transform:scale(.96)}
+  .tile .rv{transition:stroke-dasharray .6s cubic-bezier(.3,.7,.2,1)}
+  polyline.ln.draw{stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
   .flash{animation:fl 1.2s ease-out}
   @keyframes fl{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:var(--shadow)}}
 }
@@ -814,7 +827,7 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
   .bar i{transition:width .6s cubic-bezier(.3,.7,.2,1)}
   .hero-hoy.cele .ring-w{animation:cele 1.1s ease-out}
   @keyframes cele{0%{transform:scale(1)}30%{transform:scale(1.12)}60%{transform:scale(.97)}100%{transform:scale(1)}}
-  .tile.ok .ti{animation:pop .4s ease-out}
+  .tile.pop .ti{animation:pop .45s ease-out}
   @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 }
 /* Resumen gráfico de Mi día */
@@ -2916,7 +2929,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function num(id){return parseFloat(String($(id).value).replace(",","."));}
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function toast(msg,o){o=o||{};var box=$("toasts");if(!box)return;var t=el("div",null,"toast-i"+(o.err?" err":""));if(o.err)t.setAttribute("role","alert");t.appendChild(el("span",(o.err?"⚠ ":"")+msg));
-    var close=function(){if(t.parentNode)t.parentNode.removeChild(t);};
+    var close=function(){if(!t.parentNode||t.classList.contains("out"))return;if(RMO||document.hidden){t.parentNode.removeChild(t);return;}t.classList.add("out");setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},200);};
     if(o.undo){var b=el("button",o.label||"Deshacer");b.type="button";b.addEventListener("click",function(){close();o.undo();});t.appendChild(b);}
     box.appendChild(t);while(box.childNodes.length>3)box.removeChild(box.firstChild);setTimeout(close,o.ms||(o.undo?8000:5000));}
   function r50(x){return Math.round(x/50)*50;}
@@ -4435,7 +4448,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       else if(e.key==="Home"||e.key==="End"){e.preventDefault();show(near(e.key==="Home"?0:I.n-1,e.key==="Home"?1:-1));}else if(e.key==="Escape")hide();});
     w.__hide=hide;}
   document.addEventListener("pointerdown",function(e){document.querySelectorAll(".chw").forEach(function(w){if(!w.contains(e.target)&&w.__hide)w.__hide();});},true);
-  function put(id,nodes){var b=$(id);if(!b)return;var op=b.querySelector(".chtools details[open]");b.textContent="";var arr=Array.isArray(nodes)?nodes:[nodes];arr.forEach(function(n0){if(n0)b.appendChild(n0);});
+  var DRAWN={};
+  function drawIn(id,b){if(DRAWN[id]||RMO||!chVis(b))return;var ls=b.querySelectorAll("polyline.ln");if(!ls.length)return;DRAWN[id]=1;
+    ls.forEach(function(l){var da=getComputedStyle(l).strokeDasharray;if(da&&da!=="none")return;l.setAttribute("pathLength","1");l.classList.add("draw");l.addEventListener("animationend",function(){l.classList.remove("draw");l.removeAttribute("pathLength");},{once:true});});}
+  function put(id,nodes){var b=$(id);if(!b)return;var op=b.querySelector(".chtools details[open]");b.textContent="";var arr=Array.isArray(nodes)?nodes:[nodes];arr.forEach(function(n0){if(n0)b.appendChild(n0);});drawIn(id,b);
     arr.forEach(function(n0){if(n0&&n0.__ix)try{chTip(n0);}catch(e){}});
     var ch=arr.filter(function(n0){return n0&&n0.__tbl;})[0];if(!ch||!ch.__tbl.r.length)return;var tl=el("div",null,"chtools"),dt=el("details");if(op)dt.open=true;dt.appendChild(el("summary","Ver como tabla"));
     /* la tabla se nombra con la descripción del gráfico (no «Ver como tabla») y ninguna columna queda sin nombre */
@@ -5278,6 +5294,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(vis()){if(LAZY[key]){delete LAZY[key];delete LAZYV[key];LAZYN--;}fn();return;}
     if(!LAZY[key])LAZYN++;LAZY[key]=fn;LAZYV[key]=vis;}
   document.addEventListener("toggle",function(e){if(e.target&&e.target.open)chartsWake();},true);
+  document.addEventListener("click",function(e){var sm=e.target&&e.target.closest&&e.target.closest("summary"),dt=sm&&sm.parentNode;if(!dt||dt.tagName!=="DETAILS"||dt.open||RMO)return;dt.classList.remove("abre");void dt.offsetWidth;dt.classList.add("abre");clearTimeout(dt.__ab);dt.__ab=setTimeout(function(){dt.classList.remove("abre");},400);},true);
   window.addEventListener("hashchange",function(){setTimeout(chartsWake,0);});
   document.addEventListener("click",function(){if(CHDIRTY||LAZYN)setTimeout(chartsWake,0);},true);
   function renderCharts(){var k=today(),t=tgt(k),d=days[k];
@@ -6450,7 +6467,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.42";
+  var APPV="31.43";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -6881,7 +6898,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Pestañas y arranque ---------- */
   var VIEWS=["hoy","entreno","nutricion","salud","mas"],VALIAS={semana:"salud",analisis:"salud",tendencias:"salud",plan:"nutricion"};
+  var VPREV=null;
   function route(){var h=location.hash.slice(1),h0=h;if(VALIAS[h]){try{history.replaceState(null,"","#"+VALIAS[h]);}catch(e){}h=VALIAS[h];}if(VIEWS.indexOf(h)<0)h="hoy";
+    if(VPREV&&VPREV!==h)document.body.dataset.vdir=VIEWS.indexOf(h)>VIEWS.indexOf(VPREV)?"r":"l";VPREV=h;
     VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});chartsWake();
     if(h0==="analisis"||h0==="semana"||h0==="tendencias"){var th=$("tendencias");if(th){th.setAttribute("tabindex","-1");setTimeout(function(){try{th.scrollIntoView({block:"start"});}catch(e){}th.focus({preventScroll:true});},60);}}}
   window.addEventListener("hashchange",function(){route();try{window.scrollTo({top:0});}catch(e){}});
@@ -7676,7 +7695,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function mealGroups(es){var g={};es.forEach(function(x){var k=mealOf(x),s0=sum({e:[x]});g[k]=g[k]||{k:0,p:0,c:0,f:0};g[k].k+=s0.k;g[k].p+=s0.p;g[k].c+=s0.c;g[k].f+=s0.f;});return g;}
   function setRing(id,frac){var c=$(id);if(!c)return;var v=Math.max(0,Math.min(1,isFinite(frac)?frac:0));c.style.strokeDasharray=(v*100).toFixed(2)+" 100";}
   function trainedOn(d){if(!d||!d.g||!d.g.ex)return false;return Object.keys(d.g.ex).some(function(n){var e=d.g.ex[n];return e&&(e.kg>0||e.done);});}
-  var DIAFULL=null;
+  var DIAFULL=null,TPREV={};
+  /* Cuenta animada para los números grandes: sube o baja hasta el valor nuevo en vez de saltar. */
+  function countTo(e,v,f){if(!e)return;var p=e.__cv;e.__cv=v;if(e.__raf){cancelAnimationFrame(e.__raf);e.__raf=0;}
+    if(RMO||p==null||p===v||document.hidden||!chVis(e)){e.textContent=f(v);return;}
+    var t0=performance.now(),dur=Math.min(700,260+Math.abs(v-p)*0.25);
+    var st=function(t){var q=Math.max(0,Math.min(1,(t-t0)/dur)),x=1-Math.pow(1-q,3);e.textContent=f(Math.round(p+(v-p)*x));e.__raf=q<1?requestAnimationFrame(st):0;};e.__raf=requestAnimationFrame(st);}
   function renderDia(){var k=today(),d=days[k]||{},t=tgt(k),s0=sum(d),n=new Date(),sp=splitOf(d,k),inf=dayInfo(sp),g=d.g&&d.g.s===sp?d.g:null;
     
     var exDone=inf.ex.filter(function(x,i){return exOf(g,i,x[0]).done;}).length,ents=Array.isArray(d.e)?d.e.length:0,protOk=s0.p>=t.prot-15,kOk=s0.k<=t.max;
@@ -7686,18 +7710,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     T.push({id:"agua",ic:"gota",l:"Hidratación",v:d.agua?"3 litros":"pendiente",ok:!!d.agua,f:d.agua?1:0,go:"agua"});
     T.push({id:"sue",ic:"luna",l:"Descanso",v:typeof d.sueno==="number"?dec0(d.sueno)+" h":"sin anotar",ok:typeof d.sueno==="number"&&d.sueno>=7,f:typeof d.sueno==="number"?Math.min(1,d.sueno/7):0,go:"sueno"});
     T.push({id:"hab",ic:"pasos",l:"Hábitos",v:d.steps?"pasos hechos":"pasos pendientes",ok:!!d.steps,f:d.steps?1:0,go:"pasos"});
-    var box=$("dia-tiles"),done=T.filter(function(x){return x.ok;}).length;box.textContent="";
-    T.forEach(function(x){var b=el("button",null,"tile"+(x.ok?" ok":""));b.type="button";b.dataset.k=x.id;
+    var box=$("dia-tiles"),done=T.filter(function(x){return x.ok;}).length;box.textContent="";if(TPREV.k!==k)TPREV={k:k};var tnew=[];
+    T.forEach(function(x){var pv=TPREV[x.id],f1=(Math.max(0,Math.min(1,x.f))*100).toFixed(1);TPREV[x.id]={ok:x.ok,f:f1};var b=el("button",null,"tile"+(x.ok?" ok":"")+(x.ok&&pv&&!pv.ok?" pop":""));b.type="button";b.dataset.k=x.id;
       b.setAttribute("aria-label",x.l+" "+x.v+(x.ok?", cumplido":", pendiente")+(x.why?" ("+x.why+")":""));
-      b.innerHTML='<span class="tr" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle class="rt" cx="24" cy="24" r="20"/><circle class="rv" cx="24" cy="24" r="20" pathLength="100" style="stroke-dasharray:'+(Math.max(0,Math.min(1,x.f))*100).toFixed(1)+' 100"/></svg><svg class="ti" viewBox="0 0 24 24" focusable="false"><use href="#ic-'+(x.ok?"ok":x.ic)+'"/></svg></span>';
+      b.innerHTML='<span class="tr" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle class="rt" cx="24" cy="24" r="20"/><circle class="rv" cx="24" cy="24" r="20" pathLength="100" style="stroke-dasharray:'+(pv&&pv.f!==f1&&!RMO?pv.f:f1)+' 100"/></svg><svg class="ti" viewBox="0 0 24 24" focusable="false"><use href="#ic-'+(x.ok?"ok":x.ic)+'"/></svg></span>';
       b.appendChild(el("b",x.l));b.appendChild(document.createTextNode(" "));b.appendChild(el("small",x.v));
-      b.addEventListener("click",function(){var tg=$(x.go);if(tg)reveal(tg,viewOf(tg)||"hoy");});box.appendChild(b);});
+      b.addEventListener("click",function(){var tg=$(x.go);if(tg)reveal(tg,viewOf(tg)||"hoy");});box.appendChild(b);if(pv&&pv.f!==f1&&!RMO)tnew.push([b,f1]);});
+    if(tnew.length)requestAnimationFrame(function(){requestAnimationFrame(function(){tnew.forEach(function(z){var c=z[0].querySelector(".rv");if(c)c.style.strokeDasharray=z[1]+" 100";});});});
     $("dia-n").textContent=done+"/"+T.length;setRing("dia-ring",done/T.length);
     var full=done===T.length;$("hoy-hero").classList.toggle("full",full);
     $("dia-t").textContent=full?"Cumpliste todo lo de hoy.":done?"Llevás "+done+" de "+T.length+": "+T.filter(function(x){return !x.ok;}).map(function(x){return x.l.toLowerCase();}).join(", ")+(T.length-done===1?" queda pendiente.":" quedan pendientes."):"Empezá por lo que te toque ahora: "+T.filter(function(x){return !x.ok;}).slice(0,2).map(function(x){return x.l.toLowerCase();}).join(" o ")+".";
     if(full&&DIAFULL!==k){DIAFULL=k;var h=$("hoy-hero");h.classList.remove("cele");void h.offsetWidth;h.classList.add("cele");}
     // anillo de calorías y barra de proteína (mismos números que el resto de Mi día)
-    $("kcal-in").textContent=fmt(s0.k);$("kcal-of").textContent="de "+fmt(t.max)+" kcal";setRing("kcal-ring",t.max?s0.k/t.max:0);$("kcal-ring").classList.toggle("over",s0.k>t.max);
+    countTo($("kcal-in"),Math.round(s0.k),fmt);$("kcal-of").textContent="de "+fmt(t.max)+" kcal";setRing("kcal-ring",t.max?s0.k/t.max:0);$("kcal-ring").classList.toggle("over",s0.k>t.max);
     $("l-p").textContent=fmt(s0.p)+" de "+fmt(t.prot)+" g";var pb=$("l-p-bar");pb.style.width=(t.prot?Math.min(100,s0.p/t.prot*100):0)+"%";
     var ab=$("hoy-agua");ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=d.agua?"Tomaste 3 litros de agua":"¿Tomaste 3 litros de agua? Marcalo";}
   $("hoy-agua").addEventListener("click",function(){$("agua").click();});
@@ -7720,7 +7745,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if($("ch-frec"))put("ch-frec",barChart({v:W,x:W.map(function(v,i){var w=7-i;return w?"−"+w:"hoy";}),ref:plan?[{y:plan,label:"plan "+plan}]:[],lab:function(i,v){return v?String(v):"";},aria:"Días de entrenamiento por semana, últimas 8 semanas",empty:"Marcá ejercicios como hechos o anotá kilos para ver tu frecuencia."}));}
   $("eh-go").addEventListener("click",function(){var fx=$("fx-go");if(fx&&!fx.hidden){fx.click();return;}reveal($("g-titulo"),"entreno");});
   function renderNutHero(){var k=today(),d=days[k],t=tgt(k),s0=sum(d),pk=s0.p*4,ck=s0.c*4,fk=s0.f*9,tot=pk+ck+fk;
-    $("nh-k").textContent=fmt(s0.k);$("nh-of").textContent="de "+fmt(t.max)+" kcal";setRing("nh-ring",t.max?s0.k/t.max:0);$("nh-ring").classList.toggle("over",s0.k>t.max);
+    countTo($("nh-k"),Math.round(s0.k),fmt);$("nh-of").textContent="de "+fmt(t.max)+" kcal";setRing("nh-ring",t.max?s0.k/t.max:0);$("nh-ring").classList.toggle("over",s0.k>t.max);
     var sp=$("nh-split").children,pc=function(v){return tot?Math.round(v/tot*100):0;};sp[0].style.flexGrow=tot?pk:1;sp[1].style.flexGrow=tot?ck:1;sp[2].style.flexGrow=tot?fk:1;$("nh-split").classList.toggle("vac",!tot);
     $("nh-split").setAttribute("aria-label",tot?"Calorías por macronutriente: proteína "+pc(pk)+"%, carbohidratos "+pc(ck)+"%, grasa "+pc(fk)+"%":"Todavía sin calorías anotadas");
     var lg=$("nh-leg");lg.textContent="";[["p","Proteína",s0.p,t.prot,pk],["c","Carbohidratos",s0.c,t.c,ck],["f","Grasa",s0.f,t.f,fk]].forEach(function(x){var li=el("li",null,"lg-"+x[0]);li.appendChild(el("b",x[1]));
