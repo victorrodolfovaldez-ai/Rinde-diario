@@ -9,7 +9,7 @@ App web para seguir la dieta, el entrenamiento y la salud día a día. Cada pers
 - **Mi día:** saludo con el progreso del día, actividad de hoy (entreno, alimentación, hidratación, descanso y hábitos), lo que te queda de calorías y proteína con carbohidratos y grasa, la indicación del momento, hasta cuatro accesos rápidos que elegís vos, tu resumen con los indicadores que elijas (peso y tendencia, adherencia, calorías de la semana, salud, entreno, sueño, racha), el entreno de hoy y los hábitos (pasos, agua, suplementos, sueño, peso y pulso).
 - **Entreno:** cabecera con la rutina, los músculos, las series y la duración estimada; cada ejercicio con su pictograma y su grupo muscular; primero la rutina del día (kilos, repeticiones y RIR, calentamiento, modo foco), el temporizador de descanso, el resumen de la sesión y «¿Tirón o molestia?» con un dibujo del cuerpo. En apartados: progreso y estadísticas (series por músculo, fuerza estimada, carga, Wilks, DOTS e IPF GL, semana de descarga), cardio y bici, y la biblioteca con la teoría.
 - **Nutrición:** arriba lo de todos los días (fase y objetivo, anotar alimentos escribiendo, dictando, con foto o por gramos, lo que anotaste, el plan alimentario y qué comer ahora). En apartados: recetas y comidas (recetario, 14 comidas rápidas, comidas de la zona, sanguchería y pizzería, tengo hambre, ¿vale la pena?), objetivos y fases, adherencia e historial (tu semana, racha, últimos 14 días) y compras y cocina.
-- **Salud y progreso:** cabecera con peso, cintura, sueño, actividad y presión comparados con los 7 días anteriores. Tres partes: evolución corporal (peso, medidas y composición), controles de salud (medicación, testosterona, presión, laboratorio, observaciones y suplementación) y tendencias y análisis. Cada dato dice si es medición, declarado, calculado, estimación o referencia. La app no indica dosis ni diagnostica.
+- **Salud y progreso:** cabecera con peso, cintura, sueño, actividad y presión comparados con los 7 días anteriores. Tres partes: evolución corporal (peso, medidas y composición), controles de salud (medicación, testosterona, presión, laboratorio, observaciones y suplementación) y tendencias y análisis. El «Informe para la consulta» arma una hoja para imprimir o guardar en PDF con el peso y las medidas, la presión, los análisis, la medicación y los hábitos de las últimas 4, 8 o 12 semanas, para llevarle al médico o al nutricionista. Cada dato dice si es medición, declarado, calculado, estimación o referencia. La app no indica dosis ni diagnostica.
 - **Más:** menú por categorías: perfil y objetivos, inicio y personalización, accesibilidad y privacidad, rutina, planes y controles, datos y copias de seguridad (copia completa o por partes con huella SHA-256, o cifrada con AES-GCM; copias automáticas; papelera de 30 días; registro de operaciones), ciencia y método, y ayuda.
 
 Las ilustraciones y los pictogramas son SVG propios embebidos en el archivo: la app no carga imágenes de otros sitios.
@@ -28,6 +28,10 @@ Instalada, se abre en pantalla completa y funciona sin conexión. Cuando se publ
 ## Cómo usarla
 
 Abrí `index.html` en el navegador o publicala con GitHub Pages. Los datos se guardan en el navegador de cada dispositivo (`localStorage`). Para pasarlos a otro dispositivo, usá **Más → Datos y copias de seguridad → Tus datos → Descargar copia** y después **Importar**. Los enlaces viejos `#analisis` y `#semana` llevan a Salud y progreso, y `#plan` a Nutrición.
+
+## Dibujos de los ejercicios
+
+En «Técnica del ejercicio», 42 tipos de ejercicio tienen además un dibujo con las dos posiciones del movimiento (botón «Ver dibujo del ejercicio»). Son de [Everkinetic](https://github.com/everkinetic/data), con licencia CC BY-SA 4.0, adaptados. Están en la carpeta `dibujos/`; ahí también están la licencia, los cambios hechos y cómo regenerarlos (`dibujos/LEEME.md`).
 
 ## Privacidad
 
