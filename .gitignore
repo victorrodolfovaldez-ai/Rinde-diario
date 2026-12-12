@@ -1,2 +1,4 @@
 # Copias de seguridad y datos personales: nunca al repositorio
 *.json
+# Excepción: datos abiertos que usa la app (no son datos personales)
+!libs/data/**/*.json

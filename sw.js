@@ -1,9 +1,9 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
-   Íconos y fuentes salen de la copia guardada. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.44';
-// Lectores de PDF y de fotos (versiones fijas): se guardan la primera vez para usarlos sin conexión
-const LIBS = 'rinde-diario-libs-1';
+   Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
+const VERSION = 'rinde-diario-31.45';
+// Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
+const LIBS = 'rinde-diario-libs-2';
 // Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
 const DIBS = 'rinde-diario-dibujos-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
@@ -35,18 +35,10 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
     return;
   }
-  // Fuentes de Google: copia guardada y se renueva en segundo plano
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => {
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
-    })));
-    return;
-  }
-  // Lectores de PDF y fotos desde CDN con versión fija: copia guardada primero
-  if (/^(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(url.hostname) && /@\d|\/\d+\.\d+\.\d+\//.test(url.pathname)) {
+  // Librerías y fuentes propias (libs/): copia guardada primero, en una caché que sobrevive a las actualizaciones
+  if (url.origin === self.location.origin && url.pathname.indexOf('/libs/') >= 0) {
     e.respondWith(caches.open(LIBS).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
-      if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
+      if (r && r.ok) c.put(req, r.clone());
       return r;
     }))));
     return;
@@ -69,7 +61,8 @@ self.addEventListener('fetch', e => {
   }
 });
 
-// Aviso de la aplicación (TRT) con la app cerrada. La app deja en la caché «rd-aviso» la próxima fecha, el intervalo y la hora.
+// Aviso de la aplicación (TRT) con la app cerrada. Con el modo discreto, el aviso no dice qué es.
+// La caché «rd-aviso» no se borra al actualizar, así el aviso sigue llegando. La app deja en la caché «rd-aviso» la próxima fecha, el intervalo y la hora.
 // Chrome despierta al service worker unas pocas veces por día (sincronización periódica): el aviso puede llegar tarde.
 function hoyLocal() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 async function revisarAviso() {
@@ -80,7 +73,7 @@ async function revisarAviso() {
   if (hoy < a.next || hm < (a.hora || '09:00')) return;
   const key = a.next + '|' + hoy, m = await c.match('./avisado.json');
   if (m) { const x = await m.json().catch(() => ({})); if (x && x.key === key) return; }
-  await self.registration.showNotification('Te toca la aplicación', { body: (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
+  await self.registration.showNotification(a.disc ? 'Rinde Diario' : 'Te toca la aplicación', { body: a.disc ? 'Tenés un recordatorio. Tocá para verlo.' : (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
   await c.put('./avisado.json', new Response(JSON.stringify({ key })));
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'rd-trt') e.waitUntil(revisarAviso().catch(() => {})); });
