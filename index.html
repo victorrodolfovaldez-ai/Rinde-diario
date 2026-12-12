@@ -851,7 +851,11 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .sp-p,.lg-p b::before{background:#2f6fb5}.sp-c,.lg-c b::before{background:#d98e2b}.sp-f,.lg-f b::before{background:#8c5ab8}
 .nh-leg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:13px}
 .rep-doc{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;color:#1b1f23;overflow-x:auto}
-.rep{font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b1f23;max-width:760px;text-align:left}
+.rep{font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1b1f23;max-width:760px;text-align:left;
+  --accent:#1c5ca6;--fg:#1b1f23;--muted:#5d6872;--line:#d3d9de;--surface:#fff;--bg:#fff;--ok:#2e7d4f;--warn:#a8620a;--bad:#b3261e;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.rep-ch{max-width:440px;margin:8px 0 4px}
+.rep-ch svg{width:100%;height:auto;display:block}
+.rep-ch .ch-leg{color:#5d6872}
 .rep h1,.rep h2{font-family:inherit;letter-spacing:0;text-transform:none;color:#1b1f23}
 .rep h1{font-size:19px;font-weight:700;margin:0 0 4px}
 .rep-hd{border-bottom:2px solid #1b1f23;padding-bottom:8px;margin-bottom:14px}
@@ -5823,6 +5827,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       rows.forEach(function(r){var row=el("tr");r.forEach(function(c,i){var td=el("td",c&&c.t!=null?c.t:c);var cl=[];if(i>=nf)cl.push("num");if(c&&c.fl)cl.push("fl");if(cl.length)td.className=cl.join(" ");row.appendChild(td);});tb.appendChild(row);});
       t.appendChild(tb);h.appendChild(t);};
     var kg=function(v){return dec(v,1)+" kg";};
+    var chart=function(h,node,lg){if(!node||node.tagName!=="svg")return;var w=el("div",null,"rep-ch");w.appendChild(node);if(lg)w.appendChild(legend(lg));h.appendChild(w);};
 
     /* Peso y medidas */
     var s1=sec("Peso y medidas"),ws=[];Object.keys(days).forEach(function(d){if(inP(d)&&days[d]&&typeof days[d].peso==="number")ws.push({d:d,v:days[d].peso});});ws.sort(byD);
@@ -5832,10 +5837,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         rows.push(["Cambio",(ch>0?"+":ch<0?"−":"")+dec(Math.abs(ch),1)+" kg ("+(ch>0?"+":ch<0?"−":"")+dec(Math.abs(ch)/first.v*100,1)+"%)"]);}
       else if(last.n)rows.push(["Promedio de la última semana",kg(last.v)]);
       rows.push(["Mínimo y máximo",dec(Math.min.apply(null,vs),1)+" – "+dec(Math.max.apply(null,vs),1)+" kg"]);
-      tbl(s1,["Peso",""],rows,1);}
+      tbl(s1,["Peso",""],rows,1);
+      if(ws.length>=3){var xs=[],raw=[],avg=[],by={};ws.forEach(function(x){by[x.d]=x.v;});for(var di=N-1;di>=0;di--){var kd=shift(k,-di),a7=wavg(kd,7);xs.push(dShort(kd));raw.push(by[kd]!=null?by[kd]:null);avg.push(a7.n>=3?a7.v:null);}
+        chart(s1,lineChart({x:xs,s:[{v:raw,dotsOnly:1,cls:"mu",name:"Pesaje"},{v:avg,name:"Promedio 7 días",end:last.n?dec(last.v,1):"prom."}],r:40,h:150,aria:"Peso en el período"}),[["","Promedio de 7 días"],["dot","Pesajes"]]);}}
     else none(s1,"Sin pesajes anotados en el período.");
     var wa=(S.waist||[]).filter(function(x){return inP(x.d);}).sort(byD);
-    if(wa.length){var wr=wa.slice(-6).map(function(x){return [fdl(x.d),dec(x.v,1)+" cm"];});if(wa.length>6)s1.appendChild(el("p","Cintura: "+wa.length+" mediciones; van las últimas 6. Primera del período: "+dec(wa[0].v,1)+" cm ("+fdl(wa[0].d)+")."));tbl(s1,["Cintura, fecha","Perímetro"],wr,1);}
+    if(wa.length){var wr=wa.slice(-6).map(function(x){return [fdl(x.d),dec(x.v,1)+" cm"];});if(wa.length>6)s1.appendChild(el("p","Cintura: "+wa.length+" mediciones; van las últimas 6. Primera del período: "+dec(wa[0].v,1)+" cm ("+fdl(wa[0].d)+")."));tbl(s1,["Cintura, fecha","Perímetro"],wr,1);
+      if(wa.length>=3)chart(s1,lineChart({x:wa.map(function(x){return dShort(x.d);}),s:[{v:wa.map(function(x){return x.v;}),dots:1,end:dec(wa[wa.length-1].v,1)+" cm"}],r:44,h:120,aria:"Cintura en el período"}));}
     var ik=(S.isak||[]).filter(function(x){return inP(x.d);}).sort(byD);
     if(ik.length)tbl(s1,["Evaluación corporal, fecha","Peso","% de grasa","Suma de 6 pliegues"],ik.slice(-6).map(function(x){return [fdl(x.d),x.peso?kg(x.peso):"–",typeof x.g==="number"?dec(x.g,1)+"%":"–",typeof x.s6==="number"?dec(x.s6,1)+" mm":"–"];}),1);
 
@@ -5845,7 +5853,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         aS=av(function(x){return x.s;}),aD=av(function(x){return x.di;}),aP=av(function(x){return x.p;});
       s2.appendChild(el("p",bp.length+(bp.length===1?" medición":" mediciones")+". Promedio: "+fmt(aS)+"/"+fmt(aD)+" mmHg"+(aP?", pulso "+fmt(aP)+" lpm":"")+"."));
       tbl(s2,["Fecha","Máxima","Mínima","Pulso"],bp.slice(-10).reverse().map(function(x){var c=bpClass(x.s,x.di)[0]==="bad";return [fdl(x.d),{t:String(x.s),fl:c},{t:String(x.di),fl:c},x.p?String(x.p):"–"];}),1);
-      if(bp.length>10)s2.appendChild(el("p","Van las 10 más recientes.","rep-none"));}
+      if(bp.length>10)s2.appendChild(el("p","Van las 10 más recientes.","rep-none"));
+      if(bp.length>=3)chart(s2,lineChart({x:bp.map(function(x){return dShort(x.d);}),s:[{v:bp.map(function(x){return x.s;}),dots:1,end:"máx.",name:"Máxima"},{v:bp.map(function(x){return x.di;}),cls:"d2",dots:1,end:"mín.",name:"Mínima"}],ref:[{y:130},{y:80}],r:40,h:140,area:false,aria:"Presión arterial en el período"}),[["","Máxima"],["d2","Mínima"],["mu","Referencia 130/80"]]);}
     else none(s2,"Sin mediciones en el período.");
 
     /* Análisis de sangre: último valor de cada uno */
@@ -6433,7 +6442,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.38";
+  var APPV="31.39";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
