@@ -1121,6 +1121,7 @@ h2.sect[id]{scroll-margin-top:12px}
     <a href="#hoy" id="tab-hoy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Mi día</span></a><a href="#entreno" id="tab-entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entreno</span></a><a href="#nutricion" id="tab-nutricion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 21V3c-2 0-3.5 2.5-3.5 6v4h3.5"/></svg><span>Nutrición</span></a><a href="#salud" id="tab-salud"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12.5H10l1.4-2.4 2 4 1.4-1.6h1.7"/></svg><span>Salud</span></a><a href="#mas" id="tab-mas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Más</span></a>
   </nav>
   <main id="main" tabindex="-1" class="view-host">
+  <div class="tip bad" id="save-fail" role="alert" hidden></div>
 
   <!-- HOY -->
   <section class="view" id="v-hoy">
@@ -1478,7 +1479,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div id="bw-cmp" aria-live="polite"></div>
       <figure class="bw-view" id="bw-view" hidden><img id="bw-vimg" alt=""><figcaption id="bw-vcap"></figcaption><button class="ghost" type="button" id="bw-vx">Cerrar la foto</button></figure>
       <div class="tbl"><table class="bw-tb"><caption class="sr">Tus salidas con el reloj</caption><thead><tr><th>Fecha</th><th class="num">Km</th><th class="num">Tiempo</th><th class="num">km/h</th><th class="num">FC</th></tr></thead><tbody id="bw-tb"></tbody></table></div>
-      <p class="note">Los números se guardan con tus días: se sincronizan y entran en la copia de tus datos. Las fotos quedan solo en este teléfono.</p>
+      <p class="note">Los números se guardan con tus días y entran en la copia de tus datos. Las fotos quedan solo en este teléfono.</p>
       <details class="more"><summary>Cómo comparar bien</summary><ul class="rules">
         <li>Compará salidas parecidas: misma ruta o distancia y clima parecido. El viento y el calor cambian mucho la velocidad y el pulso.</li>
         <li>«Metros por latido» es la velocidad dividida por el pulso. Si en la misma ruta sube, tu base aeróbica mejora (en entrenamiento se lo llama factor de eficiencia).</li>
@@ -1712,7 +1713,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <p class="note" id="rc-count" aria-live="polite"></p>
       <div class="rc-list" id="rc-list"></div>
       <div id="rcb-empty" hidden>
-        <p class="tip warn">No encontré planes de comida cargados en esta app, en este dispositivo o en tu cuenta. Las recetas salen de ahí.</p>
+        <p class="tip warn">Todavía no encontré planes de comida cargados. Las recetas salen de ahí.</p>
         <div class="lib-btns"><button class="primary" type="button" id="rcb-imp">Importar mi archivo de datos</button><button class="ghost" type="button" id="rcb-pb">Cargar un plan a mano</button></div>
       </div>
       <details id="mr-d">
@@ -2065,6 +2066,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <div class="field"><label for="bp-p">Pulso</label><input type="number" id="bp-p" inputmode="numeric" placeholder="65"></div>
       </div>
       <p class="err" id="bp-err" hidden></p>
+      <div class="tip bad" id="bp-alert" role="alert" tabindex="-1" hidden></div>
       <button class="ghost" type="button" id="bp-add">Guardar medición</button>
       <div class="chbox" id="ch-bp"></div>
       <ul class="log" id="bp-list"></ul>
@@ -2324,7 +2326,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="grp-b">
 <div class="card" id="a11y-card">
       <h2>Accesibilidad</h2>
-      <p class="sub">Ajustá la app a tu vista, tus manos y tu forma de leer. Se guarda en tu cuenta.</p>
+      <p class="sub">Ajustá la app a tu vista, tus manos y tu forma de leer. Se guarda junto con el resto de tus datos.</p>
       <div class="field"><label for="ax-size">Tamaño de texto</label><select id="ax-size"><option value="1">Normal</option><option value="1.12">Grande</option><option value="1.25">Muy grande</option></select></div>
       <label class="toggle" for="ax-hc">Alto contraste<input type="checkbox" id="ax-hc"></label>
       <label class="toggle" for="ax-big">Botones grandes (manos sudadas o temblor)<input type="checkbox" id="ax-big"></label>
@@ -2931,8 +2933,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     try{return JSON.parse(raw);}catch(e){try{localStorage.setItem("rendicion-danado-"+k,raw.slice(0,2000000));localStorage.removeItem(k);}catch(e2){}CORRUPT.push(k);return null;}}
   function lsFull(e){return !!e&&(e.name==="QuotaExceededError"||e.name==="NS_ERROR_DOM_QUOTA_REACHED"||e.code===22||e.code===1014);}
   var SAVEDT=null;var SAVEON=false;setTimeout(function(){SAVEON=true;},1500);function savedPing(){var e=$("saved");if(!e||!SAVEON)return;e.hidden=false;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(SAVEDT);SAVEDT=setTimeout(function(){e.hidden=true;},2200);}
-  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(k===LS||k===LSC||k===LSS||k===LSB||k===LSPL)savedPing();if(k==="rendicion-conflictos"&&Array.isArray(v)&&v.length)opLog("conflicto",v.length+(v.length===1?" versión guardada":" versiones guardadas")+" por conflicto de sincronización");return true;}catch(e){if(!LSFULL){LSFULL=true;var full=lsFull(e);
-      setTimeout(function(){toast(full?"No se pudo guardar en este dispositivo: el espacio está lleno. Descargá una copia en Más → Tus datos.":"Este navegador no deja guardar datos en el dispositivo"+(col?"; se guardan en tu cuenta.":". Abrí la app desde Claude con tu cuenta para no perder lo que cargues."),{err:full?1:0,ms:12000});},0);}return false;}}
+  var SAVEBAD={};
+  function saveFailUI(full){var b=$("save-fail");if(!b)return;var bad=Object.keys(SAVEBAD).length>0;b.hidden=!bad;if(!bad)return;
+    b.textContent=(full?"No se está guardando: el espacio de este dispositivo está lleno.":"No se está guardando: este navegador no deja guardar datos.")+" Lo que cargues ahora se pierde al cerrar la app. Descargá una copia en Más → Datos y copias de seguridad.";}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SAVEBAD[k]){delete SAVEBAD[k];saveFailUI(false);if(!Object.keys(SAVEBAD).length)LSFULL=false;}if(k===LS||k===LSC||k===LSS||k===LSB||k===LSPL)savedPing();if(k==="rendicion-conflictos"&&Array.isArray(v)&&v.length)opLog("conflicto",v.length+(v.length===1?" versión guardada":" versiones guardadas")+" por conflicto de sincronización");return true;}catch(e){var full=lsFull(e);SAVEBAD[k]=1;saveFailUI(full);if(!LSFULL){LSFULL=true;
+      setTimeout(function(){toast(full?"No se pudo guardar en este dispositivo: el espacio está lleno. Descargá una copia en Más → Datos y copias de seguridad.":"Este navegador no deja guardar datos en el dispositivo"+(col?"; se guardan en tu cuenta.":". Descargá una copia en Más → Datos y copias de seguridad para no perder lo que cargues."),{err:1,ms:12000});},0);}return false;}}
   function sanit(v,dp){if(dp>14||v===undefined)return undefined;if(v===null)return null;var t=typeof v;
     if(t==="string")return v.length>4000?v.slice(0,4000):v;if(t==="number")return isFinite(v)?v:null;if(t==="boolean")return v;
     if(Array.isArray(v))return v.slice(0,6000).map(function(x){var y=sanit(x,dp+1);return y===undefined?null:y;});
@@ -2986,7 +2991,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   (function(){var p=lsGet("rendicion-pend"),m=lsGet("rendicion-meta");if(isObj(p))Object.keys(p).forEach(function(k){if(nr(p[k],0,1e14)!==null)SYNC.pend[k]=p[k];});if(isObj(m))SYNC.meta=m;})();
   function persistSync(){lsSet("rendicion-pend",SYNC.pend);lsSet("rendicion-meta",SYNC.meta);}
   function docBody(id){if(DKEY.test(id))return days[id]||null;if(id==="config")return cfg;if(id==="salud")return S;if(id==="compras")return B;if(id==="planes")return {list:PL};return null;}
-  function remoteSet(id){var t=Date.now();if(SYNC.pend[id]&&SYNC.pend[id]>=t)t=SYNC.pend[id]+1;SYNC.pend[id]=t;var m=SYNC.meta[id]||{};SYNC.meta[id]={t:t,v:(m.v||0)+1,rt:m.rt||0};persistSync();flush(150);}
+  function canSync(){return !!(window.claude&&window.claude.use);}
+  function remoteSet(id){if(!canSync())return;var t=Date.now();if(SYNC.pend[id]&&SYNC.pend[id]>=t)t=SYNC.pend[id]+1;SYNC.pend[id]=t;var m=SYNC.meta[id]||{};SYNC.meta[id]={t:t,v:(m.v||0)+1,rt:m.rt||0};persistSync();flush(150);}
   function flush(delay){clearTimeout(SYNC.timer);SYNC.timer=setTimeout(doFlush,delay||0);syncUI();}
   function doFlush(){if(!col){syncUI();return;}var ids=Object.keys(SYNC.pend);if(!ids.length){syncUI();return;}
     ids.forEach(function(id){if(SYNC.busy[id])return;var body=docBody(id);if(!body){if(!DKEY.test(id)){delete SYNC.pend[id];return;}var t0=SYNC.pend[id];SYNC.busy[id]=1;
@@ -3008,12 +3014,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     toast("Otro dispositivo cambió «"+(DKEY.test(id)?fd(id):id)+"» después que este. Quedó su versión y guardé la tuya en Más → Tus datos.",{ms:10000});renderRec();}
   function renderRec(){var box=$("dt-rec");if(!box)return;box.textContent="";var c=lsGet("rendicion-conflictos"),dam=[];
     try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^rendicion-danado-/.test(k))dam.push(k);}}catch(e){}
-    var bk=importBackup();if(!(Array.isArray(c)&&c.length)&&!dam.length&&!bk)return;box.appendChild(el("span","Recuperación","label"));
+    var bk=importBackup();if(bk&&!(typeof bk.fecha==="string"&&DKEY.test(bk.fecha)&&diff(bk.fecha,today())<=7)){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e){}MEMBK=null;bk=null;opLog("copia","Venció la copia de antes de importar (se guarda 7 días)");}
+    if(!(Array.isArray(c)&&c.length)&&!dam.length&&!bk)return;box.appendChild(el("span","Recuperación","label"));
     if(Array.isArray(c))c.slice().reverse().forEach(function(x,i){var row=el("div",null,"prod-row"),b=el("button","Restaurar","ghost");b.type="button";
       b.addEventListener("click",function(){applyDoc(x.id,x.body);remoteSet(x.id);var all=lsGet("rendicion-conflictos")||[];all.splice(all.length-1-i,1);lsSet("rendicion-conflictos",all);toast("Restauré tu versión de «"+x.id+"».");render();renderRec();});
       row.appendChild(b);row.appendChild(el("span","Tu versión de «"+(DKEY.test(x.id)?fd(x.id):x.id)+"», guardada el "+new Date(x.t).toLocaleString("es-AR")));box.appendChild(row);});
-    dam.forEach(function(k){box.appendChild(el("p","Encontré datos dañados de «"+k.replace("rendicion-danado-","")+"» y los aparté para que no se pierdan. Si necesitás recuperarlos, escribime y los revisamos.","note"));});
-    if(bk){var r2=el("div",null,"prod-row"),ub=el("button","Volver a antes de la última importación","ghost");ub.type="button";ub.addEventListener("click",function(){if(ub.dataset.c!=="1"){ub.dataset.c="1";ub.textContent="¿Seguro? Tocá de nuevo";return;}ub.disabled=true;restoreChecked(bk,function(ok){if(ok){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e){}MEMBK=null;}renderRec();});});r2.appendChild(ub);box.appendChild(r2);}}
+    dam.forEach(function(k){box.appendChild(el("p","Encontré datos dañados de «"+k.replace("rendicion-danado-","")+"» y los aparté en este navegador para que no se pierdan. Para recuperar cómo estaban, usá una de las Copias automáticas o un archivo de datos que hayas descargado antes.","note"));});
+    if(bk){var r2=el("div",null,"prod-row"),ub=el("button","Volver a antes de la importación del "+fd(bk.fecha),"ghost");ub.type="button";ub.addEventListener("click",function(){if(ub.dataset.c!=="1"){ub.dataset.c="1";ub.textContent="¿Seguro? Se pierde lo cargado desde el "+fd(bk.fecha)+". Tocá de nuevo";return;}ub.disabled=true;
+      snapTake(true).then(function(ok){if(!ok){ub.disabled=false;ub.dataset.c="";ub.textContent="Volver a antes de la importación del "+fd(bk.fecha);toast("No pude guardar antes una copia de cómo están tus datos ahora, así que no volví atrás. Descargá una copia en Tus datos y probá de nuevo.",{err:1,ms:10000});return;}
+        restoreChecked(bk,function(ok2){if(ok2){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e){}MEMBK=null;toast("Antes de volver guardé cómo estaban tus datos en Copias automáticas, con fecha de hoy.",{ms:8000});}renderRec();});});});
+      r2.appendChild(ub);box.appendChild(r2);box.appendChild(el("p","Volver atrás borra lo que cargaste desde esa importación. Antes de hacerlo guardo una copia de cómo están tus datos ahora en Copias automáticas. Esta opción se borra sola a los 7 días.","note"));}}
   function applyDoc(id,b){if(DKEY.test(id)){var d=vDay(b);if(d){days[id]=d;lsSet(LS,days);}}else if(id==="config"){loadCfg(b);lsSet(LSC,cfg);}else if(id==="salud"){loadSalud(b);lsSet(LSS,S);}else if(id==="compras"){loadShop(b);lsSet(LSB,B);}else if(id==="planes"){loadPlanes(b);lsSet(LSPL,{list:PL});}}
   function save(){lsSet(LS,days);render();remoteSet(today());}
   function saveSalud(){lsSet(LSS,S);render();remoteSet("salud");}
@@ -5738,7 +5748,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(S.coach.length>40)S.coach=S.coach.slice(-40);saveSalud();}
 
   /* ---------- SALUD ---------- */
-  function bpClass(s,d){if(s>=140||d>=90)return ["bad","Alta. Mostrásela a tu médico."];if(s>=130||d>=80)return ["warn","Alta grado 1"];if(s>=120)return ["warn","Elevada"];return ["ok","Normal"];}
+  function bpCrisis(s,d){return s>=180||d>=120;}
+  function bpClass(s,d){if(bpCrisis(s,d))return ["bad","Muy alta. Volvé a medir y mirá el aviso."];if(s>=140||d>=90)return ["bad","Alta, estadio 2. Mostrásela a tu médico."];if(s>=130||d>=80)return ["warn","Alta, estadio 1"];if(s>=120)return ["warn","Elevada"];return ["ok","Normal"];}
   function renderSalud(){
     var k=today(),M=cfg.mods;
     $("med-card").hidden=!M.med;$("bp-card").hidden=!M.bp;$("w-card").hidden=!M.waist;$("isak-card").hidden=!M.isak;$("labs-card").hidden=!M.labs;
@@ -5754,7 +5765,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(M.bp){var bl=$("bp-list");bl.textContent="";var bp=S.bp.slice().reverse();
       bp.slice(0,6).forEach(function(x){var c=bpClass(x.s,x.di),li=el("li");li.appendChild(el("span",fd(x.d)+": "+x.s+"/"+x.di+(x.p?" · pulso "+x.p:"")));
         li.appendChild(el("span",c[1],"pill "+c[0]));li.appendChild(delBtn("Borrar la presión del "+fd(x.d),function(){delSal("bp",x,"presión "+x.s+"/"+x.di+" del "+fd(x.d));}));bl.appendChild(li);});
-      var lastBp=bp[0];$("bp-sub").textContent=!lastBp?"Una vez por semana, sentado y en reposo. Todavía no hay mediciones.":diff(lastBp.d,k)>7?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días.":"Una vez por semana, sentado y en reposo.";}
+      var lastBp=bp[0],alr=$("bp-alert"),hot=!!(lastBp&&bpCrisis(lastBp.s,lastBp.di)&&diff(lastBp.d,k)<=1);alr.hidden=!hot;
+      if(hot)alr.textContent="Tu última presión es muy alta: "+lastBp.s+"/"+lastBp.di+" ("+fd(lastBp.d)+"). Sentate, descansá 5 minutos y volvé a medir. Si sigue en 180/120 o más, consultá con urgencia a un médico. Si además tenés dolor de pecho, falta de aire, dolor de cabeza fuerte, visión borrosa, debilidad o dificultad para hablar, andá a una guardia o llamá al 107. Esta app no reemplaza la atención médica.";
+      $("bp-sub").textContent=!lastBp?"Una vez por semana, sentado y en reposo. Todavía no hay mediciones.":diff(lastBp.d,k)>7?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días.":"Una vez por semana, sentado y en reposo.";}
     if(M.waist){var H=cfg.prof.height,wl=$("w-list");wl.textContent="";var ws=S.waist.slice().reverse();
       ws.slice(0,6).forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d)));
         li.appendChild(el("span",dec0(x.v)+" cm"+(H?" · cintura/talla "+dec(x.v/H,2):""),"n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
@@ -6100,7 +6113,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("trt-undo").addEventListener("click",function(){var k=today();S.trt=S.trt.filter(function(x){return x!==k;});saveSalud();toast("Quité la aplicación de hoy.",{undo:function(){if(S.trt.indexOf(k)<0){S.trt.push(k);S.trt.sort();saveSalud();}}});});
   $("bp-add").addEventListener("click",function(){var s=+$("bp-s").value,d=+$("bp-d").value,p=+$("bp-p").value;
     if(!(s>=70&&s<=260&&d>=40&&d<=160&&s>d)){$("bp-err").textContent="Revisá los valores: máxima entre 70 y 260, mínima entre 40 y 160.";$("bp-err").hidden=false;return;}
-    $("bp-err").hidden=true;S.bp.push({d:today(),s:s,di:d,p:p>20&&p<250?p:null});$("bp-s").value="";$("bp-d").value="";$("bp-p").value="";saveSalud();});
+    $("bp-err").hidden=true;S.bp.push({d:today(),s:s,di:d,p:p>20&&p<250?p:null});$("bp-s").value="";$("bp-d").value="";$("bp-p").value="";saveSalud();
+    if(bpCrisis(s,d)){var a=$("bp-alert");if(a&&!a.hidden){a.scrollIntoView({block:"center"});try{a.focus();}catch(e){}}}});
   $("w-add").addEventListener("click",function(){var v=num("w-v");if(!(v>=40&&v<=200))return;
     var k=today();S.waist=S.waist.filter(function(x){return x.d!==k;});S.waist.push({d:k,v:v});$("w-v").value="";saveSalud();});
   $("i-add").addEventListener("click",function(){var pe=num("i-peso"),g=num("i-g"),s6=num("i-s6");
@@ -6247,7 +6261,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function signBackup(o){if(!(window.crypto&&crypto.subtle))return;signObj(o).then(function(t){if(MEMBK===o)try{localStorage.setItem("rendicion-respaldo-import",t);}catch(e){}});}
   function importData(o,opt){if(!o||o.app!=="rendicion-diaria")throw new Error("formato");opt=Object.assign({cfg:true,sal:true,salRep:false,dup:false,plRep:false,shop:true},opt||{});
     MEMBK=exportObj();try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(MEMBK));}catch(e){}signBackup(MEMBK);
-    try{return importApply(o,opt);}catch(e){reloadStored();try{render();}catch(e2){}throw e;}}
+    try{return importApply(o,opt);}catch(e){if(e&&e.espacio&&MEMBK){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e3){}var bk=MEMBK;MEMBK=null;putBack(bk);}else reloadStored();try{render();}catch(e2){}throw e;}}
+  function putBack(o){cfg=cfgDefaults();loadCfg(o.cfg);S={trt:[],bp:[],waist:[],lab:{},isak:[],labv:[],coach:[],coachLast:null,obs:[]};loadSalud(o.salud);PL=[];loadPlanes(o.planes);B={w:"",c:{}};if(o.compras)loadShop(o.compras);days=vDays(o.dias);
+    lsSet(LS,days);lsSet(LSS,S);lsSet(LSPL,{list:PL});lsSet(LSC,cfg);lsSet(LSB,B);}
   function importApply(o,opt){var shopMine=!!(B&&B.c&&Object.keys(B.c).length);
     if(o.compras&&(opt.shop||!shopMine))loadShop(o.compras);
     if(!opt.cfg){o=Object.assign({},o);delete o.cfg;}if(!opt.sal){o=Object.assign({},o);delete o.salud;}
@@ -6256,7 +6272,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var salN=0;if(o.salud){if(opt.salRep)loadSalud(o.salud);else salN=mergeSalud(o.salud);}
     var vp=vPlanes(o.planes),plN=0;if(vp){vp.list.forEach(function(p){var mine=PL.some(function(x){return x.n===p.n;});if(mine&&!opt.plRep)return;PL=PL.filter(function(x){return x.n!==p.n;});PL.push(p);plN++;});PL.sort(function(a,b){return a.n-b.n;});}
     var newDays=Object.keys(o.dias);newDays.forEach(function(k){days[k]=o.dias[k];});
-    lsSet(LS,days);lsSet(LSS,S);lsSet(LSPL,{list:PL});lsSet(LSC,cfg);lsSet(LSB,B);
+    var wr=[lsSet(LS,days),lsSet(LSS,S),lsSet(LSPL,{list:PL}),lsSet(LSC,cfg),lsSet(LSB,B)];
+    if(wr.indexOf(false)>=0){var ex=new Error("no hay espacio en este dispositivo para guardar lo importado");ex.espacio=true;throw ex;}
     remoteSet("config");remoteSet("salud");remoteSet("planes");remoteSet("compras");newDays.forEach(function(k){remoteSet(k);});
     opLog("importar",newDays.length+" días nuevos o reemplazados"+(o.cfg?"; perfil y ajustes":"")+(o.salud?(opt.salRep?"; salud reemplazada":"; salud: "+salN+" registros sumados"):"")+(vp?"; "+plN+" de "+vp.list.length+" planes":""));
     render();renderRutina();renderPB();renderCatalog();return newDays.length;}
@@ -6274,7 +6291,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.33";
+  var APPV="31.34";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7735,8 +7752,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function labNrm(t){return nrm(t).replace(/[()\[\]_.,:;\/]/g," ").replace(/\s*-\s*/g," ").replace(/\s+/g," ").trim();}
   function labKey(t){var n=" "+labNrm(t)+" ";for(var i=0;i<LABALL.length;i++){var a=LABALL[i][0];if(n.indexOf(" "+a+" ")>=0)return {k:LABALL[i][1],at:n.indexOf(" "+a+" "),len:a.length+1};}return null;}
   /* Unidades: muchos laboratorios argentinos informan glucemia, colesterol, triglicéridos y urea en g/L */
-  function labNorm(k,v,u){u=nrm(u||"");var msg="";
-    if(["glu","ct","ldl","hdl","tg","urea"].indexOf(k)>=0&&(/g\/l/.test(u)&&!/mg|dl/.test(u)||(!u&&v<10&&!(k==="hdl"&&v>=10)))){v=Math.round(v*1000)/10;msg="pasé de g/L a mg/dL (×100)";}
+  function labNorm(k,v,u){u=nrm(u||"").replace(/µ|μ/g,"u");var msg="",mol=function(f,from,to,dp){var p=Math.pow(10,dp||0);v=Math.round(v*f*p)/p;msg="pasé de "+from+" a "+to+" (×"+String(f).replace(".",",")+")";};
+    if(k==="tt"&&/nmol\/l/.test(u))mol(28.84,"nmol/L","ng/dL");
+    else if(k==="tl"&&/pmol\/l/.test(u))mol(0.2884,"pmol/L","pg/mL",1);
+    else if(k==="vitd"&&/nmol\/l/.test(u))mol(0.4006,"nmol/L","ng/mL",1);
+    else if(k==="e2"&&/pmol\/l/.test(u))mol(0.2724,"pmol/L","pg/mL",1);
+    else if(k==="glu"&&/mmol\/l/.test(u))mol(18.02,"mmol/L","mg/dL");
+    else if(["ct","ldl","hdl"].indexOf(k)>=0&&/mmol\/l/.test(u))mol(38.67,"mmol/L","mg/dL");
+    else if(k==="tg"&&/mmol\/l/.test(u))mol(88.57,"mmol/L","mg/dL");
+    else if(k==="urea"&&/mmol\/l/.test(u))mol(6.006,"mmol/L","mg/dL");
+    else if(k!=="crea"&&/mol\/l/.test(u)&&!/mol/.test(nrm((LABDEF.filter(function(L){return L[0]===k;})[0]||[])[2]||""))){msg="no reconocí la unidad «"+u+"»: revisá el valor antes de guardarlo";}
+    else if(["glu","ct","ldl","hdl","tg","urea"].indexOf(k)>=0&&(/g\/l/.test(u)&&!/mg|dl/.test(u)||(!u&&v<10&&!(k==="hdl"&&v>=10)))){v=Math.round(v*1000)/10;msg="pasé de g/L a mg/dL (×100)";}
     else if(k==="tt"&&(/ng\/ml/.test(u)||(!u&&v<30))){v=Math.round(v*1000)/10;msg="pasé de ng/mL a ng/dL (×100)";}
     else if(k==="tl"&&/ng\/dl/.test(u)){v=Math.round(v*100)/10;msg="pasé de ng/dL a pg/mL (×10)";}
     else if(k==="gb"&&v<100){v=Math.round(v*1000);msg="pasé de miles a unidades por mm³";}
@@ -7985,7 +8011,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   document.addEventListener("visibilitychange",function(){if(!document.hidden)render();});
 
   function connect(){
-    if(!(window.claude&&window.claude.use)){SYNC.state="local";syncUI();render();return;}
+    if(!(window.claude&&window.claude.use)){SYNC.state="local";SYNC.pend={};SYNC.meta={};try{localStorage.removeItem("rendicion-pend");localStorage.removeItem("rendicion-meta");}catch(e){}syncUI();render();return;}
     initDict();try{window.claude.use("sample").then(function(sm){SAMPLE=sm||null;renderCoach();if(sm&&sm.limits)sm.limits().then(function(l){SAMPLEIMG=!!(l&&l.images);}).catch(function(){});}).catch(function(){});}catch(e){}
     Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
       var db=r[0],user=r[1];if(!db||!user)throw 0;
