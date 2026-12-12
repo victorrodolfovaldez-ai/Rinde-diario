@@ -1,9 +1,9 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
-   Íconos y fuentes salen de la copia guardada. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.34';
-// Lectores de PDF y de fotos (versiones fijas): se guardan la primera vez para usarlos sin conexión
-const LIBS = 'rinde-diario-libs-1';
+   Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; no se usa ningún otro sitio. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
+const VERSION = 'rinde-diario-31.35';
+// Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
+const LIBS = 'rinde-diario-libs-2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
 self.addEventListener('install', e => {
@@ -33,18 +33,10 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
     return;
   }
-  // Fuentes de Google: copia guardada y se renueva en segundo plano
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
-    e.respondWith(caches.open(VERSION).then(c => c.match(req).then(hit => {
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
-    })));
-    return;
-  }
-  // Lectores de PDF y fotos desde CDN con versión fija: copia guardada primero
-  if (/^(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/.test(url.hostname) && /@\d|\/\d+\.\d+\.\d+\//.test(url.pathname)) {
+  // Librerías y fuentes propias (libs/): copia guardada primero, en una caché que sobrevive a las actualizaciones
+  if (url.origin === self.location.origin && url.pathname.indexOf('/libs/') >= 0) {
     e.respondWith(caches.open(LIBS).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
-      if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
+      if (r && r.ok) c.put(req, r.clone());
       return r;
     }))));
     return;
