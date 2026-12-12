@@ -6450,7 +6450,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.40";
+  var APPV="31.41";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7046,7 +7046,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     own.forEach(function(o){var v=sc(o.n);if(v>=0.5)out.push({t:"o",o:o,n:o.n+" (propio)",sc:v+0.3});});
     FT.forEach(function(f,i){var v=sc(f[0]);if(v>=0.5&&!out.some(function(c){return c.t==="f"&&c.i===i;}))out.push({t:"f",i:i,n:f[0],sc:v});});
     var rr=qaRecipe(txt),tz=/\d\s*(g|gr|gramos|kg)\b/.test(n)?null:tipMatch(n);if(rr&&!rr.tipica&&!(rr.quick&&tz))out.unshift({t:"r",r:rr,n:rr.t+" (receta)",sc:9});else if(tz)out.unshift({t:"r",r:tz,n:tz.t+" ("+(tz.grp==="san"?"sanguchería y pizzería":"de la zona")+", "+tz.tipica+")",sc:10});else if(rr)out.unshift({t:"r",r:rr,n:rr.t+" (receta)",sc:9});
-    PUBS.forEach(function(x){var v=sc(x[0]);if(v>=0.75)out.push({t:"r",r:{t:x[0],k:x[3],p:x[4],c:x[5],f:x[6],pub:1},n:x[0]+" ("+x[2]+")",sc:v+0.5});});
+    PUBS.forEach(function(x){var v=sc(x[0]);if(v>=0.75)out.push({t:"r",r:{t:x[0],k:x[3],p:x[4],c:x[5],f:x[6],pub:1},n:x[0]+" ("+x[2]+")",sc:qaPubFull(tk,x[0])?9.5:v+0.5});});
     out.sort(function(a,b){return b.sc-a.sc;});return out.slice(0,6);}
   function qaQty(txt){var t=nrm(txt).trim(),q=null,m;
     if((m=t.match(/^(\d+)\s+y\s+(medio|media)\b\s*/))){q=+m[1]+0.5;t=t.slice(m[0].length);}
@@ -7070,11 +7070,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(it.c.t==="x")return it.c.m;var v=nutr(it.c.i,it.g);return {k:Math.round(v[0]),p:Math.round(v[1]*10)/10,c:Math.round(v[2]*10)/10,f:Math.round(v[3]*10)/10};}
   function qaRecipe(t){var tk=qaToks(t);if(tk.length<2)return null;var best=null,bs=0;rcBook().forEach(function(r){var nt=qaToks(r.t),hit=tk.filter(function(w){return nt.some(function(x){return qaTokEq(w,x);});}).length,cov=hit/tk.length,tc=hit/nt.length;
       if(cov>=0.9&&tc>=0.6&&cov+tc>bs){bs=cov+tc;best=r;}});return best;}
+  function qaPubFull(tk,name){var nt=qaToks(name);if(tk.length<2||!nt.length)return false;var hit=tk.filter(function(w){return nt.some(function(x){return qaTokEq(w,x);});}).length;return hit===tk.length&&hit/nt.length>=0.6;}
+  function qaPub(t){var tk=qaToks(t);return PUBS.some(function(x){return qaPubFull(tk,x[0]);});}
   function qaSplit(txt){var out=[];String(txt||"").replace(/\n/g,",").split(/\s*(?:,|;|\+|\s+y\s+(?=\d|un |una |dos |tres |medio|media))\s*/i).map(function(x){return x.trim();}).filter(Boolean).forEach(function(p){
-      var qq=qaQty(p),r=qaRecipe(qq.rest||p);if(r){out.push(p);return;}
-      p.split(/\s+con\s+/i).forEach(function(x){x=x.trim();if(!x)return;if(qaQty(x).q===null&&/\s+y\s+/i.test(x)&&!qaRecipe(x))x.split(/\s+y\s+/i).forEach(function(y){if(y.trim())out.push(y.trim());});else out.push(x);});});return out;}
+      var qq=qaQty(p),r=qaRecipe(qq.rest||p)||qaPub(qq.rest||p);if(r){out.push(p);return;}
+      var sg=p.split(/\s+con\s+/i),mg=[];sg.forEach(function(x){var l=mg.length-1,j=l>=0?mg[l]+" con "+x:null,jr=j&&qaQty(j).rest;if(j&&(qaPub(jr)||qaRecipe(jr)))mg[l]=j;else mg.push(x);});
+      mg.forEach(function(x){x=x.trim();if(!x)return;if(qaQty(x).q===null&&/\s+y\s+/i.test(x)&&!qaRecipe(x))x.split(/\s+y\s+/i).forEach(function(y){if(y.trim())out.push(y.trim());});else out.push(x);});});return out;}
   function qaParse(txt){var parts=qaSplit(txt),items=[],miss=[];
-    parts.forEach(function(p){var qq=qaQty(p),cs=qaCands(qq.rest||p);if(!cs.length){miss.push(p);return;}var c=cs[0],gg=qaGrams(c,qq,p);items.push({raw:p,c:c,cands:cs,g:gg.g,por:gg.por,note:gg.note||(c.t==="r"?"receta de tus planes, porción original":"")});});
+    parts.forEach(function(p){var qq=qaQty(p),cs=qaCands(qq.rest||p);if(!cs.length){miss.push(p);return;}var c=cs[0],gg=qaGrams(c,qq,p);items.push({raw:p,c:c,cands:cs,g:gg.g,por:gg.por,note:gg.note||(c.t==="r"&&!c.r.pub&&!c.r.tipica?"receta de tus planes, porción original":"")});});
     return {items:items,miss:miss};}
   function qaRender(res){var box=$("qa-res");box.textContent="";QA.items=res.items;var tot={k:0,p:0,c:0,f:0};
     res.items.forEach(function(it,ix){var row=el("div",null,"qa-row"),f1=el("div",null,"field"),l1=el("label","Alimento"),s1=el("select");s1.id="qa-s-"+ix;l1.htmlFor=s1.id;
@@ -7365,7 +7368,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Factura de hojaldre con dulce de leche", "pan", "1 unidad", 184, 0, 0, 0, "UADE, La Nación 2017. Solo calorías."],
     ["Factura con membrillo", "pan", "1 unidad", 179, 0, 0, 0, "UADE, La Nación 2017. Solo calorías."],
     ["Churro relleno", "pan", "1 unidad", 166, 0, 0, 0, "UADE, La Nación 2017. Solo calorías."],
-    ["Tostadas con manteca y mermelada", "pan", "1 porción", 204, 0, 0, 0, "UADE, La Nación 2017. Solo calorías."],
+    ["Tostadas con manteca y mermelada", "pan", "1 tostada", 102, 1.9, 16.8, 3.0, "UADE, La Nación 2017: 204 kcal la porción de 2 tostadas. Proteína, carbohidratos y grasa calculados con la tabla de alimentos de la app para 20 g de pan francés, 3,5 g de manteca y 9 g de mermelada por tostada, que dan las mismas 102 kcal."],
+    ["Tostadas con queso untable", "pan", "1 tostada", 76, 4.0, 11.8, 1.4, "Calculado con la tabla de alimentos de la app: 20 g de pan francés y 15 g de queso descremado untable por tostada."],
+    ["Tostadas con queso de máquina", "pan", "1 tostada", 88, 4.3, 11.3, 2.8, "Calculado con la tabla de alimentos de la app: 20 g de pan francés y 1 feta de queso de máquina (10 g) por tostada."],
+    ["Tostadas con queso untable y mermelada", "pan", "1 tostada", 99, 4.1, 17.4, 1.4, "Calculado con la tabla de alimentos de la app: 20 g de pan francés, 15 g de queso descremado untable y 9 g de mermelada por tostada."],
     ["Pepsi", "gas", "1 vaso de 200 ml (con azúcar)", 56, 0.0, 15.0, 0.0, "Etiqueta argentina en Open Food Facts (lata): 28 kcal cada 100 ml, con acesulfame K. La botella de 500 ml usa otra fórmula, sin dato."],
     ["Pepsi Black", "gas", "1 vaso de 200 ml (sin azúcar)", 0, 0.0, 0.0, 0.0, "Etiqueta argentina en Open Food Facts: 0 kcal."],
     ["Pepsi Twist Black", "gas", "1 vaso de 200 ml (sin azúcar)", 0, 0.0, 0.0, 0.0, "Etiqueta argentina en Open Food Facts: 0 kcal."],
