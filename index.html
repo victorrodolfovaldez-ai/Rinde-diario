@@ -5379,7 +5379,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var XL={t:22,q:19,s:19,u:13,f:12,hd:8.5,ft:6},XG=93.5;
   function xV(a,l){var r=a*Math.PI/180;return [Math.sin(r)*l,-Math.cos(r)*l];}
   function xA(p,v){return [p[0]+v[0],p[1]+v[1]];}
-  function xIK(a,b,l1,l2,bend){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy)||0.001,dd=Math.max(Math.abs(l1-l2)+0.01,Math.min(d,l1+l2-0.01)),ang=Math.atan2(dy,dx),
+  /* v31.37: IK suave: cerca de estirar del todo, el largo se acerca al máximo de a poco (curva exponencial) en vez de topar,
+     así el codo o la rodilla no «saltan» al trabarse. En las piernas la zona suave es más corta para que el pie no se despegue del piso. */
+  function xIK(a,b,l1,l2,bend){var dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy)||0.001,L=l1+l2,so=L>30?0.5:1,ds=L-so,d2=d>ds?ds+so*(1-Math.exp(-(d-ds)/so)):d,dd=Math.max(Math.abs(l1-l2)+0.01,Math.min(d2,L-0.01)),ang=Math.atan2(dy,dx),
       c=(l1*l1+dd*dd-l2*l2)/(2*l1*dd),A=Math.acos(Math.max(-1,Math.min(1,c)))*(bend<0?-1:1),m=[a[0]+Math.cos(ang+A)*l1,a[1]+Math.sin(ang+A)*l1];
     return {m:m,e:[a[0]+dx/d*dd,a[1]+dy/d*dd]};}
   var XDEF={t:0,u:180,f:180,ft:90,hd:0,q:180,s:180,at:[56,89],kb:-1,eb:1};
@@ -5394,7 +5396,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     j.el=xA(j.s1,xV(P.u,XL.u));j.wr=xA(j.el,xV(P.f,XL.f));j.el2=xA(j.s2,xV(P.u2,XL.u));j.wr2=xA(j.el2,xV(P.f2,XL.f));
     if(P.anc){var o=[P.ap[0]-j[P.anc][0],P.ap[1]-j[P.anc][1]];for(k in j)j[k]=xA(j[k],o);}
     j.bk=xA(xA(j.sh,xV(P.t-90,7.5)),xV(P.t,-2));j.fr=xA(xA(j.sh,xV(P.t+90,4.5)),xV(P.t,-1.5));
-    var tgt=function(v){return typeof v[0]==="string"?xA(j[v[0]],[v[1],v[2]]):v;};
+    var tgt=function(v){if(v&&v.mx){var s=[0,0];v.mx.forEach(function(p){var r=tgt(p[0]);s[0]+=r[0]*p[1];s[1]+=r[1]*p[1];});return s;}return typeof v[0]==="string"?xA(j[v[0]],[v[1],v[2]]):v;};
     if(P.ak){var a1=xIK(j.s1,tgt(P.ak),XL.u,XL.f,P.eb);j.el=a1.m;j.wr=a1.e;}
     if(P.ak2||P.ak){var a2=xIK(j.s2,tgt(P.ak2||P.ak),XL.u,XL.f,P.eb2||P.eb);j.el2=a2.m;j.wr2=a2.e;}
     if(P.lk){var l1=xIK(j.h1,tgt(P.lk),XL.q,XL.s,P.kb);j.kn=l1.m;j.an=l1.e;}
@@ -5402,18 +5404,42 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     j.to=xA(j.an,xV(P.ft,XL.ft));j.to2=xA(j.an2,xV(P.ft2,XL.ft));
     return j;}
   function xLerp(a,b,e){if(typeof a==="number"&&typeof b==="number")return a+(b-a)*e;if(Array.isArray(a)&&Array.isArray(b)&&typeof a[0]==="number"&&typeof b[0]==="number")return a.map(function(v,i){return v+(b[i]-v)*e;});
-    if(Array.isArray(a)&&Array.isArray(b)&&a[0]===b[0])return [a[0],a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e];return e<0.5?a:b;}
+    if(Array.isArray(a)&&Array.isArray(b)&&a[0]===b[0])return [a[0],a[1]+(b[1]-a[1])*e,a[2]+(b[2]-a[2])*e];
+    /* v31.37: un objetivo fijo y otro atado a una articulación (o a dos distintas) ya no saltan a mitad de camino:
+       se mezclan los dos puntos después de armar la pose */
+    if(Array.isArray(a)&&Array.isArray(b))return {mx:[[a,1-e],[b,e]]};return e<0.5?a:b;}
+  /* v31.37: si una pose no dice nada del lado 2 (pie, rodilla, brazo), copia el lado 1 de esa misma pose;
+     así el pie de atrás no aparece de golpe cuando la pose siguiente sí lo define */
+  function xNrm(P){["at","ft","q","s","u","f"].forEach(function(k){if(P[k+"2"]==null&&P[k]!=null)P[k+"2"]=P[k];});if(P.ak&&!P.ak2)P.ak2=P.ak;if(P.lk&&!P.lk2)P.lk2=P.lk;return P;}
   function xFill(P){["q","s","u","f","ft"].forEach(function(k){if(P[k+"2"]==null)P[k+"2"]=P[k];});return P;}
-  function xMix(F,a,b,e){var P={},k,base=Object.assign({},XDEF,F.b||{});var A=Object.assign({},base,a),B=Object.assign({},base,b);
+  function xMix(F,a,b,e){var P={},k,base=Object.assign({},XDEF,F.b||{});var A=xNrm(Object.assign({},base,a)),B=xNrm(Object.assign({},base,b));
     var keys={};for(k in A)keys[k]=1;for(k in B)keys[k]=1;for(k in keys){var va=k in A?A[k]:B[k],vb=k in B?B[k]:A[k];P[k]=xLerp(va,vb,e);}return xFill(P);}
   function xSm(e){return e*e*(3-2*e);}
+  /* v31.37: curva suave que pasa por todas las poses (Fritsch-Carlson, cúbica monótona): la velocidad no cambia de golpe
+     en cada pose y nunca se pasa de largo (un pie no atraviesa el piso). Para objetivos que cambian de ancla se usan
+     pesos de Catmull-Rom sobre los puntos ya resueltos. cyc=true: el ciclo se cierra sobre sí mismo. */
+  function xSpl(F,K,x,cyc){var n=K.length,base=Object.assign({},XDEF,F.b||{}),Ps=K.map(function(p){return xNrm(Object.assign({},base,p));}),keys={},P={},k,i,t;
+    Ps.forEach(function(p){for(var q in p)keys[q]=1;});
+    if(cyc){x=((x%n)+n)%n;i=Math.floor(x);t=x-i;}else{i=Math.max(0,Math.min(n-2,Math.floor(x)));t=Math.max(0,Math.min(1,x-i));}
+    var ix=function(q){return cyc?((q%n)+n)%n:Math.max(0,Math.min(n-1,q));};
+    var H=function(y){var d=function(q){return y[ix(q+1)]-y[ix(q)];},m=function(q){if(!cyc&&q<=0)return d(0);if(!cyc&&q>=n-1)return d(n-2);var a=d(q-1),b=d(q);return a*b<=0?0:2*a*b/(a+b);},
+        t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*y[i]+(t3-2*t2+t)*m(i)+(-2*t3+3*t2)*y[ix(i+1)]+(t3-t2)*m(ix(i+1));};
+    for(k in keys){var v=Ps.map(function(p){return p[k];}),q,r;
+      for(q=0;q<n;q++)if(v[q]===undefined){for(r=1;r<n;r++){var c=v[ix(q-r)]!==undefined?v[ix(q-r)]:v[ix(q+r)];if(c!==undefined){v[q]=c;break;}}}
+      var allN=v.every(function(a){return typeof a==="number";}),allA=v.every(function(a){return Array.isArray(a);});
+      if(allN)P[k]=H(v);
+      else if(allA&&v.every(function(a){return typeof a[0]==="number"&&a.length===v[0].length;}))P[k]=v[0].map(function(_,c2){return H(v.map(function(a){return a[c2];}));});
+      else if(allA&&v.every(function(a){return a[0]===v[0][0];}))P[k]=[v[0][0],H(v.map(function(a){return a[1];})),H(v.map(function(a){return a[2];}))];
+      else if(allA){var t2=t*t,t3=t2*t;P[k]={mx:[[v[ix(i-1)],0.5*(-t+2*t2-t3)],[v[i],0.5*(2-5*t2+3*t3)],[v[ix(i+1)],0.5*(t+4*t2-3*t3)],[v[ix(i+2)],0.5*(-t2+t3)]]};}
+      else P[k]=t<0.5?v[i]:v[ix(i+1)];}
+    return xFill(P);}
   /* Línea de tiempo: «pp» va de la primera pose a la segunda y vuelve, con pausas (bajada lenta, subida más rápida);
      «lp» recorre las poses en ciclo; F.fn(fase) arma la pose en cada instante (bici, remo, soga). */
   function xAt(F,ph){var K=F.K;if(F.fn)return xFill(Object.assign({},XDEF,F.b||{},F.fn(ph)));
-    if(F.m==="lp"){var n=K.length,x=ph*n,i=Math.floor(x)%n;return xMix(F,K[i],K[(i+1)%n],xSm(x-Math.floor(x)));}
+    if(F.m==="lp"){var n=K.length,x=ph*n,i=Math.floor(x)%n;if(F.sp)return xSpl(F,K,x,true);return xMix(F,K[i],K[(i+1)%n],xSm(x-Math.floor(x)));}
     var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,e,dir=0;
     var cc=tp[0]<tp[1],sm=function(u,k){return F._g&&k?xGrind(u):xSm(u);};if(ph<h)e=0;else if(ph<h+tp[0]){e=sm((ph-h)/tp[0],!cc);dir=1;}else if(ph<2*h+tp[0])e=1;else if(ph<2*h+tp[0]+tp[1]){e=1-sm((ph-2*h-tp[0])/tp[1],cc);dir=-1;}else e=0;
-    var P;if(K.length>2){var ee=e*(K.length-1),i2=Math.min(K.length-2,Math.floor(ee));P=xMix(F,K[i2],K[i2+1],ee-i2);}else P=xMix(F,K[0],K[1],e);P._dir=dir;return P;}
+    var P;if(K.length>2)P=xSpl(F,K,e*(K.length-1),false);else P=xMix(F,K[0],K[1],e);P._dir=dir;return P;}
   /* Repetición pesada: arranca rápido desde abajo, se frena en el punto de estancamiento (≈40% del recorrido) y acelera al final.
      Tabla de avance: integral de una velocidad con un pozo gaussiano, normalizada. */
   var XGR=null;function xGrind(u){if(!XGR){XGR=[0];var a=0,n=80,i;for(i=1;i<=n;i++){var x=(i-0.5)/n,v=Math.pow(Math.sin(Math.PI*x),0.55)*(1-0.9*Math.exp(-Math.pow((x-0.42)/0.12,2)));a+=v;XGR.push(a);}XGR=XGR.map(function(y){return y/a;});}
@@ -5575,7 +5601,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     frontsquat:{b:{eb:1,ak:["fr",2,1]},pr:[["k","M28 93.5 L28 14 M86 93.5 L86 14 M24 30 L32 30 M82 30 L90 30"]],K:[{t:3,hp:[54,51.6]},{t:18,hp:[44,71]}],ld:[["bar","fr",0,[2,0]]],arw:["fr",[16,0]]},
     wallsit:{b:{hp:[42,70],at:[61,89],u:150,f:40},pr:[["e","M35 22 L35 93.5"]],K:[{t:0},{t:-1,hp:[42,69.5]}],tp:[0.4,0.4]},
     chair:{b:{eb:1},pr:[["e","M28 72 L47 72 M30 72 L30 93.5 M45 72 L45 93.5 M28 72 L26 48"]],K:[{t:24,hp:[42,68],ak:["sh",20,6]},{t:2,hp:[55,51.6],ak:["sh",18,4]}],tp:[0.24,0.36],arw:["hp",[-16,0]]},
-    jump:{m:"lp",T:1900,K:[XSTD,{t:35,hp:[44,68],u:220,f:215},{t:0,hp:[55,45],at:[56,83],ft:150,u:40,f:30},{t:20,hp:[47,64],u:120,f:110}]},
+    jump:{m:"lp",sp:1,T:1900,K:[XSTD,{t:35,hp:[44,68],u:220,f:215},{t:0,hp:[55,45],at:[56,83],ft:150,u:40,f:30},{t:20,hp:[47,64],u:120,f:110}]},
     hop:{fn:xHop(0),T:700},
     rope:{fn:xHop(1),T:800,rope:1},
     lunge:{b:{at:[70,89],at2:[38,89]},K:[{t:0,hp:[55,51.8]},{t:4,hp:[54,67]}],ld:[["db","wr"],["db","wr",2]],arw:["hp",[0,-15]]},
@@ -5587,8 +5613,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     rdldb:{b:{eb:1,u:178,f:178},K:[XSTD,{t:72,hp:[46,53.5]}],ld:[["db","wr"],["db","wr",2]],arw:["wr",[14,0]]},
     rdl1:{b:{eb:1,u:178,f:178,u2:178,f2:178},K:[{t:4,hp:[54,51.6],lk2:["hp",-1,37.6]},{t:80,hp:[50,52.5],lk2:["hp",-36,-6]}],ld:[["db","wr"]],arw:["wr",[14,0]]},
     goodmorning:{b:{eb:1,ak:["bk",-3,6]},K:[XSTD,{t:75,hp:[46,53]}],ld:[["bar","bk"]],arw:["bk",[0,-14]]},
-    clean:{m:"lp",T:2400,K:[XHANG,XEXT,{t:6,hp:[50,58],ak:["fr",2,1],eb:1},{t:4,hp:[54,51.6],ak:["fr",2,1],eb:1}],ld:[["bar","wr"]]},
-    snatch:{m:"lp",T:2400,K:[{t:28,hp:[48,55],ak:["sh",1,24.6],eb:1},XEXT,{t:10,hp:[48,62],ak:["sh",-3,-24.4],eb:1},{t:4,hp:[54,51.6],ak:["sh",-1,-24.4],eb:1}],ld:[["bar","wr"]]},
+    clean:{m:"lp",sp:1,T:2800,K:[XHANG,XEXT,{t:6,hp:[50,58],ak:["fr",2,1],eb:1},{t:4,hp:[54,51.6],ak:["fr",2,1],eb:1},{t:8,hp:[53,52.5],ak:["sh",12,12],eb:1}],ld:[["bar","wr"]]},
+    snatch:{m:"lp",sp:1,T:2800,K:[{t:28,hp:[48,55],ak:["sh",1,24.6],eb:1},XEXT,{t:10,hp:[48,62],ak:["sh",-3,-24.4],eb:1},{t:4,hp:[54,51.6],ak:["sh",-1,-24.4],eb:1},{t:8,hp:[53,52.5],ak:["sh",14,6],eb:1}],ld:[["bar","wr"]]},
     highpull:{K:[XHANG,XEXT],tp:[0.22,0.38],ld:[["bar","wr"]],arw:["wr",[14,0]]},
     hipthrust:{b:{at:[80,89],shf:[34,63],hd:-10,ak:["hp",1,-5],eb:1},pr:[["r",12,63,24,5],["e","M16 68 L16 93.5 M32 68 L32 93.5"]],K:[{hp:[52,82]},{hp:[57,62]}],tp:[0.24,0.36],ld:[["bar","hp",0,[0,-5]]],arw:["hp",[0,-15]]},
     bridge:{b:{at:[74,89],shf:[30,87],hd:-6,u:180,f:120},K:[{hp:[51,87]},{hp:[54,73]}],tp:[0.24,0.36],arw:["hp",[0,-15]]},
@@ -5610,7 +5636,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ohp:{b:{eb:1},K:[{t:-3,hd:0,ak:["sh",4,-3]},{t:-1,hd:-12,ak:["sh",3,-13]},{t:2,hd:3,ak:["sh",1,-24.5]}],tp:[0.24,0.36],ld:[["bar","wr"]],arw:["wr",[14,0]]},
     ohpdb:{b:{eb:1},K:[{t:-3,ak:["sh",3,-3]},{t:2,ak:["sh",1,-24.5]}],tp:[0.24,0.36],ld:[["db","wr"],["db","wr",2]],arw:["wr",[14,0]]},
     ohpseat:{b:{anc:"hp",ap:[44,66],q:90,lk:[66,89],eb:1},pr:[["e","M34 70 L56 70 M45 70 L45 93.5 M34 70 L33 40"]],K:[{t:-2,ak:["sh",3,-3]},{t:2,ak:["sh",1,-24.5]}],tp:[0.24,0.36],ld:[["db","wr"],["db","wr",2]],arw:["wr",[14,0]]},
-    pushpress:{m:"lp",T:2300,b:{eb:1},K:[{t:-3,hp:[54,51.6],ak:["sh",4,-3]},{t:-3,hp:[52,57],ak:["sh",4,-3]},{t:2,hp:[55,49.5],at:[57,86],ft:140,ak:["sh",1,-24.5]},{t:2,hp:[54,51.6],ak:["sh",1,-24.5]}],ld:[["bar","wr"]]},
+    pushpress:{m:"lp",sp:1,T:2300,b:{eb:1},K:[{t:-3,hp:[54,51.6],ak:["sh",4,-3]},{t:-3,hp:[52,57],ak:["sh",4,-3]},{t:2,hp:[55,49.5],at:[57,86],ft:140,ak:["sh",1,-24.5]},{t:2,hp:[54,51.6],ak:["sh",1,-24.5]}],ld:[["bar","wr"]]},
     landmine:{b:{t:10,hp:[52,52],at:[60,89],at2:[42,89],eb:1},ca:[["l",[12,92],"wr"]],K:[{ak:["sh",7,-1]},{ak:["sh",17,-17]}],tp:[0.2,0.4],arw:["wr",[8,10]]},
     pallof:{b:{t:4,hp:[52,54],at:[62,89],at2:[44,89],eb:1},ca:[["c",[14,46],"wr"]],K:[{ak:["sh",7,6]},{ak:["sh",24.4,5]}],tp:[0.24,0.36],arw:["wr",[0,-12]]},
     pushup:{b:{anc:"an",ap:[22,89],ft:200,hd:6,ak:[80,89],eb:1},K:[{q:-118,s:-118,t:62},{q:-102,s:-102,t:78}],arw:["sh",[0,-16]]},
@@ -5645,8 +5671,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     shadow:{m:"lp",T:2200,b:{t:8,hd:4,hp:[52,52.6],at:[60,89],at2:[44,89],eb:1},K:[{ak:["sh",11,-6],ak2:["sh",8,-4]},{ak:["sh",24.5,-2],ak2:["sh",8,-4]},{ak:["sh",11,-6],ak2:["sh",8,-4]},{t:16,ak:["sh",11,-6],ak2:["sh",24.5,-1]}]},
     bag:{m:"lp",T:1700,gl:1,bag:{x:76.5,y:13,w:15,h:44,px:84,py:-2,hits:[0.3,0.8]},b:{t:8,hd:4,hp:[48,52.6],at:[56,89],at2:[40,89],eb:1},K:[{ak:["sh",11,-6],ak2:["sh",8,-4]},{ak:["sh",24.5,-2],ak2:["sh",8,-4]},{ak:["sh",11,-6],ak2:["sh",8,-4]},{t:16,ak:["sh",11,-6],ak2:["sh",24.5,-1]}]},
     isopunch:{b:{hp:[50,52.6],at:[58,89],at2:[42,89],eb:1,hd:4,ak2:["sh",8,-4]},pr:[["r",88,20,8,24,3],["e","M96 32 L112 32"]],K:[{t:16,ak:[86,30]},{t:17,ak:[86.5,30]}],tp:[0.4,0.4]},
-    throw:{m:"lp",T:1800,b:{eb:1},K:[{t:4,hp:[54,51.6],ak:["sh",8,6]},{t:14,hp:[50,57],ak:["sh",7,8]},{t:2,hp:[56,50],at:[58,86],ft:140,ak:["sh",23,-8]},{t:4,hp:[54,51.6],ak:["sh",8,6]}],ld:[["ball","wr",0,[3,-1]]]},
-    rotthrow:{m:"lp",T:1900,b:{at:[62,89],at2:[44,89],eb:1},K:[{t:8,hp:[52,54],ak:["hp",-12,4]},{t:12,hp:[50,56],ak:["hp",-16,0]},{t:6,hp:[56,53],at2:[48,86],ft2:150,ak:["sh",22,-8]},{t:8,hp:[52,54],ak:["sh",14,6]}],ld:[["ball","wr",0,[2,0]]]},
+    throw:{m:"lp",sp:1,T:1800,b:{eb:1},K:[{t:4,hp:[54,51.6],ak:["sh",8,6]},{t:14,hp:[50,57],ak:["sh",7,8]},{t:2,hp:[56,50],at:[58,86],ft:140,ak:["sh",23,-8]},{t:4,hp:[54,51.6],ak:["sh",8,6]}],ld:[["ball","wr",0,[3,-1]]]},
+    rotthrow:{m:"lp",sp:1,T:2500,b:{at:[62,89],at2:[44,89],eb:1},K:[{t:8,hp:[52,54],ak:["hp",-12,4]},{t:12,hp:[50,56],ak:["hp",-16,0]},{t:9,hp:[53,55],ak:["hp",7,7]},{t:6,hp:[56,53],at2:[48,86],ft2:150,ak:["sh",22,-8]},{t:8,hp:[52,54],ak:["sh",14,6]},{t:8,hp:[52,54],ak:["hp",2,9]}],ld:[["ball","wr",0,[2,0]]]},
     lyingthrow:{b:{anc:"hp",ap:[58,86],t:-90,hd:-6,lk:[78,89],eb:1},K:[{ak:["sh",4,-5]},{ak:["sh",2,-24.5]}],tp:[0.16,0.44],ld:[["ball","wr",0,[0,-4]]],arw:["wr",[14,0]]},
     neckext:{b:{hp:[48,55],t:45,u:150,f:150},K:[{hd:45},{hd:-25}],tp:[0.24,0.36],ld:[["plate","hd",0,[2,12]]],arw:["hd",[12,0]]},
     neckflex:{b:{anc:"hp",ap:[58,61],t:-90,lk:[80,89],ak:["hd",4,-6],eb:1},pr:XBENCH,K:[{hd:10},{hd:55}],tp:[0.24,0.36],ld:[["plate","hd",0,[0,-6]]],arw:["hd",[0,-14]]},
@@ -6331,7 +6357,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.36";
+  var APPV="31.37";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
