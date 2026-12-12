@@ -2132,6 +2132,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="big" id="trt-c-next">–</div>
       <p class="sub" id="trt-c-next-sub"></p>
       <ul class="rules sem" id="trt-sem"></ul>
+      <details class="more" id="trt-apps-d"><summary id="trt-apps-s">Aplicaciones anotadas</summary><ul class="log" id="trt-apps"></ul><p class="note">Si anotaste una fecha por error, borrala acá: queda 30 días en la papelera.</p></details>
       <div class="chbox" id="ch-hto"></div>
       <span class="label">Qué pedir en cada control</span>
       <ul class="trt-list" id="trt-labs"></ul>
@@ -2292,7 +2293,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <p class="sub">Copialo y compartilo con quien te ayude a ajustar el plan.</p>
       <div class="chbox" id="ch-sem-k"></div><div class="chbox" id="ch-sem-m"></div><div class="chbox" id="ch-slot"></div><details class="more"><summary>Ver proteína y suplementos</summary><div class="chbox" id="ch-sem-p"></div><div class="chbox" id="ch-supl"></div></details>
       <textarea id="res-txt" readonly aria-label="Resumen de los últimos 7 días"></textarea>
-      <button class="primary" type="button" id="res-copy">Copiar resumen</button>
+      <div class="grid2"><button class="primary" type="button" id="res-copy">Copiar resumen</button><button class="ghost" type="button" id="res-share" hidden>Compartir</button></div>
       <p class="okmsg" id="res-msg" hidden></p>
     </div>
 <div class="card" id="coach-card" hidden>
@@ -2536,6 +2537,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <label class="toggle" for="dx-compras">Lista de compras<input type="checkbox" id="dx-compras" checked></label>
       </fieldset>
       <p class="note" id="dt-store" hidden></p>
+      <p class="note" id="dt-last"></p>
       <button class="ghost" type="button" id="dt-exp">Descargar copia de mis datos</button>
       <p class="note">La copia común lleva una huella SHA-256: al importarla, la app avisa si el archivo cambió después de exportarlo. La huella detecta daños y ediciones, pero no prueba quién hizo el archivo; para eso está la copia cifrada, que además lo protege con contraseña.</p>
       <div class="field"><label for="dt-pass">Contraseña para una copia cifrada (opcional, 8 caracteres o más)</label><input type="password" id="dt-pass" autocomplete="new-password" minlength="8"></div>
@@ -3804,7 +3806,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       else if(ps.v>4)add("bad","PSA "+fv(ps.v)+" ng/mL, arriba de 4. Consultá con urología.","psa");}
     if(M.vitd){var vd=M.vitd.v;if(vd<20)add("bad","vitamina D "+fv(vd)+" ng/mL, deficiencia. Consultá con tu médico cómo suplementar; mientras, 15 a 20 minutos de sol al mediodía.","vitd");
       else if(vd<30)add("warn","Vitamina D "+fv(vd)+" ng/mL, insuficiente. Sol al mediodía y consultá si suplementar.","vitd");}
-    if(M.tt&&sx==="m"){var tt=M.tt.v;if(tt<264)add("warn","Testosterona total "+fv(tt)+" ng/dL, baja. La ayudan dormir 7 a 9 horas, no bajar la grasa de la dieta de 0,5 g por kilo y un déficit moderado. Confirmala con otra muestra a la mañana.","tt");
+    if(M.tt&&sx==="m"){var tt=M.tt.v;if(tt<264)add("warn",trtOn()?"Testosterona total "+fv(tt)+" ng/dL con tratamiento, por debajo del rango. Fijate cuándo te sacaste la muestra: con inyectables se mide a mitad de camino entre dos aplicaciones, y cerca de la próxima suele dar más baja. Mostrásela a tu médico con la fecha de la última aplicación.":"Testosterona total "+fv(tt)+" ng/dL, baja. La ayudan dormir 7 a 9 horas, no bajar la grasa de la dieta de 0,5 g por kilo y un déficit moderado. Confirmala con otra muestra a la mañana.","tt");
       else if(tt>916&&cfg.mods.med)add("warn","Testosterona total "+fv(tt)+" ng/dL con tratamiento, arriba del rango. Revisalo con tu médico junto con el hematocrito y el estradiol.","tt");}
     if(M.e2&&sx==="m"&&M.e2.v>40)add("warn","Estradiol "+fv(M.e2.v)+" pg/mL, arriba del rango masculino. Bajar grasa corporal lo reduce"+(cfg.mods.med?"; con tratamiento, revisalo con el médico":"")+".","e2");
     if(st("tsh"))add("warn","TSH "+fv(M.tsh.v)+" mUI/L, fuera de rango. Un déficit largo puede bajar la función tiroidea; consultá si se repite.","tsh");
@@ -4629,6 +4631,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       b.appendChild(labSpark(a,L[sx]));b.appendChild(el("small",fd(m.d)+(a.length>1?" · "+a.length+" valores":""),"muted"));
       b.addEventListener("click",function(){var sel=$("lv-k");sel.value=k;sel.dispatchEvent(new Event("change"));[].forEach.call(g.children,function(c){c.setAttribute("aria-pressed",c.getAttribute("data-k")===k?"true":"false");});var c2=$("ch-lab");if(c2&&c2.scrollIntoView)c2.scrollIntoView({block:"nearest"});});
       g.appendChild(b);});box.appendChild(g);}
+  function labHist(a,L){var dt=el("details",null,"more"),ul=el("ul",null,"log");dt.appendChild(el("summary","Valores cargados ("+a.length+")"));
+    a.slice().reverse().slice(0,40).forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d)));li.appendChild(el("span",fv(x.v)+" "+L[2],"n"));li.appendChild(delBtn("Borrar "+L[1]+" "+fv(x.v)+" del "+fd(x.d),function(){delLab(x);}));ul.appendChild(li);});
+    dt.appendChild(ul);dt.appendChild(el("p","Si cargaste un valor por error, borralo acá: queda 30 días en la papelera.","note"));return dt;}
   function weekTon(end){var t=0,n=0;for(var i=0;i<7;i++){var d=days[shift(end,-i)];if(!d||!d.g||!d.g.ex)continue;Object.keys(d.g.ex).forEach(function(nm){var e=d.g.ex[nm];if(e&&e.kg>0&&e.r>0){t+=e.kg*e.r*(e.sets>0?e.sets:1);n++;}});}return {t:t,n:n};}
 
   /* ---------- v31.21: claves de técnica, discos e intentos ---------- */
@@ -5419,7 +5424,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     safe(function(){var a=S.isak.filter(function(x){return typeof x.g==="number";}).sort(function(x,y){return x.d<y.d?-1:1;});
       put("ch-isak",a.length?lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.g;}),dots:1,fmt:function(v){return dec(v)+"%";}}],ref:cfg.prof.bfGoal?[{y:cfg.prof.bfGoal,label:"meta"}]:[],h:130,aria:"Porcentaje de grasa en el tiempo"}):null);});
     safe(function(){if(!cfg.mods.labs)return;var kx=$("lv-k").value,L=LABDEF.filter(function(x){return x[0]===kx;})[0];if(!L)return;var r=L[cfg.prof.sex==="f"?4:3],a=(S.labv||[]).filter(function(x){return x.k===kx;}).sort(function(x,y){return x.d<y.d?-1:1;});
-      put("ch-lab",a.length?[el("span",L[1]+" en el tiempo, "+L[2],"label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:fv}],band:r?[r[0]||0,r[1]===null?Math.max.apply(null,a.map(function(x){return x.v;}))*1.2:r[1]]:null,h:130,aria:L[1]+" en el tiempo"}),cap("Franja verde: rango de referencia. Elegí otro marcador arriba para ver su curva.")]:cap("Cargá valores de "+L[1]+" para ver su curva."));});
+      put("ch-lab",a.length?[el("span",L[1]+" en el tiempo, "+L[2],"label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:fv}],band:r?[r[0]||0,r[1]===null?Math.max.apply(null,a.map(function(x){return x.v;}))*1.2:r[1]]:null,h:130,aria:L[1]+" en el tiempo"}),cap("Franja verde: rango de referencia. Elegí otro marcador arriba para ver su curva."),labHist(a,L)]:cap("Cargá valores de "+L[1]+" para ver su curva."));});
     safe(function(){var vol={};MUSCLES.forEach(function(m){vol[m]=0;});cfg.routine.week.forEach(function(kx){var r=RD()[kx];if(!r)return;r.ex.forEach(function(x){var n=setsOf(x[1]);if(vol[x[3]]!==undefined)vol[x[3]]+=n;(x[4]||[]).forEach(function(s2){if(vol[s2]!==undefined)vol[s2]+=n/2;});});});
       put("ch-rut",[el("span","Series fraccionales por semana de tu rutina","label"),hbarChart({rows:MUSCLES.map(function(m){return {l:m.charAt(0).toUpperCase()+m.slice(1),v:vol[m]};}),band:[10,20],bandLabel:"10-20",max:22,aria:"Volumen semanal por músculo de tu rutina"})]);});
     /* v31.15 */
@@ -5859,7 +5864,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Testosterona: controles ---------- */
   function addMonths(k,m){var d=parse(k);d.setMonth(d.getMonth()+m);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-  function renderTRT(){var on=trtOn();$("trt-card").hidden=!on;if(!on)return;var k=today(),ts=trtStart(),st=ts&&ts.d,F=labFlags(),M=F.M;
+  function renderTrtApps(){var ul=$("trt-apps");if(!ul)return;ul.textContent="";var t=(S.trt||[]).slice().sort().reverse();$("trt-apps-s").textContent="Aplicaciones anotadas ("+t.length+")";
+    if(!t.length){ul.appendChild(el("li","Todavía no anotaste aplicaciones."));return;}
+    t.slice(0,24).forEach(function(d,i){var li=el("li");li.appendChild(el("span",fd(d)));var nx=t[i+1];li.appendChild(el("span",nx?diff(nx,d)+" días después de la anterior":"primera anotada","n"));
+      li.appendChild(delBtn("Borrar la aplicación del "+fd(d),function(){S.trt=S.trt.filter(function(y){return y!==d;});var tid=trashPut("trt",d,{d:d},"del "+fd(d));saveSalud();try{trSync();}catch(e){}
+        toast("Borraste la aplicación del "+fd(d)+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}));ul.appendChild(li);});}
+  function renderTRT(){var on=trtOn();$("trt-card").hidden=!on;if(!on)return;safe(renderTrtApps);var k=today(),ts=trtStart(),st=ts&&ts.d,F=labFlags(),M=F.M;
     $("trt-c-sub").textContent=st?(ts.est?"Contando desde tu primera aplicación anotada, el "+fd(st)+". Si empezaste antes, cargá la fecha real en Más → Controles de salud.":"Empezaste el "+fd(st)+" ("+Math.max(0,Math.round(diff(st,k)/30.4))+" meses)."):"Cargá en Más → Controles de salud cuándo empezaste para calcular los controles.";
     var last=M.hto?M.hto.d:null,nx=null,lbl="";
     if(st){var pts=[[3,"control de los 3 meses"],[6,"control de los 6 meses"],[12,"control del año"]];for(var y=2;y<=10;y++)pts.push([12*y,"control anual"]);
@@ -6362,7 +6372,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     e.hidden=true;S.labv=S.labv||[];S.labv.push({d:d,k:k,v:v});$("lv-v").value="";saveSalud();
     ok.hidden=false;ok.textContent="Guardado: "+LABN[k]+" "+fv(v)+msg+".";setTimeout(function(){ok.hidden=true;},5000);});
   $("lv-undo").addEventListener("click",function(){var b=$("lv-undo");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Borrar el último valor cargado";},4000);return;}
-    b.dataset.c="";b.textContent="Borrar el último valor cargado";if(S.labv&&S.labv.length){S.labv.pop();saveSalud();}});
+    b.dataset.c="";b.textContent="Borrar el último valor cargado";if(S.labv&&S.labv.length){delLab(S.labv[S.labv.length-1]);}});
+  /* v31.38: los valores de laboratorio borrados van a la papelera (30 días), uno por uno desde la lista de cada marcador */
+  function delLab(x){var ix=(S.labv||[]).indexOf(x);if(ix<0)return;S.labv.splice(ix,1);var L=LABDEF.filter(function(y){return y[0]===x.k;})[0],lbl=(LABN[x.k]||x.k)+" "+fv(x.v)+(L?" "+L[2]:"");
+    var tid=trashPut("lab",x.d,x,lbl);saveSalud();toast("Borraste "+lbl+" del "+fd(x.d)+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
   $("coach-go").addEventListener("click",function(){if(!SAMPLE||coachBusy)return;coachBusy=true;var b=$("coach-go"),st=$("coach-st");b.disabled=true;st.hidden=false;
     st.textContent="Pensando… puede tardar hasta un minuto.";
     SAMPLE.json(coachPrompt(),{modelTier:"default",onText:function(){st.textContent="Escribiendo los ajustes…";}}).then(function(r){
@@ -6382,6 +6395,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var done=function(ok){msg.hidden=false;msg.textContent=ok?"Copiado.":"Seleccioné el texto: copialo con el menú del teléfono.";if(!ok){ta.focus();ta.select();}};
     try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}});
   $("shop-reset").addEventListener("click",function(){B={w:monday(today()),c:{}};saveShop();});
+  /* v31.38: compartir el resumen con el menú del teléfono (WhatsApp, mail…). Solo aparece si el navegador lo permite. */
+  if(navigator.share)$("res-share").hidden=false;
+  $("res-share").addEventListener("click",function(){var txt=$("res-txt").value,msg=$("res-msg");if(!navigator.share||!txt)return;
+    navigator.share({title:"Mi semana en Rinde Diario",text:txt}).then(function(){opLog("exportar","Resumen semanal compartido");},function(e){if(e&&e.name==="AbortError")return;msg.hidden=false;msg.textContent="No se pudo abrir el menú para compartir. Usá «Copiar resumen».";});});
 
   /* ---------- Eventos: Plan ---------- */
   $("gl-cat").addEventListener("change",function(){cfg.glCat=$("gl-cat").value;saveCfg();});
@@ -6489,9 +6506,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("dt-exp-enc").addEventListener("click",function(){var p=$("dt-pass").value,er=$("dt-err");if(p.length<8){er.hidden=false;er.textContent="La contraseña tiene que tener 8 caracteres o más.";$("dt-pass").focus();return;}
     if(!(window.crypto&&crypto.subtle)){er.hidden=false;er.textContent="Este navegador no permite cifrar. Usá la copia común.";return;}er.hidden=true;
     var xp=xParts();if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}
-    signObj(exportObj(xp)).then(function(t){return encryptText(t,p);}).then(function(t){$("dt-pass").value="";saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+"cifrada-"+today()+".json",t);opLog("exportar","Copia cifrada"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa"));},function(){er.hidden=false;er.textContent="No se pudo cifrar la copia.";});});
+    signObj(exportObj(xp)).then(function(t){return encryptText(t,p);}).then(function(t){$("dt-pass").value="";if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+"cifrada-"+today()+".json",t);opLog("exportar","Copia cifrada"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa"));},function(){er.hidden=false;er.textContent="No se pudo cifrar la copia.";});});
   $("dt-exp").addEventListener("click",function(){var xp=xParts(),er=$("dt-err");if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}er.hidden=true;
-    signObj(exportObj(xp)).then(function(t){saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+today()+".json",t);opLog("exportar","Copia"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa")+" con huella SHA-256");});});
+    signObj(exportObj(xp)).then(function(t){if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+today()+".json",t);opLog("exportar","Copia"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa")+" con huella SHA-256");});});
   function restoreChecked(bk,done){var go=function(){var nd=Object.keys(bk.dias||{}).length;restoreAll(bk);var ok=Object.keys(days).length===Object.keys(vDays(bk.dias)).length;
       toast(ok?"Volví a tus datos de antes de importar ("+nd+(nd===1?" día":" días")+"). Comprobado.":"Restauré la copia, pero el número de días no coincide. Revisá Tus datos.",ok?{}:{err:1});if(done)done(ok);};
     verifyBk(bk).then(function(st){if(st==="bad"){toast("La copia de recuperación está dañada (su huella no coincide). No la restauré para no empeorar tus datos.",{err:1,ms:10000});if(done)done(false);return;}go();});}
@@ -6548,6 +6565,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   window.addEventListener("storage",function(e){if(!e||[LS,LSC,LSS,LSB,LSPL].indexOf(e.key)<0)return;clearTimeout(XTAB);
     XTAB=setTimeout(function(){try{reloadStored();render();toast("Actualicé con lo que guardaste en otra ventana de la app.");}catch(er){}},300);});
   /* Pide al navegador que no borre estos datos cuando le falte espacio */
+  /* v31.38: fecha de la última copia completa descargada y un aviso suave si pasó más de un mes (como máximo una vez por semana) */
+  var LSXP="rendicion-ultima-copia",LSXN="rendicion-aviso-copia";
+  function lastExp(){try{var v=localStorage.getItem(LSXP)||"";return DKEY.test(v)?v:null;}catch(e){return null;}}
+  function markExp(){try{localStorage.setItem(LSXP,today());}catch(e){}safe(renderLastExp);}
+  function renderLastExp(){var p=$("dt-last");if(!p)return;var l=lastExp();p.textContent=l?"Última copia completa descargada desde este teléfono: "+fd(l)+(diff(l,today())>=30?". Conviene hacer otra y guardarla fuera del teléfono (Drive, mail o una computadora).":"."):"Todavía no descargaste una copia completa desde este teléfono. Guardala fuera del teléfono: si lo perdés, tus datos no se pierden con él.";}
+  safe(renderLastExp);
+  setTimeout(function(){try{var l=lastExp(),n=localStorage.getItem(LSXN)||"",k=today();if(Object.keys(days).length<14)return;if(l&&diff(l,k)<30)return;if(DKEY.test(n)&&diff(n,k)<7)return;
+    localStorage.setItem(LSXN,k);toast(l?"Tu última copia completa es del "+fd(l)+". Hacé otra en Más → Tus datos y guardala fuera del teléfono.":"Todavía no guardaste una copia de tus datos fuera del teléfono. Está en Más → Tus datos.",{ms:9000});}catch(e){}},6000);
   try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(function(ok){if(!ok)return navigator.storage.persist();}).catch(function(){});}catch(e){}
   function signBackup(o){if(!(window.crypto&&crypto.subtle))return;signObj(o).then(function(t){if(MEMBK===o)try{localStorage.setItem("rendicion-respaldo-import",t);}catch(e){}});}
   function importData(o,opt){if(!o||o.app!=="rendicion-diaria")throw new Error("formato");opt=Object.assign({cfg:true,sal:true,salRep:false,dup:false,plRep:false,shop:true},opt||{});
@@ -6582,7 +6607,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.45";
+  var APPV="31.46";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -6592,7 +6617,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     a.slice(-50).reverse().forEach(function(x){var li=el("li"),d=new Date(x.t),w=isNaN(d)?"":d.getDate()+" "+MES[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
       li.appendChild(el("span",(OPN[x.op]||x.op)+": "+x.d));li.appendChild(el("span",w,"n"));ul.appendChild(li);});}
   /* Papelera: borrado lógico con 30 días de retención */
-  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio"};
+  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio",lab:"Análisis",trt:"Aplicación del tratamiento"};
   function trashAll(){var a=null;try{a=JSON.parse(localStorage.getItem(LST)||"[]");}catch(e){}if(!Array.isArray(a))return [];var lim=Date.now()-30*864e5;return a.filter(function(x){return isObj(x)&&typeof x.t==="number"&&x.t>lim&&TRK[x.kind]&&typeof x.id==="string";});}
   function trashSave(a){try{localStorage.setItem(LST,JSON.stringify(a.slice(-500)));}catch(e){}}
   function trashPut(kind,day,item,label){var a=trashAll(),id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({id:id,t:Date.now(),kind:kind,day:day||"",item:clone(item),label:String(label||"").slice(0,120)});trashSave(a);
@@ -6604,6 +6629,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else if(x.kind==="bp"||x.kind==="waist"||x.kind==="obs"){var tmp={};tmp[x.kind]=[it];var v=vSalud(tmp);if(!v||!v[x.kind]||!v[x.kind].length)return false;S[x.kind]=(S[x.kind]||[]).concat(v[x.kind]).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0;});lsSet(LSS,S);remoteSet("salud");}
     else if(x.kind==="receta"){cfg.myrec=(cfg.myrec||[]).filter(function(r){return r.id!==it.id;}).concat([it]);loadCfg({myrec:cfg.myrec});lsSet(LSC,cfg);remoteSet("config");}
     else if(x.kind==="alimento"){var f2=(cfg.foods||[]).filter(function(r){return r.id!==it.id;});f2.unshift(it);loadCfg({foods:f2});lsSet(LSC,cfg);remoteSet("config");}
+    else if(x.kind==="lab"){var vl=vSalud({labv:[it]});if(!vl||!vl.labv||!vl.labv.length)return false;var y2=vl.labv[0];if(!(S.labv||[]).some(function(z){return z.k===y2.k&&z.d===y2.d&&z.v===y2.v;}))S.labv=(S.labv||[]).concat([y2]);lsSet(LSS,S);remoteSet("salud");}
+    else if(x.kind==="trt"){var td=it.d;if(typeof td!=="string"||!DKEY.test(td)||td>today())return false;if(S.trt.indexOf(td)<0){S.trt.push(td);S.trt.sort();}lsSet(LSS,S);remoteSet("salud");try{trSync();}catch(e){}}
     else return false;
     trashSave(a.filter(function(y){return y.id!==id;}));opLog("recuperar",TRK[x.kind]+": "+x.label);render();safe(renderTrash);return true;}
   function renderTrash(){var ul=$("tr-list");if(!ul)return;ul.textContent="";var a=trashAll().slice().reverse();$("tr-empty").hidden=!a.length;
