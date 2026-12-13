@@ -6117,9 +6117,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         delete RD()[kx];cfg.routine.week=cfg.routine.week.map(function(w){return w===kx?"R":w;});saveCfg();renderRutina();});
       top.appendChild(fn);top.appendChild(fnote);top.appendChild(del);box.appendChild(top);
       r.ex.forEach(function(x,i){var b=el("div",null,"edex"),id="re-"+kx+"-"+i;
-        var nm=el("input");nm.type="text";nm.value=x[0];nm.maxLength=50;nm.id=id+"-n";nm.setAttribute("aria-label","Ejercicio");nm.addEventListener("change",function(){x[0]=nm.value.trim()||x[0];saveCfg();});
+        var nm=el("input");nm.type="text";nm.value=x[0];nm.maxLength=50;nm.id=id+"-n";nm.setAttribute("aria-label","Ejercicio");nm.setAttribute("list","re-exlist");nm.autocomplete="off";
+        nm.addEventListener("focus",exbDatalist,{once:true});
+        nm.addEventListener("change",function(){var v=nm.value.trim();if(!v){nm.value=x[0];return;}var nuevo=nrm(x[0])==="ejercicio nuevo";x[0]=v;
+          var lx=EXB.ix&&EXB.ix[nrm(v)];if(lx&&nuevo){var pm=EXBR[lx[5][0]];if(pm){x[3]=pm;pm2.value=pm;var sec=[];lx[5].slice(1).concat(lx[6]).forEach(function(m){var q=EXBR[m];if(q&&q!==pm&&sec.indexOf(q)<0)sec.push(q);});x[4]=sec.slice(0,2);sc2.value=x[4][0]||"";}}
+          saveCfg();});
         var st=el("input");st.type="text";st.value=x[1];st.maxLength=20;st.id=id+"-s";st.setAttribute("aria-label","Series y repeticiones");st.addEventListener("change",function(){x[1]=st.value.trim();saveCfg();});
-        var line=el("div",null,"line"),pm=el("select"),sc=el("select");pm.id=id+"-p";sc.id=id+"-sec";pm.setAttribute("aria-label","Músculo principal");sc.setAttribute("aria-label","Músculo secundario");
+        var line=el("div",null,"line"),pm=el("select"),sc=el("select"),pm2=pm,sc2=sc;pm.id=id+"-p";sc.id=id+"-sec";pm.setAttribute("aria-label","Músculo principal");sc.setAttribute("aria-label","Músculo secundario");
         MUSCLES.forEach(function(m){opt(pm,m,m);});pm.value=x[3]||"pecho";opt(sc,"","sin secundario");MUSCLES.forEach(function(m){opt(sc,m,"+ "+m);});sc.value=(x[4]||[])[0]||"";
         pm.addEventListener("change",function(){x[3]=pm.value;saveCfg();});sc.addEventListener("change",function(){x[4]=sc.value?[sc.value].concat((x[4]||[]).slice(1)):[];saveCfg();});
         var ch=el("label",null,"chk"),cb=el("input");cb.type="checkbox";cb.checked=!!x[2];cb.id=id+"-b";ch.htmlFor=cb.id;ch.appendChild(cb);ch.appendChild(document.createTextNode("Básico"));
@@ -6608,7 +6612,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.49";
+  var APPV="31.50";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7141,6 +7145,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     EXB.p.catch(function(){EXB.p=null;});return EXB.p;}
   function exbFind(name){if(!EXB.ix)return null;var k=nrm(name).replace(/\(variante[^)]*\)/g,"").replace(/\s+(bbb|con bfr|con pausa|con cadenas|dinamic[oa]|livian[oa]|lastrad[oa]s?|plano)\b/g,"").replace(/\s+/g," ").trim();
     return EXB.ix[k]||(EXBA[k]&&EXB.ix[EXBA[k]])||null;}
+  function exbDatalist(){if($("re-exlist"))return;var dl=el("datalist");dl.id="re-exlist";document.body.appendChild(dl);
+    exbData().then(function(d){var seen={};d.forEach(function(x){var n=exbName(x);if(!seen[n]){seen[n]=1;var o=document.createElement("option");o.value=n;dl.appendChild(o);}});},function(){dl.remove();});}
   function exbSteps(name,box){box.textContent="";box.appendChild(el("p","Cargando…","note"));
     exbData().then(function(){box.textContent="";var x=exbFind(name);
       if(!x){box.appendChild(el("p","Este ejercicio no está en la biblioteca abierta. Podés buscar uno parecido en Entreno › Biblioteca abierta de ejercicios.","note"));return;}
