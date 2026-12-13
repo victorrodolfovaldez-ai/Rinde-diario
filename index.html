@@ -1624,16 +1624,16 @@ h2.sect[id]{scroll-margin-top:12px}
     </details>
 <details class="card" id="fx-card">
       <summary>Biblioteca abierta de ejercicios</summary>
-      <p class="sub">Más de 800 ejercicios con músculos, equipo e instrucciones. Los nombres y las instrucciones están en inglés; podés buscar en castellano las palabras comunes (sentadilla, remo, press, dominada).</p>
+      <p class="sub">Más de 800 ejercicios con músculos, equipo e instrucciones paso a paso. Podés buscar por el nombre en castellano o en inglés.</p>
       <div class="grid2">
         <div class="field"><label for="fx-q">Buscar</label><input type="search" id="fx-q" autocomplete="off" placeholder="sentadilla, curl, remo"></div>
         <div class="field"><label for="fx-m">Músculo</label><select id="fx-m"><option value="">Todos</option></select></div>
         <div class="field"><label for="fx-e">Equipo</label><select id="fx-e"><option value="">Todo</option></select></div>
       </div>
-      <p class="note" id="fx-st" aria-live="polite">Se carga al abrir esta sección (unos 150 KB) y queda guardada para usarla sin internet.</p>
+      <p class="note" id="fx-st" aria-live="polite">Se carga al abrir esta sección (unos 260 KB) y queda guardada para usarla sin internet.</p>
       <ul class="log" id="fx-list"></ul>
       <div id="fx-det" hidden></div>
-      <p class="note">Datos de Free Exercise DB (github.com/yuhonas/free-exercise-db), de dominio público. Las fotos se bajan de GitHub solo cuando tocás «Ver fotos».</p>
+      <p class="note">Datos de Free Exercise DB (github.com/yuhonas/free-exercise-db), de dominio público; la traducción al castellano es nuestra. Las fotos se bajan de GitHub solo cuando tocás «Ver fotos».</p>
     </details>
     </div>
   </section>
@@ -6607,7 +6607,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.46";
+  var APPV="31.47";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7125,22 +7125,29 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var EXBE={barbell:"barra",dumbbell:"mancuernas",other:"otro","body only":"peso corporal",cable:"polea",machine:"máquina",kettlebells:"pesas rusas",bands:"bandas elásticas","medicine ball":"pelota medicinal","exercise ball":"pelota suiza","foam roll":"rodillo de espuma","e-z curl bar":"barra W","":"sin equipo indicado"};
   var EXBK={strength:"fuerza",stretching:"elongación",plyometrics:"pliometría",powerlifting:"powerlifting","olympic weightlifting":"halterofilia",strongman:"strongman",cardio:"cardio"},EXBL=["principiante","intermedio","avanzado"];
   var EXBT=[["press de banca","bench press"],["press banca","bench press"],["peso muerto","deadlift"],["sentadilla","squat"],["dominadas","pull-up"],["dominada","pull-up"],["remo","row"],["fondos","dip"],["fondo","dip"],["estocada","lunge"],["zancada","lunge"],["elevaciones","raise"],["elevacion","raise"],["prensa","leg press"],["aperturas","fly"],["apertura","fly"],["vuelos","fly"],["jalon","pulldown"],["plancha","plank"],["abdominales","crunch"],["abdominal","crunch"],["gemelos","calf"],["pantorrilla","calf"],["hombros","shoulder"],["hombro","shoulder"],["triceps","triceps"],["biceps","biceps"],["martillo","hammer"],["inclinado","incline"],["declinado","decline"],["mancuernas","dumbbell"],["mancuerna","dumbbell"],["barra","barbell"],["polea","cable"],["maquina","machine"],["empuje de cadera","hip thrust"],["puente","bridge"],["salto","jump"],["estiramiento","stretch"],["buenos dias","good morning"],["encogimientos","shrug"],["face pull","face pull"]];
-  function exbQuery(q){q=nrm(q).replace(/\s+/g," ").trim();if(!q)return [];EXBT.forEach(function(t){q=q.split(t[0]).join(t[1]);});return q.replace(/-/g,"").split(" ").filter(function(w){return w&&["con","de","del","la","el","los","las","en","a","al","para","y","un","una"].indexOf(w)<0;});}
-  function exbMatch(x,ws,m,e){if(m&&x[5].indexOf(m)<0)return false;if(e!==null&&e!==undefined&&e!==""&&x[4]!==(e==="-"?"":e))return false;var n=nrm(x[1]).replace(/-/g,"");return ws.every(function(w){return n.indexOf(w)>=0;});}
+  function exbWords(q){return q.replace(/-/g,"").split(" ").filter(function(w){return w&&["con","de","del","la","el","los","las","en","a","al","para","y","un","una"].indexOf(w)<0;});}
+  function exbQuery(q){q=nrm(q).replace(/\s+/g," ").trim();if(!q)return [[],[]];var t=q;EXBT.forEach(function(p){t=t.split(p[0]).join(p[1]);});return [exbWords(q),exbWords(t)];}
+  function exbMatch(x,ws,m,e){if(m&&x[5].indexOf(m)<0)return false;if(e!==null&&e!==undefined&&e!==""&&x[4]!==(e==="-"?"":e))return false;var n=x.k||(x.k=nrm((x.es||"")+" "+x[1]).replace(/-/g,""));var has=function(w){return n.indexOf(w)>=0;};return ws[0].every(has)||ws[1].every(has);}
+  function exbName(x){return x.es||x[1];}
   function exbLoad(){if(EXB.d||EXB.busy)return;EXB.busy=true;var st=$("fx-st");st.textContent="Cargando la biblioteca…";
-    fetch(new URL("libs/data/free-exercise-db-c8b2106/ex.json",location.href).href).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){if(!isObj(j)||!Array.isArray(j.ex))throw 0;
-      EXB.d=j.ex.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string";});EXB.busy=false;
+    var get=function(f){return fetch(new URL("libs/data/free-exercise-db-c8b2106/"+f,location.href).href).then(function(r){if(!r.ok)throw 0;return r.json();});};
+    Promise.all([get("ex.json"),get("es-1.json").catch(function(){return null;})]).then(function(a){var j=a[0],t=a[1];if(!isObj(j)||!Array.isArray(j.ex))throw 0;
+      var tp=isObj(t)&&Array.isArray(t.pasos)&&isObj(t.ex)?t:null;
+      EXB.d=j.ex.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string";});
+      if(tp)EXB.d.forEach(function(x){var y=tp.ex[x[0]];if(Array.isArray(y)&&typeof y[0]==="string"){x.es=y[0];if(Array.isArray(y[1]))x.pa=y[1].map(function(i){return tp.pasos[i];}).filter(function(s){return typeof s==="string"&&s;});}});
+      EXB.d.sort(function(a,b){return exbName(a).localeCompare(exbName(b),"es");});EXB.busy=false;
       var ms=$("fx-m"),es=$("fx-e");Object.keys(EXBM).sort(function(a,b){return EXBM[a].localeCompare(EXBM[b],"es");}).forEach(function(k){opt(ms,k,EXBM[k].charAt(0).toUpperCase()+EXBM[k].slice(1));});
       Object.keys(EXBE).filter(Boolean).sort(function(a,b){return EXBE[a].localeCompare(EXBE[b],"es");}).forEach(function(k){opt(es,k,EXBE[k].charAt(0).toUpperCase()+EXBE[k].slice(1));});opt(es,"-","Sin equipo indicado");exbList();},
       function(){EXB.busy=false;st.textContent="No pude cargar la biblioteca. La primera vez hace falta internet; probá de nuevo cerrando y abriendo esta sección.";});}
   function exbList(){if(!EXB.d)return;var ws=exbQuery($("fx-q").value),m=$("fx-m").value,e=$("fx-e").value,ul=$("fx-list");ul.textContent="";
-    var all=EXB.d.filter(function(x){return exbMatch(x,ws,m,e);});$("fx-st").textContent=all.length?(all.length===1?"1 ejercicio":fmt(all.length)+" ejercicios")+(all.length>40?"; se muestran 40, afiná la búsqueda":""):"No encontré ejercicios así. Probá con otra palabra, en castellano o en inglés.";
-    all.slice(0,40).forEach(function(x){var li=el("li"),b=el("button",null,"chip");b.type="button";li.appendChild(el("span",x[1]));li.appendChild(el("span",(x[5].map(function(k){return EXBM[k]||k;}).join(", ")),"n"));b.textContent="Ver";b.setAttribute("aria-label","Ver "+x[1]);
+    var all=EXB.d.filter(function(x){return exbMatch(x,ws,m,e);}),q0=nrm($("fx-q").value).trim(),pri=function(x){return q0&&nrm(exbName(x)).indexOf(q0)===0?0:1;};if(q0)all.sort(function(a,b){return pri(a)-pri(b);});$("fx-st").textContent=all.length?(all.length===1?"1 ejercicio":fmt(all.length)+" ejercicios")+(all.length>40?"; se muestran 40, afiná la búsqueda":""):"No encontré ejercicios así. Probá con otra palabra, en castellano o en inglés.";
+    all.slice(0,40).forEach(function(x){var li=el("li"),b=el("button",null,"chip");b.type="button";li.appendChild(el("span",exbName(x)));li.appendChild(el("span",(x[5].map(function(k){return EXBM[k]||k;}).join(", ")),"n"));b.textContent="Ver";b.setAttribute("aria-label","Ver "+exbName(x));
       b.addEventListener("click",function(){exbShow(x);});li.appendChild(b);ul.appendChild(li);});}
-  function exbShow(x){var box=$("fx-det");box.textContent="";box.hidden=false;EXB.sel=x[0];box.appendChild(el("b",x[1]));
+  function exbShow(x){var box=$("fx-det");box.textContent="";box.hidden=false;EXB.sel=x[0];box.appendChild(el("b",exbName(x)));if(x.es)box.appendChild(el("p","En inglés: "+x[1],"note"));
     var kv=el("div",null,"kvs");[["Músculos principales",x[5].map(function(k){return EXBM[k]||k;}).join(", ")||"–"],["Secundarios",x[6].map(function(k){return EXBM[k]||k;}).join(", ")||"–"],["Equipo",EXBE[x[4]]||x[4]],["Tipo",EXBK[x[3]]||x[3]||"–"],["Nivel",EXBL[x[2]]||"–"]].forEach(function(r){kv.appendChild(el("span",r[0]));kv.appendChild(el("span",r[1]));});box.appendChild(kv);
-    if(x[7]&&x[7].length){box.appendChild(el("p","Instrucciones (en inglés):","note"));var ol=el("ol");x[7].forEach(function(t){ol.appendChild(el("li",t));});box.appendChild(ol);}
-    if(x[8]>0){var pb=el("button","Ver fotos","ghost");pb.type="button";pb.addEventListener("click",function(){pb.remove();var row=el("div",null,"fx-ph");for(var i=0;i<Math.min(2,x[8]);i++){var im=el("img");im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt=x[1]+", foto "+(i+1);im.width=300;im.height=200;
+    var pa=x.pa&&x.pa.length?x.pa:null,pe=(x[7]||[]).filter(function(t){return typeof t==="string"&&t.trim();});
+    if(pa||pe.length){box.appendChild(el("p",pa?"Cómo se hace:":"Cómo se hace (en inglés):","note"));var ol=el("ol");(pa||pe).forEach(function(t){ol.appendChild(el("li",t));});box.appendChild(ol);}
+    if(x[8]>0){var pb=el("button","Ver fotos","ghost");pb.type="button";pb.addEventListener("click",function(){pb.remove();var row=el("div",null,"fx-ph");for(var i=0;i<Math.min(2,x[8]);i++){var im=el("img");im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt=exbName(x)+", foto "+(i+1);im.width=300;im.height=200;
       im.src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/"+EXBC+"/exercises/"+encodeURIComponent(x[0])+"/"+i+".jpg";im.addEventListener("error",function(){this.replaceWith(el("span","No se pudo bajar la foto.","note"));});row.appendChild(im);}box.appendChild(row);});box.appendChild(pb);}
     reveal(box,"entreno");}
   $("fx-card").addEventListener("toggle",function(){if(this.open)exbLoad();});
