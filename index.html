@@ -6612,7 +6612,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.50";
+  var APPV="31.51";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7891,7 +7891,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Buscador de funciones ---------- */
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
-  var CMDX=[["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
+  var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
     ["Entrenar paso a paso (modo concentración)","fx-go","entreno","rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
@@ -7911,9 +7911,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     return out;}
   function cmdRender(){var q=nrm($("cmd-q").value).split(/\s+/).filter(Boolean),ul=$("cmd-l");ul.textContent="";
     CMD.items=CMD.all.filter(function(it){var hay=nrm(it.t+" "+it.kw+" "+VNAME[it.v]);return q.every(function(w){return hay.indexOf(w)>=0;});}).slice(0,40);
+    var qs=$("cmd-q").value.trim();if(qs.length>=3){if(EXB.d){var ws=exbQuery(qs),q0=nrm(qs);EXB.d.filter(function(x){return exbMatch(x,ws,"","");}).sort(function(a,b){return (nrm(exbName(a)).indexOf(q0)===0?0:1)-(nrm(exbName(b)).indexOf(q0)===0?0:1);}).slice(0,6).forEach(function(x){CMD.items.push({t:exbName(x),v:"entreno",el:null,ex:x});});}
+      else exbData().then(function(){if(!$("cmd").hidden)cmdRender();},function(){});}
     if(CMD.sel>=CMD.items.length)CMD.sel=0;
     CMD.items.forEach(function(it,i){var li=el("li",null);li.id="cmd-o-"+i;li.setAttribute("role","option");li.setAttribute("aria-selected",i===CMD.sel?"true":"false");
-      li.appendChild(el("span",it.t));li.appendChild(el("small",it.el?VNAME[it.v]+(it.grp?" · apartado":(function(){var g=it.el.closest&&it.el.closest("details.grp");return g?" → "+txt0(g.querySelector("summary b")):"";})()):"Sección"));li.addEventListener("click",function(){cmdGo(it);});ul.appendChild(li);});
+      li.appendChild(el("span",it.t));li.appendChild(el("small",it.ex?"Ejercicio de la biblioteca":it.el?VNAME[it.v]+(it.grp?" · apartado":(function(){var g=it.el.closest&&it.el.closest("details.grp");return g?" → "+txt0(g.querySelector("summary b")):"";})()):"Sección"));li.addEventListener("click",function(){cmdGo(it);});ul.appendChild(li);});
     if(!CMD.items.length)ul.appendChild(el("li","No encontré nada con esas palabras. Probá con otra, por ejemplo «proteína» o «copia»."));
     $("cmd-q").setAttribute("aria-activedescendant",CMD.items.length?"cmd-o-"+CMD.sel:"");
     var cur=$("cmd-o-"+CMD.sel);if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:"nearest"});}catch(e){}}
@@ -7924,7 +7926,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
       var f=/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(target.tagName)?target:(card.querySelector("h2")||target);if(f.tagName==="H2"&&!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true});};
     if(location.hash!=="#"+v){location.hash=v;setTimeout(go,80);}else go();}
-  function cmdGo(it){cmdClose(false);reveal(it.el,it.v);}
+  function cmdGo(it){cmdClose(false);if(it.ex){var c=$("fx-card");c.open=true;exbLoad();exbShow(it.ex);return;}reveal(it.el,it.v);}
   $("cmd-open").addEventListener("click",cmdOpen);
   $("cmd").addEventListener("click",function(e){if(e.target===$("cmd"))cmdClose();});
   $("cmd-q").addEventListener("input",function(){CMD.sel=0;cmdRender();});
