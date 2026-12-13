@@ -6608,7 +6608,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.49";
+  var APPV="31.50";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7064,7 +7064,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var VPREV=null;
   function route(){var h=location.hash.slice(1),h0=h;if(VALIAS[h]){try{history.replaceState(null,"","#"+VALIAS[h]);}catch(e){}h=VALIAS[h];}if(VIEWS.indexOf(h)<0)h="hoy";
     if(VPREV&&VPREV!==h)document.body.dataset.vdir=VIEWS.indexOf(h)>VIEWS.indexOf(VPREV)?"r":"l";VPREV=h;
-    VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});chartsWake();
+    VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});safe(grpWake);chartsWake();
     if(h0==="analisis"||h0==="semana"||h0==="tendencias"){var th=$("tendencias");if(th){th.setAttribute("tabindex","-1");setTimeout(function(){try{th.scrollIntoView({block:"start"});}catch(e){}th.focus({preventScroll:true});},60);}}}
   window.addEventListener("hashchange",function(){route();try{window.scrollTo({top:0});}catch(e){}});
 
@@ -8445,8 +8445,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     document.addEventListener("focusin",function(e){if(typing(e.target)){clearTimeout(tm);document.body.classList.add("typing");}});
     document.addEventListener("focusout",function(){clearTimeout(tm);tm=setTimeout(function(){if(!typing(document.activeElement))document.body.classList.remove("typing");},120);});})();
   /* Apartados: se ocultan si no tienen nada para mostrar (controles apagados o herramientas bloqueadas) */
-  function grpSync(){document.querySelectorAll("details.grp").forEach(function(g){var b=g.querySelector(".grp-b"),any=false;if(b)for(var c=b.firstElementChild;c;c=c.nextElementSibling){if(!c.hidden&&getComputedStyle(c).display!=="none"){any=true;break;}}if(g.hidden!==!any)g.hidden=!any;});
-    document.querySelectorAll(".grp-list").forEach(function(l){var none=!l.querySelector("details.grp:not([hidden])");l.hidden=none;var h=l.previousElementSibling;if(h&&h.classList.contains("sect"))h.hidden=none;});}
+  /* v31.50: los grupos se revisan solo en la pestaña que se ve. Preguntar el estilo de tarjetas en pestañas ocultas obliga
+     al navegador a calcularlo aparte para cada una, y eso era casi todo el tiempo de cada guardado. Las otras pestañas
+     quedan anotadas y se revisan al abrirlas. */
+  var GRPDIRTY={};
+  function grpView(e){var v=e.closest&&e.closest('[id^="v-"]');return v&&VIEWS.indexOf(v.id.slice(2))>=0?v:null;}
+  function grpSync(){VIEWS.forEach(function(v){var box=$("v-"+v);if(box&&box.hidden)GRPDIRTY[v]=1;else delete GRPDIRTY[v];});grpSyncIn(function(e){var v=grpView(e);return !v||!v.hidden;});}
+  function grpWake(){var vs=Object.keys(GRPDIRTY).filter(function(v){var box=$("v-"+v);return box&&!box.hidden;});if(!vs.length)return;vs.forEach(function(v){delete GRPDIRTY[v];});
+    grpSyncIn(function(e){var v=grpView(e);return !!v&&vs.indexOf(v.id.slice(2))>=0;});}
+  function grpSyncIn(ok){document.querySelectorAll("details.grp").forEach(function(g){if(!ok(g))return;var b=g.querySelector(".grp-b"),any=false;if(b)for(var c=b.firstElementChild;c;c=c.nextElementSibling){if(!c.hidden&&getComputedStyle(c).display!=="none"){any=true;break;}}if(g.hidden!==!any)g.hidden=!any;});
+    document.querySelectorAll(".grp-list").forEach(function(l){if(!ok(l))return;var none=!l.querySelector("details.grp:not([hidden])");l.hidden=none;var h=l.previousElementSibling;if(h&&h.classList.contains("sect"))h.hidden=none;});}
   $("skip").addEventListener("click",function(e){e.preventDefault();$("main").focus();});
 
 
