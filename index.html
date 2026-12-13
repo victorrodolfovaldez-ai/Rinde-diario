@@ -105,7 +105,7 @@ button:disabled{opacity:.5;cursor:default}
 .meal[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
 .meal[aria-pressed="true"] small{color:var(--on-solid)}
 .log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.fx-ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fx-ph img{width:calc(50% - 4px);height:auto;border-radius:10px;background:var(--line)}#fx-det{margin-top:12px}#fx-det ol{padding-left:20px;margin:6px 0 10px}
+.fx-add{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:10px 0}.fx-add .field{flex:1 1 160px;margin:0}.fx-add .primary{min-height:44px;flex:0 0 auto}.fx-ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fx-ph img{width:calc(50% - 4px);height:auto;border-radius:10px;background:var(--line)}#fx-det{margin-top:12px}.steps ol{padding-left:20px;margin:6px 0 0}.steps li{margin:0 0 6px}#fx-det ol{padding-left:20px;margin:6px 0 10px}
 .log li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
 .log li > span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .log .n{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;white-space:nowrap}
@@ -3526,6 +3526,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         if(/rounds en bolsa/i.test(x[0])){var bxm=/sesi[oó]n ([ABC]) del programa/i.exec(x[1]);if(bxm){var bxb=el("button","Abrir la sesión "+bxm[1]+" de esta semana","ghost bx-open");bxb.type="button";bxb.addEventListener("click",function(){var w=bxCurW()||1,SS=bxWeek(w).filter(function(z){return z.id==="w"+w+bxm[1];})[0];if(SS)xbOpen(SS);});ins.appendChild(bxb);}}
         row.appendChild(cb);row.classList.add("an");row.appendChild(exAnim(x[0],x[3],x[4])||exPicto(x));row.appendChild(lab);row.appendChild(ins);
         var wd=el("details",null,"why");wd.appendChild(el("summary","Por qué esta carga y este descanso"));var w1=el("p");w1.id="g-why-l-"+i;var w2=el("p");w2.id="g-why-r-"+i;wd.appendChild(w1);wd.appendChild(w2);row.appendChild(wd);
+        var pd=el("details",null,"why");pd.appendChild(el("summary","Paso a paso"));var pbx=el("div",null,"steps");pd.appendChild(pbx);pd.addEventListener("toggle",function(){if(pd.open&&!pbx.dataset.ok){pbx.dataset.ok="1";exbSteps(x[0],pbx);}});row.appendChild(pd);
         list.appendChild(row);});
       if(!info.ex.length)list.appendChild(el("p","Descanso activo: caminá para llegar a los pasos y dormí bien.","sub"));
     }
@@ -6607,7 +6608,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.48";
+  var APPV="31.50";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7129,13 +7130,26 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function exbQuery(q){q=nrm(q).replace(/\s+/g," ").trim();if(!q)return [[],[]];var t=q;EXBT.forEach(function(p){t=t.split(p[0]).join(p[1]);});return [exbWords(q),exbWords(t)];}
   function exbMatch(x,ws,m,e){if(m&&x[5].indexOf(m)<0)return false;if(e!==null&&e!==undefined&&e!==""&&x[4]!==(e==="-"?"":e))return false;var n=x.k||(x.k=nrm((x.es||"")+" "+x[1]).replace(/-/g,""));var has=function(w){return n.indexOf(w)>=0;};return ws[0].every(has)||ws[1].every(has);}
   function exbName(x){return x.es||x[1];}
-  function exbLoad(){if(EXB.d||EXB.busy)return;EXB.busy=true;var st=$("fx-st");st.textContent="Cargando la biblioteca…";
+  var EXBA={"sentadilla":"sentadilla con barra","sentadilla goblet o con barra":"sentadilla goblet","sentadilla frontal":"sentadilla frontal con barra","sentadilla bulgara":"sentadilla dividida con mancuernas","sentadilla con salto":"sentadilla con salto sin peso","sentadilla con salto a carga optima":"sentadilla con salto con peso","sentadilla al cajon":"sentadilla al cajon","sentadilla o peso muerto":"sentadilla con barra","peso muerto":"peso muerto con barra","peso muerto con mancuernas":"peso muerto con piernas rigidas y mancuernas","peso muerto rumano con mancuernas":"peso muerto con piernas rigidas y mancuernas","peso muerto rumano a una pierna":"peso muerto a una pierna con pesa rusa","peso muerto desde bloques":"tirones desde el rack (rack pulls)","press banca":"press de banca con barra, agarre medio","press de banca":"press de banca con barra, agarre medio","press banca agarre cerrado":"press de banca con barra, agarre cerrado","press banca con mancuernas":"press de banca con mancuernas","press con mancuernas en el piso":"press en el piso con mancuernas","press con mancuerna a un brazo":"press de banca a un brazo con mancuerna","press inclinado":"press inclinado con barra, agarre medio","press inclinado con barra":"press inclinado con barra, agarre medio","press militar":"press militar de pie","press militar con mancuernas":"press de hombros con mancuernas","press de hombros":"press de hombros con mancuernas","press de hombros sentado":"press sentado con mancuernas","press de hombros en maquina":"press de hombros en maquina de palanca","press frances":"rompecraneos con barra w","press de pecho en maquina":"press de banca en maquina","press pallof (antirrotacion)":"press pallof","remo con barra":"remo inclinado con barra","remo pendlay":"remo inclinado con barra","remo con mancuerna":"remo a un brazo con mancuerna","remo a una mano":"remo a un brazo con mancuerna","remo en polea":"remo sentado en polea","remo con pecho apoyado":"remo inclinado con mancuernas en banco","jalon al pecho":"jalon al pecho, agarre abierto","dominadas asistidas":"dominada asistida con banda","fondos":"fondos, version triceps","curl con mancuernas":"curl sentado con mancuernas","curl con mancuernas sentado":"curl sentado con mancuernas","curl con mancuerna a un brazo":"curl concentrado","curl femoral":"curl femoral acostado","curl femoral a una pierna":"curl femoral de pie","curl nordico":"curl nordico en el piso","extension de triceps en polea":"extension de triceps en polea (pushdown)","extension de triceps sobre la cabeza":"extension de triceps sobre la cabeza con soga","elevaciones laterales":"elevacion lateral","elevaciones laterales en polea":"elevacion lateral sentado en polea","elevaciones laterales con banda":"elevacion lateral con bandas","pajaros":"elevacion posterior sentado e inclinado","aperturas":"aperturas con mancuernas","aperturas en polea":"cruce de poleas","aperturas en polea o pec deck":"cruce de poleas","hip thrust":"hip thrust con barra","puente de gluteos":"puente de gluteos con barra","zancadas":"zancadas con mancuernas","zancada con barra":"zancada con barra","caminata del granjero":"paseo del granjero","elevaciones de piernas colgado":"elevacion de piernas colgado","elevacion de talones con apoyo":"gemelos de pie con barra","abdominales":"abdominales (crunch)","pull-over":"pullover con mancuerna y brazos extendidos","pullover con mancuerna":"pullover con mancuerna y brazos extendidos","salto al cajon":"salto al cajon de frente","salto al cajon bajo":"salto al cajon de frente","salto a la soga":"saltar la soga","salto a la soga, saltos bajos":"saltar la soga","escalones al cajon":"subidas al cajon con mancuernas","arranque colgante":"arranque colgado","cargada colgante":"cargada colgada","flexiones explosivas":"flexion pliometrica","rotacion externa con banda a 90°":"rotacion externa con banda","abduccion de cadera":"abductores (maquina)","lanzamiento de balon medicinal de pecho":"pase de pecho con balon medicinal","pase de pecho a la pared con balon de 3-5 kg":"pase de pecho con balon medicinal","salto largo":"salto largo desde parado","salto largo sin impulso":"salto largo desde parado","flexiones":"flexiones","press de pecho con banda":"press de banca con bandas"};
+  function exbData(){if(EXB.p)return EXB.p;
     var get=function(f){return fetch(new URL("libs/data/free-exercise-db-c8b2106/"+f,location.href).href).then(function(r){if(!r.ok)throw 0;return r.json();});};
-    Promise.all([get("ex.json"),get("es-1.json").catch(function(){return null;})]).then(function(a){var j=a[0],t=a[1];if(!isObj(j)||!Array.isArray(j.ex))throw 0;
+    EXB.p=Promise.all([get("ex.json"),get("es-1.json").catch(function(){return null;})]).then(function(a){var j=a[0],t=a[1];if(!isObj(j)||!Array.isArray(j.ex))throw 0;
       var tp=isObj(t)&&Array.isArray(t.pasos)&&isObj(t.ex)?t:null;
-      EXB.d=j.ex.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string";});
-      if(tp)EXB.d.forEach(function(x){var y=tp.ex[x[0]];if(Array.isArray(y)&&typeof y[0]==="string"){x.es=y[0];if(Array.isArray(y[1]))x.pa=y[1].map(function(i){return tp.pasos[i];}).filter(function(s){return typeof s==="string"&&s;});}});
-      EXB.d.sort(function(a,b){return exbName(a).localeCompare(exbName(b),"es");});EXB.busy=false;
+      var d=j.ex.filter(function(x){return Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string";});
+      if(tp)d.forEach(function(x){var y=tp.ex[x[0]];if(Array.isArray(y)&&typeof y[0]==="string"){x.es=y[0];if(Array.isArray(y[1]))x.pa=y[1].map(function(i){return tp.pasos[i];}).filter(function(s){return typeof s==="string"&&s;});}});
+      d.sort(function(a,b){return exbName(a).localeCompare(exbName(b),"es");});EXB.d=d;EXB.ix={};d.forEach(function(x){EXB.ix[nrm(x[1])]=x;if(x.es)EXB.ix[nrm(x.es)]=x;});return d;});
+    EXB.p.catch(function(){EXB.p=null;});return EXB.p;}
+  function exbFind(name){if(!EXB.ix)return null;var k=nrm(name).replace(/\(variante[^)]*\)/g,"").replace(/\s+(bbb|con bfr|con pausa|con cadenas|dinamic[oa]|livian[oa]|lastrad[oa]s?|plano)\b/g,"").replace(/\s+/g," ").trim();
+    return EXB.ix[k]||(EXBA[k]&&EXB.ix[EXBA[k]])||null;}
+  function exbSteps(name,box){box.textContent="";box.appendChild(el("p","Cargando…","note"));
+    exbData().then(function(){box.textContent="";var x=exbFind(name);
+      if(!x){box.appendChild(el("p","Este ejercicio no está en la biblioteca abierta. Podés buscar uno parecido en Entreno › Biblioteca abierta de ejercicios.","note"));return;}
+      var pa=x.pa&&x.pa.length?x.pa:(x[7]||[]).filter(function(t){return typeof t==="string"&&t.trim();});
+      if(nrm(exbName(x))!==nrm(name))box.appendChild(el("p","Según «"+exbName(x)+"», de la biblioteca abierta:","note"));
+      var ol=el("ol");pa.forEach(function(t){ol.appendChild(el("li",t));});box.appendChild(ol);},
+      function(){box.textContent="";box.appendChild(el("p","No pude cargar las instrucciones. La primera vez hace falta internet.","note"));});}
+  function exbLoad(){if(EXB.ui||EXB.busy)return;EXB.busy=true;var st=$("fx-st");st.textContent="Cargando la biblioteca…";
+    exbData().then(function(){EXB.busy=false;EXB.ui=true;
       var ms=$("fx-m"),es=$("fx-e");Object.keys(EXBM).sort(function(a,b){return EXBM[a].localeCompare(EXBM[b],"es");}).forEach(function(k){opt(ms,k,EXBM[k].charAt(0).toUpperCase()+EXBM[k].slice(1));});
       Object.keys(EXBE).filter(Boolean).sort(function(a,b){return EXBE[a].localeCompare(EXBE[b],"es");}).forEach(function(k){opt(es,k,EXBE[k].charAt(0).toUpperCase()+EXBE[k].slice(1));});opt(es,"-","Sin equipo indicado");exbList();},
       function(){EXB.busy=false;st.textContent="No pude cargar la biblioteca. La primera vez hace falta internet; probá de nuevo cerrando y abriendo esta sección.";});}
@@ -7143,10 +7157,25 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var all=EXB.d.filter(function(x){return exbMatch(x,ws,m,e);}),q0=nrm($("fx-q").value).trim(),pri=function(x){return q0&&nrm(exbName(x)).indexOf(q0)===0?0:1;};if(q0)all.sort(function(a,b){return pri(a)-pri(b);});$("fx-st").textContent=all.length?(all.length===1?"1 ejercicio":fmt(all.length)+" ejercicios")+(all.length>40?"; se muestran 40, afiná la búsqueda":""):"No encontré ejercicios así. Probá con otra palabra, en castellano o en inglés.";
     all.slice(0,40).forEach(function(x){var li=el("li"),b=el("button",null,"chip");b.type="button";li.appendChild(el("span",exbName(x)));li.appendChild(el("span",(x[5].map(function(k){return EXBM[k]||k;}).join(", ")),"n"));b.textContent="Ver";b.setAttribute("aria-label","Ver "+exbName(x));
       b.addEventListener("click",function(){exbShow(x);});li.appendChild(b);ul.appendChild(li);});}
+  var EXBR={abdominals:"abdomen",abductors:"glúteos",adductors:"cuádriceps",biceps:"bíceps",calves:"gemelos",chest:"pecho",forearms:"bíceps",glutes:"glúteos",hamstrings:"isquios",lats:"espalda","lower back":"espalda","middle back":"espalda",neck:"hombros",quadriceps:"cuádriceps",shoulders:"hombros",traps:"espalda",triceps:"tríceps"};
+  function exbAddRow(x,box){var ks=Object.keys(RD()).sort(),wrap=el("div",null,"fx-add");
+    if(!ks.length){wrap.appendChild(el("p","Para sumarlo a tu rutina, primero armá un día en Más › Rutina.","note"));box.appendChild(wrap);return;}
+    var f=el("div",null,"field"),l=el("label","Agregar a"),sel=el("select");sel.id="fx-day";l.htmlFor=sel.id;
+    var hoyK=cfg.routine.week[new Date().getDay()];ks.forEach(function(k){opt(sel,k,"Día "+k+(RD()[k].n&&RD()[k].n!=="Día "+k?" · "+RD()[k].n:""));});var pm0=EXBR[x[5][0]],best=null,bn=0;if(pm0)ks.forEach(function(k){var n=RD()[k].ex.filter(function(y){return y[3]===pm0;}).length;if(n>bn){bn=n;best=k;}});sel.value=best||(RD()[hoyK]?hoyK:ks[0]);
+    f.appendChild(l);f.appendChild(sel);var bt=el("button","Agregar a la rutina","primary");bt.type="button";
+    bt.addEventListener("click",function(){var k=sel.value,r=RD()[k];if(!r)return;var nm=exbName(x).slice(0,50);
+      if(r.ex.some(function(y){return nrm(y[0])===nrm(nm);})){toast("«"+nm+"» ya está en el día "+k+".");return;}
+      var pm=EXBR[x[5][0]]||"abdomen",sec=[];(x[5].slice(1).concat(x[6])).forEach(function(m){var v=EXBR[m];if(v&&v!==pm&&sec.indexOf(v)<0)sec.push(v);});
+      var sr=x[3]==="stretching"?"2 × 30 s":x[3]==="cardio"?"1 × 20 min":x[3]==="plyometrics"?"3 × 6":(x[3]==="powerlifting"||x[3]==="olympic weightlifting")?"4 × 5":"3 × 10";
+      var bas=(x[3]==="powerlifting"||x[3]==="olympic weightlifting"||(x[3]==="strength"&&x[4]==="barbell"&&sec.length>=2))?1:0;
+      r.ex.push([nm,sr,bas,pm,sec.slice(0,2)]);saveCfg();safe(renderRutina);
+      toast("Sumé «"+nm+"» al día "+k+" ("+sr+"). Lo podés ajustar en Más › Rutina.",{undo:function(){var i=r.ex.length-1;if(i>=0&&r.ex[i][0]===nm){r.ex.splice(i,1);saveCfg();safe(renderRutina);}}});});
+    wrap.appendChild(f);wrap.appendChild(bt);box.appendChild(wrap);}
   function exbShow(x){var box=$("fx-det");box.textContent="";box.hidden=false;EXB.sel=x[0];box.appendChild(el("b",exbName(x)));if(x.es)box.appendChild(el("p","En inglés: "+x[1],"note"));
     var kv=el("div",null,"kvs");[["Músculos principales",x[5].map(function(k){return EXBM[k]||k;}).join(", ")||"–"],["Secundarios",x[6].map(function(k){return EXBM[k]||k;}).join(", ")||"–"],["Equipo",EXBE[x[4]]||x[4]],["Tipo",EXBK[x[3]]||x[3]||"–"],["Nivel",EXBL[x[2]]||"–"]].forEach(function(r){kv.appendChild(el("span",r[0]));kv.appendChild(el("span",r[1]));});box.appendChild(kv);
     var pa=x.pa&&x.pa.length?x.pa:null,pe=(x[7]||[]).filter(function(t){return typeof t==="string"&&t.trim();});
     if(pa||pe.length){box.appendChild(el("p",pa?"Cómo se hace:":"Cómo se hace (en inglés):","note"));var ol=el("ol");(pa||pe).forEach(function(t){ol.appendChild(el("li",t));});box.appendChild(ol);}
+    exbAddRow(x,box);
     if(x[8]>0){var pb=el("button","Ver fotos","ghost");pb.type="button";pb.addEventListener("click",function(){pb.remove();var row=el("div",null,"fx-ph");for(var i=0;i<Math.min(2,x[8]);i++){var im=el("img");im.loading="lazy";im.decoding="async";im.referrerPolicy="no-referrer";im.alt=exbName(x)+", foto "+(i+1);im.width=300;im.height=200;
       im.src="https://raw.githubusercontent.com/yuhonas/free-exercise-db/"+EXBC+"/exercises/"+encodeURIComponent(x[0])+"/"+i+".jpg";im.addEventListener("error",function(){this.replaceWith(el("span","No se pudo bajar la foto.","note"));});row.appendChild(im);}box.appendChild(row);});box.appendChild(pb);}
     reveal(box,"entreno");}
@@ -8416,7 +8445,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     document.addEventListener("focusin",function(e){if(typing(e.target)){clearTimeout(tm);document.body.classList.add("typing");}});
     document.addEventListener("focusout",function(){clearTimeout(tm);tm=setTimeout(function(){if(!typing(document.activeElement))document.body.classList.remove("typing");},120);});})();
   /* Apartados: se ocultan si no tienen nada para mostrar (controles apagados o herramientas bloqueadas) */
-  /* v31.48: los grupos se revisan solo en la pestaña que se ve. Preguntar el estilo de tarjetas en pestañas ocultas obliga
+  /* v31.50: los grupos se revisan solo en la pestaña que se ve. Preguntar el estilo de tarjetas en pestañas ocultas obliga
      al navegador a calcularlo aparte para cada una, y eso era casi todo el tiempo de cada guardado. Las otras pestañas
      quedan anotadas y se revisan al abrirlas. */
   var GRPDIRTY={};
