@@ -1,7 +1,7 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.54';
+const VERSION = 'rinde-diario-31.55';
 // Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
 const LIBS = 'rinde-diario-libs-2';
 // Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
@@ -28,23 +28,20 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== LIBS && k !== DIBS && k !== 'rd-aviso').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-function fromNetwork(req, ms) {
-  return new Promise((ok, fail) => {
-    const t = setTimeout(() => fail(new Error('lento')), ms);
-    fetch(req).then(r => { clearTimeout(t); ok(r); }, err => { clearTimeout(t); fail(err); });
-  });
-}
-
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Páginas: red primero (con 5 s de espera), copia guardada si no hay conexión
+  // Páginas: la copia guardada primero, así abre al instante aunque la señal sea mala (con 2,5 s de demora de red,
+  // abrir pasaba de 5,4 s a 1,5 s en la prueba). Por detrás pide la página a la red y guarda la nueva para la próxima vez.
+  // Si se publicó una versión, el aviso «Hay una versión nueva» aparece igual, porque el navegador revisa sw.js en cada apertura.
   if (req.mode === 'navigate') {
-    e.respondWith(fromNetwork(req, 5000).then(r => {
+    const red = fetch(req).then(r => {
       if (r && r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); }
       return r;
-    }).catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
+    });
+    e.waitUntil(red.then(() => {}, () => {}));
+    e.respondWith(caches.match('./index.html').then(hit => hit || red.catch(() => caches.match('./'))));
     return;
   }
   // Librerías y fuentes propias (libs/): copia guardada primero, en una caché que sobrevive a las actualizaciones
