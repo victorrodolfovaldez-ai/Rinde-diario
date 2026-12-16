@@ -1179,6 +1179,14 @@ h2.sect[id]{scroll-margin-top:12px}
   #v-hoy > .lockbox{grid-column:1/-1}
   .view:not(#v-hoy){max-width:820px}
 }
+/* v31.54: en pantallas táctiles (probado a 360 px, el ancho del Moto g24) las casillas y los enlaces chicos tienen más lugar para tocar */
+@media (pointer:coarse){
+  .ex input[type=checkbox],.lab input[type=checkbox]{width:28px;height:28px}
+  .exvid{display:inline-flex;align-items:center;min-height:40px;justify-self:start}
+  details.card > summary,.wu summary,details:not([class]) > summary,details.fm > summary{padding-block:6px}
+  .pl-chk label{min-height:40px}
+  p.note a{display:inline-block;padding-block:8px;margin-block:-8px}
+}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1525,8 +1533,8 @@ h2.sect[id]{scroll-margin-top:12px}
     </div>
 <div class="card" id="bw-card">
       <h2>Mis salidas con el reloj</h2>
-      <p class="sub">Subí la foto del resumen del reloj o de la app (Garmin, Strava, Huawei, Polar…) y anotá los números. Así comparás una salida con otra.</p>
-      <div class="bw-ph"><label class="qa-photo" id="bw-cam-l">📷 Sacar foto<input type="file" id="bw-cam" accept="image/*" capture="environment"></label><label class="qa-photo" id="bw-gal-l">🖼️ Elegir de la galería<input type="file" id="bw-gal" accept="image/*"></label></div>
+      <p class="sub">Subí la foto del resumen del reloj o de la app (Garmin, Strava, Huawei, Polar…) y anotá los números. Si bajaste la actividad como archivo GPX o TCX, la app saca los números del archivo, en el teléfono. Así comparás una salida con otra.</p>
+      <div class="bw-ph"><label class="qa-photo" id="bw-cam-l">📷 Sacar foto<input type="file" id="bw-cam" accept="image/*" capture="environment"></label><label class="qa-photo" id="bw-gal-l">🖼️ Elegir de la galería<input type="file" id="bw-gal" accept="image/*"></label><label class="qa-photo" id="bw-gpx-l">📄 Archivo GPX o TCX<input type="file" id="bw-gpx"></label></div>
       <div class="bw-prev" id="bw-prev" hidden><img id="bw-img" alt="Foto del reloj que vas a guardar"><div class="bs-row"><button class="ghost" type="button" id="bw-read">Leer los números de la foto</button><button class="ghost" type="button" id="bw-rmph">Quitar la foto</button></div></div>
       <p class="note" id="bw-st" aria-live="polite"></p>
       <div class="grid2">
@@ -2649,6 +2657,13 @@ h2.sect[id]{scroll-margin-top:12px}
       <ul><li>Perfil y objetivos, Inicio y personalización, Accesibilidad y privacidad, Rutina, planes y controles, Datos y copias de seguridad, Ciencia y método, y Ayuda.</li></ul>
       <p class="note">El buscador de arriba (Ctrl K) encuentra cualquier herramienta aunque esté dentro de un apartado cerrado. Si algo no aparece, revisá el nivel de detalle en Perfil y objetivos y que el control correspondiente esté activado.</p>
     </details>
+<div class="card" id="off-card">
+      <h2>Para usar sin conexión</h2>
+      <p class="sub">La app abre y guarda sin internet. Esto muestra qué partes ya están guardadas en este teléfono.</p>
+      <ul class="log" id="off-list"></ul>
+      <div class="lib-btns"><button class="primary" type="button" id="off-go" hidden>Guardar los lectores</button><button class="ghost" type="button" id="off-re">Volver a revisar</button></div>
+      <p class="note" id="off-st">Los lectores de PDF y de fotos ocupan unos 11 MB. Guardalos con wifi si querés leer análisis sin conexión.</p>
+    </div>
 <div class="card" id="ab-card">
       <h2>Acerca de Rinde Diario</h2>
       <ul class="log" id="ab-list"></ul>
@@ -4834,6 +4849,52 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ts=typeof o.tiempo==="string"?bwSec(o.tiempo):null;if(ts&&ts<=86400)put("bw-time",bwHms(ts),"tiempo");
     if(typeof o.fecha==="string"&&DKEY.test(o.fecha)&&o.fecha<=today()&&o.fecha>="2000-01-01")put("bw-d",o.fecha,"fecha");
     bwHints();bwSt(got.length?"Leí: "+got.join(", ")+". Revisalos con la foto antes de guardar."+(kept.length?" No cambié lo que ya habías escrito ("+kept.join(", ")+").":""):kept.length?"Lo que leí no coincide con lo que escribiste ("+kept.join(", ")+"); dejé lo tuyo.":"No encontré números claros en la foto. Escribilos a mano.");}
+
+  /* v31.54: leer una actividad exportada como GPX (Strava, Garmin, Huawei, Polar, Coros) o TCX (Garmin Connect). Se lee en el teléfono:
+     el archivo no sale a ningún lado y no se guarda, solo los números. Distancia por la fórmula del semiverseno entre puntos (radio medio 6.371 km);
+     tiempo en movimiento: tramos de hasta 60 s a 2 km/h o más; desnivel positivo con un umbral de 3 m para no sumar el ruido del GPS.
+     En TCX se usan los totales de las vueltas (Lap) cuando están, que son los del reloj. Llena solo campos vacíos, como la lectura de la foto. */
+  function gxNum(x){var v=parseFloat(x);return isFinite(v)?v:null;}
+  function gxKids(n,name){var o=[];if(!n)return o;for(var c=n.firstElementChild;c;c=c.nextElementSibling)if(c.localName===name)o.push(c);return o;}
+  function gxTag(n,name){var a=n?n.getElementsByTagNameNS("*",name):[];return a.length?a[0]:null;}
+  function gxTxt(n,name){var t=gxTag(n,name);return t?t.textContent.trim():"";}
+  function gxHav(a,b){var R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,h=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(h)));}
+  function gxParse(txt){var doc;try{doc=new DOMParser().parseFromString(txt,"application/xml");}catch(e){return null;}
+    if(!doc||doc.getElementsByTagName("parsererror").length)return null;var root=doc.documentElement,kind=root.localName==="gpx"?"gpx":root.localName==="TrainingCenterDatabase"?"tcx":"";if(!kind)return null;
+    var pts=[],tps=kind==="gpx"?doc.getElementsByTagNameNS("*","trkpt"):doc.getElementsByTagNameNS("*","Trackpoint");
+    for(var i=0;i<tps.length&&i<200000;i++){var n=tps[i],p={};
+      if(kind==="gpx"){p.lat=gxNum(n.getAttribute("lat"));p.lon=gxNum(n.getAttribute("lon"));p.ele=gxNum(gxTxt(n,"ele"));}
+      else{var pos=gxTag(n,"Position");p.lat=pos?gxNum(gxTxt(pos,"LatitudeDegrees")):null;p.lon=pos?gxNum(gxTxt(pos,"LongitudeDegrees")):null;p.ele=gxNum(gxTxt(n,"AltitudeMeters"));p.dm=gxNum(gxKids(n,"DistanceMeters").map(function(x){return x.textContent;})[0]);}
+      var tm=Date.parse(gxTxt(n,"time")||gxTxt(n,"Time"));p.t=isFinite(tm)?tm:null;
+      var hr=kind==="gpx"?gxNum(gxTxt(n,"hr")):gxNum(gxTxt(gxTag(n,"HeartRateBpm"),"Value"));p.hr=hr>=30&&hr<=250?hr:null;
+      var cd=gxNum(gxTxt(n,kind==="gpx"?"cad":"Cadence"));if(cd===null&&kind==="tcx")cd=gxNum(gxTxt(n,"RunCadence"));p.cad=cd>0&&cd<=250?cd:null;
+      if(p.lat!==null&&p.lon!==null&&(Math.abs(p.lat)>90||Math.abs(p.lon)>180)){p.lat=p.lon=null;}pts.push(p);}
+    var km=0,mov=0,up=0,eb=null,hrs=[],hrx=0,cads=[],last=null,dmax=null;
+    pts.forEach(function(p){if(p.hr){hrs.push(p.hr);if(p.hr>hrx)hrx=p.hr;}if(p.cad)cads.push(p.cad);if(p.dm!==null&&p.dm!==undefined)dmax=Math.max(dmax||0,p.dm);
+      if(p.ele!==null){if(eb===null)eb=p.ele;else if(p.ele-eb>=3){up+=p.ele-eb;eb=p.ele;}else if(eb-p.ele>=3)eb=p.ele;}
+      if(p.lat===null)return;if(last){var d=gxHav(last,p);if(d<5)km+=d;if(p.t&&last.t){var dt=(p.t-last.t)/1000;if(dt>0&&dt<=60&&d/(dt/3600)>=2)mov+=dt;}}last=p;});
+    var ts=pts.filter(function(p){return p.t;}).map(function(p){return p.t;}),t0=ts.length?Math.min.apply(null,ts):null,t1=ts.length?Math.max.apply(null,ts):null,tot=t0!==null?(t1-t0)/1000:0;
+    if(dmax&&dmax/1000>km*0.5)km=dmax/1000;
+    var o={kind:kind,pts:pts.length,km:km,mov:mov,tot:tot,up:up,hr:hrs.length?hrs.reduce(function(a,b){return a+b;},0)/hrs.length:null,hrx:hrx||null,cad:cads.length?cads.reduce(function(a,b){return a+b;},0)/cads.length:null,kc:null,t0:t0,sport:""};
+    if(kind==="tcx"){var act=gxTag(doc,"Activity");o.sport=act?(act.getAttribute("Sport")||""):"";var laps=doc.getElementsByTagNameNS("*","Lap"),lt=0,ld=0,lk=0,lh=0,lhx=0,lhw=0,ok=laps.length>0;
+      for(var j=0;j<laps.length;j++){var L=laps[j],a=gxNum(gxKids(L,"TotalTimeSeconds").map(function(x){return x.textContent;})[0]),b=gxNum(gxKids(L,"DistanceMeters").map(function(x){return x.textContent;})[0]),c=gxNum(gxKids(L,"Calories").map(function(x){return x.textContent;})[0]);
+        if(a===null||b===null){ok=false;break;}lt+=a;ld+=b;if(c)lk+=c;var ah=gxNum(gxTxt(gxKids(L,"AverageHeartRateBpm")[0],"Value")),mh=gxNum(gxTxt(gxKids(L,"MaximumHeartRateBpm")[0],"Value"));if(ah){lh+=ah*a;lhw+=a;}if(mh>lhx)lhx=mh;}
+      if(ok&&ld>0){o.km=ld/1000;o.lap=lt;}if(lk>0)o.kc=lk;if(lhw>0)o.hr=lh/lhw;if(lhx>0)o.hrx=lhx;}
+    return o;}
+  function gxDate(ms){var d=new Date(ms);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function bwGpx(f){if(!f)return;if(f.size>40*1024*1024){bwSt("Ese archivo es muy grande para leerlo en el teléfono (más de 40 MB).");return;}
+    if(/\.fit$/i.test(f.name||"")){bwSt("Los archivos .fit de Garmin no se pueden leer acá. En Garmin Connect, en la actividad, elegí Exportar a GPX o Exportar a TCX.");return;}
+    bwSt("Leyendo el archivo…");var rd=new FileReader();rd.onerror=function(){bwSt("No pude abrir el archivo.");};
+    rd.onload=function(){var o=null;try{o=gxParse(String(rd.result||""));}catch(e){o=null;}
+      if(!o){bwSt("No es un archivo GPX o TCX que pueda leer. En Strava: en la actividad, menú «…» → Exportar GPX. En Garmin Connect: en la actividad, el engranaje → Exportar a GPX o TCX.");return;}
+      if(!(o.km>0)&&!(o.tot>0)){bwSt("El archivo no tiene recorrido ni tiempos.");return;}
+      var sec=o.mov>=60?o.mov:(o.lap||o.tot),obj={km:o.km>0?Math.round(o.km*100)/100:null,tiempo:sec>0?bwHms(sec):null,fc_media:o.hr?Math.round(o.hr):null,fc_max:o.hrx?Math.round(o.hrx):null,
+        vel_media:o.km>0&&sec>0?Math.round(o.km/(sec/3600)*10)/10:null,calorias:o.kc?Math.round(o.kc):null,cadencia:o.cad?Math.round(o.cad):null,desnivel:o.up>0?Math.round(o.up):null,fecha:o.t0?gxDate(o.t0):null};
+      bwFill(obj);var extra=[];if(o.mov>=60&&o.tot>o.mov+60)extra.push("Tiempo en movimiento "+bwHms(o.mov)+" de "+bwHms(o.tot)+" en total.");if(o.sport&&!/^biking$/i.test(o.sport))extra.push("El archivo dice que la actividad es «"+o.sport+"», no bici.");
+      if(o.kind==="gpx"&&!o.hr)extra.push("El archivo no trae pulso.");
+      bwSt($("bw-st").textContent.replace(" con la foto","")+(extra.length?" "+extra.join(" "):"")+" Del archivo "+(o.kind==="gpx"?"GPX":"TCX")+" ("+fmt(o.pts)+" puntos): el archivo no se guarda.");
+      opLog("bici","Salida leída de un archivo "+(o.kind==="gpx"?"GPX":"TCX"));};
+    rd.readAsText(f);}
   function bwHints(){var s0=bwSec($("bw-time").value),t=$("bw-time").value.trim();$("bw-time-h").textContent=t?(s0?"= "+(s0>=3600?Math.floor(s0/3600)+" h ":"")+Math.floor(s0%3600/60)+" min"+(s0%60?" "+s0%60+" s":""):"No entiendo ese tiempo. Escribilo como 1:25:00"):"";
     var km=num("bw-km");$("bw-v-h").textContent=!$("bw-v").value&&km>0&&s0?"Calculada: "+dec(km/(s0/3600))+" km/h":"";}
   function bwAddDefault(){var k=$("bw-d").value,b=days[k]&&days[k].bike;$("bw-add").checked=!(b&&b.km>0);}
@@ -6612,7 +6673,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.53";
+  var APPV="31.54";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -6834,8 +6895,36 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   document.addEventListener("click",function(e){if(!document.body.classList.contains("discreto"))return;var c=e.target.closest&&e.target.closest(".card");if(!c||!c.querySelector(".sens"))return;c.classList.add("ver");clearTimeout(c._vt);c._vt=setTimeout(function(){c.classList.remove("ver");},15000);});
 
   /* Acerca de */
+
+  /* v31.54: qué partes están guardadas para usar sin conexión. Fuentes, biblioteca y dibujos los guarda el service worker al instalarse;
+     los lectores de PDF y fotos (unos 11 MB) se guardan con un botón, porque no todos los usan. Usa las mismas cachés que sw.js. */
+  var OFFC={libs:"rinde-diario-libs-2",dib:"rinde-diario-dibujos-1"};
+  var OFFP=[
+    {n:"Letras de la app",c:"libs",u:["barlow-latin-400-normal","barlow-latin-500-normal","barlow-latin-600-normal","barlow-condensed-latin-500-normal","barlow-condensed-latin-600-normal","barlow-condensed-latin-700-normal"].map(function(f){return "libs/fonts/"+f+".woff2";})},
+    {n:"Biblioteca de ejercicios",c:"libs",u:["libs/data/free-exercise-db-c8b2106/ex.json","libs/data/free-exercise-db-c8b2106/es-1.json"]},
+    {n:"Dibujos de los ejercicios",c:"dib",u:"abd bench benchdb boxsquat bridge cablerow calf calfseat chestpress crunch curl curlband curlbar deadlift deadliftdb dip fly frontsquat goblet goodmorning incline inclinedb invrow lateral legcurl legcurls legext legpress lunge lungebar ohpseat pulldown pullover pullup pushdown pushup rdl rowdb skull squat stepup tri".split(" ").map(function(n){return "dibujos/"+n+".svg";})},
+    {n:"Lector de PDF",c:"libs",lec:1,u:["libs/pdfjs-3.11.174/pdf.min.js","libs/pdfjs-3.11.174/pdf.worker.min.js"]},
+    {n:"Lector de fotos",c:"libs",lec:1,u:["libs/tesseract-5.1.1/tesseract.min.js","libs/tesseract-5.1.1/worker.min.js","libs/tesseract-core-5.1.1/tesseract-core-lstm.wasm.js","libs/tesseract-core-5.1.1/tesseract-core-simd-lstm.wasm.js","libs/tesseract-spa-4.0.0_best_int/spa.traineddata.gz"]}];
+  var OFFB=false;
+  function offAbs(u){return new URL(u,location.href).href;}
+  function offCount(g){return caches.open(OFFC[g.c]).then(function(c){return Promise.all(g.u.map(function(u){return c.match(offAbs(u),{ignoreSearch:true}).then(function(h){return h?1:0;});}));}).then(function(a){return a.reduce(function(x,y){return x+y;},0);});}
+  function renderOffline(){var ul=$("off-list"),go=$("off-go");if(!ul)return;
+    if(!window.caches||location.protocol.indexOf("http")!==0){ul.innerHTML="";var li=document.createElement("li");li.textContent="Abierta así, el navegador no guarda copias. Instalá la app desde la página publicada para usarla sin conexión.";ul.appendChild(li);go.hidden=true;$("off-re").hidden=true;return;}
+    Promise.all(OFFP.map(offCount)).then(function(cnt){ul.innerHTML="";var falta=false;
+      OFFP.forEach(function(g,i){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b"),ok=cnt[i]===g.u.length;
+        if(g.lec&&cnt[i]<g.u.length)falta=true;
+        a.textContent=g.n;b.textContent=ok?"Guardado":(cnt[i]?"En parte":(g.lec?"Sin guardar":"Se guarda al abrir con internet"));b.style.color=ok?"var(--ok)":"var(--muted)";
+        li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
+      go.hidden=!falta&&!OFFB;go.disabled=OFFB;}).catch(function(){});}
+  function offSave(){if(OFFB)return;if(!navigator.onLine){toast("Para guardar los lectores hace falta internet. Probá con wifi.");return;}
+    var gs=OFFP.filter(function(g){return g.lec;}),urls=[];gs.forEach(function(g){g.u.forEach(function(u){urls.push(u);});});
+    OFFB=true;$("off-go").disabled=true;var st=$("off-st"),n=0,err=0;st.textContent="Guardando 0 de "+urls.length+"…";
+    caches.open(OFFC.libs).then(function(c){var ch=Promise.resolve();urls.forEach(function(u){ch=ch.then(function(){return c.match(offAbs(u)).then(function(h){if(h)return;return fetch(offAbs(u)).then(function(r){if(!r.ok)throw 0;return c.put(offAbs(u),r);});}).catch(function(){err++;}).then(function(){n++;st.textContent="Guardando "+n+" de "+urls.length+"…";});});});return ch;})
+      .then(function(){OFFB=false;st.textContent=err?"No pude guardar "+err+" de "+urls.length+" archivos. Revisá la conexión y probá de nuevo.":"Listo: los lectores de PDF y de fotos quedaron guardados en este teléfono.";if(!err)opLog("sin conexión","Lectores de PDF y fotos guardados para usar sin conexión");renderOffline();},
+        function(){OFFB=false;st.textContent="El navegador no dejó guardar los archivos. Puede faltar espacio en el teléfono.";renderOffline();});}
+  if($("off-go")){$("off-go").addEventListener("click",offSave);$("off-re").addEventListener("click",renderOffline);setTimeout(function(){safe(renderOffline);},4000);var og=$("grp-mas-info");if(og)og.addEventListener("toggle",function(){if(og.open)safe(renderOffline);});}
   function renderAbout(){var ul=$("ab-list");if(!ul)return;var tot=0,parts=[];try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^(rendicion|rd-)/.test(kk)){var n=(localStorage.getItem(kk)||"").length*2;tot+=n;}}}catch(e){}
-    var rows=[["Versión",APPV+" · noviembre de 2026"],["Esquema de datos",String(SCHEMA)],["Guardado en este navegador",tot?fmt(tot/1024)+" KB":"no disponible"],["Días con registros",fmt(Object.keys(days).length)],
+    var rows=[["Versión",APPV+" · diciembre de 2026"],["Esquema de datos",String(SCHEMA)],["Guardado en este navegador",tot?fmt(tot/1024)+" KB":"no disponible"],["Días con registros",fmt(Object.keys(days).length)],
       ["Papelera",trashAll().length+" elementos"],["Sincronización",SYNC&&SYNC.state==="online"?"activa con tu cuenta":SYNC&&SYNC.state==="local"?"solo este dispositivo":"ver Tus datos"],["Unidades","métricas (kg, g, cm, kcal); sin conversión a libras"]];
     ul.textContent="";rows.forEach(function(r){var li=el("li");li.appendChild(el("span",r[0]));li.appendChild(el("span",r[1],"n w"));ul.appendChild(li);});}
 
@@ -7901,7 +7990,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
-    ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"]];
+    ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
@@ -8404,6 +8493,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("xv-hv").addEventListener("change",function(){if(!XV.on||!XV.F0)return;var ph=(XV.t%XV.T)/XV.T;XV.F=$("xv-hv").checked?xvHeavy(XV.F0):XV.F0;XV.T=(XV.F0.T||3400)*(XV.F._g?1.35:1);XV.t=ph*XV.T;XV.svg.__F=XV.F;
     var o=XV.svg.querySelector(".xtr");if(o)o.parentNode.removeChild(o);xvTrace(XV.F,XV.svg);xvShow(ph);});
   ["bw-cam","bw-gal"].forEach(function(id){$(id).addEventListener("change",function(){var f=$(id).files&&$(id).files[0];$(id).value="";if(f)bwPhoto(f);});});
+  $("bw-gpx").addEventListener("change",function(){var f=$("bw-gpx").files&&$("bw-gpx").files[0];$("bw-gpx").value="";if(f)bwGpx(f);});
   $("bw-read").addEventListener("click",bwRead);$("bw-rmph").addEventListener("click",function(){bwSetPhoto(null);bwSt("Quité la foto.");});
   ["bw-time","bw-km","bw-v"].forEach(function(id){$(id).addEventListener("input",bwHints);});$("bw-d").addEventListener("change",function(){if(!BW.edit)bwAddDefault();});
   $("bw-save").addEventListener("click",bwSave);$("bw-clear").addEventListener("click",function(){bwClear();bwSt("");});

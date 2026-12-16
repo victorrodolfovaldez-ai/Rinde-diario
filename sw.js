@@ -1,15 +1,27 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.53';
+const VERSION = 'rinde-diario-31.54';
 // Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
 const LIBS = 'rinde-diario-libs-2';
 // Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
 const DIBS = 'rinde-diario-dibujos-1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 
+// v31.54: fuentes, biblioteca de ejercicios y dibujos se guardan al instalar, así andan sin conexión desde el primer día
+// (antes se guardaban recién la primera vez que se usaban con internet). Son unos 2,3 MB. Si alguno falla, la instalación sigue igual.
+const FONTS = ['barlow-latin-400-normal', 'barlow-latin-500-normal', 'barlow-latin-600-normal', 'barlow-condensed-latin-500-normal', 'barlow-condensed-latin-600-normal', 'barlow-condensed-latin-700-normal'].map(f => './libs/fonts/' + f + '.woff2');
+const EXDB = ['./libs/data/free-exercise-db-c8b2106/ex.json', './libs/data/free-exercise-db-c8b2106/es-1.json'];
+const DIBUJOS = ('abd bench benchdb boxsquat bridge cablerow calf calfseat chestpress crunch curl curlband curlbar deadlift deadliftdb dip fly frontsquat goblet goodmorning incline inclinedb invrow lateral legcurl legcurls legext legpress lunge lungebar ohpseat pulldown pullover pullup pushdown pushup rdl rowdb skull squat stepup tri').split(' ').map(n => './dibujos/' + n + '.svg');
+async function guardarFaltantes(nombre, urls) {
+  const c = await caches.open(nombre);
+  await Promise.all(urls.map(u => c.match(u, { ignoreSearch: true }).then(hit => hit || fetch(u).then(r => { if (r && r.ok) return c.put(u, r); }).catch(() => {}))));
+}
+
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE))
+    .then(() => Promise.all([guardarFaltantes(LIBS, FONTS.concat(EXDB)), guardarFaltantes(DIBS, DIBUJOS)]).catch(() => {}))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
