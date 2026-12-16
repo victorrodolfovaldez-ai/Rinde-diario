@@ -23,7 +23,7 @@ Abrí la página publicada en el teléfono o en la computadora:
 - **Android y computadora (Chrome o Edge):** en Más aparece «Instalá Rinde Diario». También se puede desde el menú del navegador → **Instalar app**.
 - **iPhone (Safari):** **Compartir → Agregar a pantalla de inicio**.
 
-Instalada, se abre en pantalla completa y funciona sin conexión: la primera vez que abre con internet guarda las letras, la biblioteca de ejercicios y los dibujos. Los lectores de PDF y de fotos (unos 11 MB) se guardan desde **Más → Ayuda → Para usar sin conexión**. Cuando se publica una versión nueva, la app avisa y ofrece actualizar.
+Instalada, se abre en pantalla completa y funciona sin conexión: la primera vez que abre con internet guarda las letras, la biblioteca de ejercicios y los dibujos. Los lectores de PDF y de fotos (unos 11 MB) se guardan desde **Más → Ayuda → Para usar sin conexión**. Abre con la copia guardada en el teléfono, así no espera a internet aunque haya poca señal, y por detrás busca si hay cambios. Cuando se publica una versión nueva, la app avisa y ofrece actualizar.
 
 ## Cómo usarla
 
