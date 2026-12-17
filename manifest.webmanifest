@@ -17,6 +17,7 @@
     { "src": "icons/icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
+    { "name": "Hoy: ejercicios y tildes", "short_name": "Hoy", "description": "Los ejercicios del día y los tildes diarios, nada más", "url": "./#rapido", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] },
     { "name": "Anotar una comida", "short_name": "Comida", "url": "./#nutricion", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] },
     { "name": "Entreno de hoy", "short_name": "Entreno", "url": "./#entreno", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] },
     { "name": "Salud y progreso", "short_name": "Salud", "url": "./#salud", "icons": [{ "src": "icons/icon-192.png?v=2", "sizes": "192x192" }] }
