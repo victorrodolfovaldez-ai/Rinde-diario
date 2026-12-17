@@ -25,6 +25,10 @@ Abrí la página publicada en el teléfono o en la computadora:
 
 Instalada, se abre en pantalla completa y funciona sin conexión: la primera vez que abre con internet guarda las letras, la biblioteca de ejercicios y los dibujos. Los lectores de PDF y de fotos (unos 11 MB) se guardan desde **Más → Ayuda → Para usar sin conexión**. Abre con la copia guardada en el teléfono, así no espera a internet aunque haya poca señal, y por detrás busca si hay cambios. Cuando se publica una versión nueva, la app avisa y ofrece actualizar.
 
+## Pantalla Hoy
+
+Mantené apretado el ícono de Rinde Diario en el teléfono y elegí **Hoy**: se abre una pantalla con solo los ejercicios del día y los tildes diarios (pasos, agua y suplementos). Cada ejercicio se tilda como hecho o suma una serie con un toque, con el mismo descanso que en Entreno. Lo que se tilda ahí es lo mismo que en Mi día y en Entreno, así que no hay que anotarlo dos veces. También se abre desde Mi día, con «Ver solo ejercicios y tildes».
+
 ## Etiquetas sin internet ni IA
 
 En **Nutrición → Crear un alimento propio**, la foto de la tabla nutricional se lee en el propio teléfono con Tesseract cuando la app no está abierta desde claude.ai: la foto no sale del teléfono. Antes de leer, la imagen se pasa a blanco y negro y se le borran las líneas de la tabla. Si el lector confunde una «g» con un 9, la app prueba las variantes y se queda con la que cuadra con las calorías (4 kcal por gramo de proteína y de carbohidratos, 9 por gramo de grasa). Los números siempre se revisan con la caja antes de guardar.
