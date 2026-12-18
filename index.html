@@ -84,6 +84,8 @@ h3{margin:0;font-size:15px;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* v31.59: pliegues uno por uno */
+.isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}.isak-pl td{white-space:normal}.isak-pl td.num,.isak-pl th.num{white-space:nowrap;text-align:right}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field label{font-size:13px;font-weight:500;color:var(--muted)}
 input[type=number],input[type=text],input[type=search],input[type=password],input[type=date],input[type=time],select,textarea{font:inherit;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0;min-height:44px}
@@ -2202,14 +2204,28 @@ h2.sect[id]{scroll-margin-top:12px}
       <h2>Evaluaciones de composición corporal</h2>
       <div class="chbox" id="ch-isak"></div>
       <div class="chbox" id="ch-comp"></div>
+      <div class="isak-pl" id="isak-pl" hidden></div>
       <details class="more"><summary>Ver evaluaciones anteriores</summary><div class="tbl"><table><thead><tr><th>Fecha</th><th class="num">Peso</th><th class="num">% grasa</th><th class="num">Σ 6 pliegues</th></tr></thead><tbody id="isak-list"></tbody></table></div></details>
       <div class="row3">
         <div class="field"><label for="i-peso">Peso, kg</label><input type="number" id="i-peso" inputmode="decimal" step="0.1"></div>
         <div class="field"><label for="i-g">% grasa</label><input type="number" id="i-g" inputmode="decimal" step="0.01"></div>
         <div class="field"><label for="i-s6">Σ 6, mm</label><input type="number" id="i-s6" inputmode="decimal" step="0.5"></div>
       </div>
+      <div class="field"><label for="i-d">Fecha de la evaluación</label><input type="date" id="i-d"></div>
+      <details class="more" id="i-pl-w"><summary>Pliegues uno por uno y masa muscular (opcional)</summary>
+        <p class="note">Copialos de tu informe. Si cargás los seis, la suma se calcula sola.</p>
+        <div class="row3">
+          <div class="field"><label for="i-pl-tr">Tríceps, mm</label><input type="number" id="i-pl-tr" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-se">Subescapular, mm</label><input type="number" id="i-pl-se" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-si">Supraespinal, mm</label><input type="number" id="i-pl-si" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-ab">Abdominal, mm</label><input type="number" id="i-pl-ab" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-mu">Muslo, mm</label><input type="number" id="i-pl-mu" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-pa">Pantorrilla, mm</label><input type="number" id="i-pl-pa" inputmode="decimal" step="0.5"></div>
+        </div>
+        <div class="field"><label for="i-mm">Masa muscular, kg</label><input type="number" id="i-mm" inputmode="decimal" step="0.1"></div>
+      </details>
       <p class="err" id="i-err" hidden></p>
-      <button class="ghost" type="button" id="i-add">Agregar evaluación de hoy</button>
+      <button class="ghost" type="button" id="i-add">Agregar evaluación</button>
     </div>
 <div class="card" id="bc-card">
       <h2>Calculadora de composición corporal<span class="kd kd-est">Estimación</span></h2>
@@ -3179,6 +3195,31 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(Array.isArray(v))return v.slice(0,6000).map(function(x){var y=sanit(x,dp+1);return y===undefined?null:y;});
     if(t==="object"){var o={};Object.keys(v).slice(0,6000).forEach(function(k){if(BADK[k]||k.length>160)return;var y=sanit(v[k],dp+1);if(y!==undefined)o[k]=y;});return o;}
     return undefined;}
+  /* v31.59: los seis pliegues ISAK por separado (mm) */
+  var PLS=[["tr","Tríceps"],["se","Subescapular"],["si","Supraespinal"],["ab","Abdominal"],["mu","Muslo"],["pa","Pantorrilla"]];
+  function plv(p){if(!p||typeof p!=="object"||Array.isArray(p))return undefined;var o={},n=0;PLS.forEach(function(z){var v=nr(p[z[0]],1,90);if(v!==null){o[z[0]]=v;n++;}});return n?o:undefined;}
+  /* Cambio de cada pliegue contra la evaluación anterior. Por debajo de 1 mm o del 5 % queda dentro del error técnico de medición (Perini et al., 2005) */
+  function plDelta(a,b){var d=a-b,lim=Math.max(1,b*0.05);return Math.abs(d)<lim?0:d;}
+  function renderIsakPl(){var di=$("i-d");if(di){di.max=today();if(!di.value&&document.activeElement!==di)di.value=today();}
+    var box=$("isak-pl");if(!box)return;box.textContent="";
+    var a=(S.isak||[]).filter(function(x){return x.pl||typeof x.mm==="number";}).sort(function(x,y){return x.d<y.d?-1:1;});
+    if(!a.length){box.hidden=true;return;}box.hidden=false;
+    var L=a[a.length-1],P=null;for(var i=a.length-2;i>=0;i--){if(a[i].pl||typeof a[i].mm==="number"){P=a[i];break;}}
+    box.appendChild(el("h3","Pliegues del "+fdy(L.d)+(P?", contra el "+fdy(P.d):"")));
+    var sm=function(x,ks){if(!x||!x.pl)return null;var t=0;for(var j=0;j<ks.length;j++){if(typeof x.pl[ks[j]]!=="number")return null;t+=x.pl[ks[j]];}return t;};
+    var rows=[];
+    var cell=function(cur,prev){if(typeof prev!=="number")return ["–","ch"];var d=plDelta(cur,prev);return d===0?["igual","ch"]:[(d>0?"+":"−")+dec(Math.abs(d))+" mm",d<0?"dn":"up"];};
+    PLS.forEach(function(z){var v=L.pl&&L.pl[z[0]];if(typeof v!=="number")return;rows.push([z[1],dec(v)+" mm"].concat(cell(v,P&&P.pl?P.pl[z[0]]:null)));});
+    var TR=["se","si","ab"],EX=["tr","mu","pa"],t1=sm(L,TR),e1=sm(L,EX),t0=sm(P,TR),e0=sm(P,EX);
+    if(t1!==null)rows.push(["Tronco",dec(t1)+" mm"].concat(cell(t1,t0)));
+    if(e1!==null)rows.push(["Brazos y piernas",dec(e1)+" mm"].concat(cell(e1,e0)));
+    if(typeof L.mm==="number"){var c=["–","ch"];if(P&&typeof P.mm==="number"){var dd=Math.round((L.mm-P.mm)*10)/10;c=dd===0?["igual","ch"]:[(dd>0?"+":"−")+dec(Math.abs(dd))+" kg",dd>0?"dn":"up"];}rows.push(["Masa muscular",dec(L.mm)+" kg"].concat(c));}
+    if(rows.length){var w=el("div","","tbl"),tb=el("table"),th=el("thead"),hr=el("tr");["Sitio","Ahora",P?"Cambio":""].forEach(function(h,ix){hr.appendChild(el("th",h,ix?"num":""));});th.appendChild(hr);tb.appendChild(th);
+      var bd=el("tbody");rows.forEach(function(r){var tr=el("tr");tr.appendChild(el("td",r[0]));tr.appendChild(el("td",r[1],"num"));tr.appendChild(el("td",P?r[2]:"","num "+r[3]));bd.appendChild(tr);});tb.appendChild(bd);w.appendChild(tb);box.appendChild(w);}
+    var msg=[];if(t1!==null&&e1!==null&&t1+e1>0)msg.push("Tronco suma subescapular, supraespinal y abdominal; brazos y piernas suma tríceps, muslo y pantorrilla. El tronco tiene el "+Math.round(t1/(t1+e1)*100)+" % de la suma de pliegues.");
+    if(P)msg.push("Un cambio menor a 1 mm o al 5 % se marca como igual, porque entra en el error de medición (Perini et al., 2005). Compará siempre con el mismo evaluador.");
+    else msg.push("Con la próxima evaluación vas a ver cuánto cambió cada sitio.");
+    box.appendChild(el("p",msg.join(" "),"note"));}
   function nr(v,lo,hi){v=typeof v==="string"&&v.trim()!==""?+v:v;return typeof v==="number"&&isFinite(v)&&v>=lo&&v<=hi?v:null;}
   function isObj(o){return !!o&&typeof o==="object"&&!Array.isArray(o);}
   function stripMeta(b){if(isObj(b))["_t","_dev","_v","_op"].forEach(function(k){delete b[k];});return b;}
@@ -3211,7 +3252,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(Array.isArray(s.trt))o.trt=s.trt.filter(function(x){return typeof x==="string"&&DKEY.test(x);}).slice(0,2000);
     if(Array.isArray(s.bp))o.bp=s.bp.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&nr(x.s,50,280)!==null&&nr(x.di,20,180)!==null;}).map(function(x){return {d:x.d,s:x.s,di:x.di,p:nr(x.p,20,250)};}).slice(0,2000);
     if(Array.isArray(s.waist))o.waist=s.waist.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&nr(x.v,30,250)!==null;}).map(function(x){return {d:x.d,v:x.v};}).slice(0,2000);
-    if(Array.isArray(s.isak))o.isak=s.isak.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&(nr(x.peso,20,350)!==null||nr(x.g,1,70)!==null||nr(x.s6,5,500)!==null);}).map(function(x){return {d:x.d,peso:nr(x.peso,20,350),g:nr(x.g,1,70),s6:nr(x.s6,5,500)};}).slice(0,500);
+    if(Array.isArray(s.isak))o.isak=s.isak.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&(nr(x.peso,20,350)!==null||nr(x.g,1,70)!==null||nr(x.s6,5,500)!==null);}).map(function(x){return {d:x.d,peso:nr(x.peso,20,350),g:nr(x.g,1,70),s6:nr(x.s6,5,500),pl:plv(x.pl),mm:nr(x.mm,10,150)};}).slice(0,500);
     if(Array.isArray(s.labv))o.labv=s.labv.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.k==="string"&&x.k.length<12&&nr(x.v,0,1e6)!==null;}).map(function(x){return {d:x.d,k:x.k,v:x.v};}).slice(0,5000);
     if(Array.isArray(s.obs))o.obs=s.obs.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.t==="string"&&x.t.trim();}).map(function(x){return {id:String(x.id||Math.random().toString(36).slice(2)).slice(0,24),d:x.d,k:["dec","med","ref"].indexOf(x.k)>=0?x.k:"dec",t:x.t.trim().slice(0,300)};}).slice(0,2000);
     if(Array.isArray(s.coach))o.coach=s.coach.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.t==="string";}).map(function(x){return {r:String(x.r||"").slice(0,80),d:x.d,t:x.t.slice(0,200),a:String(x.a||"").slice(0,400),ok:x.ok===true};}).slice(-60);
@@ -6366,7 +6407,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(!S.isak.length){var tr0=el("tr");tr0.appendChild(el("td","Todavía no hay evaluaciones."));il.appendChild(tr0);}
       S.isak.slice().sort(function(a,b){return a.d<b.d?1:-1;}).forEach(function(x){var tr=el("tr");tr.appendChild(el("td",fd(x.d)));
         tr.appendChild(el("td",typeof x.peso==="number"?dec(x.peso):"–","num"));tr.appendChild(el("td",typeof x.g==="number"?dec(x.g,2).replace(/0$/,""):"–","num"));
-        tr.appendChild(el("td",typeof x.s6==="number"?dec(x.s6):"–","num"));il.appendChild(tr);});}
+        tr.appendChild(el("td",typeof x.s6==="number"?dec(x.s6):"–","num"));il.appendChild(tr);});
+      safe(function renderIsakPlS(){renderIsakPl();});}
     if(M.labs){var lb=$("labs"),L=cfg.labsList,sig=L.join("|");
       if(lb.dataset.sig!==sig){lb.textContent="";lb.dataset.sig=sig;
         if(!L.length)lb.appendChild(el("p","Agregá estudios a tu lista en Más → Controles de salud.","empty"));
@@ -6730,10 +6772,15 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(bpCrisis(s,d)){var a=$("bp-alert");if(a&&!a.hidden){a.scrollIntoView({block:"center"});try{a.focus();}catch(e){}}}});
   $("w-add").addEventListener("click",function(){var v=num("w-v");if(!(v>=40&&v<=200))return;
     var k=today();S.waist=S.waist.filter(function(x){return x.d!==k;});S.waist.push({d:k,v:v});$("w-v").value="";saveSalud();});
-  $("i-add").addEventListener("click",function(){var pe=num("i-peso"),g=num("i-g"),s6=num("i-s6");
+  $("i-add").addEventListener("click",function(){var pe=num("i-peso"),g=num("i-g"),s6=num("i-s6"),mm=num("i-mm"),dk=$("i-d").value||today(),pl={},npl=0,bad=null;
     if(!(pe>=30&&pe<=300)){$("i-err").textContent="Poné al menos el peso.";$("i-err").hidden=false;return;}
-    $("i-err").hidden=true;var k=today();S.isak=S.isak.filter(function(x){return x.d!==k;});
-    S.isak.push({d:k,peso:pe,g:g>3&&g<60?g:null,s6:s6>10&&s6<400?s6:null});["i-peso","i-g","i-s6"].forEach(function(i){$(i).value="";});saveSalud();});
+    if(!DKEY.test(dk)||dk>today()){$("i-err").textContent="Revisá la fecha: no puede ser posterior a hoy.";$("i-err").hidden=false;return;}
+    PLS.forEach(function(z){var v=num("i-pl-"+z[0]);if(v===null||isNaN(v))return;if(v>=1&&v<=90){pl[z[0]]=v;npl++;}else bad=bad||z[1];});
+    if(bad){$("i-err").textContent="Revisá el pliegue "+bad.toLowerCase()+": va de 1 a 90 mm.";$("i-err").hidden=false;return;}
+    if(!(s6>10&&s6<400)&&npl===6)s6=Math.round(PLS.reduce(function(a,z){return a+pl[z[0]];},0)*10)/10;
+    $("i-err").hidden=true;S.isak=S.isak.filter(function(x){return x.d!==dk;});
+    var ev={d:dk,peso:pe,g:g>3&&g<60?g:null,s6:s6>10&&s6<400?s6:null};if(npl)ev.pl=pl;if(mm>=10&&mm<=150)ev.mm=mm;S.isak.push(ev);
+    ["i-peso","i-g","i-s6","i-mm","i-d"].concat(PLS.map(function(z){return "i-pl-"+z[0];})).forEach(function(i){$(i).value="";});$("i-pl-w").open=false;saveSalud();});
 
   /* ---------- Eventos: Más ---------- */
   $("pf-save").addEventListener("click",savePerfil);
@@ -6920,7 +6967,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.58";
+  var APPV="31.59";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7186,6 +7233,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     {n:"Proteína objetivo",f:"masa libre de grasa × g por kg elegidos (2,4 por defecto), redondeado a 5 g",u:"g/día",in:"masa libre de grasa, g/kg del perfil",src:"Helms et al. (2014): 2,3–3,1 g/kg de masa libre de grasa en déficit",ver:"v1",val:"Entrenamiento de fuerza en déficit",edge:"Orientativo: ajustalo con tu nutricionista."},
     {n:"Mantenimiento medido",f:"consumo promedio − pendiente del peso × ρ; ρ = 9.440 · f + 1.816 · (1 − f) kcal/kg; f = G ÷ (10,4 + G), con G = kg de grasa",u:"kcal/día",in:"comidas y pesajes de 21 días",src:"Hall (2008), densidad energética del cambio de peso; Forbes, partición grasa/magra",ver:"v20",val:"Al menos 10 días con comidas y 8 pesajes en 21 días",edge:"Días con menos de 800 kcal (o del 60 % del mínimo) se descartan por incompletos."},
     {n:"Fecha estimada para la meta de peso",f:"días = (meta − promedio de 7 días) ÷ pendiente diaria de la tendencia de 28 días; rango con pendiente ± 1,96 × error",u:"fecha",in:"tendencia del peso y metas de tu perfil",src:"Extrapolación lineal; el freno del ritmo, Hall et al., Lancet 2011",ver:"v31.58",val:"Aparece con 7 pesajes en al menos 10 días y si el peso va hacia la meta",edge:"Si la tendencia es plana o va al revés, no da fecha; si el margen de error cruza cero, no da rango."},
+    {n:"Pliegues: cambio real o error",f:"cambio = pliegue ahora − pliegue anterior; se marca igual si |cambio| < máx(1 mm; 5 % del anterior). Tronco = subescapular + supraespinal + abdominal; brazos y piernas = tríceps + muslo + pantorrilla",u:"mm",in:"evaluaciones con pliegues cargados uno por uno",src:"Perini et al., Rev Bras Med Esporte 11:81 (2005)",ver:"v31.59",val:"Umbral del error técnico aceptable para un evaluador con experiencia",edge:"Con evaluadores distintos el error es mayor: tomá con cuidado los cambios chicos."},
     {n:"Mapa del cuerpo: recuperación",f:"descanso necesario = 72 h si ese día el músculo hizo 6 series o más, 48 h si hizo menos; «casi» en el último día",u:"estado",in:"ejercicios marcados como hechos, 7 días",src:"Thomas et al., Med Sci Sports Exerc 50:2526 (2018)",ver:"v31.58",val:"Regla práctica, no validada como predictor",edge:"No ve el sueño, el esfuerzo ni el dolor muscular de cada sesión: con dolor o rendimiento en baja manda eso."},
     {n:"Tendencia del peso",f:"recta de mínimos cuadrados sobre los pesajes; pendiente × 7; R² = 1 − SSE/SST; error = √(SSE/(n−2)/Sxx)",u:"kg/semana",in:"pesajes de 28 días",src:"Regresión lineal simple",ver:"v31",val:"Mi día la muestra con 5 pesajes; Análisis la lee con 7 en al menos 10 días",edge:"Con todos los pesajes iguales la pendiente es 0 y R² se informa como 1."},
     {n:"Peso promedio",f:"promedio de los pesajes de los últimos 7 días",u:"kg",in:"pesajes",src:"Media aritmética",ver:"v1",val:"Cualquier cantidad de pesajes",edge:"Sin pesajes no muestra valor."},
@@ -8300,6 +8348,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
+    ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","isak-card","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
     ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
