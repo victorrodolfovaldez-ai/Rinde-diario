@@ -576,6 +576,36 @@ input[type=file]{font:inherit;width:100%;min-height:48px;padding:10px;border:2px
 .bz.on{fill:var(--bad);fill-opacity:.8;stroke:var(--bad);stroke-opacity:1;stroke-width:1.4}
 .blado{font-size:9px;fill:var(--muted);font-family:var(--body)}
 @media (prefers-reduced-motion:reduce){.bz{transition:none}}
+/* v31.58: mapa del cuerpo con series y recuperación; fecha estimada para la meta */
+.bm-seg{margin-top:8px}
+.bm-seg button{min-height:44px;padding:0 16px;font-size:14px}
+.bm-map{margin-top:10px}
+.bm-z{fill:var(--line);fill-opacity:.4;stroke:var(--muted);stroke-opacity:.45;stroke-width:.8;stroke-linejoin:round}
+.bm-z.l1{fill:var(--accent);fill-opacity:.22;stroke:var(--accent);stroke-opacity:.55}
+.bm-z.l2{fill:var(--accent);fill-opacity:.48;stroke:var(--accent);stroke-opacity:.75}
+.bm-z.l3{fill:var(--accent);fill-opacity:.85;stroke:var(--accent);stroke-opacity:1}
+.bm-z.l4{fill:var(--warn);fill-opacity:.75;stroke:var(--warn);stroke-opacity:1}
+.bm-z.l5{fill:var(--bad);fill-opacity:.8;stroke:var(--bad);stroke-opacity:1}
+.bm-z.r1{fill:var(--warn);fill-opacity:.8;stroke:var(--warn);stroke-opacity:1}
+.bm-z.r2{fill:var(--warn);fill-opacity:.32;stroke:var(--warn);stroke-opacity:.7}
+.bm-z.r3{fill:var(--ok);fill-opacity:.6;stroke:var(--ok);stroke-opacity:.9}
+.bm-leg{margin-top:6px;justify-content:center}
+.bm-leg span{display:inline-flex;align-items:center;gap:6px}
+.bm-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.bm-leg i.l1{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.bm-leg i.l2{background:color-mix(in srgb,var(--accent) 48%,transparent)}
+.bm-leg i.l3{background:var(--accent)}
+.bm-leg i.l4{background:var(--warn)}
+.bm-leg i.l5{background:var(--bad)}
+.bm-leg i.r1{background:var(--warn)}
+.bm-leg i.r2{background:color-mix(in srgb,var(--warn) 32%,transparent)}
+.bm-leg i.r3{background:var(--ok)}
+.bm-leg i.r0{background:color-mix(in srgb,var(--line) 40%,transparent)}
+.bm-list{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px;font-size:14px}
+.bm-list li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;min-width:0}
+.bm-list li b{font-weight:600}
+.bm-list li span{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.p-eta{margin-top:6px}
 #inj-out .ia{font-weight:600}
 #inj-out .ia.skip{color:var(--bad)}#inj-out .ia.alt{color:var(--accent)}#inj-out .ia.lite{color:var(--warn)}#inj-out .ia.ok{color:var(--ok)}
 #inj-out ol,#inj-out ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
@@ -1451,7 +1481,7 @@ h2.sect[id]{scroll-margin-top:12px}
 <h2 class="sect">Progreso y más herramientas</h2>
 <div class="grp-list">
 <details class="grp" id="grp-ent-prog">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="gt"><b>Progreso y estadísticas</b><small>Series por músculo, fuerza estimada, carga y DOTS</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="gt"><b>Progreso y estadísticas</b><small>Mapa del cuerpo, series por músculo, fuerza estimada, carga y DOTS</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="rec-card">
       <h2>Tus récords</h2>
@@ -1465,6 +1495,16 @@ h2.sect[id]{scroll-margin-top:12px}
       <p class="sub">Días con al menos un ejercicio hecho o con kilos anotados, por semana (−1 es la semana pasada). La línea marca los días que pide tu rutina.</p>
       <div class="chbox" id="ch-frec"></div>
       <details class="more"><summary>Ver las últimas sesiones</summary><ul class="log ses-hist" id="ses-hist"></ul></details>
+    </div>
+<div class="card" id="bm-card">
+      <h2>Mapa del cuerpo<span class="kd kd-est">Estimación</span></h2>
+      <p class="sub" id="bm-sub">Lo que entrenaste en los últimos 7 días, sobre el mismo dibujo que usás para marcar una molestia.</p>
+      <div class="chseg bm-seg" role="group" aria-label="Qué mostrar en el mapa" id="bm-seg"><button type="button" data-m="ser" aria-pressed="true">Series de la semana</button><button type="button" data-m="rec" aria-pressed="false">Recuperación</button></div>
+      <div class="bmap bm-map" id="bm-map"></div>
+      <div class="ch-leg bm-leg" id="bm-leg" aria-hidden="true"></div>
+      <ul class="bm-list" id="bm-list"></ul>
+      <p class="tip" id="bm-tip" hidden></p>
+      <p class="note">Cuenta las series de los ejercicios que marcaste como hechos: 1 para el músculo principal y 0,5 para el secundario. La recuperación es una regla simple: después de un entreno, la fatiga tarda hasta 72 horas en irse (Thomas et al., 2018). Más series ese día, más tiempo.</p>
     </div>
 <div class="card adv">
       <h2>Series por músculo</h2>
@@ -2139,6 +2179,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="track" aria-hidden="true"><div class="fill" id="p-fill"></div><div class="mark" id="p-mark"></div></div>
       <div class="trackl"><span id="tl-0"></span><span id="tl-1"></span><span id="tl-2"></span></div>
       <p class="tip" id="p-ajuste"></p>
+      <p class="note p-eta" id="p-eta" hidden></p>
       <div class="chbox" id="ch-peso"></div>
       <div class="chbox" id="ch-ritmo"></div>
       <details class="more"><summary>Ver semana por semana</summary><div class="tbl"><table><thead><tr><th>Semana</th><th class="num">Promedio</th><th class="num">Esperado</th><th class="num">Pesajes</th></tr></thead><tbody id="p-semanas"></tbody></table></div></details>
@@ -3888,6 +3929,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else if(w.n>=3&&ex){var dif=w.v-ex;tp.className=dif>0.8?"tip warn":"tip ok";
       tp.textContent=dif>0.8?"Estás "+dec(dif)+" kg arriba de lo esperado. Revisá la tira de días: ahí está la diferencia.":dif<-0.8?"Vas "+dec(-dif)+" kg adelantado. No aceleres: el plan está calculado para conservar músculo.":"Vas en línea con el plan.";}
     else{tp.className="tip";tp.textContent="Pesate en ayunas al menos 3 veces por semana para ver si vas en línea con el plan.";}
+    safe(function renderEtaS(){renderEta(k,w,d);});
     var tb=$("p-semanas");tb.textContent="";
     for(var i=0;i<4;i++){var end=shift(k,-7*i),a=wavg(end,7),tr=el("tr"),e2=expW(shift(end,-3));
       tr.appendChild(el("td",i===0?"Esta":fd(shift(end,-6))));tr.appendChild(el("td",a.n?dec(a.v):"–","num"));
@@ -6518,7 +6560,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();var n=new Date();$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -6878,7 +6920,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.57";
+  var APPV="31.58";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7143,6 +7185,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     {n:"Metabolismo basal y mantenimiento estimado",f:"basal = 370 + 21,6 × masa libre de grasa; mantenimiento = basal × 1,55",u:"kcal/día",in:"masa libre de grasa",src:"Katch-McArdle; factor 1,55 de actividad moderada",ver:"v1",val:"Adultos con % de grasa conocido",edge:"Si cargás tu mantenimiento a mano, se usa ese."},
     {n:"Proteína objetivo",f:"masa libre de grasa × g por kg elegidos (2,4 por defecto), redondeado a 5 g",u:"g/día",in:"masa libre de grasa, g/kg del perfil",src:"Helms et al. (2014): 2,3–3,1 g/kg de masa libre de grasa en déficit",ver:"v1",val:"Entrenamiento de fuerza en déficit",edge:"Orientativo: ajustalo con tu nutricionista."},
     {n:"Mantenimiento medido",f:"consumo promedio − pendiente del peso × ρ; ρ = 9.440 · f + 1.816 · (1 − f) kcal/kg; f = G ÷ (10,4 + G), con G = kg de grasa",u:"kcal/día",in:"comidas y pesajes de 21 días",src:"Hall (2008), densidad energética del cambio de peso; Forbes, partición grasa/magra",ver:"v20",val:"Al menos 10 días con comidas y 8 pesajes en 21 días",edge:"Días con menos de 800 kcal (o del 60 % del mínimo) se descartan por incompletos."},
+    {n:"Fecha estimada para la meta de peso",f:"días = (meta − promedio de 7 días) ÷ pendiente diaria de la tendencia de 28 días; rango con pendiente ± 1,96 × error",u:"fecha",in:"tendencia del peso y metas de tu perfil",src:"Extrapolación lineal; el freno del ritmo, Hall et al., Lancet 2011",ver:"v31.58",val:"Aparece con 7 pesajes en al menos 10 días y si el peso va hacia la meta",edge:"Si la tendencia es plana o va al revés, no da fecha; si el margen de error cruza cero, no da rango."},
+    {n:"Mapa del cuerpo: recuperación",f:"descanso necesario = 72 h si ese día el músculo hizo 6 series o más, 48 h si hizo menos; «casi» en el último día",u:"estado",in:"ejercicios marcados como hechos, 7 días",src:"Thomas et al., Med Sci Sports Exerc 50:2526 (2018)",ver:"v31.58",val:"Regla práctica, no validada como predictor",edge:"No ve el sueño, el esfuerzo ni el dolor muscular de cada sesión: con dolor o rendimiento en baja manda eso."},
     {n:"Tendencia del peso",f:"recta de mínimos cuadrados sobre los pesajes; pendiente × 7; R² = 1 − SSE/SST; error = √(SSE/(n−2)/Sxx)",u:"kg/semana",in:"pesajes de 28 días",src:"Regresión lineal simple",ver:"v31",val:"Mi día la muestra con 5 pesajes; Análisis la lee con 7 en al menos 10 días",edge:"Con todos los pesajes iguales la pendiente es 0 y R² se informa como 1."},
     {n:"Peso promedio",f:"promedio de los pesajes de los últimos 7 días",u:"kg",in:"pesajes",src:"Media aritmética",ver:"v1",val:"Cualquier cantidad de pesajes",edge:"Sin pesajes no muestra valor."},
     {n:"Energía de los macros",f:"4 × proteína + 4 × carbohidratos + 9 × grasa",u:"kcal",in:"gramos de cada macro",src:"Factores de Atwater",ver:"v20",val:"Alimentos comunes; la fibra y los polialcoholes aportan menos",edge:"Si un registro no trae carbohidratos y grasa, se reparten 50/50 las calorías que no son proteína (estimación)."},
@@ -7255,6 +7299,54 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     pie:{n:"Pie o planta",m:[],rx:/salto|carrera|caminata(?! del granjero)|gemelos de pie|zancada|búlgara|escalones/i,tip:"Si duele la planta al dar los primeros pasos de la mañana, suelen ayudar las elevaciones de talón lentas y un calzado firme. Hacelo revisar si duele un punto del hueso."}};
   var INJPAR=["hombro","pecho","costillas","dorsal","biceps","triceps","codo","muneca","flexor","gluteo","aductor","cuad","isquios","rodilla","tibia","gemelo","aquiles","tobillo","pie"],INJSEL={z:"",lado:""};
   function injLadoTxt(z,l){return INJPAR.indexOf(z)>=0&&l?(l==="der"?"lado derecho":"lado izquierdo"):"";}
+  /* v31.58: fecha estimada para llegar a la meta de peso con la tendencia de 28 días (como Libra). Solo muestra: no toca metas ni calorías. */
+  function fdy(k){var y=parse(k).getFullYear();return fd(k)+(y!==new Date().getFullYear()?" de "+y:"");}
+  function etaGoals(cur,d){var g=cfg.prof.goal,T=[];if(!d)return T;
+    if(g==="perder"){if(d.wMid<cur-0.1&&d.wMid>d.wGoal+0.1)T.push(["la meta intermedia",d.wMid]);if(d.wGoal<cur-0.1)T.push(["la meta final",d.wGoal]);}
+    else if(g==="ganar"){var ph=PHC.filter(function(x){return !x.maint&&!x.pause;})[0];if(ph&&ph.w1>cur+0.1)T.push(["la meta del volumen",ph.w1]);}
+    return T;}
+  function etaCalc(cur,tw,t,k){var dir=tw<cur?-1:1,m=t.m;if(m*dir<0.05/7)return null;var d0=(tw-cur)/m,f=m+dir*1.96*t.se,sl=m-dir*1.96*t.se;
+    return {d:Math.round(d0),k:d0>730?null:shift(k,Math.round(d0)),a:shift(k,Math.round((tw-cur)/f)),b:sl*dir>0.005/7&&(tw-cur)/sl<=1095?shift(k,Math.round((tw-cur)/sl)):null};}
+  function etaPlan(tw){var g=cfg.prof.goal;for(var i=0;i<PHC.length;i++){var x=PHC[i];if(x.pause||x.maint)continue;if(g==="perder"?x.w1<=tw+0.05:x.w1>=tw-0.05)return x.b;}return null;}
+  function renderEta(k,w,d){var pe=$("p-eta");if(!pe)return;pe.hidden=true;if(!d||!w.n)return;var cur=w.v,T=etaGoals(cur,d);if(!T.length)return;
+    var t=wTrend(28,k);pe.hidden=false;
+    if(!t||t.n<7||t.span<10){pe.textContent="La fecha estimada para "+T[T.length-1][0]+" aparece con 7 pesajes repartidos en al menos 10 días. En las últimas 4 semanas llevás "+(t?t.n:0)+".";return;}
+    var R=T.map(function(x){return {n:x[0],w:x[1],e:etaCalc(cur,x[1],t,k),p:etaPlan(x[1])};});
+    if(!R[0].e){pe.textContent="Con la tendencia de las últimas 4 semanas ("+sgn(t.wk,2)+" kg por semana) no hay fecha estimada: el peso no se está moviendo hacia "+R[0].n+".";return;}
+    var parts=R.map(function(r){return r.n+" ("+dec(r.w)+" kg) "+(r.e.k?"cerca del "+fdy(r.e.k):"en más de dos años");}),txt="Al ritmo de las últimas 4 semanas ("+sgn(t.wk,2)+" kg por semana), llegarías a "+parts.join(" y a ")+".";
+    var pl=R.filter(function(r){return r.p;});if(pl.length===R.length)txt+=" El plan "+(R.length>1?"las pone para el "+pl.map(function(r){return fdy(r.p);}).join(" y el "):"la pone para el "+fdy(pl[0].p))+".";
+    var L=R[R.length-1];if(L.e.k)txt+=L.e.b?" Con el margen de error de la tendencia, llegarías a "+L.n+" entre el "+fdy(L.e.a)+" y el "+fdy(L.e.b)+".":" Los pesajes todavía varían mucho para dar un rango de fechas.";
+    txt+=cfg.prof.goal==="perder"?" Es una recta: a medida que bajás, el gasto también baja y el ritmo se frena (Hall et al., 2011). Tomala como la fecha más temprana probable.":" Es una recta y el ritmo suele cambiar con el tiempo: tomala como referencia.";
+    pe.textContent=txt;}
+
+  /* v31.58: mapa del cuerpo con las series de la semana y la recuperación de cada músculo, sobre el dibujo de las molestias. */
+  var BMZ={pecho:"pecho",dorsal:"espalda",hombro:"hombros",biceps:"bíceps",triceps:"tríceps",cuad:"cuádriceps",isquios:"isquios",gluteo:"glúteos",gemelo:"gemelos",abdomen:"abdomen"},BMODE="ser";
+  function bmDay(dj){var o={};MUSCLES.forEach(function(m){o[m]=0;});if(!dj||!dj.g||!RD()[dj.g.s])return o;
+    RD()[dj.g.s].ex.forEach(function(x,i){if(!exOf(dj.g,i,x[0]).done)return;var n=setsOf(x[1]);if(o[x[3]]!==undefined)o[x[3]]+=n;(x[4]||[]).forEach(function(s2){if(o[s2]!==undefined)o[s2]+=n/2;});});return o;}
+  function bmData(k){var R={};MUSCLES.forEach(function(m){R[m]={wk:0,j:null,last:0};});
+    for(var j=0;j<7;j++){var o=bmDay(days[shift(k,-j)]);MUSCLES.forEach(function(m){if(!o[m])return;R[m].wk+=o[m];if(R[m].j===null){R[m].j=j;R[m].last=o[m];}});}
+    MUSCLES.forEach(function(m){var r=R[m],v=r.wk;r.l=!v?["l0","Nada"]:v<6?["l1","Poco"]:v<10?["l2","Mantener"]:v<=20?["l3","Zona útil"]:v<=30?["l4","Alto"]:["l5","Más de lo útil"];
+      if(r.j===null)r.r=["r0","Sin entrenar"];else{var need=r.last>=6?3:2;r.need=need;r.r=r.j>=need?["r3","Listo"]:r.j===need-1?["r2","Casi"]:["r1","Recuperándose"];}});
+    return R;}
+  function bmWhen(j){return j===0?"hoy":j===1?"ayer":"hace "+j+" días";}
+  function bmSets(v){return dec0(v)+(Math.abs(v-1)<0.01?" serie":" series");}
+  function renderBM(){var box=$("bm-map");if(!box)return;var NS="http://www.w3.org/2000/svg";
+    if(!box.childNodes.length){[["f","Frente"],["b","Espalda"]].forEach(function(v){var fig=el("figure",null,"bfig"),svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 160 306");svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
+        injSilhouette(svg,NS,v[0]);INJMAP[v[0]].forEach(function(p){var mu=BMZ[p[0]];if(!mu)return;var e=document.createElementNS(NS,"path");e.setAttribute("d",bSmooth(p[2]));e.setAttribute("class","bm-z");e.dataset.mu=mu;svg.appendChild(e);});
+        fig.appendChild(svg);fig.appendChild(el("figcaption",v[1]));box.appendChild(fig);});}
+    var k=today(),R=bmData(k),rec=BMODE==="rec",any=MUSCLES.some(function(m){return R[m].wk>0;});
+    document.querySelectorAll("#bm-seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===BMODE?"true":"false");});
+    box.querySelectorAll(".bm-z").forEach(function(e){var r=R[e.dataset.mu];e.setAttribute("class","bm-z "+(rec?r.r[0]:r.l[0]));});
+    $("bm-sub").textContent=!any?"Todavía no hay ejercicios marcados como hechos en los últimos 7 días. Cuando los marques, el dibujo se pinta músculo por músculo.":rec?"Cuánto descanso lleva cada músculo desde la última vez que lo entrenaste, en los últimos 7 días.":"Series hechas por músculo en los últimos 7 días. Para hipertrofia sirven 10 a 20 (Pelland et al., 2026).";
+    var lg=$("bm-leg");lg.textContent="";(rec?[["r1","Recuperándose"],["r2","Casi"],["r3","Listo"],["r0","Sin entrenar"]]:[["l1","Menos de 6"],["l2","6 a 9"],["l3","10 a 20"],["l4","21 a 30"],["l5","Más de 30"]]).forEach(function(x){var s0=el("span");s0.appendChild(el("i",null,x[0]));s0.appendChild(document.createTextNode(x[1]));lg.appendChild(s0);});
+    var ul=$("bm-list");ul.textContent="";
+    MUSCLES.slice().sort(function(a,b){return rec?((R[a].j===null?99:R[a].j)-(R[b].j===null?99:R[b].j)):(R[b].wk-R[a].wk);}).forEach(function(m){var r=R[m],li=el("li");li.appendChild(el("b",MUSN[m]||m));
+      li.appendChild(el("span",rec?(r.j===null?"Sin entrenar en 7 días":r.r[1]+" · "+bmWhen(r.j)+", "+bmSets(r.last)):(r.wk?bmSets(r.wk)+" · "+r.l[1].toLowerCase():"Nada esta semana")));ul.appendChild(li);});
+    var tip=$("bm-tip"),inf=dayInfo(splitOf(days[k],k)),hit=[];
+    if(inf&&inf.ex){var mm={};inf.ex.forEach(function(x){mm[x[3]]=(mm[x[3]]||0)+setsOf(x[1]);});Object.keys(mm).forEach(function(m){var r=R[m];if(r&&mm[m]>=2&&r.j!==null&&r.j>=1&&r.r[0]==="r1")hit.push(m);});}
+    tip.hidden=!hit.length;if(hit.length)tip.textContent="Hoy tu rutina vuelve a trabajar "+hit.map(function(m){return (MUSN[m]||m).toLowerCase()+" ("+bmSets(R[m].last)+" "+bmWhen(R[m].j)+")";}).join(" y ")+". Si llegás con el músculo cargado o el rendimiento baja, sacá una serie de los accesorios antes que de los básicos.";}
+  (function(){var sg=$("bm-seg");if(sg)sg.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-m]");if(!b)return;BMODE=b.dataset.m;safe(renderBM);});})();
+
   /* Mapa del cuerpo. Cada zona es un contorno de puntos que se suaviza con curvas. Las zonas de un lado se dibujan en la mitad izquierda
      del dibujo y se espejan (x → 160 − x). De frente, la mitad izquierda del dibujo es el lado derecho de la persona; de espalda, el izquierdo. */
   var BODY=[[80,7],[71,10],[67,19],[68,30],[72,38],[73,46],[64,50],[54,53],[46,57],[42,66],[41,80],[39,98],[37,116],[34,132],[31,148],[28,158],[26,167],[29,173],[34,171],[37,163],[40,150],[43,134],[46,118],[49,100],[53,84],[55,94],[57,112],[58,124],[55,140],[53,160],[54,186],[57,210],[57,224],[55,242],[57,262],[60,280],[57,289],[55,296],[62,300],[73,299],[74,291],[73,281],[74,262],[76,240],[76,220],[77,196],[78,170],[80,156]];
@@ -8208,7 +8300,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
-    ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"]];
+    ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
