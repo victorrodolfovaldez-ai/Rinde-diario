@@ -86,6 +86,8 @@ h3{margin:0;font-size:15px;font-weight:600}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 /* v31.59: pliegues uno por uno */
 .isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}
+/* v31.61: planilla CSV */
+.csv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.csv-btns button{flex:1 1 150px}
 /* v31.60: somatotipo */
 .soma-w{margin:10px 0}.soma-w h3{font-size:1rem;margin:0 0 6px}.soma{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}.soma text{fill:var(--muted);font-size:11px}.soma .tri{fill:none;stroke:var(--line);stroke-width:1.5}.soma .ax{stroke:var(--line);stroke-dasharray:3 3}.soma .pt{fill:var(--accent)}.soma .old{fill:var(--accent);opacity:.45}.soma .trk{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.6}.soma-w .note+.note{margin-top:6px}.isak-pl td{white-space:normal}.isak-pl td.num,.isak-pl th.num{white-space:nowrap;text-align:right}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
@@ -2705,6 +2707,17 @@ h2.sect[id]{scroll-margin-top:12px}
       <p class="err" id="dt-err" hidden></p>
       <textarea id="dt-txt" readonly hidden aria-label="Copia de tus datos"></textarea>
       <div id="dt-rec"></div>
+    </details>
+<details class="card" id="csv-card">
+      <summary>Planilla para Excel o Google Sheets</summary>
+      <p class="sub">Descargá tus registros como planilla (.csv) para abrirla en Excel, Google Sheets o LibreOffice y armar tus propios gráficos. Es solo para mirar: la app no la vuelve a importar. Para guardar todo usá la copia de tus datos.</p>
+      <div class="field"><label for="csv-rng">Período</label><select id="csv-rng"><option value="30">Últimos 30 días</option><option value="90" selected>Últimos 90 días</option><option value="365">Último año</option><option value="0">Todo</option></select></div>
+      <div class="csv-btns"><button class="ghost" type="button" id="csv-dias">Descargar días</button><button class="ghost" type="button" id="csv-ent">Descargar entrenos</button></div>
+      <p class="note"><b>Días:</b> una fila por día con peso, calorías, proteína, carbohidratos, grasas, sueño, pulso, hábitos, rutina y bici. <b>Entrenos:</b> una fila por ejercicio con series, mejor serie, RIR y 1RM estimado. No incluye medicación, presión ni análisis.</p>
+      <p class="note">Las columnas van separadas por punto y coma y los decimales con coma, como usa Excel en español. Si Google Sheets junta todo en una columna, importala con Archivo › Importar y elegí punto y coma como separador. La planilla no está cifrada: quien tenga el archivo puede leerla.</p>
+      <p class="okmsg" id="csv-msg" hidden aria-live="polite"></p>
+      <p class="err" id="csv-err" hidden></p>
+      <textarea id="csv-txt" readonly hidden aria-label="Contenido de la planilla"></textarea>
     </details>
 <details class="card" id="snap-card">
       <summary>Copias automáticas</summary>
@@ -6899,15 +6912,36 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function encOk(o){try{return isObj(o)&&o.enc==="AES-GCM-256"&&(!o.kdf||o.kdf==="PBKDF2-SHA256")&&typeof o.salt==="string"&&typeof o.iv==="string"&&typeof o.ct==="string"&&ub64(o.iv).length===12&&ub64(o.salt).length>=16&&ub64(o.ct).length>16;}catch(e){return false;}}
   function decryptText(o,pass){if(!encOk(o))return Promise.reject(new Error("sobre"));var it=nr(o.iter,100000,5000000);if(!it)return Promise.reject(new Error("iter"));
     return deriveKey(pass,ub64(o.salt),it,"decrypt").then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},k,ub64(o.ct));}).then(function(pt){return new TextDecoder().decode(pt);});}
-  function saveFile(name,txt){var msg=$("dt-msg"),er=$("dt-err"),ta=$("dt-txt");msg.hidden=true;er.hidden=true;
-    var fallback=function(){try{var bl=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);msg.hidden=false;msg.textContent="Copia descargada.";toast("Copia descargada.");}catch(e){ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.hidden=false;msg.textContent="No se pudo descargar acá. Copiá este texto y guardalo en un archivo .json.";}};
+  function saveFile(name,txt,o){o=o||{};var pf=o.pf||"dt",okT=o.ok||"Copia descargada.",msg=$(pf+"-msg"),er=$(pf+"-err"),ta=$(pf+"-txt");msg.hidden=true;er.hidden=true;ta.hidden=true;
+    var fallback=function(){try{var bl=new Blob([o.bom?"\ufeff"+txt:txt],{type:o.type||"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);msg.hidden=false;msg.textContent=okT;toast(okT);}catch(e){ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.hidden=false;msg.textContent="No se pudo descargar acá. Copiá este texto y guardalo en un archivo "+(o.ext||".json")+".";}};
     var go=window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null);
-    go.then(function(dl){if(!dl){fallback();return;}return dl.save({filename:name,data:txt}).then(function(){msg.hidden=false;msg.textContent="Copia descargada.";toast("Copia descargada.");},
+    go.then(function(dl){if(!dl){fallback();return;}return dl.save({filename:name,data:o.bom?"\ufeff"+txt:txt}).then(function(){msg.hidden=false;msg.textContent=okT;toast(okT);},
       function(e){if(e&&e.code==="declined"){msg.hidden=false;msg.textContent="Descarga cancelada.";}else fallback();});}).catch(fallback);}
   $("dt-exp-enc").addEventListener("click",function(){var p=$("dt-pass").value,er=$("dt-err");if(p.length<8){er.hidden=false;er.textContent="La contraseña tiene que tener 8 caracteres o más.";$("dt-pass").focus();return;}
     if(!(window.crypto&&crypto.subtle)){er.hidden=false;er.textContent="Este navegador no permite cifrar. Usá la copia común.";return;}er.hidden=true;
     var xp=xParts();if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}
     signObj(exportObj(xp)).then(function(t){return encryptText(t,p);}).then(function(t){$("dt-pass").value="";if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+"cifrada-"+today()+".json",t);opLog("exportar","Copia cifrada"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa"));},function(){er.hidden=false;er.textContent="No se pudo cifrar la copia.";});});
+  /* ---------- v31.61: planilla CSV para Excel o Google Sheets ---------- */
+  function csvCell(v){if(v===null||v===undefined||v==="")return "";if(typeof v==="number"){if(!isFinite(v))return "";return String(Math.round(v*10)/10).replace(".",",");}
+    var t=String(v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[;"\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
+  function csvJoin(rows){return rows.map(function(r){return r.map(csvCell).join(";");}).join("\r\n")+"\r\n";}
+  function csvKeys(){var n=+$("csv-rng").value||0,t=today(),from=n?shift(t,-(n-1)):"";return Object.keys(days).filter(function(k){return DKEY.test(k)&&k<=t&&(!from||k>=from);}).sort();}
+  function csvExOk(n,e){return !/^\d+$/.test(n)&&isObj(e)&&(e.kg>0||e.sets>0||e.done);}
+  function csvDias(){var rows=[["Fecha","Peso (kg)","Calorías (kcal)","Proteína (g)","Carbohidratos (g)","Grasas (g)","Comidas anotadas","Sueño (h)","Pulso al despertar","Pasos","Agua","Suplementos","Rutina","Ejercicios con datos","Bici (km)","Bici (min)"]];
+    csvKeys().forEach(function(k){var d=days[k];if(!isObj(d))return;var E=Array.isArray(d.e)?d.e:[],kc=0,p=0,c=0,f=0,hc=false,hf=false;E.forEach(function(x){kc+=+x.k||0;p+=+x.p||0;if(typeof x.c==="number"){c+=x.c;hc=true;}if(typeof x.f==="number"){f+=x.f;hf=true;}});
+      var exN=d.g&&isObj(d.g.ex)?Object.keys(d.g.ex).filter(function(n){return csvExOk(n,d.g.ex[n]);}).length:0,bk=isObj(d.bike)&&d.bike.km>0?d.bike:null;
+      var row=[k,typeof d.peso==="number"?d.peso:"",E.length?Math.round(kc):"",E.length?Math.round(p):"",hc?Math.round(c):"",hf?Math.round(f):"",E.length||"",typeof d.sueno==="number"?d.sueno:"",typeof d.fc==="number"?d.fc:"",d.steps?"Sí":"",d.agua?"Sí":"",d.supl?"Sí":"",exN?dayInfo(d.g.s).n:"",exN||"",bk?bk.km:"",bk&&bk.min>0?Math.round(bk.min):""];
+      if(row.slice(1).some(function(v){return v!=="";}))rows.push(row);});return rows;}
+  function csvEnt(){var rows=[["Fecha","Rutina","Ejercicio","Series hechas","Calentamientos","Mejor serie (kg)","Repeticiones","RIR","1RM estimado (kg)","Completo"]];
+    csvKeys().forEach(function(k){var d=days[k];if(!isObj(d)||!d.g||!isObj(d.g.ex))return;var rn=dayInfo(d.g.s).n;
+      Object.keys(d.g.ex).forEach(function(n){var e=d.g.ex[n];if(!csvExOk(n,e))return;var w=typeof e.ty==="string"?(e.ty.match(/w/g)||[]).length:0,kg=e.kg>0?e.kg:null,v=kg&&e.r>0?e1rm(kg,e.r,e.rir):null;
+        rows.push([k,rn,n,e.sets>0?e.sets:"",w||"",kg===null?"":kg,kg&&e.r>0?e.r:"",kg&&typeof e.rir==="number"?e.rir:"",v?Math.round(v*2)/2:"",e.done?"Sí":"No"]);});});return rows;}
+  function csvGo(kind){var er=$("csv-err"),rows=kind==="dias"?csvDias():csvEnt();$("csv-msg").hidden=true;$("csv-txt").hidden=true;
+    if(rows.length<2){er.hidden=false;er.textContent=kind==="dias"?"No hay días con datos en ese período.":"No hay entrenos anotados en ese período.";return;}er.hidden=true;
+    var n=rows.length-1;saveFile("rinde-diario-"+(kind==="dias"?"dias":"entrenos")+"-"+today()+".csv",csvJoin(rows),{pf:"csv",type:"text/csv;charset=utf-8",bom:true,ext:".csv",ok:"Planilla descargada: "+n+(kind==="dias"?(n===1?" día.":" días."):(n===1?" ejercicio.":" ejercicios."))});
+    opLog("exportar","Planilla de "+(kind==="dias"?"días":"entrenos")+" ("+n+" filas)");}
+  $("csv-dias").addEventListener("click",function(){csvGo("dias");});
+  $("csv-ent").addEventListener("click",function(){csvGo("ent");});
   $("dt-exp").addEventListener("click",function(){var xp=xParts(),er=$("dt-err");if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}er.hidden=true;
     signObj(exportObj(xp)).then(function(t){if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+today()+".json",t);opLog("exportar","Copia"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa")+" con huella SHA-256");});});
   function restoreChecked(bk,done){var go=function(){var nd=Object.keys(bk.dias||{}).length;restoreAll(bk);var ok=Object.keys(days).length===Object.keys(vDays(bk.dias)).length;
@@ -7008,7 +7042,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.60";
+  var APPV="31.61";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8382,7 +8416,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
     ["Entrenar paso a paso (modo concentración)","fx-go","entreno","rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
-    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
+    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-reset","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],

@@ -20,6 +20,8 @@ En Salud, «Evolución del peso» estima cuándo llegás a tu meta con la tenden
 
 En «Evaluaciones de composición corporal» podés cargar la fecha real de la evaluación y, si querés, los seis pliegues uno por uno y la masa muscular. La app muestra cuánto cambió cada pliegue, el tronco y brazos y piernas desde la evaluación anterior, y marca como igual lo que entra en el error de medición. Si cargás el somatotipo de tu informe, lo ubica en la somatocarta, dice su categoría y cuánto se movió desde la evaluación anterior.
 
+En Más › Datos y copias de seguridad, «Planilla para Excel o Google Sheets» descarga tus días (peso, comidas, sueño, hábitos, rutina y bici) o tus entrenos (series, mejor serie, RIR y 1RM estimado) en un archivo .csv, con punto y coma entre columnas y coma decimal. Es solo para mirar o hacer gráficos: no incluye datos de salud y la app no la vuelve a importar.
+
 ## Instalarla como app
 
 Abrí la página publicada en el teléfono o en la computadora:
