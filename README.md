@@ -18,7 +18,7 @@ Lo secundario está en apartados que empiezan cerrados. El buscador (Ctrl K o la
 
 En Salud, «Evolución del peso» estima cuándo llegás a tu meta con la tendencia de las últimas 4 semanas y su margen de error. Es solo una estimación: no cambia tus metas ni tus calorías.
 
-En «Evaluaciones de composición corporal» podés cargar la fecha real de la evaluación y, si querés, los seis pliegues uno por uno y la masa muscular. La app muestra cuánto cambió cada pliegue, el tronco y brazos y piernas desde la evaluación anterior, y marca como igual lo que entra en el error de medición.
+En «Evaluaciones de composición corporal» podés cargar la fecha real de la evaluación y, si querés, los seis pliegues uno por uno y la masa muscular. La app muestra cuánto cambió cada pliegue, el tronco y brazos y piernas desde la evaluación anterior, y marca como igual lo que entra en el error de medición. Si cargás el somatotipo de tu informe, lo ubica en la somatocarta, dice su categoría y cuánto se movió desde la evaluación anterior.
 
 ## Instalarla como app
 

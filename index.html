@@ -85,7 +85,9 @@ h3{margin:0;font-size:15px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 /* v31.59: pliegues uno por uno */
-.isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}.isak-pl td{white-space:normal}.isak-pl td.num,.isak-pl th.num{white-space:nowrap;text-align:right}
+.isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}
+/* v31.60: somatotipo */
+.soma-w{margin:10px 0}.soma-w h3{font-size:1rem;margin:0 0 6px}.soma{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}.soma text{fill:var(--muted);font-size:11px}.soma .tri{fill:none;stroke:var(--line);stroke-width:1.5}.soma .ax{stroke:var(--line);stroke-dasharray:3 3}.soma .pt{fill:var(--accent)}.soma .old{fill:var(--accent);opacity:.45}.soma .trk{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.6}.soma-w .note+.note{margin-top:6px}.isak-pl td{white-space:normal}.isak-pl td.num,.isak-pl th.num{white-space:nowrap;text-align:right}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field label{font-size:13px;font-weight:500;color:var(--muted)}
 input[type=number],input[type=text],input[type=search],input[type=password],input[type=date],input[type=time],select,textarea{font:inherit;color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0;min-height:44px}
@@ -2205,6 +2207,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="chbox" id="ch-isak"></div>
       <div class="chbox" id="ch-comp"></div>
       <div class="isak-pl" id="isak-pl" hidden></div>
+      <div class="soma-w" id="soma-w" hidden></div>
       <details class="more"><summary>Ver evaluaciones anteriores</summary><div class="tbl"><table><thead><tr><th>Fecha</th><th class="num">Peso</th><th class="num">% grasa</th><th class="num">Σ 6 pliegues</th></tr></thead><tbody id="isak-list"></tbody></table></div></details>
       <div class="row3">
         <div class="field"><label for="i-peso">Peso, kg</label><input type="number" id="i-peso" inputmode="decimal" step="0.1"></div>
@@ -2212,7 +2215,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <div class="field"><label for="i-s6">Σ 6, mm</label><input type="number" id="i-s6" inputmode="decimal" step="0.5"></div>
       </div>
       <div class="field"><label for="i-d">Fecha de la evaluación</label><input type="date" id="i-d"></div>
-      <details class="more" id="i-pl-w"><summary>Pliegues uno por uno y masa muscular (opcional)</summary>
+      <details class="more" id="i-pl-w"><summary>Pliegues, masa muscular y somatotipo (opcional)</summary>
         <p class="note">Copialos de tu informe. Si cargás los seis, la suma se calcula sola.</p>
         <div class="row3">
           <div class="field"><label for="i-pl-tr">Tríceps, mm</label><input type="number" id="i-pl-tr" inputmode="decimal" step="0.5"></div>
@@ -2223,6 +2226,12 @@ h2.sect[id]{scroll-margin-top:12px}
           <div class="field"><label for="i-pl-pa">Pantorrilla, mm</label><input type="number" id="i-pl-pa" inputmode="decimal" step="0.5"></div>
         </div>
         <div class="field"><label for="i-mm">Masa muscular, kg</label><input type="number" id="i-mm" inputmode="decimal" step="0.1"></div>
+        <p class="note">Somatotipo, como figura en tu informe (por ejemplo 3,7 - 7,3 - 0,1).</p>
+        <div class="row3">
+          <div class="field"><label for="i-so-e">Endomorfia</label><input type="number" id="i-so-e" inputmode="decimal" step="0.01"></div>
+          <div class="field"><label for="i-so-m">Mesomorfia</label><input type="number" id="i-so-m" inputmode="decimal" step="0.01"></div>
+          <div class="field"><label for="i-so-c">Ectomorfia</label><input type="number" id="i-so-c" inputmode="decimal" step="0.01"></div>
+        </div>
       </details>
       <p class="err" id="i-err" hidden></p>
       <button class="ghost" type="button" id="i-add">Agregar evaluación</button>
@@ -3197,8 +3206,38 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     return undefined;}
   /* v31.59: los seis pliegues ISAK por separado (mm) */
   var PLS=[["tr","Tríceps"],["se","Subescapular"],["si","Supraespinal"],["ab","Abdominal"],["mu","Muslo"],["pa","Pantorrilla"]];
+  function sov(a){if(!Array.isArray(a)||a.length!==3)return undefined;var o=a.map(function(v){return nr(v,0.1,15);});return o.indexOf(null)<0?o:undefined;}
   function plv(p){if(!p||typeof p!=="object"||Array.isArray(p))return undefined;var o={},n=0;PLS.forEach(function(z){var v=nr(p[z[0]],1,90);if(v!==null){o[z[0]]=v;n++;}});return n?o:undefined;}
   /* Cambio de cada pliegue contra la evaluación anterior. Por debajo de 1 mm o del 5 % queda dentro del error técnico de medición (Perini et al., 2005) */
+  /* Somatotipo de Heath-Carter: categoría, punto en la somatocarta y distancia entre dos evaluaciones (Carter y Heath, 1990) */
+  function somaCat(e,m,c){var q=function(a,b){return Math.abs(a-b)<=0.5;};
+    if(Math.abs(e-m)<=1&&Math.abs(m-c)<=1&&Math.abs(e-c)<=1)return "central";
+    if(q(e,m)&&c<Math.min(e,m))return "mesomorfo-endomorfo";if(q(m,c)&&e<Math.min(m,c))return "mesomorfo-ectomorfo";if(q(e,c)&&m<Math.min(e,c))return "endomorfo-ectomorfo";
+    if(e>=m&&e>=c)return q(m,c)?"endomorfo balanceado":m>c?"endomorfo mesomórfico":"endomorfo ectomórfico";
+    if(m>=e&&m>=c)return q(e,c)?"mesomorfo balanceado":e>c?"mesomorfo endomórfico":"mesomorfo ectomórfico";
+    return q(e,m)?"ectomorfo balanceado":m>e?"ectomorfo mesomórfico":"ectomorfo endomórfico";}
+  function somaXY(o){return [o[2]-o[0],2*o[1]-(o[0]+o[2])];}
+  function somaSAD(a,b){return Math.sqrt(Math.pow(a[0]-b[0],2)+Math.pow(a[1]-b[1],2)+Math.pow(a[2]-b[2],2));}
+  function renderSoma(){var box=$("soma-w");if(!box)return;box.textContent="";
+    var a=(S.isak||[]).filter(function(x){return Array.isArray(x.so)&&x.so.length===3;}).sort(function(x,y){return x.d<y.d?-1:1;});
+    if(!a.length){box.hidden=true;return;}box.hidden=false;
+    var L=a[a.length-1],P=a.length>1?a[a.length-2]:null,f=function(o){return o.map(function(v){return dec(v,1);}).join(" - ");};
+    box.appendChild(el("h3","Somatotipo"));
+    var NS="http://www.w3.org/2000/svg",W=300,H=340,x0=-10,x1=10,y0=-11,y1=18,sx=function(x){return (x-x0)/(x1-x0)*W;},sy=function(y){return H-(y-y0)/(y1-y0)*H;};
+    var sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("class","soma");sv.setAttribute("aria-hidden","true");
+    var mk=function(t,at){var n=document.createElementNS(NS,t);for(var k in at)n.setAttribute(k,at[k]);sv.appendChild(n);return n;};
+    var A=[sx(-8),sy(-8)],B=[sx(8),sy(-8)],C=[sx(0),sy(16)],r1=Math.hypot(B[0]-A[0],B[1]-A[1]),r2=Math.hypot(C[0]-B[0],C[1]-B[1]);
+    mk("path",{d:"M"+A+" A"+r1+" "+r1+" 0 0 0 "+B+" A"+r2+" "+r2+" 0 0 0 "+C+" A"+r2+" "+r2+" 0 0 0 "+A,"class":"tri"});
+    [[A,"Endomorfia",[-2,16],"start"],[B,"Ectomorfia",[2,16],"end"],[C,"Mesomorfia",[0,-8],"middle"]].forEach(function(v){mk("line",{x1:sx(0),y1:sy(0),x2:v[0][0],y2:v[0][1],"class":"ax"});var t=mk("text",{x:v[0][0]+v[2][0],y:v[0][1]+v[2][1],"text-anchor":v[3]});t.textContent=v[1];});
+    var pts=a.slice(-8).map(function(x){var p=somaXY(x.so);return [sx(Math.max(x0,Math.min(x1,p[0]))),sy(Math.max(y0,Math.min(y1,p[1])))];});
+    if(pts.length>1)mk("polyline",{points:pts.map(function(p){return p.join(",");}).join(" "),"class":"trk"});
+    pts.forEach(function(p,i){mk("circle",{cx:p[0],cy:p[1],r:i===pts.length-1?6:4,"class":i===pts.length-1?"pt":"old"});});
+    box.appendChild(sv);
+    var t="El "+fdy(L.d)+": "+f(L.so)+", "+somaCat(L.so[0],L.so[1],L.so[2])+".";
+    if(P){var sad=somaSAD(L.so,P.so);t+=" Contra el "+fdy(P.d)+" ("+f(P.so)+"), la distancia es de "+dec(sad,2)+(sad>=1?": es un cambio que se nota.":": desde 1 suele considerarse un cambio que se nota, así que todavía es chico.");}
+    else t+=" Con la próxima evaluación vas a ver hacia dónde se mueve.";
+    box.appendChild(el("p",t,"note"));
+    box.appendChild(el("p","El primer número sube con la grasa, el segundo con el músculo y el hueso en relación con la altura, y el tercero cuanto más delgado y alargado es el cuerpo. El punto más grande es tu última evaluación; los más chicos, las anteriores.","note"));}
   function plDelta(a,b){var d=a-b,lim=Math.max(1,b*0.05);return Math.abs(d)<lim?0:d;}
   function renderIsakPl(){var di=$("i-d");if(di){di.max=today();if(!di.value&&document.activeElement!==di)di.value=today();}
     var box=$("isak-pl");if(!box)return;box.textContent="";
@@ -3252,7 +3291,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(Array.isArray(s.trt))o.trt=s.trt.filter(function(x){return typeof x==="string"&&DKEY.test(x);}).slice(0,2000);
     if(Array.isArray(s.bp))o.bp=s.bp.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&nr(x.s,50,280)!==null&&nr(x.di,20,180)!==null;}).map(function(x){return {d:x.d,s:x.s,di:x.di,p:nr(x.p,20,250)};}).slice(0,2000);
     if(Array.isArray(s.waist))o.waist=s.waist.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&nr(x.v,30,250)!==null;}).map(function(x){return {d:x.d,v:x.v};}).slice(0,2000);
-    if(Array.isArray(s.isak))o.isak=s.isak.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&(nr(x.peso,20,350)!==null||nr(x.g,1,70)!==null||nr(x.s6,5,500)!==null);}).map(function(x){return {d:x.d,peso:nr(x.peso,20,350),g:nr(x.g,1,70),s6:nr(x.s6,5,500),pl:plv(x.pl),mm:nr(x.mm,10,150)};}).slice(0,500);
+    if(Array.isArray(s.isak))o.isak=s.isak.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&(nr(x.peso,20,350)!==null||nr(x.g,1,70)!==null||nr(x.s6,5,500)!==null);}).map(function(x){return {d:x.d,peso:nr(x.peso,20,350),g:nr(x.g,1,70),s6:nr(x.s6,5,500),pl:plv(x.pl),mm:nr(x.mm,10,150),so:sov(x.so)};}).slice(0,500);
     if(Array.isArray(s.labv))o.labv=s.labv.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.k==="string"&&x.k.length<12&&nr(x.v,0,1e6)!==null;}).map(function(x){return {d:x.d,k:x.k,v:x.v};}).slice(0,5000);
     if(Array.isArray(s.obs))o.obs=s.obs.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.t==="string"&&x.t.trim();}).map(function(x){return {id:String(x.id||Math.random().toString(36).slice(2)).slice(0,24),d:x.d,k:["dec","med","ref"].indexOf(x.k)>=0?x.k:"dec",t:x.t.trim().slice(0,300)};}).slice(0,2000);
     if(Array.isArray(s.coach))o.coach=s.coach.filter(function(x){return isObj(x)&&DKEY.test(x.d||"")&&typeof x.t==="string";}).map(function(x){return {r:String(x.r||"").slice(0,80),d:x.d,t:x.t.slice(0,200),a:String(x.a||"").slice(0,400),ok:x.ok===true};}).slice(-60);
@@ -6408,7 +6447,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       S.isak.slice().sort(function(a,b){return a.d<b.d?1:-1;}).forEach(function(x){var tr=el("tr");tr.appendChild(el("td",fd(x.d)));
         tr.appendChild(el("td",typeof x.peso==="number"?dec(x.peso):"–","num"));tr.appendChild(el("td",typeof x.g==="number"?dec(x.g,2).replace(/0$/,""):"–","num"));
         tr.appendChild(el("td",typeof x.s6==="number"?dec(x.s6):"–","num"));il.appendChild(tr);});
-      safe(function renderIsakPlS(){renderIsakPl();});}
+      safe(function renderIsakPlS(){renderIsakPl();});safe(function renderSomaS(){renderSoma();});}
     if(M.labs){var lb=$("labs"),L=cfg.labsList,sig=L.join("|");
       if(lb.dataset.sig!==sig){lb.textContent="";lb.dataset.sig=sig;
         if(!L.length)lb.appendChild(el("p","Agregá estudios a tu lista en Más → Controles de salud.","empty"));
@@ -6777,10 +6816,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!DKEY.test(dk)||dk>today()){$("i-err").textContent="Revisá la fecha: no puede ser posterior a hoy.";$("i-err").hidden=false;return;}
     PLS.forEach(function(z){var v=num("i-pl-"+z[0]);if(v===null||isNaN(v))return;if(v>=1&&v<=90){pl[z[0]]=v;npl++;}else bad=bad||z[1];});
     if(bad){$("i-err").textContent="Revisá el pliegue "+bad.toLowerCase()+": va de 1 a 90 mm.";$("i-err").hidden=false;return;}
+    var so=["e","m","c"].map(function(z){var v=num("i-so-"+z);return v>=0.1&&v<=15?v:null;}),nso=so.filter(function(v){return v!==null;}).length;
+    if(nso&&nso<3){$("i-err").textContent="Para el somatotipo cargá los tres números: endomorfia, mesomorfia y ectomorfia.";$("i-err").hidden=false;return;}
     if(!(s6>10&&s6<400)&&npl===6)s6=Math.round(PLS.reduce(function(a,z){return a+pl[z[0]];},0)*10)/10;
     $("i-err").hidden=true;S.isak=S.isak.filter(function(x){return x.d!==dk;});
-    var ev={d:dk,peso:pe,g:g>3&&g<60?g:null,s6:s6>10&&s6<400?s6:null};if(npl)ev.pl=pl;if(mm>=10&&mm<=150)ev.mm=mm;S.isak.push(ev);
-    ["i-peso","i-g","i-s6","i-mm","i-d"].concat(PLS.map(function(z){return "i-pl-"+z[0];})).forEach(function(i){$(i).value="";});$("i-pl-w").open=false;saveSalud();});
+    var ev={d:dk,peso:pe,g:g>3&&g<60?g:null,s6:s6>10&&s6<400?s6:null};if(npl)ev.pl=pl;if(mm>=10&&mm<=150)ev.mm=mm;if(nso===3)ev.so=so;S.isak.push(ev);
+    ["i-peso","i-g","i-s6","i-mm","i-d","i-so-e","i-so-m","i-so-c"].concat(PLS.map(function(z){return "i-pl-"+z[0];})).forEach(function(i){$(i).value="";});$("i-pl-w").open=false;saveSalud();});
 
   /* ---------- Eventos: Más ---------- */
   $("pf-save").addEventListener("click",savePerfil);
@@ -6967,7 +7008,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.59";
+  var APPV="31.60";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7233,6 +7274,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     {n:"Proteína objetivo",f:"masa libre de grasa × g por kg elegidos (2,4 por defecto), redondeado a 5 g",u:"g/día",in:"masa libre de grasa, g/kg del perfil",src:"Helms et al. (2014): 2,3–3,1 g/kg de masa libre de grasa en déficit",ver:"v1",val:"Entrenamiento de fuerza en déficit",edge:"Orientativo: ajustalo con tu nutricionista."},
     {n:"Mantenimiento medido",f:"consumo promedio − pendiente del peso × ρ; ρ = 9.440 · f + 1.816 · (1 − f) kcal/kg; f = G ÷ (10,4 + G), con G = kg de grasa",u:"kcal/día",in:"comidas y pesajes de 21 días",src:"Hall (2008), densidad energética del cambio de peso; Forbes, partición grasa/magra",ver:"v20",val:"Al menos 10 días con comidas y 8 pesajes en 21 días",edge:"Días con menos de 800 kcal (o del 60 % del mínimo) se descartan por incompletos."},
     {n:"Fecha estimada para la meta de peso",f:"días = (meta − promedio de 7 días) ÷ pendiente diaria de la tendencia de 28 días; rango con pendiente ± 1,96 × error",u:"fecha",in:"tendencia del peso y metas de tu perfil",src:"Extrapolación lineal; el freno del ritmo, Hall et al., Lancet 2011",ver:"v31.58",val:"Aparece con 7 pesajes en al menos 10 días y si el peso va hacia la meta",edge:"Si la tendencia es plana o va al revés, no da fecha; si el margen de error cruza cero, no da rango."},
+    {n:"Somatotipo: somatocarta y cambio",f:"X = ectomorfia − endomorfia; Y = 2 × mesomorfia − (endomorfia + ectomorfia); distancia = √(Δendo² + Δmeso² + Δecto²)",u:"unidades de somatotipo",in:"los tres números de tu informe ISAK",src:"Carter y Heath, Somatotyping: development and applications (1990)",ver:"v31.60",val:"Una distancia de 1 o más suele tomarse como cambio que se nota",edge:"La app no calcula el somatotipo: usa el que trae tu informe, que necesita diámetros y perímetros."},
     {n:"Pliegues: cambio real o error",f:"cambio = pliegue ahora − pliegue anterior; se marca igual si |cambio| < máx(1 mm; 5 % del anterior). Tronco = subescapular + supraespinal + abdominal; brazos y piernas = tríceps + muslo + pantorrilla",u:"mm",in:"evaluaciones con pliegues cargados uno por uno",src:"Perini et al., Rev Bras Med Esporte 11:81 (2005)",ver:"v31.59",val:"Umbral del error técnico aceptable para un evaluador con experiencia",edge:"Con evaluadores distintos el error es mayor: tomá con cuidado los cambios chicos."},
     {n:"Mapa del cuerpo: recuperación",f:"descanso necesario = 72 h si ese día el músculo hizo 6 series o más, 48 h si hizo menos; «casi» en el último día",u:"estado",in:"ejercicios marcados como hechos, 7 días",src:"Thomas et al., Med Sci Sports Exerc 50:2526 (2018)",ver:"v31.58",val:"Regla práctica, no validada como predictor",edge:"No ve el sueño, el esfuerzo ni el dolor muscular de cada sesión: con dolor o rendimiento en baja manda eso."},
     {n:"Tendencia del peso",f:"recta de mínimos cuadrados sobre los pesajes; pendiente × 7; R² = 1 − SSE/SST; error = √(SSE/(n−2)/Sxx)",u:"kg/semana",in:"pesajes de 28 días",src:"Regresión lineal simple",ver:"v31",val:"Mi día la muestra con 5 pesajes; Análisis la lee con 7 en al menos 10 días",edge:"Con todos los pesajes iguales la pendiente es 0 y R² se informa como 1."},
@@ -8348,6 +8390,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
+    ["Somatotipo: somatocarta y cambio entre evaluaciones","isak-card","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
     ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","isak-card","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
     ["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
