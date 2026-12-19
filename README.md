@@ -22,6 +22,8 @@ En «Evaluaciones de composición corporal» podés cargar la fecha real de la e
 
 En Más › Datos y copias de seguridad, «Planilla para Excel o Google Sheets» descarga tus días (peso, comidas, sueño, hábitos, rutina y bici) o tus entrenos (series, mejor serie, RIR y 1RM estimado) en un archivo .csv, con punto y coma entre columnas y coma decimal. Es solo para mirar o hacer gráficos: no incluye datos de salud y la app no la vuelve a importar.
 
+En Entreno › Progreso y estadísticas, debajo de «Tus récords», podés elegir un ejercicio y ver sus últimas sesiones: la serie guardada cada día, las series hechas, el 1RM estimado y cuándo marcaste un récord nuevo.
+
 ## Instalarla como app
 
 Abrí la página publicada en el teléfono o en la computadora:

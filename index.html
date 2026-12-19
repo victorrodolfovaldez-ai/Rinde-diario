@@ -86,6 +86,8 @@ h3{margin:0;font-size:15px;font-weight:600}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 /* v31.59: pliegues uno por uno */
 .isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}
+/* v31.62: historial por ejercicio */
+.rh-f{margin-top:12px}.rh-tb td small{display:block;color:var(--muted);font-size:12px}.rh-tb .rh-pr{color:var(--accent);font-weight:600}.rh-tb td.num{white-space:nowrap}
 /* v31.61: planilla CSV */
 .csv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.csv-btns button{flex:1 1 150px}
 /* v31.60: somatotipo */
@@ -1495,6 +1497,8 @@ h2.sect[id]{scroll-margin-top:12px}
       <div id="rec-mk"></div>
       <div class="tbl"><table class="rec-tb"><caption class="sr">Récords por ejercicio</caption><thead><tr><th>Ejercicio</th><th class="num">1RM est.</th><th>Mejor serie</th></tr></thead><tbody id="rec-tb"></tbody></table></div>
       <p class="meta" id="rec-n"></p>
+      <div class="field rh-f"><label for="rh-sel">Historial de un ejercicio</label><select id="rh-sel" disabled><option value="">Todavía no hay ejercicios anotados</option></select></div>
+      <div id="rh-box" aria-live="polite"></div>
     </div>
 <div class="card" id="frec-card">
       <h2>Frecuencia e historial</h2>
@@ -5271,6 +5275,28 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(v>cur){var p=el("p");p.textContent="Con tu serie de "+R.n.toLowerCase()+" del "+fd(R.d)+" ("+fk(R.s.kg)+" × "+R.s.r+") estimás "+fk(v)+" kg; tu marca cargada es "+(cur?fk(cur)+" kg":"ninguna")+". ";
         var b=el("button","Usar "+fk(v)+" kg como marca","ghost");b.type="button";b.addEventListener("click",function(){var old=cfg[M[0]]||0;cfg[M[0]]=v;saveCfg();opLog("perfil","Marca de "+M[1]+": "+fk(old)+" → "+fk(v)+" kg (estimada)");toast("Marca de "+M[1]+": "+fk(v)+" kg.");});p.appendChild(b);box.appendChild(p);}});
     if(box.childNodes.length)mk.appendChild(box);}
+  /* ---------- v31.62: historial de un ejercicio ---------- */
+  var RHN="";
+  function rhScan(){var o={};Object.keys(days).forEach(function(k){if(!DKEY.test(k))return;var d=days[k];if(!isObj(d)||!d.g||!isObj(d.g.ex))return;
+      Object.keys(d.g.ex).forEach(function(n){var e=d.g.ex[n];if(/^\d+$/.test(n)||!isObj(e)||!(e.kg>0||e.sets>0||e.done))return;(o[n]||(o[n]=[])).push({k:k,e:e});});});
+    Object.keys(o).forEach(function(n){o[n].sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:0;});});return o;}
+  function renderRH(){var sel=$("rh-sel"),box=$("rh-box");if(!sel||!box)return;var o=rhScan(),N=Object.keys(o).sort(function(a,b){return a.localeCompare(b,"es");});
+    if(RHN&&!o[RHN])RHN="";sel.textContent="";var o0=el("option",N.length?"Elegí un ejercicio":"Todavía no hay ejercicios anotados");o0.value="";sel.appendChild(o0);
+    N.forEach(function(n){var op=el("option",n+" ("+o[n].length+")");op.value=n;sel.appendChild(op);});sel.value=RHN;sel.disabled=!N.length;box.textContent="";if(!RHN)return;
+    var H=o[RHN],best=0,bestK="",rows=H.map(function(h){var e=h.e,v=e.kg>0&&e.r>0?e1rm(e.kg,e.r,e.rir):null,pr=false;if(v&&v>best+1e-9){pr=best>0;best=v;bestK=h.k;}return {k:h.k,e:e,v:v,pr:pr};});
+    var kgN=rows.filter(function(r){return r.e.kg>0;}).length,lastV=null,firstV=null;rows.forEach(function(r){if(r.v){if(firstV===null)firstV=r;lastV=r;}});
+    var txt=H.length+(H.length===1?" sesión":" sesiones")+" desde el "+fd(H[0].k)+" de "+H[0].k.slice(0,4)+".";
+    if(best>0)txt+=" Mejor 1RM estimado: "+fk(Math.round(best*2)/2)+" kg, el "+fd(bestK)+".";
+    if(firstV&&lastV&&lastV!==firstV){var dv=Math.round((lastV.v-firstV.v)*2)/2;txt+=" Desde la primera serie con kilos, "+(dv===0?"igual.":(dv>0?"subiste ":"bajaste ")+fk(Math.abs(dv))+" kg.");}
+    else if(!kgN)txt+=" No tiene kilos anotados, solo series.";
+    box.appendChild(el("p",txt,"note"));
+    var w=el("div","","tbl"),tb=el("table","","rh-tb"),cp=el("caption","Historial de "+RHN,"sr"),th=el("thead"),hr=el("tr");tb.appendChild(cp);["Fecha","Mejor serie","Series","1RM est."].forEach(function(h,ix){var c=el("th",h,ix>=2?"num":"");hr.appendChild(c);});th.appendChild(hr);tb.appendChild(th);
+    var bd=el("tbody"),R=rows.slice().reverse(),sh=R.slice(0,10);sh.forEach(function(r){var tr=el("tr"),e=r.e,c0=el("td",fd(r.k));if(r.k.slice(0,4)!==today().slice(0,4))c0.appendChild(el("small",r.k.slice(0,4)));tr.appendChild(c0);
+      var c1=el("td",e.kg>0?fk(e.kg)+" kg"+(e.r>0?" × "+e.r:"")+(typeof e.rir==="number"?" · RIR "+fk(e.rir):""):"Sin kilos");if(r.pr)c1.appendChild(el("small","Récord nuevo","rh-pr"));tr.appendChild(c1);
+      tr.appendChild(el("td",e.sets>0?String(e.sets):"–","num"));tr.appendChild(el("td",r.v?fk(Math.round(r.v*2)/2):"–","num"));bd.appendChild(tr);});tb.appendChild(bd);w.appendChild(tb);box.appendChild(w);
+    if(R.length>10)box.appendChild(el("p","Se muestran las últimas 10 de "+R.length+" sesiones. La planilla de entrenos, en Más › Datos, trae todas.","meta"));
+    box.appendChild(el("p","«Mejor serie» es la que quedó guardada ese día. «Récord nuevo» marca cuando superaste lo mejor que tenías hasta esa fecha.","note"));}
+  $("rh-sel").addEventListener("change",function(){RHN=$("rh-sel").value;renderRH();});
   /* velocidad para estimar la duración: primero las salidas con reloj, después la bici anotada en el día */
   function bsSpeed(){var a=bwAll().filter(function(r){return r.km>0&&r.s>0;}).slice(-5),km=0,h=0;a.forEach(function(r){km+=r.km;h+=r.s/3600;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+a.length+(a.length===1?" salida":" salidas")+" con reloj"};
     var b=Object.keys(days).sort().map(function(k){return days[k].bike;}).filter(function(x){return x&&x.km>0&&x.min>0;}).slice(-5);km=0;h=0;b.forEach(function(x){km+=x.km;h+=x.min/60;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+b.length+" salidas anotadas"};
@@ -5858,7 +5884,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     /* v31.24 */
     safe(renderBS);safe(renderBW);
     /* v31.30 */
-    safe(renderPRs);safe(renderBevHoy);
+    safe(renderPRs);safe(renderRH);safe(renderBevHoy);
     /* v31.32 */
     safe(renderBX);safe(renderBXP);safe(renderBXG);
     /* v31.31 */
@@ -7042,7 +7068,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.61";
+  var APPV="31.62";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8416,7 +8442,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
     ["Entrenar paso a paso (modo concentración)","fx-go","entreno","rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
-    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
+    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-reset","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
