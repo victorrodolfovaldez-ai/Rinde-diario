@@ -22,6 +22,8 @@ En «Evaluaciones de composición corporal» podés cargar la fecha real de la e
 
 En Más › Datos y copias de seguridad, «Planilla para Excel o Google Sheets» descarga tus días (peso, comidas, sueño, hábitos, rutina y bici) o tus entrenos (series, mejor serie, RIR y 1RM estimado) en un archivo .csv, con punto y coma entre columnas y coma decimal. Es solo para mirar o hacer gráficos: no incluye datos de salud y la app no la vuelve a importar.
 
+En Nutrición › Objetivos y fases, «Después de una cirugía de vesícula» carga etapas desde el día de la operación: una recuperación con poca grasa (40 g por día), la grasa que vuelve de a 5-10 g y la vuelta a las fases de definición con el alta del cirujano. Cada etapa trae su grasa del día y su plan de comidas, que la app cambia sola mientras no elijas otro. En «Fase actual» aparecen las reglas para comer sin vesícula y cuándo consultar. Se puede deshacer o quitar.
+
 En Entreno › Progreso y estadísticas, debajo de «Tus récords», podés elegir un ejercicio y ver sus últimas sesiones: la serie guardada cada día, las series hechas, el 1RM estimado y cuándo marcaste un récord nuevo.
 
 ## Instalarla como app
