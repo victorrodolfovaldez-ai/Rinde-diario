@@ -86,6 +86,9 @@ h3{margin:0;font-size:15px;font-weight:600}
 .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 /* v31.59: pliegues uno por uno */
 .isak-pl{margin:10px 0}.isak-pl h3{font-size:1rem;margin:0 0 6px}.isak-pl td.ch{color:var(--muted,inherit)}.isak-pl td.dn{color:var(--ok,inherit)}.isak-pl td.up{color:var(--warn,inherit)}.isak-pl .note{margin-top:6px}
+/* v31.63: dieta después de una cirugía de vesícula */
+.posop{margin-top:12px;border-top:1px solid var(--line,#ddd);padding-top:10px}.posop h3{margin:0 0 6px}.posop ul{margin:6px 0 0;padding-left:20px}.posop li{margin:3px 0}.posop details{margin-top:8px}.posop .pq-tb td.num{white-space:nowrap}
+#pq-card .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#pq-card .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 /* v31.62: historial por ejercicio */
 .rh-f{margin-top:12px}.rh-tb td small{display:block;color:var(--muted);font-size:12px}.rh-tb .rh-pr{color:var(--accent);font-weight:600}.rh-tb td.num{white-space:nowrap}
 /* v31.61: planilla CSV */
@@ -1786,6 +1789,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <div><small>Pasos</small><div class="mid" id="p-pasos"></div></div>
       </div>
       <p class="sub" id="p-mac"></p>
+      <div class="posop" id="p-posop" hidden aria-live="polite"></div>
       <p class="tip" id="p-alerta" hidden></p>
       <p class="tip warn" id="p-sueno" hidden></p>
       <p class="note" id="p-trt" hidden>Usás testosterona: los rangos de proteína, grasa y ritmo de pérdida vienen de estudios sin testosterona de afuera. Probablemente conserves mejor el músculo; tomalos como punto de partida y ajustá con tus mediciones.</p>
@@ -2013,6 +2017,21 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="chbox" id="ch-fases"></div>
       <details class="more"><summary>Ver fechas y metas de cada fase</summary><div class="tbl"><table><thead><tr><th>Fase</th><th>Fechas</th><th class="num">kcal</th><th class="num">Prot.</th><th class="num">Peso final</th></tr></thead><tbody id="p-fases"></tbody></table></div></details>
       <p class="note" id="p-especiales"></p>
+    </div>
+<div class="card" id="pq-card">
+      <h2>Después de una cirugía de vesícula</h2>
+      <p class="sub">Carga las etapas de alimentación desde el día de la operación: poca grasa las dos primeras semanas, la grasa vuelve de a poco y después seguís con tus fases de definición. También suma tres planes de comida, uno por etapa, que se cambian solos.</p>
+      <div class="grid3">
+        <div class="field"><label for="pq-cx">Fecha de la operación</label><input type="date" id="pq-cx"></div>
+        <div class="field"><label for="pq-kr">Calorías en la recuperación</label><input type="number" id="pq-kr" inputmode="numeric" min="1500" max="5000" step="50"></div>
+        <div class="field"><label for="pq-kd">Calorías al volver a definir</label><input type="number" id="pq-kd" inputmode="numeric" min="1500" max="5000" step="50"></div>
+        <div class="field"><label for="pq-pr">Proteína por día (g)</label><input type="number" id="pq-pr" inputmode="numeric" min="60" max="400" step="5"></div>
+      </div>
+      <p class="note" id="pq-sug"></p>
+      <div class="btns"><button class="primary" type="button" id="pq-go">Cargar las etapas y los planes</button><button class="ghost" type="button" id="pq-off" hidden>Quitar las etapas</button></div>
+      <p class="okmsg" id="pq-ok" hidden></p>
+      <details class="more"><summary>Ver las etapas antes de cargarlas</summary><div class="tbl"><table class="pq-tb"><thead><tr><th>Etapa</th><th>Fechas</th><th class="num">kcal</th><th class="num">Prot.</th><th class="num">Grasa</th></tr></thead><tbody id="pq-prev"></tbody></table></div></details>
+      <p class="note">Lo que te indique tu cirujano está por encima de esto. La app no indica dosis de medicación ni de suplementos: confirmá con el cirujano cuándo retomarlos.</p>
     </div>
 <div class="card">
       <h2>Cuándo ajustar</h2>
@@ -3156,7 +3175,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function cfgDefaults(){return {chW:42,chN:14,chF:26,bag:{voz:false,start:"",done:{}},bike2:{fc:0,tr:false,dur:{},ev:{d:"",km:0,night:false}},xlook:{body:"mine",skin:2},plates:{bar:20,col:false,set:[25,20,15,10,5,2.5,1.25]},att:{mode:"std"},inj:null,rcFast:false,dash:["peso","adh","semana","salud"],qk:["comidas","peso","entreno","recetas"],fav:[],myrec:[],priv:{blur:false,idle:0},frases:"mixto",ifthen:[],greet:"hora",sched:{wake:"07:00",train:"18:00"},levels:"auto",unlocked:[],lvSeen:false,lvFrom:"",restAuto:true,foods:[],custom:false,max:2200,min:1900,prot:150,sq:0,bp:0,dl:0,palma:145,puno:120,prices:{},plan:null,adapt:true,setup:false,
     prof:{name:"",sex:"m",birth:"",height:null,w0:null,bf0:null,bfMid:15,bfGoal:12,goal:"perder",mant:null,rate:0.6,protFFM:2.4,start:today(),steps1:8000,steps2:10000,kcalFloor:null},
     phases:null,special:[],routine:clone(DEF_ROUTINE),mods:{med:false,bp:true,waist:true,isak:true,labs:true,bike:false},
-    med:{name:"Medicación",every:7,trt:false,start:""},labsList:["Hemograma completo","Glucemia","Perfil lipídico","Hígado: GPT, GOT y GGT","Riñón: creatinina y urea"],bikeGoal:0,restB:180,restA:120,ss:{},ld:{db:2,mq:5,pl:2.5,ex:{}},athlete:true,cycle:true,cycleFrom:"",supl:{},deload:"",glCat:"cl",anim:"on",ax:{},usePlan:true};}
+    med:{name:"Medicación",every:7,trt:false,start:""},labsList:["Hemograma completo","Glucemia","Perfil lipídico","Hígado: GPT, GOT y GGT","Riñón: creatinina y urea"],bikeGoal:0,restB:180,restA:120,ss:{},ld:{db:2,mq:5,pl:2.5,ex:{}},athlete:true,cycle:true,cycleFrom:"",supl:{},deload:"",glCat:"cl",anim:"on",ax:{},usePlan:true,posop:null};}
   var days={}, cfg=cfgDefaults(), S={trt:[],bp:[],waist:[],lab:{},isak:[],labv:[],coach:[],coachLast:null,obs:[]}, B={w:"",c:{}}, PL=[], PHC=[];
   var WREF=null, SAMPLE=null, coachBusy=false;
   var col=null, storeNote="", tempt=null, tip=null, queue=Promise.resolve(), pushed={};
@@ -3394,10 +3413,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function cycInfo(){var n=0;cfg.routine.week.forEach(function(x){if(RD()[x])n++;});var r=7-n;if(!n||!r)return null;
     var up=Math.min(150,Math.round(300*r/n/10)*10);return {up:up,down:Math.round(up*n/r/10)*10,n:n};}
   function tgt(k){var p=phaseOf(k),dd=days[k],sp=specialOf(k),d=D(),mt=d?r50(d.mant):2500,pr=d?d.prot:150,fl=d?d.floor:0,t;
-    var base=!sp&&!(dd&&dd.bike&&dd.bike.km>=60)&&(p||PHC.length);
+    var base=!sp&&!(dd&&dd.bike&&dd.bike.km>=60)&&(p||PHC.length)&&!(p&&p.posop);
     if(sp)t={max:mt+400,min:mt,prot:pr,steps:0,name:"Día especial",note:sp.note+": hoy comés a mantenimiento o más."};
     else if(dd&&dd.bike&&dd.bike.km>=60)t={max:mt+400,min:mt,prot:pr,steps:0,name:"Día de bici larga",note:"Salida larga de "+dec0(dd.bike.km)+" km: hoy comés a mantenimiento o más."};
-    else if(p)t={max:p.max,min:p.pause||p.maint?p.max-300:Math.max(fl,p.max-300),prot:p.prot,steps:p.steps,name:p.n,note:""};
+    else if(p)t={max:p.max,min:p.pause||p.maint?p.max-300:Math.max(fl,p.max-300),prot:p.prot,steps:p.steps,name:p.n,note:p.note||""};
     else if(PHC.length)t={max:PHC[PHC.length-1].max,min:PHC[PHC.length-1].max-300,prot:pr,steps:cfg.prof.steps2||8000,name:"Mantenimiento",note:""};
     else t={max:cfg.max,min:cfg.min,prot:cfg.prot,steps:8000,name:"Sin perfil",note:""};
     if(cfg.custom){t.max=cfg.max;t.min=cfg.min;t.prot=cfg.prot;t.name+=", objetivos a mano";}
@@ -3405,6 +3424,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(cy){var dl=trainDay(k)?cy.up:-Math.min(cy.down,Math.max(0,t.max-Math.max(fl,1200)));t.max+=dl;t.min=Math.max(t.min+dl,Math.min(fl,t.max));t.cyc=dl;}}
     if(t.min>t.max)t.min=t.max;var W=WREF||cfg.prof.w0||80;t.f=Math.round(Math.min(0.35*t.max/9,Math.max(0.7*W,0.25*t.max/9)));t.c=Math.round((t.max-4*t.prot-9*t.f)/4);
     if(t.c<80){t.f=Math.max(Math.round(0.5*W),Math.round((t.max-4*t.prot-320)/9));t.c=Math.max(0,Math.round((t.max-4*t.prot-9*t.f)/4));}
+    /* v31.63: una fase puede traer su propia grasa (etapas después de una cirugía de vesícula) */
+    if(p&&p.fat>0&&!cfg.custom&&t.name===p.n){t.f=p.fat;t.c=Math.max(0,Math.round((t.max-4*t.prot-9*t.f)/4));}
     return t;}
   function expW(k){if(!PHC.length)return null;if(k<PHC[0].a)return PHC[0].w0;
     for(var i=0;i<PHC.length;i++){var p=PHC[i];if(k>=p.a&&k<=p.b){var len=diff(p.a,p.b)+1,pos=diff(p.a,k)+1;return p.w0+(p.w1-p.w0)*pos/len;}}return PHC[PHC.length-1].w1;}
@@ -3554,7 +3575,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- Planes de comida ---------- */
-  function curPlan(){if(!PL.length)return null;for(var i=0;i<PL.length;i++)if(PL[i].n===cfg.plan)return PL[i];return PL[PL.length-1];}
+  function curPlan(){if(!PL.length)return null;var pq=posopPlanNow();if(pq)return pq;for(var i=0;i<PL.length;i++)if(PL[i].n===cfg.plan)return PL[i];return PL[PL.length-1];}
   function planIdx(d,pl){var n=pl?pl.d.length:7;var v=d&&typeof d.pd==="number"&&d.pd>=0?d.pd:(new Date().getDay()+6)%7;return Math.min(v,Math.max(0,n-1));}
   function nutr(i,g){var f=FT[i];return [f[1]*g/100,f[2]*g/100,(f[7]||0)*g/100,(f[8]||0)*g/100];}
   function isMl(n){return /^(Leche de vaca|Leche parcialmente|Leche entera|Yogur descremado bebible|Gaseosa|Agua saborizada|Bebida |Chocolatada)/.test(n);}
@@ -3997,7 +4018,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("p-fase-sub").textContent=p?fd(p.a)+" al "+fd(p.b)+" · quedan "+Math.max(0,diff(k,p.b))+" días"+(p.pause?" · semana a mantenimiento, sin culpa":""):d?"":"Cargá tu perfil en Más para calcular tus fases.";
     $("p-kcal").textContent=fmt(t.max);$("p-prot").textContent=t.prot+" g";$("p-pasos").textContent=t.steps?fmt(t.steps):"–";
     var cy=cycInfo();$("p-mac").textContent="Hoy: "+t.c+" g de carbohidratos y "+t.f+" g de grasa."+(t.cyc?" Día de "+(t.cyc>0?"pesas, +":"descanso, ")+t.cyc+" kcal sobre la fase.":"")
-      +(cy&&cfg.cycle!==false&&!cfg.custom?" Con "+cy.n+" días de pesas: +"+cy.up+" kcal esos días y −"+cy.down+" los de descanso.":"");
+      +(cy&&cfg.cycle!==false&&!cfg.custom&&!(p&&p.posop)?" Con "+cy.n+" días de pesas: +"+cy.up+" kcal esos días y −"+cy.down+" los de descanso.":"");
     var trd=tdeeReal(),mn2=mantNow();$("td-est").textContent=mn2?fmt(r50(mn2)):"–";
     if(trd.ok&&trd.tdee>1200&&trd.tdee<6500){var dfx=trd.tdee-(mn2||trd.tdee);$("td-real").textContent=fmt(r50(trd.tdee));
       $("td-tip").className=Math.abs(dfx)>200?"tip warn":"tip ok";
@@ -5297,6 +5318,112 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(R.length>10)box.appendChild(el("p","Se muestran las últimas 10 de "+R.length+" sesiones. La planilla de entrenos, en Más › Datos, trae todas.","meta"));
     box.appendChild(el("p","«Mejor serie» es la que quedó guardada ese día. «Récord nuevo» marca cuando superaste lo mejor que tenías hasta esa fecha.","note"));}
   $("rh-sel").addEventListener("change",function(){RHN=$("rh-sel").value;renderRH();});
+  /* ---------- v31.63: dieta después de una cirugía de vesícula ----------
+     Etapas contadas desde el día de la operación: poca grasa las dos primeras semanas, la grasa vuelve de a 5-10 g
+     y después siguen las fases de definición. Cada etapa trae su grasa (tgt la respeta) y su plan de comidas,
+     que curPlan elige solo mientras la persona no cambie de plan a mano. Pesos en crudo; ids de la tabla FT. */
+  var PQRX=/^Post vesícula/;
+  var PQDES=["Desayuno","Leche con proteína, avena y banana","Avena cocida en la leche o en agua. Prote\u00edna en polvo: mejor un aislado, que casi no tiene grasa.",[[211,"300 ml",300],[66,"1 scoop",30],[12,"5 cucharadas",50],[13,"1 unidad",120]]];
+  var PQNOC=["Colación","Leche con proteína antes de dormir","",[[211,"250 ml",250],[66,"1 scoop",30]]];
+  var PQPL={
+    e1:{name:"Post vesícula · Etapa 1 (poca grasa)",A:[PQDES,
+        ["Colación","Revuelto de claras con pan","En sartén antiadherente, sin aceite.",[[210,"8 claras",250],[60,"1 pan chico",60],[52,"1 cucharada",15]]],
+        ["Almuerzo","Pollo al horno con arroz y verduras","Pechuga sin piel. El aceite va medido con cucharita, en crudo sobre el plato.",[[177,"250 g",250],[7,"90 g en crudo",90],[98,"1 porción",150],[96,"1 unidad",80],[2,"1 cucharadita",5]]],
+        ["Merienda","Yogur descremado con galletas de arroz y manzana","Si la manzana cruda cae pesada, asala.",[[92,"300 g",300],[232,"3 galletas",27],[45,"1 unidad",150]]],
+        ["Cena","Merluza al horno o al vapor con papa","Nada frito ni rebozado.",[[50,"300 g",300],[63,"2 medianas",350],[2,"1 cucharadita",5]]],PQNOC],
+      B:[PQDES,
+        ["Colación","Revuelto de claras con pan y mermelada","En sartén antiadherente, sin aceite.",[[210,"8 claras",250],[60,"1 pan chico",60],[51,"1 cucharada",20]]],
+        ["Almuerzo","Fideos con atún y verduras","Atún al natural, en agua.",[[11,"1 lata grande escurrida",200],[26,"90 g en crudo",90],[97,"1 unidad",150],[96,"1 unidad",80],[2,"1 cucharadita",5]]],
+        ["Merienda","Yogur descremado con galletas de arroz y banana","",[[92,"300 g",300],[232,"3 galletas",27],[13,"1 unidad",120]]],
+        ["Cena","Pollo al horno con papa","Pechuga sin piel.",[[177,"250 g",250],[63,"2 medianas",350],[2,"1 cucharadita",5]]],PQNOC]},
+    e2:{name:"Post vesícula · Etapa 2 (vuelve la grasa)",A:[PQDES,
+        ["Colación","Revuelto de 6 claras y 1 huevo con pan","El huevo entero vuelve en esta etapa.",[[210,"6 claras",200],[34,"1 huevo",50],[60,"1 pan chico",60],[51,"1 cucharada",20]]],
+        ["Almuerzo","Peceto al horno con fideos y calabaza","",[[136,"230 g",230],[26,"60 g en crudo",60],[98,"1 porción",150],[2,"1½ cucharada",15]]],
+        ["Merienda","Yogur descremado con galletas de arroz y manzana","",[[92,"300 g",300],[232,"2 galletas",18],[45,"1 unidad",150]]],
+        ["Cena","Pollo con batata al horno","",[[177,"250 g",250],[132,"1 mediana",170],[2,"1 cucharada",10]]],
+        ["Colación","Leche con proteína y queso untable descremado","",[[211,"250 ml",250],[66,"1 scoop",30],[71,"2 cucharadas",40]]]],
+      B:[PQDES,
+        ["Colación","Revuelto de 6 claras y 1 huevo con pan y miel","",[[210,"6 claras",200],[34,"1 huevo",50],[60,"1 pan chico",60],[52,"1 cucharada",15]]],
+        ["Almuerzo","Nalga a la plancha con arroz y calabaza","Plancha antiadherente; el aceite, medido.",[[90,"230 g",230],[7,"70 g en crudo",70],[98,"1 porción",150],[2,"1 cucharada",10]]],
+        ["Merienda","Yogur descremado con galletas de arroz y manzana","",[[92,"300 g",300],[232,"2 galletas",18],[45,"1 unidad",150]]],
+        ["Cena","Merluza al horno con papa","",[[50,"330 g",330],[63,"2 chicas",300],[2,"1½ cucharada",15]]],
+        ["Colación","Leche con proteína y queso untable descremado","",[[211,"250 ml",250],[66,"1 scoop",30],[71,"2 cucharadas",40]]]]},
+    e3:{name:"Post vesícula · Etapa 3 (definición)",A:[
+        ["Desayuno","Revuelto de 8 claras y 3 huevos con pan y banana","",[[210,"8 claras",250],[34,"3 huevos",150],[60,"1 pan chico",40],[13,"1 unidad",100]]],
+        ["Almuerzo","Peceto con arroz y calabaza","",[[136,"300 g",300],[7,"60 g en crudo",60],[98,"1 porción grande",200],[2,"2 cucharadas",20]]],
+        ["Merienda","Leche con proteína y avena","",[[211,"400 ml",400],[66,"1 scoop",30],[12,"5 cucharadas",50]]],
+        ["Cena","Riñón y pollo al horno con papa","Riñón bien limpio y remojado. Si todavía no lo tolerás, cambialo por más pollo.",[[135,"200 g",200],[177,"170 g",170],[63,"2 chicas",250],[2,"1 cucharada",10]]]],
+      B:[
+        ["Desayuno","Revuelto de 8 claras y 3 huevos con pan y banana","",[[210,"8 claras",250],[34,"3 huevos",150],[60,"1 pan chico",40],[13,"1 unidad",100]]],
+        ["Almuerzo","Pollo con fideos y calabaza","",[[177,"320 g",320],[26,"60 g en crudo",60],[98,"1 porción grande",200],[2,"2 cucharadas",20]]],
+        ["Merienda","Yogur descremado con proteína y avena","",[[92,"300 g",300],[66,"1 scoop",30],[12,"4 cucharadas",40]]],
+        ["Cena","Peceto con batata al horno","",[[136,"280 g",280],[132,"1 grande",250],[2,"2 cucharadas",20]]]]}};
+  var PQREGLAS=["Porciones chicas: 5 o 6 comidas en las etapas 1 y 2. Lo que suele caer mal es mucha grasa junta, no un poco repartido.",
+    "La grasa va medida: el aceite con cuchara, nunca a ojo. Una cucharada sopera son 10 g.",
+    "Horno, vapor, hervido o plancha antiadherente. Nada frito.",
+    "Por ahora afuera: frituras, embutidos y fiambres grasos, quesos duros, manteca, crema, mayonesa, asado, vacío, matambre, chinchulines, mollejas, lengua, facturas y alfajores.",
+    "Despacio y de a uno, desde la etapa 2: palta, frutos secos, yemas y lo que da gases (repollo, brócoli, legumbres).",
+    "Si aparece diarrea, ayuda la fibra soluble: avena, banana, manzana asada, arroz y zanahoria cocida.",
+    "Si algo te cae mal, anotalo en Salud → Observaciones, sacalo una semana y volvé a probar."];
+  var PQALARMA=["Fiebre, piel u ojos amarillos u orina muy oscura.","Dolor fuerte en la panza que no cede, o vómitos que no paran.","La herida roja, caliente o con pus.","Una pantorrilla hinchada y dolorida, o falta de aire: guardia directo.","Diarrea que sigue después de la etapa 2: tiene tratamiento, consultalo."];
+  function pqDays(o){var d=[];for(var i=0;i<7;i++)d.push(clone(i%2?o.B:o.A));return d;}
+  function posopPlanNow(){if(!cfg.posop||cfg.posop.auto===false||!PHC.length)return null;var p=phaseOf(today());if(!p||!p.pl)return null;
+    for(var i=0;i<PL.length;i++)if(PL[i].name===p.pl)return PL[i];return null;}
+  function pqDefaults(){var d=D(),q=cfg.posop||{},k=today(),cur=null;
+    for(var i=0;i<PHC.length;i++){var x=PHC[i];if(!x.pause&&!x.maint&&!x.posop&&x.b>=k){cur=x;break;}}
+    var trd=null;try{trd=tdeeReal();}catch(e){}var kd=q.kd||(cfg.phases&&cur?cur.max:trd&&trd.ok&&trd.tdee>1500&&trd.tdee<6500?r50(trd.tdee-400):cur?cur.max:d?r50(d.mant-500):2500),pr=q.pr||(d?Math.round(d.ffm*2.55/5)*5:180);
+    return {cx:q.cx||k,kr:q.kr||r50(kd*1.02),kd:kd,pr:pr};}
+  function pqRead(){var o=pqDefaults(),cx=$("pq-cx").value,kr=num("pq-kr"),kd=num("pq-kd"),pr=num("pq-pr");
+    return {cx:DKEY.test(cx||"")?cx:o.cx,kr:kr>=1500&&kr<=5000?r50(kr):o.kr,kd:kd>=1500&&kd<=5000?r50(kd):o.kd,pr:pr>=60&&pr<=400?Math.round(pr/5)*5:o.pr};}
+  function pqStages(o){var w=+(bxKg()||cfg.prof.w0||90),fD=Math.max(50,Math.min(110,Math.round(0.65*w/5)*5)),s1=cfg.prof.steps1||8000,s2=cfg.prof.steps2||10000;
+    var L=[[0,2,"Post vesícula · Etapa 0",Math.min(o.kr,r50(o.kr*0.85)),Math.round(o.pr*0.7/5)*5,20,"e1",0,"0","Recién operado: comé lo que toleres, en porciones chicas y frecuentes. Caldo desgrasado, gelatina, yogur descremado, puré sin manteca, arroz y pollo hervido. Caminá en casa.",1],
+      [3,14,"Post vesícula · Etapa 1",o.kr,o.pr,40,"e1",6000,"0","Muy poca grasa: hasta unos 12 g por comida, en 6 comidas chicas. Nada frito. Caminá 30 a 45 minutos por día, sin pesas.",1],
+      [15,18,"Post vesícula · Etapa 2, paso 1",o.kr,o.pr,45,"e2",8000,"1 o 2 suaves","La grasa vuelve de a poco: sumá 1 huevo entero al día. Si algo te cae mal, volvé unos días al paso anterior.",1],
+      [19,22,"Post vesícula · Etapa 2, paso 2",o.kr,o.pr,50,"e2",8000,"1 o 2 suaves","Carne magra (peceto o nalga) en lugar de pollo en una comida.",1],
+      [23,28,"Post vesícula · Etapa 2, paso 3",o.kr,o.pr,60,"e2",8000,"1 o 2 suaves","Hasta 1 cucharada de aceite en el almuerzo y en la cena. Entreno liviano solo si el cirujano lo habilitó.",1],
+      [29,35,"Vuelta a la definición",o.kd,o.pr,70,"e3",s1,"3","Con el alta del cirujano para entrenar pesado. La grasa sube a 70 g esta semana y a "+fD+" g la próxima. Vuelven las vísceras: riñón y corazón primero; la lengua, al final.",1],
+      [36,53,"Fase 2",o.kd,o.pr,fD,"e3",s1,"3 o 4","",0],
+      [54,60,"Pausa 2",o.kd+450,o.pr,fD+10,"e3",s2,"3","",0,1],
+      [61,102,"Fase 3",o.kd-100,o.pr,fD,"e3",s2,"4","",0],
+      [103,109,"Pausa 3",o.kd+350,o.pr-5,fD+10,"e3",s2,"3","",0,1],
+      [110,165,"Fase 4",o.kd-150,o.pr-5,Math.max(50,fD-5),"e3",s2,"4","",0]];
+    var out=[];L.forEach(function(x){var len=x[1]-x[0]+1,def=x[11]?0:x[0]>=29?0.65*len/7:0,w1=Math.max(40,w-def);
+      var ph={n:x[2],a:shift(o.cx,x[0]),b:shift(o.cx,x[1]),max:x[3],prot:x[4],steps:x[7],z2:x[8],w0:+w.toFixed(1),w1:+w1.toFixed(1),fat:x[5]};
+      if(x[6])ph.pl=PQPL[x[6]].name;if(x[9])ph.note=x[9];if(x[10])ph.posop=1;if(x[11])ph.pause=1;out.push(ph);w=w1;});
+    out.push({n:"Mantenimiento",a:shift(o.cx,166),b:shift(o.cx,166+364),max:o.kd+450,prot:o.pr-5,steps:s2,z2:"3",w0:+w.toFixed(1),w1:+w.toFixed(1),maint:1,pl:PQPL.e3.name});
+    return out;}
+  function pqPrev(){var tb=$("pq-prev");if(!tb)return;tb.textContent="";var o=pqRead();pqStages(o).forEach(function(x){if(x.maint)return;var tr=el("tr");
+      tr.appendChild(el("td",x.n));tr.appendChild(el("td",fd(x.a)+" al "+fd(x.b)));tr.appendChild(el("td",fmt(x.max),"num"));tr.appendChild(el("td",x.prot+" g","num"));tr.appendChild(el("td",x.fat+" g","num"));tb.appendChild(tr);});}
+  function cargarPosop(){var o=pqRead(),prev={ph:cfg.phases?clone(cfg.phases):null,plan:cfg.plan,q:cfg.posop?clone(cfg.posop):null,pl:clone(PL)};
+    var ph=pqStages(o),n0=PL.filter(function(x){return !PQRX.test(x.name);}).reduce(function(m,x){return Math.max(m,x.n);},0);
+    PL=PL.filter(function(x){return !PQRX.test(x.name);});
+    ["e1","e2","e3"].forEach(function(k,i){PL.push({n:n0+1+i,name:PQPL[k].name,f:fd(o.cx),d:pqDays(PQPL[k])});});
+    cfg.phases=ph;cfg.posop={cx:o.cx,kr:o.kr,kd:o.kd,pr:o.pr,auto:true};cfg.custom=false;cfg.usePlan=true;
+    var pn=PQPL.e1.name,p=null;for(var i=0;i<ph.length;i++)if(today()>=ph[i].a&&today()<=ph[i].b)p=ph[i];if(p&&p.pl)pn=p.pl;
+    PL.forEach(function(x){if(x.name===pn)cfg.plan=x.n;});
+    savePlanes();saveCfg();opLog("fases","Etapas después de la cirugía de vesícula desde el "+fd(o.cx)+": "+fmt(o.kr)+" kcal en la recuperación, "+fmt(o.kd)+" al volver a definir, "+o.pr+" g de proteína");
+    var ok=$("pq-ok");ok.textContent="Listo: cargué "+(ph.length-1)+" etapas desde el "+fd(o.cx)+" y tres planes de comida. Tus objetivos de cada día ya siguen estas etapas.";ok.hidden=false;
+    toast("Cargué las etapas después de la cirugía.",{undo:function(){cfg.phases=prev.ph;cfg.plan=prev.plan;cfg.posop=prev.q;PL=prev.pl;savePlanes();saveCfg();$("pq-ok").hidden=true;toast("Volví a tus fases y planes de antes.");}});}
+  function quitarPosop(){var prev={ph:cfg.phases?clone(cfg.phases):null,plan:cfg.plan,q:cfg.posop?clone(cfg.posop):null,pl:clone(PL)};
+    cfg.phases=null;cfg.posop=null;PL=PL.filter(function(x){return !PQRX.test(x.name);});if(PL.length&&!PL.some(function(x){return x.n===cfg.plan;}))cfg.plan=PL[PL.length-1].n;
+    savePlanes();saveCfg();$("pq-ok").hidden=true;opLog("fases","Quité las etapas después de la cirugía de vesícula");
+    toast("Quité las etapas: tus fases vuelven a calcularse con tu perfil.",{undo:function(){cfg.phases=prev.ph;cfg.plan=prev.plan;cfg.posop=prev.q;PL=prev.pl;savePlanes();saveCfg();}});}
+  function renderPosop(){var o=pqDefaults(),d=D();
+    if($("pq-cx")){[["pq-cx",o.cx],["pq-kr",String(o.kr)],["pq-kd",String(o.kd)],["pq-pr",String(o.pr)]].forEach(function(x){var e=$(x[0]);if(!e.value&&document.activeElement!==e)e.value=x[1];});
+      $("pq-sug").textContent=(d?"Con tu masa libre de grasa de "+dec(d.ffm)+" kg, 2,5 g por kilo son unos "+Math.round(d.ffm*2.55/5)*5+" g de proteína. ":"")+"En la recuperación no se busca bajar de peso: la herida y el músculo necesitan esa energía.";
+      $("pq-off").hidden=!cfg.posop;pqPrev();}
+    var box=$("p-posop");if(!box)return;box.textContent="";var k=today(),p=PHC.length?phaseOf(k):null;
+    if(!p||!p.posop||k<p.a||!cfg.posop){box.hidden=true;return;}box.hidden=false;
+    box.appendChild(el("h3","Cómo comer en esta etapa"));
+    var dn=diff(cfg.posop.cx,k);box.appendChild(el("p",(dn>=0?"Día "+dn+" desde la operación. ":"")+(p.note||""),"sub"));
+    box.appendChild(el("p","Grasa de hoy: "+p.fat+" g en total, repartida en todas las comidas."+(/Etapa 0$/.test(p.n)?" El plan de la etapa 1 sirve de guía: si no tenés hambre, comé menos cantidad.":p.pl?" El plan alimentario de abajo ya es el de esta etapa.":""),"tip"));
+    var nx=null;for(var i=0;i<PHC.length;i++)if(PHC[i].a>p.b){nx=PHC[i];break;}
+    if(nx)box.appendChild(el("p","Desde el "+fd(nx.a)+": "+nx.n.replace(PQRX,"").replace(/^ · /,"")+", con "+(nx.fat||"–")+" g de grasa"+(nx.n==="Vuelta a la definición"?", si el cirujano te dio el alta para entrenar pesado y venís bien con 60 g":", si la etapa de ahora no te cayó mal")+".","note"));
+    var d1=el("details"),s1=el("summary","Reglas para comer sin vesícula"),u1=el("ul");d1.appendChild(s1);PQREGLAS.forEach(function(t){u1.appendChild(el("li",t));});d1.appendChild(u1);box.appendChild(d1);
+    var d2=el("details"),s2=el("summary","Cuándo consultar al cirujano"),u2=el("ul");d2.appendChild(s2);PQALARMA.forEach(function(t){u2.appendChild(el("li",t));});d2.appendChild(u2);
+    d2.appendChild(el("p","Antes de retomar creatina, magnesio, zinc, omega 3 u otros suplementos, y la medicación que uses, confirmá con el cirujano cuándo volver. La app no indica dosis.","note"));box.appendChild(d2);}
+  $("pq-go").addEventListener("click",cargarPosop);$("pq-off").addEventListener("click",quitarPosop);
+  ["pq-cx","pq-kr","pq-kd","pq-pr"].forEach(function(id){$(id).addEventListener("input",pqPrev);});
   /* velocidad para estimar la duración: primero las salidas con reloj, después la bici anotada en el día */
   function bsSpeed(){var a=bwAll().filter(function(r){return r.km>0&&r.s>0;}).slice(-5),km=0,h=0;a.forEach(function(r){km+=r.km;h+=r.s/3600;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+a.length+(a.length===1?" salida":" salidas")+" con reloj"};
     var b=Object.keys(days).sort().map(function(k){return days[k].bike;}).filter(function(x){return x&&x.km>0&&x.min>0;}).slice(-5);km=0;h=0;b.forEach(function(x){km+=x.km;h+=x.min/60;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+b.length+" salidas anotadas"};
@@ -6680,7 +6807,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();var n=new Date();$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -6764,7 +6891,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Eventos: Hoy ---------- */
   ["pasos","agua","supl"].forEach(function(id){$(id).addEventListener("change",function(){rec()[id==="pasos"?"steps":id]=$(id).checked;save();});});
   $("plan-dia").addEventListener("change",function(){rec().pd=+$("plan-dia").value;save();});
-  $("plan-n").addEventListener("change",function(){cfg.plan=+$("plan-n").value;saveCfg();});
+  $("plan-n").addEventListener("change",function(){cfg.plan=+$("plan-n").value;if(cfg.posop){var x=PL.filter(function(q){return q.n===cfg.plan;})[0];cfg.posop.auto=!!(x&&PQRX.test(x.name));}saveCfg();});
   $("plan-adapt").addEventListener("change",function(){cfg.adapt=$("plan-adapt").checked;saveCfg();});
   $("peso").addEventListener("change",function(){var r=rec(),prev=typeof r.peso==="number"?r.peso:null;
     /* vacío borra; fuera de rango avisa y deja el valor anterior (antes se borraba sin aviso) */
@@ -7068,7 +7195,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.62";
+  var APPV="31.63";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8442,7 +8569,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
     ["Entrenar paso a paso (modo concentración)","fx-go","entreno","rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
-    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
+    ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-reset","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
