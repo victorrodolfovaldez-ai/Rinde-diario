@@ -7195,7 +7195,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.63";
+  var APPV="31.64";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7331,7 +7331,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* Mis recetas */
   var MR={items:[]};
   function mrRes(){var q=nrm($("mr-q").value.trim()),ul=$("mr-res");ul.textContent="";if(!q)return;var ws=q.split(/\s+/);
-    FT.map(function(x,i){return {x:x,i:i};}).filter(function(o){var h=nrm(o.x[0]);return ws.every(function(w){return h.indexOf(w)>=0;});}).slice(0,8).forEach(function(o){var li=el("li"),b=el("button");b.type="button";
+    FT.map(function(x,i){return {x:x,i:i};}).filter(function(o){return fdHas(nrm(o.x[0]),ws,nrm(o.x[4]));}).sort(function(a,b){return (fdHas(nrm(a.x[0]),ws)?0:1)-(fdHas(nrm(b.x[0]),ws)?0:1);}).slice(0,8).forEach(function(o){var li=el("li"),b=el("button");b.type="button";
       b.appendChild(el("span",o.x[0]));b.appendChild(el("small",fmt(o.x[1])+" kcal · "+dec0(o.x[2])+" g prot. por 100 g"));
       b.addEventListener("click",function(){MR.items.push({i:o.i,g:o.x[5]||100});$("mr-q").value="";mrRes();renderMR(true);var inp=$("mr-g-"+(MR.items.length-1));if(inp)inp.focus();});li.appendChild(b);ul.appendChild(li);});}
   function renderMR(force){var ul=$("mr-items");if(!ul)return;var fs=$("mr-mom");if(fs.querySelectorAll("input").length===0)MOMS.forEach(function(m,ix){var l=el("label",null,"toggle"),c=el("input");c.type="checkbox";c.id="mr-m"+ix;c.value=m;l.htmlFor=c.id;l.appendChild(document.createTextNode(m));l.appendChild(c);fs.appendChild(l);});
@@ -7737,6 +7737,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Anotar alimentos por cantidad ---------- */
   var FD={sel:null,res:[]};
+  /* Búsqueda de alimentos: plurales, nombres de otros países y categoría */
+  var FSYN={aguacate:"palta",fresa:"frutilla",frijol:"poroto",judia:"poroto|chaucha",calabaza:"zapallo",calabacin:"zapallito",melocoton:"durazno",platano:"banana",mantequilla:"manteca",patata:"papa",guisante:"arveja",pina:"anana",toronja:"pomelo",camote:"batata",cacahuate:"mani",cacahuete:"mani",zumo:"jugo",nata:"crema",betabel:"remolacha",jitomate:"tomate",elote:"choclo",mazorca:"choclo",carne:"vacuno",vaca:"vacuno",chancho:"cerdo",puerco:"cerdo",pavo:"pavita",sandwich:"sanguche|miga",sanduche:"sanguche",refresco:"gaseosa",salchicha:"pancho",pancho:"salchicha",mozzarella:"muzzarella",muzza:"muzzarella",ricotta:"ricota",yogurt:"yogur",espagueti:"fideo",spaghetti:"fideo",tallarin:"fideo",pasta:"fideo|raviol|noqui",gnocchi:"noqui",bistec:"bife",filete:"bife|lomo",porridge:"avena",tostada:"pan",tostado:"pan"};
+  function fdVars(w){var v=[w];if(w.length>4&&/ces$/.test(w))v.push(w.slice(0,-3)+"z");if(w.length>4&&/es$/.test(w))v.push(w.slice(0,-2));if(w.length>3&&/s$/.test(w))v.push(w.slice(0,-1));
+    v.slice().forEach(function(x){if(FSYN.hasOwnProperty(x))v=v.concat(FSYN[x].split("|"));});return v;}
+  function fdHas(h,ws,cat){return ws.every(function(w){return fdVars(w).some(function(x){return h.indexOf(x)>=0||(cat&&x.length>3&&(" "+cat).indexOf(" "+x)>=0);});});}
+  function fdCat(x){var r=x.ft!=null?FT[x.ft]:null;return r?nrm(r[4]||""):"";}
   function foodList(){var own=(cfg.foods||[]).map(function(x){return {n:x.n,k:x.k,p:x.p,c:x.c,f:x.f,u:x.u,ug:x.ug,own:x.id,src:x.src};});
     return own.concat(FT.map(function(x,i){return {n:x[0],k:x[1],p:x[2],c:x[7]||0,f:x[8]||0,u:x[6]||"",ug:x[5]||null,ft:i};}));}
   function cookFactor(name){var n=nrm(name);if(/cocid|hervid/.test(n))return null;if(/arroz|fideo|quinoa|lenteja|garbanzo|trigo/.test(n))return {f:2.6,t:"el arroz, los fideos y las legumbres cocidos pesan unas 2,6 veces lo que pesan secos"};
@@ -7750,8 +7756,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fdFavs(){var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("fd-q").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
     w.hidden=!!q||!L.length||!!FD.sel;L.forEach(function(n){var b=el("button",n,"chip");b.type="button";b.addEventListener("click",function(){var x=foodList().find(function(y){return y.n===n;});if(x)fdPick(x);});box.appendChild(b);});}
   function fdSearch(){var q=nrm($("fd-q").value.trim()),ul=$("fd-res");ul.textContent="";fdFavs();if(!q){$("fd-cnt").textContent="";return;}
-    var ws=q.split(/\s+/),all=foodList().filter(function(x){var h=nrm(x.n);return ws.every(function(w){return h.indexOf(w)>=0;});});
-    var FV=cfg.fav||[];all.sort(function(a,b){var sa=nrm(a.n).indexOf(ws[0])===0?0:1,sb=nrm(b.n).indexOf(ws[0])===0?0:1;return (a.own?-1:0)-(b.own?-1:0)||(FV.indexOf(a.n)>=0?-1:0)-(FV.indexOf(b.n)>=0?-1:0)||sa-sb||a.n.length-b.n.length;});
+    var ws=q.split(/\s+/),all=foodList().filter(function(x){x.nm=fdHas(nrm(x.n),ws)||(ws.length===1&&fdVars(ws[0]).some(function(v){return v.length>3&&fdCat(x).indexOf(v)===0;}));return x.nm||fdHas(nrm(x.n),ws,fdCat(x));});
+    var FV=cfg.fav||[],w0=fdVars(ws[0]);function st(n){n=nrm(n);return w0.some(function(x){return n.indexOf(x)===0&&/^($|[^a-z])/.test(n.slice(x.length));})?0:w0.some(function(x){return n.indexOf(x)===0;})?1:2;}
+    all.sort(function(a,b){return (a.own?-1:0)-(b.own?-1:0)||(FV.indexOf(a.n)>=0?-1:0)-(FV.indexOf(b.n)>=0?-1:0)||(a.nm?0:1)-(b.nm?0:1)||st(a.n)-st(b.n)||a.n.length-b.n.length;});
     FD.res=all.slice(0,30);$("fd-cnt").textContent=all.length?(all.length===1?"1 alimento":all.length+" alimentos")+(all.length>30?"; se muestran 30, escribí más para afinar":""):"No está en la lista. Crealo abajo con los datos de la etiqueta.";
     if(!all.length)$("fd-own-d").open=true;
     FD.res.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(el("span",x.n+(x.own?" · propio":"")));b.appendChild(el("small",fmt(x.k)+" kcal · "+dec0(x.p)+" g prot. por 100 g"));
