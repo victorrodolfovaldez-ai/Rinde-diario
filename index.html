@@ -968,6 +968,7 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .nh-leg b::before{content:"";width:10px;height:10px;border-radius:3px;display:inline-block}
 .nh-leg span{color:var(--hero-mut);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
 #registro li.mg{border-top:0;padding:14px 0 6px;gap:12px}
+#registro li.rep-y{flex-direction:column;align-items:flex-start;gap:6px;border-top:1px dashed var(--line);padding-top:12px}#registro li.rep-y .rep-t{flex:none;color:var(--muted);font-size:.9em}#registro li.rep-y .rep-c{display:flex;flex-wrap:wrap;gap:6px}
 #registro li.mg + li{border-top:0}
 .mg-il{width:44px;height:44px;flex:none;--il-1:var(--c-nut);--il-2:#7a5a2a;--il-3:#bcd9c4;--il-bg:var(--c-nut-s);--il-sun:#f4c430;--il-grain:#f3ead2;--il-prot:#d99b5b;--il-tom:#e0533d}
 #registro li.mg span{display:flex;flex-direction:column;gap:1px}
@@ -3737,6 +3738,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         toast("Borraste «"+gone.n+"».",{undo:function(){var r2=rec();r2.e.splice(Math.min(ix,r2.e.length),0,gone);save();trashDrop(tid);}});});
       li.appendChild(b);ul.appendChild(li);});
       var tot=el("li");tot.appendChild(el("span","Total"));tot.appendChild(el("span",fmt(s.k)+" kcal · "+fmt(s.p)+" g","n"));ul.appendChild(tot);}
+    regAyer(ul,d,k);
 
     $("pasos-label").textContent=t.steps?"Hice "+fmt(t.steps)+" pasos o más":"Pasos (hoy no cuentan para cumplir)";
     $("agua-t").textContent="Tomé "+aguaTxt()+" de agua";
@@ -7195,7 +7197,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.64";
+  var APPV="31.65";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8635,6 +8637,15 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var MEALX={"Desayuno":"des","Almuerzo":"alm","Merienda":"mer","Colación":"col","Colacion":"col","Antes de entrenar":"pre","Después de entrenar":"post","Post entreno":"post","Cena":"cen"};
   function mealOf(x){var p=String(x&&x.n||"").split(" · ")[0];return MEALX[p]||"otr";}
   function mealRank(x){return MEAL[mealOf(x)][2];}
+  /* Repetir una comida de ayer con un toque */
+  function regAyer(ul,d,k){if(k!==today())return;var y=days[shift(k,-1)];if(!y||!Array.isArray(y.e)||!y.e.length)return;
+    var hoy={};(d&&d.e||[]).forEach(function(x){hoy[mealOf(x)]=1;});var G=mealGroups(y.e),ks=Object.keys(G).filter(function(m){return m!=="otr"&&!hoy[m]&&G[m].k>0;}).sort(function(a,b){return MEAL[a][2]-MEAL[b][2];});
+    if(!ks.length)return;var li=el("li",null,"rep-y"),t=el("span","Igual que ayer:","rep-t");li.appendChild(t);var box=el("span",null,"rep-c");
+    ks.forEach(function(m){var b=el("button",MEAL[m][0]+" · "+fmt(G[m].k)+" kcal","chip");b.type="button";b.setAttribute("aria-label","Anotar hoy el "+MEAL[m][0].toLowerCase()+" de ayer, "+fmt(G[m].k)+" kcal");
+      b.addEventListener("click",function(){var r=rec(),ids=[],src=y.e.filter(function(x){return mealOf(x)===m;});src.forEach(function(x){var it=clone(x);delete it.ed;it.id="ay"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.e.push(it);ids.push(it.id);});
+        save();opLog("habitos","Repetí el "+MEAL[m][0].toLowerCase()+" de ayer ("+src.length+(src.length===1?" alimento":" alimentos")+")");
+        toast("Anoté el "+MEAL[m][0].toLowerCase()+" de ayer: "+fmt(G[m].k)+" kcal.",{undo:function(){var r2=rec();r2.e=r2.e.filter(function(z){return ids.indexOf(z.id)<0;});save();}});});box.appendChild(b);});
+    li.appendChild(box);ul.appendChild(li);}
   function mealGroups(es){var g={};es.forEach(function(x){var k=mealOf(x),s0=sum({e:[x]});g[k]=g[k]||{k:0,p:0,c:0,f:0};g[k].k+=s0.k;g[k].p+=s0.p;g[k].c+=s0.c;g[k].f+=s0.f;});return g;}
   function setRing(id,frac){var c=$(id);if(!c)return;var v=Math.max(0,Math.min(1,isFinite(frac)?frac:0));c.style.strokeDasharray=(v*100).toFixed(2)+" 100";}
   function trainedOn(d){if(!d||!d.g||!d.g.ex)return false;return Object.keys(d.g.ex).some(function(n){var e=d.g.ex[n];return e&&(e.kg>0||e.done);});}
