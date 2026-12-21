@@ -454,6 +454,7 @@ h1.brand{margin:0;line-height:1.1}
 .kdl .kd{margin:2px 0 0;text-align:center}
 .fd-res{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:280px;overflow-y:auto}
 .fd-res button{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--fg);font-size:15px}
+.fd-qk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px}.fd-qk .chip{min-width:44px}.fd-qk .fd-last{flex-basis:100%;margin:2px 0 0}
 .fd-res button small{flex:1 1 auto;text-align:right;min-width:0}
 .fd-res button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .fd-sel{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
@@ -1827,6 +1828,7 @@ h2.sect[id]{scroll-margin-top:12px}
           <div class="field"><label for="fd-cant">Cantidad</label><input type="number" id="fd-cant" inputmode="decimal" min="0" max="5000" step="any"></div>
           <div class="field"><label for="fd-u">Unidad</label><select id="fd-u"></select></div>
         </div>
+        <div class="fd-qk" id="fd-qk" role="group" aria-label="Cantidades rápidas"></div>
         <div class="field" id="fd-st-w" hidden><label for="fd-st">Cómo lo pesaste</label><select id="fd-st"><option value="t">Crudo o seco, como en la tabla</option><option value="c">Cocido</option></select></div>
         <p class="note" id="fd-cook" hidden></p>
         <div class="field"><label for="fd-mom">Comida</label><select id="fd-mom"><option>Desayuno</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option><option>Colación</option><option>Antes de entrenar</option><option>Después de entrenar</option></select></div>
@@ -7197,7 +7199,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.66";
+  var APPV="31.67";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7760,7 +7762,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fdCalc(){var x=FD.sel,g=fdGrams(),r=g/100;return {g:g,k:Math.round(x.k*r),p:Math.round(x.p*r*10)/10,c:Math.round(x.c*r*10)/10,f:Math.round(x.f*r*10)/10};}
   function fdUpd(){if(!FD.sel)return;var cf=cookFactor(FD.sel.n),gram=$("fd-u").value==="g";$("fd-st-w").hidden=!(cf&&gram);if(!(cf&&gram))$("fd-st").value="t";var m=fdCalc(),ck=$("fd-cook");
     ck.hidden=!fdCooked();if(fdCooked())ck.textContent=fmt(+$("fd-cant").value)+" g cocido ≈ "+fmt(m.g)+" g en crudo: "+cf.t+" (estimación).";
-    $("fd-fav").setAttribute("aria-pressed",(cfg.fav||[]).indexOf(FD.sel.n)>=0?"true":"false");$("fd-fav").textContent=(cfg.fav||[]).indexOf(FD.sel.n)>=0?"★ Favorito":"☆ Favorito";$("fd-k").textContent=fmt(m.k);$("fd-p").textContent=dec0(m.p);$("fd-c").textContent=dec0(m.c);$("fd-f").textContent=dec0(m.f);$("fd-add").disabled=!(m.g>0&&m.g<=5000);}
+    $("fd-fav").setAttribute("aria-pressed",(cfg.fav||[]).indexOf(FD.sel.n)>=0?"true":"false");$("fd-fav").textContent=(cfg.fav||[]).indexOf(FD.sel.n)>=0?"★ Favorito":"☆ Favorito";$("fd-k").textContent=fmt(m.k);$("fd-p").textContent=dec0(m.p);$("fd-c").textContent=dec0(m.c);$("fd-f").textContent=dec0(m.f);$("fd-add").disabled=!(m.g>0&&m.g<=5000);fdQuick();}
   function fdFavs(){var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("fd-q").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
     w.hidden=!!q||!L.length||!!FD.sel;L.forEach(function(n){var b=el("button",n,"chip");b.type="button";b.addEventListener("click",function(){var x=foodList().find(function(y){return y.n===n;});if(x)fdPick(x);});box.appendChild(b);});}
   function fdSearch(){var q=nrm($("fd-q").value.trim()),ul=$("fd-res");ul.textContent="";fdFavs();if(!q){$("fd-cnt").textContent="";return;}
@@ -7772,8 +7774,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!all.length)$("fd-own-d").open=true;
     FD.res.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(el("span",x.n+(x.own?" · propio":"")));b.appendChild(el("small",fmt(x.k)+" kcal · "+dec0(x.p)+" g prot. por 100 g"));
       b.setAttribute("aria-pressed",FD.sel&&FD.sel.n===x.n?"true":"false");b.addEventListener("click",function(){fdPick(x);});li.appendChild(b);ul.appendChild(li);});}
+  /* Cantidad de la última vez que anotaste ese alimento (últimos 90 días) */
+  function fdLast(x){var k=today();for(var j=0;j<90;j++){var dk=shift(k,-j),d=days[dk];if(!d||!Array.isArray(d.e))continue;for(var i=d.e.length-1;i>=0;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw;
+      if(nm.indexOf(x.n+" ")!==0)continue;var r=nm.slice(x.n.length+1),m;
+      if(x.ug&&(m=/^(\d+(?:,\d+)?) .+ \((\d+(?:\.\d{3})*) g\)$/.exec(r)))return {u:"u",q:+m[1].replace(",","."),t:r,d:dk};
+      if((m=/^(\d+(?:\.\d{3})*) g cocido/.exec(r)))return {u:"g",st:"c",q:+m[1].replace(/\./g,""),t:r.replace(/ \(.*$/,""),d:dk};
+      if((m=/^(\d+(?:\.\d{3})*) g$/.exec(r)))return {u:"g",q:+m[1].replace(/\./g,""),t:r,d:dk};}}return null;}
+  function fdQuick(){var box=$("fd-qk"),x=FD.sel;if(!box)return;box.textContent="";if(!x)return;var un=$("fd-u").value==="u",L=un?[0.5,1,2,3]:[50,100,150,200,300],cur=+$("fd-cant").value;
+    L.forEach(function(v){var lab=un?(v===0.5?"½":String(v)):v+" g",b=el("button",lab,"chip");b.type="button";b.setAttribute("aria-label",un?dec0(v)+" "+(x.u||"unidad"):v+" gramos");b.setAttribute("aria-pressed",cur===v?"true":"false");
+      b.addEventListener("click",function(){$("fd-cant").value=String(v);fdUpd();});box.appendChild(b);});
+    if(FD.last){var cu=FD.last.d===today()?"hoy":FD.last.d===shift(today(),-1)?"ayer":"el "+parse(FD.last.d).getDate()+"/"+(parse(FD.last.d).getMonth()+1),t=el("span","La última vez ("+cu+"): "+FD.last.t,"note fd-last");box.appendChild(t);}}
   function fdPick(x){FD.sel=x;$("fd-sel").hidden=false;$("fd-name").textContent=x.n;var u=$("fd-u");u.textContent="";var og=el("option","gramos");og.value="g";u.appendChild(og);
     if(x.ug){var ou=el("option",(x.u||"unidad")+" ("+dec0(x.ug)+" g)");ou.value="u";u.appendChild(ou);u.value="u";$("fd-cant").value="1";}else{u.value="g";$("fd-cant").value="100";}
+    FD.last=fdLast(x);if(FD.last&&FD.last.q>0){u.value=FD.last.u;$("fd-cant").value=String(FD.last.q);$("fd-st").value=FD.last.st||"t";}
     var h=new Date().getHours();$("fd-mom").value=h<11?"Desayuno":h<15?"Almuerzo":h<19?"Merienda":"Cena";
     $("fd-src").textContent=x.own?(x.src==="off"?"Alimento propio con datos de Open Food Facts (openfoodfacts.org, licencia ODbL). Los carga la gente: comparalos con la caja.":"Alimento propio: valores que cargaste de la etiqueta."):"Valores por 100 g de la tabla de alimentos de la app (alimento crudo salvo que el nombre diga otra cosa). La cuenta es una estimación: la composición real varía por marca y preparación.";
     $("fd-del").hidden=!x.own;fdUpd();fdSearch();$("fd-cant").focus();$("fd-cant").select&&$("fd-cant").select();}
