@@ -1560,6 +1560,11 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .pu-l{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}.pu-l button{border:0;background:none;padding:0;min-height:44px;color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pu-m{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);line-height:1.4}.pu-m button{flex:none}
 @media (forced-colors:active){.pu-bar::before,.pu-bar::after,.pu-bar i{forced-color-adjust:none}.pu-o input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+/* Un solo campo para anotar (32.9) */
+#fd-card .qa textarea{min-height:64px;resize:vertical}#fd-card .fd-res{max-height:236px}#fd-cnt:empty,#fd-res:empty,#qa-st:empty,#qa-res:empty{display:none}
+#qa-mid[hidden],#qa-btns[hidden],#qa-atajos[hidden],.qa-photo[hidden]{display:none}
+#fd-card .qa .fd-sel{border-top:0;padding-top:4px}
+#qa-atajos{display:flex;flex-direction:column;gap:14px;margin-top:14px}#qa-atajos>[hidden]{display:none}#qa-atajos .label{display:block;margin-bottom:6px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2106,31 +2111,9 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 <div class="card" id="fd-card">
       <h2>Anotar alimentos<span class="kd kd-est">Estimación</span></h2>
       <div class="qa" id="qa">
-        <span class="label">Anotar rápido</span>
-        <div class="field"><label for="qa-txt">Escribí lo que comiste, como lo dirías (también podés pegar una foto acá)</label><textarea id="qa-txt" placeholder="Ej.: 2 huevos, 1 pan francés y 150 g de pollo"></textarea></div>
-        <div class="grid2">
-          <div class="field"><label for="qa-mom">Comida</label><select id="qa-mom"><option>Desayuno</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option><option>Colación</option><option>Antes de entrenar</option><option>Después de entrenar</option></select></div>
-          <div class="field"><label for="qa-dia">Día</label><select id="qa-dia"></select></div>
-          <div class="field qa-go-f" style="justify-content:flex-end"><button class="primary" type="button" id="qa-go">Calcular</button></div>
-        </div>
-        <div class="qa-btns">
-          <button class="ghost" type="button" id="qa-mic" hidden>🎤 Dictar</button>
-          <label class="qa-photo" id="qa-photo-l">📷 Sacar foto<input type="file" id="qa-photo" accept="image/*" capture="environment"></label>
-          <label class="qa-photo" id="qa-photo2-l">🖼️ Galería<input type="file" id="qa-photo2" accept="image/*"></label>
-        </div>
-        <p class="note" id="qa-st" aria-live="polite"></p>
-        <img class="qa-img" id="qa-img" alt="Foto que cargaste" hidden>
-        <div class="qa-res" id="qa-res"></div>
-        <div class="lib-btns" id="qa-act" hidden><button class="primary" type="button" id="qa-add">Agregar a hoy</button><button class="ghost" type="button" id="qa-ai" hidden>Que lo interprete Claude</button><button class="ghost" type="button" id="qa-clr">Borrar</button></div>
-        <div id="qa-freq-w" hidden><span class="label" id="qa-freq-l">Lo que más anotás</span><div class="qa-freq" id="qa-freq"></div><button class="lnk-m" type="button" id="qa-freq-m" aria-controls="qa-freq" hidden></button></div>
-      </div>
-      <span class="label" style="margin-top:8px">O buscá un alimento</span>
-      <p class="sub">Buscá el alimento, poné cuánto comiste y la app calcula calorías, proteína, carbohidratos y grasa. Si no está, crealo con los datos de la etiqueta.</p>
-      <div class="field"><label for="fd-q">Alimento</label><input type="search" id="fd-q" autocomplete="off" placeholder="Arroz, pollo, huevo, yogur…" aria-controls="fd-res" aria-describedby="fd-cnt"></div>
-      <p class="note" id="fd-cnt" aria-live="polite"></p>
-      <div class="fd-favs" id="fd-favs-w" hidden><span class="label">Tus favoritos</span><div class="qa-freq" id="fd-favs"></div></div>
-      <div class="fd-favs" id="fd-rec-w" hidden><span class="label">Lo último que anotaste</span><div class="qa-freq" id="fd-rec"></div></div>
-      <ul class="fd-res" id="fd-res" aria-label="Alimentos encontrados"></ul>
+        <div class="field"><label for="qa-txt">Escribí la comida entera o un solo alimento</label><textarea id="qa-txt" rows="2" autocomplete="off" placeholder="2 huevos y 1 pan francés" aria-controls="fd-res" aria-describedby="fd-cnt"></textarea></div>
+        <p class="note" id="fd-cnt" aria-live="polite"></p>
+        <ul class="fd-res" id="fd-res" aria-label="Alimentos encontrados"></ul>
       <div class="fd-sel" id="fd-sel" hidden>
         <div class="fd-hd"><h3 id="fd-name"></h3><button class="ghost fd-fav" type="button" id="fd-fav" aria-pressed="false">☆ Favorito</button></div>
         <div class="grid2">
@@ -2150,6 +2133,26 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <p class="note" id="fd-src"></p>
         <div class="lib-btns"><button class="primary" type="button" id="fd-add">Agregar a hoy</button><button class="ghost" type="button" id="fd-x">Cancelar</button></div>
         <button class="ghost danger" type="button" id="fd-del" hidden>Borrar este alimento propio</button>
+      </div>
+        <div class="grid2" id="qa-mid">
+          <div class="field"><label for="qa-mom">Comida</label><select id="qa-mom"><option>Desayuno</option><option>Almuerzo</option><option>Merienda</option><option>Cena</option><option>Colación</option><option>Antes de entrenar</option><option>Después de entrenar</option></select></div>
+          <div class="field"><label for="qa-dia">Día</label><select id="qa-dia"></select></div>
+          <div class="field qa-go-f" style="justify-content:flex-end"><button class="primary" type="button" id="qa-go">Calcular</button></div>
+        </div>
+        <div class="qa-btns" id="qa-btns">
+          <button class="ghost" type="button" id="qa-mic" hidden>🎤 Dictar</button>
+          <label class="qa-photo" id="qa-photo-l" hidden>📷 Sacar foto<input type="file" id="qa-photo" accept="image/*" capture="environment"></label>
+          <label class="qa-photo" id="qa-photo2-l" hidden>🖼️ Galería<input type="file" id="qa-photo2" accept="image/*"></label>
+        </div>
+        <p class="note" id="qa-st" aria-live="polite"></p>
+        <img class="qa-img" id="qa-img" alt="Foto que cargaste" hidden>
+        <div class="qa-res" id="qa-res"></div>
+        <div class="lib-btns" id="qa-act" hidden><button class="primary" type="button" id="qa-add">Agregar a hoy</button><button class="ghost" type="button" id="qa-ai" hidden>Que lo interprete Claude</button><button class="ghost" type="button" id="qa-clr">Borrar</button></div>
+      </div>
+      <div id="qa-atajos">
+        <div id="qa-freq-w" hidden><span class="label" id="qa-freq-l">Lo que más anotás</span><div class="qa-freq" id="qa-freq"></div><button class="lnk-m" type="button" id="qa-freq-m" aria-controls="qa-freq" hidden></button></div>
+      <div class="fd-favs" id="fd-favs-w" hidden><span class="label">Tus favoritos</span><div class="qa-freq" id="fd-favs"></div></div>
+      <div class="fd-favs" id="fd-rec-w" hidden><span class="label">Lo último que anotaste</span><div class="qa-freq" id="fd-rec"></div></div>
       </div>
       <details id="fd-own-d">
         <summary>Crear un alimento propio</summary>
@@ -3555,7 +3558,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ms=o.ms||(o.undo?8000:5000),h=0,go=function(){clearTimeout(h);h=setTimeout(close,ms);},stop=function(){clearTimeout(h);},sigue=function(){if(!t.matches(":hover")&&!t.contains(document.activeElement))go();};
     t.addEventListener("pointerenter",stop);t.addEventListener("focusin",stop);t.addEventListener("pointerleave",sigue);t.addEventListener("focusout",function(){setTimeout(sigue,0);});go();}
   /* Con teclado, el control enfocado nunca queda debajo de un aviso */
-  document.addEventListener("focusin",function(e){var x=e.target,bx=$("toasts");if(!bx||!bx.childNodes.length||bx.contains(x)||!x.matches||!x.matches(":focus-visible")||/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&document.body.classList.contains("typing"))return;
+  document.addEventListener("focusin",function(e){var x=e.target,bx=$("toasts");if(!bx||!bx.childNodes.length||bx.contains(x)||!x.matches||!x.matches(":focus-visible"))return;
     setTimeout(function(){if(document.activeElement!==x||!bx.childNodes.length)return;var a=x.getBoundingClientRect(),b=bx.getBoundingClientRect();if(a.bottom>b.top-8&&a.top<b.bottom)scrollBy(0,Math.min(a.bottom-b.top+16,Math.max(0,a.top-80)));},RMO?0:350);});
   function r50(x){return Math.round(x/50)*50;}
   function opt(sel,val,txt){var o=el("option",txt);o.value=val;sel.appendChild(o);return o;}
@@ -7746,7 +7749,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.8";
+  var APPV="32.9";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7796,9 +7799,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(key==="peso"){var w=wavg(k,7),t=wTrend(28);if(!w.n)return {v:"–",s:"Anotá el peso en ayunas en Hábitos de hoy.",kd:"med",go:"peso"};
       return {v:dec(w.v)+" kg",s:"promedio de "+w.n+(w.n===1?" pesaje":" pesajes")+(t&&t.n>=5?"; "+sgn(t.wk,2)+" kg por semana":""),kd:"cal",go:"p-prom"};}
     if(key==="adh"){var ok=0,an=0;for(var i=1;i<=7;i++){var st=status(shift(k,-i));if(st==="ok"||st==="bad"){an++;if(st==="ok")ok++;}}
-      return an?{v:ok+" de "+an,s:"días cumplidos, sin contar hoy",kd:"cal",go:"na-card"}:{v:"–",s:"Todavía no hay días anotados.",kd:"cal",go:"fd-q"};}
+      return an?{v:ok+" de "+an,s:"días cumplidos, sin contar hoy",kd:"cal",go:"na-card"}:{v:"–",s:"Todavía no hay días anotados.",kd:"cal",go:"qa-txt"};}
     if(key==="semana"){var sk=0,n=0,tg=0;for(var j=1;j<=7;j++){var kj=shift(k,-j),dj=days[kj];if(dj&&Array.isArray(dj.e)&&dj.e.length){var tj=tgt(kj);sk+=sum(dj).k;tg+=(tj.min+tj.max)/2;n++;}}
-      return n?{v:fmt(sk/n)+" kcal",s:"promedio de "+n+(n===1?" día":" días")+"; objetivo "+fmt(tg/n),kd:"dec",go:"na-card"}:{v:"–",s:"Sin comidas anotadas en los 7 días anteriores.",kd:"dec",go:"fd-q"};}
+      return n?{v:fmt(sk/n)+" kcal",s:"promedio de "+n+(n===1?" día":" días")+"; objetivo "+fmt(tg/n),kd:"dec",go:"na-card"}:{v:"–",s:"Sin comidas anotadas en los 7 días anteriores.",kd:"dec",go:"qa-txt"};}
     if(key==="salud"){var parts=[];if(cfg.mods&&cfg.mods.med&&S.trt.length){var tr=S.trt.slice().sort(),last=tr[tr.length-1],nx=shift(last,Math.max(1,cfg.med.every||7)),dd=diff(k,nx);parts.push((cfg.med.name||"Medicación")+": "+(dd<0?"atrasada "+(-dd)+(dd===-1?" día":" días"):dd===0?"toca hoy":"en "+dd+(dd===1?" día":" días")));}
       var bp=S.bp.slice().sort(function(a,b){return a.d<b.d?-1:1;}).pop();if(bp)parts.push("presión "+bp.s+"/"+bp.di+" el "+fd(bp.d));
       return parts.length?{v:parts[0],s:parts.slice(1).join(" · ")||"Sin presión anotada.",kd:"med",go:parts.length>1||!bp?"med-card":"bp-card"}:{v:"–",s:"Sin medicación ni presión anotadas.",kd:"med",go:"bp-card"};}
@@ -8316,24 +8319,24 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fdRecent(){var L=foodList(),out=[],seen={},fav=cfg.fav||[],k=today();for(var j=0;j<30&&out.length<8;j++){var d=days[shift(k,-j)];if(!d||!Array.isArray(d.e))continue;
       for(var i=d.e.length-1;i>=0&&out.length<8;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw,best=null;
         L.forEach(function(x){if(nm.indexOf(x.n+" ")===0&&(!best||x.n.length>best.n.length))best=x;});if(best&&!seen[best.n]&&fav.indexOf(best.n)<0){seen[best.n]=1;out.push(best);}}}return out;}
-  function fdRecs(){var w=$("fd-rec-w"),box=$("fd-rec");if(!w)return;box.textContent="";if($("fd-q").value.trim()||FD.sel){w.hidden=true;return;}var R=fdRecent();w.hidden=!R.length;
+  function fdRecs(){var w=$("fd-rec-w"),box=$("fd-rec");if(!w)return;box.textContent="";if($("qa-txt").value.trim()||FD.sel){w.hidden=true;return;}var F0=[].map.call($("qa-freq").querySelectorAll("button"),function(b){return b.textContent.replace(/^＋ /,"");}),R=fdRecent().filter(function(x){return !F0.some(function(n){return n.indexOf(x.n+" ")===0;});}).slice(0,4);w.hidden=!R.length;
     R.forEach(function(x){var b=el("button",x.n,"chip");b.type="button";b.addEventListener("click",function(){fdPick(x);});box.appendChild(b);});}
-  function fdFavs(){if(!FD||!$("fd-q"))return;fdRecs();var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("fd-q").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
+  function fdFavs(){if(!FD||!$("qa-txt"))return;fdRecs();var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("qa-txt").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
     w.hidden=!!q||!L.length||!!FD.sel;L.forEach(function(n){var b=el("button",n,"chip");b.type="button";b.addEventListener("click",function(){var x=foodList().find(function(y){return y.n===n;});if(x)fdPick(x);});box.appendChild(b);});}
-  function fdSearch(){var q=nrm($("fd-q").value.trim()),ul=$("fd-res");ul.textContent="";fdFavs();if(!q){$("fd-cnt").textContent="";return;}
+  function fdSearch(){var q=nrm($("qa-txt").value.trim()),ul=$("fd-res");ul.textContent="";fdFavs();$("qa-atajos").hidden=!!q||!!FD.sel;$("qa-mid").hidden=$("qa-btns").hidden=!!FD.sel;if(!q||FD.sel){FD.res=[];FD.qa=null;$("fd-cnt").textContent="";return;}
     var ws=fdWords(q),all=foodList().filter(function(x){x.nm=fdHas(nrm(x.n),ws)||(ws.length===1&&fdVars(ws[0]).some(function(v){return v.length>3&&fdCat(x).indexOf(v)===0;}));return x.nm||fdHas(nrm(x.n),ws,fdCat(x));});
     var FV=cfg.fav||[],w0=fdVars(ws[0]);function st(n){n=nrm(n);return w0.some(function(x){return n.indexOf(x)===0&&/^($|[^a-z])/.test(n.slice(x.length));})?0:w0.some(function(x){return n.indexOf(x)===0;})?1:2;}
     all.sort(function(a,b){return (a.own?-1:0)-(b.own?-1:0)||(FV.indexOf(a.n)>=0?-1:0)-(FV.indexOf(b.n)>=0?-1:0)||(a.nm?0:1)-(b.nm?0:1)||st(a.n)-st(b.n)||a.n.length-b.n.length;});
     var near=false;if(!all.length&&q.length>=4){all=foodList().filter(function(x){x.nd=fdNear(nrm(x.n),ws);return x.nd>=0;});all.sort(function(a,b){return a.nd-b.nd||a.n.length-b.n.length;});near=all.length>0;}
     /* Lo que entiende «Anotar rápido»: cubre platos, porciones y otros nombres que no están escritos así en la tabla */
-    var tx=$("fd-q").value.trim(),rq=q.length>=3?qaParse(tx):null,its=rq?rq.items:[],un=its.length===1?its[0]:null,dud=its.some(function(i){return i.duda;}),ver=false,alias=false;
+    var tx=$("qa-txt").value.trim(),rq=q.length>=3?qaParse(tx):null,its=rq?rq.items:[],un=its.length===1?its[0]:null,dud=its.some(function(i){return i.duda;}),ver=false,alias=false;
     if(its.length&&!(dud&&all.length)){var falta=!all.length||near,ftx=un?[un.c].concat(un.cands||[]).filter(function(c,i,A){return c.t!=="r"&&c.t!=="o"&&c.t!=="x"&&FT[c.i]&&A.indexOf(c)===i;}).slice(0,3):[];
       ver=falta||(un&&/^[rx]$/.test(un.c.t)&&fdHas(nrm(un.c.n),ws))||its.length>1&&!rq.miss.length;
       if(falta){var L0=foodList();all=ftx.map(function(c){return L0.find(function(x){return x.ft===c.i;});}).filter(Boolean);near=false;alias=true;}}
-    FD.res=all.slice(0,30);FD.qa=null;$("fd-cnt").textContent=alias?"No está escrito así en la lista, pero la app lo entiende."+(rq.miss.length?" No reconocí «"+rq.miss.join("», «")+"».":""):near?"No encontré «"+$("fd-q").value.trim()+"». Te muestro "+(all.length===1?"uno parecido":"los parecidos")+"; si no es ninguno, crealo abajo.":all.length?(all.length===1?"1 alimento":all.length+" alimentos")+(all.length>30?"; se muestran 30, escribí más para afinar":""):"No está en la lista. Crealo abajo con los datos de la etiqueta.";
-    if(!all.length&&!ver)$("fd-own-d").open=true;
+    var vs=rq&&rq.items.length+rq.miss.length>1;FD.res=all.slice(0,30);FD.qa=null;$("fd-cnt").textContent=vs?(rq.miss.length?"Todavía no reconozco «"+rq.miss.join("», «")+"».":""):alias&&/\d/.test(tx)?"":alias?"No está escrito así en la lista, pero la app lo entiende."+(rq.miss.length?" No reconocí «"+rq.miss.join("», «")+"».":""):near?"No encontré «"+$("qa-txt").value.trim()+"». Te muestro "+(all.length===1?"uno parecido":"los parecidos")+"; si no es ninguno, crealo abajo.":all.length?(all.length===1?"1 alimento":all.length+" alimentos")+(all.length>30?"; se muestran 30, escribí más para afinar":""):"No está en la lista. Crealo abajo con los datos de la etiqueta.";
+    if(!all.length&&!ver&&!vs)$("fd-own-d").open=true;
     if(ver){var kq=its.reduce(function(a,i){return a+qaMac(i).k;},0),lq=el("li",null,"fd-rap"),bq=FD.qa=el("button");bq.type="button";bq.appendChild(el("span","Calcular «"+tx+"»"));bq.appendChild(el("small",its.map(qaNm).join(" + ")+": "+fmt(kq)+" kcal"));
-      bq.addEventListener("click",function(){$("qa-txt").value=tx;$("fd-q").value="";fdClose();$("qa-go").click();$("qa-res").scrollIntoView({block:"center"});$("qa-add").focus({preventScroll:true});});lq.appendChild(bq);ul.appendChild(lq);}
+      bq.addEventListener("click",function(){$("qa-go").click();$("qa-res").scrollIntoView({block:"center"});$("qa-add").focus({preventScroll:true});});lq.appendChild(bq);ul.appendChild(lq);}
     FD.res.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(el("span",x.n+(x.own?" · propio":"")));b.appendChild(el("small",fmt(x.k)+" kcal · "+dec0(x.p)+" g prot. por 100 g"+(x.ug?" · 1 "+(x.u||"unidad")+" ≈ "+fmt(x.k*x.ug/100)+" kcal":"")));
       b.setAttribute("aria-pressed",FD.sel&&FD.sel.n===x.n?"true":"false");b.addEventListener("click",function(){fdPick(x);});li.appendChild(b);ul.appendChild(li);});}
   /* Cantidad de la última vez que anotaste ese alimento (últimos 90 días) */
@@ -8352,18 +8355,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("fd-mom").value=$("qa-mom").value||qaMomDefault();
     $("fd-src").textContent=x.own?(x.src==="off"?"Alimento propio con datos de Open Food Facts (openfoodfacts.org, licencia ODbL). Los carga la gente: comparalos con la caja.":"Alimento propio: valores que cargaste de la etiqueta."):"Valores por 100 g de la tabla de alimentos de la app (alimento crudo salvo que el nombre diga otra cosa). La cuenta es una estimación: la composición real varía por marca y preparación.";
     $("fd-del").hidden=!x.own;fdUpd();fdSearch();$("fd-cant").focus();$("fd-cant").select&&$("fd-cant").select();}
+  /* Al calcular, la lista de sugerencias ya cumplió: deja lugar al resultado */
+  function fdOff(){FD.sel=null;FD.res=[];FD.qa=null;$("fd-sel").hidden=true;$("fd-res").textContent="";$("fd-cnt").textContent="";$("qa-mid").hidden=$("qa-btns").hidden=false;}
   function fdClose(){FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();}
   $("fd-st").addEventListener("change",fdUpd);
   $("fd-fav").addEventListener("click",function(){var x=FD.sel;if(!x)return;var L=(cfg.fav||[]).filter(function(n){return n!==x.n;}),on=L.length===(cfg.fav||[]).length;if(on)L.unshift(x.n);cfg.fav=L.slice(0,60);lsSet(LSC,cfg);remoteSet("config");fdUpd();toast(on?"«"+x.n+"» quedó en tus favoritos.":"Saqué «"+x.n+"» de tus favoritos.");});
-  $("fd-q").addEventListener("input",fdSearch);safe(fdFavs);
-  $("fd-q").addEventListener("keydown",function(e){if(e.key==="Enter"&&(FD.res[0]||FD.qa)){e.preventDefault();if(FD.res[0])fdPick(FD.res[0]);else FD.qa.click();}});
+  $("qa-txt").addEventListener("input",fdSearch);safe(fdFavs);
   $("fd-cant").addEventListener("input",fdUpd);$("fd-u").addEventListener("change",function(){var x=FD.sel;if(x&&x.ug){var q=+$("fd-cant").value||0;$("fd-cant").value=$("fd-u").value==="u"?String(Math.round(q/x.ug*10)/10||1):String(Math.round(q*x.ug)||100);}fdUpd();});
   $("fd-x").addEventListener("click",fdClose);
   $("fd-add").addEventListener("click",function(){var x=FD.sel;if(!x)return;var m=fdCalc();if(!(m.g>0&&m.g<=5000))return;
     var q=$("fd-u").value==="u"&&x.ug?dec0(+$("fd-cant").value)+" "+(x.u||"unidad")+" ("+fmt(Math.round(m.g))+" g)":fdCooked()?fmt(+$("fd-cant").value)+" g cocido (≈ "+fmt(Math.round(m.g))+" g crudo)":fmt(Math.round(m.g))+" g";
     var it={id:"fd"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:($("fd-mom").value+" · "+x.n+" "+q).slice(0,200),k:m.k,p:m.p,c:m.c,f:m.f,m:0};
     var k1=qaDia();qaSuma(k1,[it],"Agregué "+x.n+qaEn(k1)+": "+fmt(m.k)+" kcal y "+dec0(m.p)+" g de proteína.");qaDias(today());
-    $("fd-q").value="";FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();$("fd-q").focus();});
+    $("qa-txt").value="";FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();$("qa-txt").focus();});
   $("fd-del").addEventListener("click",function(){var x=FD.sel;if(!x||!x.own)return;var b=$("fd-del");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Borrar este alimento propio";},4000);return;}
     var prev=cfg.foods.slice(),gone=cfg.foods.find(function(y){return y.id===x.own;});cfg.foods=cfg.foods.filter(function(y){return y.id!==x.own;});b.dataset.c="";b.textContent="Borrar este alimento propio";fdClose();saveCfg();
     var tid=gone?trashPut("alimento","",gone,gone.n):null;toast("Borraste «"+x.n+"». Va a estar 30 días en la papelera.",{undo:function(){cfg.foods=prev;saveCfg();if(tid)trashDrop(tid);}});});
@@ -8377,7 +8381,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var kc=4*food.p+4*food.c+9*food.f,warn=food.k>0&&Math.abs(kc-food.k)/food.k>0.25&&kc>0;
     cfg.foods=(cfg.foods||[]).filter(function(y){return nrm(y.n)!==nrm(food.n);});cfg.foods.unshift(food);cfg.foods=cfg.foods.slice(0,300);saveCfg();
     ["fo-n","fo-k","fo-p","fo-c","fo-f","fo-un","fo-ug"].forEach(function(id){$(id).value="";});$("fo-base").value="100";$("fd-own-d").open=false;
-    toast("Guardé «"+food.n+"»."+(warn?" Ojo: las calorías no coinciden con los macros (4-4-9); revisá la etiqueta.":""));$("fd-q").value=food.n;fdPick({n:food.n,k:food.k,p:food.p,c:food.c,f:food.f,u:food.u,ug:food.ug,own:food.id,src:food.src});});
+    toast("Guardé «"+food.n+"»."+(warn?" Ojo: las calorías no coinciden con los macros (4-4-9); revisá la etiqueta.":""));$("qa-txt").value=food.n;fdPick({n:food.n,k:food.k,p:food.p,c:food.c,f:food.f,u:food.u,ug:food.ug,own:food.id,src:food.src});});
   /* ---------- Biblioteca abierta de ejercicios (Free Exercise DB, dominio público) ---------- */
   var EXB={d:null,busy:false,sel:null},EXBC="c8b21064cd8f2f36263125e21edb98eab00286b6";
   var EXBM={abdominals:"abdominales",abductors:"abductores",adductors:"aductores",biceps:"bíceps",calves:"pantorrillas",chest:"pecho",forearms:"antebrazos",glutes:"glúteos",hamstrings:"isquiotibiales",lats:"dorsales","lower back":"zona lumbar","middle back":"espalda media",neck:"cuello",quadriceps:"cuádriceps",shoulders:"hombros",traps:"trapecios",triceps:"tríceps"};
@@ -8691,20 +8695,20 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var pinta=function(){var m=qaMac(it),lo=rec?0.25:1,hi=rec?10:5000,v=rec?it.por||1:it.g;i2.value=String(Math.round(v*100)/100);me.disabled=v<=lo;ma.disabled=v>=hi;kc.textContent=fmt(m.k)+" kcal";
         mac.textContent=dec0(m.p)+" g prot. · "+dec0(m.c)+" g carb. · "+dec0(m.f)+" g grasa"+(it.note?" · "+it.note:"");war.hidden=m.k<2000;war.textContent=m.k>=2000?"Son "+fmt(m.k)+" kcal en un solo alimento. ¿Está bien la cantidad?":"";qaTot();};
       var pone=function(v){if(rec)it.por=v;else it.g=v;it.note="";er.hidden=true;pinta();};
-      if(it.duda&&it.c===it.q0){var pd=el("p",null,"tip warn"),nq=qaQty(it.raw).rest||it.raw;pd.appendChild(document.createTextNode("No encontré «"+nq+"» tal cual: puse lo más parecido. Si no es, elegí otro de la lista. "));var bd=el("button","Buscarlo","mini");bd.type="button";bd.addEventListener("click",function(){$("fd-q").value=nq;fdSearch();$("fd-q").focus();});pd.appendChild(bd);row.appendChild(pd);}
+      if(it.duda&&it.c===it.q0){var pd=el("p",null,"tip warn"),nq=qaQty(it.raw).rest||it.raw;pd.appendChild(document.createTextNode("No encontré «"+nq+"» tal cual: puse lo más parecido. Si no es, elegí otro de la lista. "));var bd=el("button","Buscarlo","mini");bd.type="button";bd.addEventListener("click",function(){$("qa-txt").value=nq;fdSearch();$("qa-txt").focus();});pd.appendChild(bd);row.appendChild(pd);}
       row.appendChild(war);
       s1.addEventListener("change",function(){var c=it.cands[+s1.value],gg=qaGrams(c,qaQty(it.raw),it.raw);it.c=c;it.g=gg.g;it.por=gg.por;it.note=gg.note||"";again(s1.id);});
       i2.addEventListener("change",function(){var v=parseFloat(i2.value),lo=rec?0.25:1,hi=rec?10:5000;if(!(v>=lo&&v<=hi)){pinta();er.hidden=false;er.textContent="Poné un número entre "+dec0(lo)+" y "+fmt(hi)+". Dejé el anterior.";return;}pone(v);});
       [[me,-1],[ma,1]].forEach(function(z){z[0].addEventListener("click",function(){var v=rec?it.por||1:it.g,st=qaPaso(it),lo=rec?0.25:1,hi=rec?10:5000,n=z[1]>0?Math.floor(v/st+1e-9)*st+st:Math.ceil(v/st-1e-9)*st-st;pone(Math.min(hi,Math.max(lo,n)));if(z[0].disabled)i2.focus();});});
       x.addEventListener("click",function(){QA.items.splice(ix,1);again(QA.items.length?"qa-x-"+Math.min(ix,QA.items.length-1):"qa-txt");});pinta();box.appendChild(row);});
-    res.miss.forEach(function(mx){var p=el("p",null,"tip warn");p.appendChild(document.createTextNode("No reconocí «"+mx+"». "));var b=el("button","Buscarlo","mini");b.type="button";b.addEventListener("click",function(){$("fd-q").value=qaQty(mx).rest||mx;fdSearch();$("fd-q").focus();});p.appendChild(b);box.appendChild(p);});
+    res.miss.forEach(function(mx){var p=el("p",null,"tip warn");p.appendChild(document.createTextNode("No reconocí «"+mx+"». "));var b=el("button","Buscarlo","mini");b.type="button";b.addEventListener("click",function(){$("qa-txt").value=qaQty(mx).rest||mx;fdSearch();$("qa-txt").focus();});p.appendChild(b);box.appendChild(p);});
     var pt=el("p",null,"tip qa-tot");pt.id="qa-tot";box.appendChild(pt);qaTot();
     $("qa-act").hidden=!res.items.length&&!res.miss.length;$("qa-add").hidden=!res.items.length;$("qa-ai").hidden=!SAMPLE||!$("qa-txt").value.trim();}
   function qaMomDefault(){var h=horaDia();return h<5?"Colación":h<11?"Desayuno":h<15?"Almuerzo":h<19?"Merienda":"Cena";}
   $("qa-go").addEventListener("click",function(){var t=$("qa-txt").value.trim();if(!t){$("qa-st").textContent="Escribí qué comiste, por ejemplo «2 huevos y 1 pan francés».";$("qa-txt").focus();return;}
-    QA.img=null;$("qa-img").hidden=true;var r=qaParse(t);$("qa-st").textContent=r.items.length?"Revisá cada alimento: podés cambiarlo de la lista o corregir la cantidad.":!r.miss.length?"No hay nada para anotar.":"No reconocí nada."+(SAMPLE?" Probá «Que lo interprete Claude».":" Probá escribirlo distinto o buscalo abajo.");qaRender(r);});
+    fdOff();QA.img=null;$("qa-img").hidden=true;var r=qaParse(t);$("qa-st").textContent=r.items.length?"Revisá cada alimento: podés cambiarlo de la lista o corregir la cantidad.":!r.miss.length?"No hay nada para anotar.":"No reconocí nada."+(SAMPLE?" Probá «Que lo interprete Claude».":" Probá escribirlo distinto o buscar un solo alimento.");qaRender(r);});
   $("qa-txt").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("qa-go").click();}});
-  $("qa-clr").addEventListener("click",function(){$("qa-txt").value="";QA.items=[];QA.img=null;$("qa-img").hidden=true;$("qa-res").textContent="";$("qa-act").hidden=true;$("qa-st").textContent="";});
+  $("qa-clr").addEventListener("click",function(){$("qa-txt").value="";QA.items=[];QA.img=null;$("qa-img").hidden=true;$("qa-res").textContent="";$("qa-act").hidden=true;$("qa-st").textContent="";fdClose();});
   function qaNm(it){return it.c.t==="r"?it.c.r.t+((it.por||1)!==1?" ×"+dec0(it.por):""):it.c.t==="o"?it.c.o.n+" "+fmt(it.g)+" g":it.c.t==="x"?it.c.n+(it.g?" "+fmt(it.g)+" g":""):FT[it.c.i][0]+" "+fmt(it.g)+" g";}
   $("qa-add").addEventListener("click",function(){if(!QA.items.length)return;var mom=$("qa-mom").value,qk=qaDia(),r=recOf(qk),ids=[];
     QA.items.forEach(function(it){var m=qaMac(it),nm=qaNm(it);
@@ -8785,7 +8789,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     top.forEach(function(n){var x=sample0[n],b=el("button","＋ "+n.slice(0,40)+" · "+fmt(x.k)+" kcal");b.type="button";b.setAttribute("aria-label",n.slice(0,40)+" · "+fmt(x.k)+" kcal: anotar otra vez");
       b.addEventListener("click",function(){var e={id:"fq"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:($("qa-mom").value+" · "+n).slice(0,200),k:x.k,p:x.p||0,c:x.c,f:x.f,m:0};if(e.c==null)delete e.c;if(e.f==null)delete e.f;var k1=qaDia();qaSuma(k1,[e],"Anoté "+n+(qaEn(k1)?" "+(k1===shift(today(),-1)?"en el día de ayer":"en el "+dayTxt(k1)):"")+".");});box.appendChild(b);});}
   function renderQA(){if(!$("qa"))return;/* La comida sigue a la hora; si la elegiste vos, se respeta hasta la próxima comida. Con algo a medio anotar no se toca */
-    var mq=$("qa-mom"),fr=today()+qaMomDefault();if(mq.dataset.set!==fr&&!(mq.dataset.set&&($("qa-txt").value.trim()||QA.items.length||FD.sel||qaDia()!==today()))){mq.value=qaMomDefault();mq.dataset.set=fr;}qaFreq();$("qa-mic").hidden=!FX.dict;}
+    var mq=$("qa-mom"),fr=today()+qaMomDefault();if(mq.dataset.set!==fr&&!(mq.dataset.set&&($("qa-txt").value.trim()||QA.items.length||FD.sel||qaDia()!==today()))){mq.value=qaMomDefault();mq.dataset.set=fr;}qaFreq();fdRecs();$("qa-mic").hidden=!FX.dict;qaFotos();}
+  /* La foto del plato la lee Claude: donde no está, no se ofrece */
+  function qaFotos(){$("qa-photo-l").hidden=$("qa-photo2-l").hidden=!SAMPLE;}
   $("qa-mom").addEventListener("change",function(){$("qa-mom").dataset.set=today()+qaMomDefault();qaFreq();});$("qa-freq-m").addEventListener("click",function(){QFALL=!QFALL;qaFreq();});
 
   /* ---------- Recetas integradas en la app (de los planes de alimentación) ---------- */
@@ -9204,7 +9210,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#h-ver",["Tocalo antes de picar algo: te propone opciones según lo que te queda del día.","Si tenés hambre siempre a la misma hora, pasá proteína o verdura a esa comida."],"La proteína y los alimentos con mucho volumen y fibra son los que más sacian por caloría (Holt et al., 1995; Leidy et al., 2015).","B"],
     ["#t-nombre",["Usalo con antojos puntuales: compara el costo en calorías con lo que te queda y con la proteína que aporta.","Si decidís comerlo, tocá «Lo como y lo anoto»: lo que no se anota distorsiona el mantenimiento medido."],"El control flexible de la dieta (permitirse algo planificado) se asocia con menos atracones y menor peso que el control rígido de todo o nada (Westenhoefer et al., 1999).","B"],
     ["#rc-card",["Cargá en «Tu horario» a qué hora te levantás, entrenás y te acostás: los horarios de las comidas salen de ahí.","Elegí una de las 3 opciones y tocá «Anotar esta porción»: ya trae la cantidad ajustada a lo que te queda del día.","En el recetario podés buscar por ingrediente («atún», «avena») y ver la porción para la comida elegida."],"Repartir la proteína en 4 comidas o más aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018); el total del día pesa más que el horario exacto (Schoenfeld, Aragon y Krieger, 2013).","B"],
-    ["#fd-q",["Pesá en crudo cuando puedas: la tabla está en crudo y lo cocido cambia de peso por el agua.","Cargá como alimento propio lo que comés seguido, con su etiqueta: aparece primero en la búsqueda.","Anotá antes de comer, no a la noche: el registro en el momento es más preciso."],"Anotar lo que se come es la conducta más asociada a bajar de peso y sostenerlo (Burke et al., 2011). Aun así, sin pesar se subestima mucho lo que se come: en un estudio clásico, casi la mitad (Lichtman et al., 1992).","A"],
+    ["#qa-txt",["Pesá en crudo cuando puedas: la tabla está en crudo y lo cocido cambia de peso por el agua.","Cargá como alimento propio lo que comés seguido, con su etiqueta: aparece primero en la búsqueda.","Anotá antes de comer, no a la noche: el registro en el momento es más preciso."],"Anotar lo que se come es la conducta más asociada a bajar de peso y sostenerlo (Burke et al., 2011). Aun así, sin pesar se subestima mucho lo que se come: en un estudio clásico, casi la mitad (Lichtman et al., 1992).","A"],
     ["#comidas",["Tocá cada comida cuando la comas: suma sus calorías y macros exactos.","Con «Adaptar las porciones» activado, las cantidades siguen tu fase; no recalcules a mano.","Si cambiás un alimento, anotá el reemplazo en Anotar alimentos y no marques esa comida."],"Repartir la proteína en 3 a 5 comidas de unos 0,4 g por kilo aprovecha mejor la síntesis muscular a lo largo del día (Schoenfeld y Aragon, 2018).","B"],
     ["#cv-palmas",["Calibrá tu palma y tu puño una vez con balanza.","Usalo para comer afuera; en casa, la balanza es más precisa."],"Estimar con la mano es menos preciso que pesar, pero sirve de referencia cuando no hay balanza (Gibson et al., 2016).","B"],
     ["#catalogo",["Usá «Anotar 1 porción» con productos que ya están cargados.","Si tu marca no está, creala en Anotar alimentos desde la etiqueta."],"Las etiquetas son una estimación: en EE. UU., por ejemplo, la FDA acepta que las calorías reales superen hasta 20% a las declaradas.","B"],
@@ -9253,7 +9259,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Buscador de funciones ---------- */
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
-  var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
+  var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","qa-txt","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
     ["Entrenar paso a paso (modo foco)","fx-go","entreno","concentracion rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
@@ -9995,7 +10001,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   function connect(){
     if(!(window.claude&&window.claude.use)){SYNC.state="local";SYNC.pend={};SYNC.meta={};try{localStorage.removeItem("rendicion-pend");localStorage.removeItem("rendicion-meta");}catch(e){}syncUI();render();return;}
-    initDict();try{window.claude.use("sample").then(function(sm){SAMPLE=sm||null;renderCoach();if(sm&&sm.limits)sm.limits().then(function(l){SAMPLEIMG=!!(l&&l.images);}).catch(function(){});}).catch(function(){});}catch(e){}
+    initDict();try{window.claude.use("sample").then(function(sm){SAMPLE=sm||null;renderCoach();safe(qaFotos);if(sm&&sm.limits)sm.limits().then(function(l){SAMPLEIMG=!!(l&&l.images);}).catch(function(){});}).catch(function(){});}catch(e){}
     Promise.all([window.claude.use("db"),window.claude.use("user")]).then(function(r){
       var db=r[0],user=r[1];if(!db||!user)throw 0;
       return user.id().then(function(id){if(!id)throw 0;
