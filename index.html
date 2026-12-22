@@ -1565,6 +1565,16 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 #qa-mid[hidden],#qa-btns[hidden],#qa-atajos[hidden],.qa-photo[hidden]{display:none}
 #fd-card .qa .fd-sel{border-top:0;padding-top:4px}
 #qa-atajos{display:flex;flex-direction:column;gap:14px;margin-top:14px}#qa-atajos>[hidden]{display:none}#qa-atajos .label{display:block;margin-bottom:6px}
+/* Qué comer ahora, como una carta (32.10) */
+#rc-target{margin:12px 0 4px;font-size:16px;line-height:1.45;max-width:60ch}#rc-opts{display:flex;flex-direction:column}
+.rc-plato{border:0;border-radius:0;border-top:1px solid var(--line);padding:16px 0 14px;background:none;gap:10px}
+.rc-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}.rc-plato h3{font-size:19px;line-height:1.2}
+.rc-plato{gap:8px}.rc-det .rc-ing{padding-left:0}.rc-lleva{margin:0;max-width:72ch;font-size:14px;line-height:1.45;color:var(--muted)}
+.rc-num{margin:0;text-align:right;font-variant-numeric:tabular-nums}.rc-num b{display:block;font-family:var(--display);font-size:21px;line-height:1.1;white-space:nowrap}.rc-num span{display:block;margin-top:4px;font-size:13px;color:var(--muted);white-space:nowrap}
+.rc-pie{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.rc-pie button{min-height:44px;font-size:15px;font-weight:600;cursor:pointer}
+.rc-an{border:1.5px solid var(--accent);border-radius:999px;background:none;color:var(--accent);padding:0 22px}.rc-ver{border:0;background:none;color:var(--fg);padding:0;text-decoration:underline;text-underline-offset:3px}
+.rc-det{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--surface-2)}.rc-det[hidden]{display:none}.rc-det .fd-mac>div{background:var(--surface)}
+.nh-rc{justify-self:start;align-self:start;min-height:44px;border:0;background:none;padding:0;color:var(--hero-fg);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2105,7 +2115,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <div class="nh-row"><svg class="plato" id="nh-plato" viewBox="-100 -100 200 200" role="img" aria-label="Plato del día" focusable="false"></svg>
           <div class="nh-mac"><p class="nh-kc"><b id="nh-k">0</b> <small id="nh-of">kcal</small></p><ul class="nh-leg" id="nh-leg"></ul></div></div>
         <p class="nh-lee" id="nh-lee"></p>
-        <button type="button" class="hero-btn" id="nh-go">Anotar una comida</button>
+        <button type="button" class="hero-btn" id="nh-go">Anotar una comida</button><button type="button" class="nh-rc" id="nh-rc">Qué comer ahora</button>
       </div>
     </section>
 <div class="card" id="fd-card">
@@ -2191,6 +2201,24 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       <ul class="log" id="registro"></ul>
       <p class="note">Si borrás algo, queda 30 días en Más → Papelera.</p>
     </div>
+<div class="card" id="rc-card">
+      <h2>Qué comer ahora</h2>
+      <div class="rc-slots" id="rc-slots" role="group" aria-label="Comidas del día"></div>
+      <p id="rc-target"></p>
+      <label class="toggle" for="rc-fast">Solo rápidas, hasta 15 minutos<input type="checkbox" id="rc-fast"></label>
+      <div id="rc-opts"></div>
+      <button class="ghost" type="button" id="rc-more">Ver otras opciones</button>
+      <details id="rc-sched-d">
+        <summary>Tu horario de comidas</summary>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field"><label for="rc-wake">Me levanto</label><input type="time" id="rc-wake"></div>
+          <div class="field"><label for="rc-bed">Me acuesto</label><input type="time" id="rc-bed"></div>
+        </div>
+        <div class="field"><label for="rc-train">Entreno a las (dejalo vacío si no tenés hora fija)</label><input type="time" id="rc-train"></div>
+        <p class="note" id="rc-sub"></p>
+        <p class="note" id="rc-why"></p>
+      </details>
+    </div>
 <div class="card">
       <span class="label">Fase actual</span>
       <h2 id="p-fase"></h2>
@@ -2241,24 +2269,6 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <button class="ghost" type="button" id="plan-show">Mostrar el plan</button>
       </div>
       <p class="empty" id="plan-off">Todavía no tenés un plan de comidas cargado. Armalo o importalo en <a href="#mas" data-go="pb-card">Más → Tus planes de comida</a>. Mientras tanto, anotá lo que comés con «¿Vale la pena?», las medidas a mano o los alimentos de marca.</p>
-    </div>
-<div class="card" id="rc-card">
-      <h2>Qué comer ahora</h2>
-      <p class="sub" id="rc-sub"></p>
-      <div class="rc-slots" id="rc-slots" role="group" aria-label="Comidas del día"></div>
-      <label class="toggle" for="rc-fast">Solo comidas rápidas, para salir del paso (15 minutos o menos)<input type="checkbox" id="rc-fast"></label>
-      <p class="tip" id="rc-target"></p>
-      <div id="rc-opts" style="display:flex;flex-direction:column;gap:10px"></div>
-      <button class="ghost" type="button" id="rc-more">Ver otras opciones</button>
-      <details id="rc-sched-d">
-        <summary>Tu horario de comidas</summary>
-        <div class="grid2" style="margin-top:8px">
-          <div class="field"><label for="rc-wake">Me levanto</label><input type="time" id="rc-wake"></div>
-          <div class="field"><label for="rc-bed">Me acuesto</label><input type="time" id="rc-bed"></div>
-        </div>
-        <div class="field"><label for="rc-train">Entreno a las (dejalo vacío si no tenés hora fija)</label><input type="time" id="rc-train"></div>
-        <p class="note" id="rc-why"></p>
-      </details>
     </div>
 <h2 class="sect">Planificar y analizar</h2>
 <div class="grp-list">
@@ -3559,7 +3569,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     t.addEventListener("pointerenter",stop);t.addEventListener("focusin",stop);t.addEventListener("pointerleave",sigue);t.addEventListener("focusout",function(){setTimeout(sigue,0);});go();}
   /* Con teclado, el control enfocado nunca queda debajo de un aviso */
   document.addEventListener("focusin",function(e){var x=e.target,bx=$("toasts");if(!bx||!bx.childNodes.length||bx.contains(x)||!x.matches||!x.matches(":focus-visible"))return;
-    setTimeout(function(){if(document.activeElement!==x||!bx.childNodes.length)return;var a=x.getBoundingClientRect(),b=bx.getBoundingClientRect();if(a.bottom>b.top-8&&a.top<b.bottom)scrollBy(0,Math.min(a.bottom-b.top+16,Math.max(0,a.top-80)));},RMO?0:350);});
+    setTimeout(function(){if(document.activeElement!==x||!bx.childNodes.length)return;var a=x.getBoundingClientRect(),b=bx.getBoundingClientRect();if(a.bottom>b.top-8&&a.top<b.bottom){var q=Math.min(a.bottom-b.top+16,Math.max(0,a.top-80)),falta=q-(document.documentElement.scrollHeight-innerHeight-scrollY);
+      /* Al final de la página no queda lugar para correrla: se agrega abajo mientras haya avisos */
+      if(falta>0){var mn=$("main");mn.style.paddingBottom=Math.ceil((parseFloat(mn.style.paddingBottom)||0)+falta)+"px";if(!bx.dataset.obs){bx.dataset.obs="1";new MutationObserver(function(){if(!bx.childNodes.length)mn.style.paddingBottom="";}).observe(bx,{childList:true});}}
+      scrollBy(0,q);}},RMO?0:350);});
   function r50(x){return Math.round(x/50)*50;}
   function opt(sel,val,txt){var o=el("option",txt);o.value=val;sel.appendChild(o);return o;}
 
@@ -7749,7 +7762,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.9";
+  var APPV="32.10";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9044,7 +9057,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var m=recMacro(its);m.items=its;m.f=f;m.ratio=r.k>0?m.k/r.k:1;return m;}
 
   /* ---------- Recetario de los planes y sugerencias por horario ---------- */
-  var RCX={sig:null,list:[],slot:null,off:0};
+  var RCX={sig:null,list:[],slot:null,off:0,open:{},vis:null};
   function rcBook(){var sig=PL.map(function(p){return p.n+":"+p.d.length;}).join(",")+"|"+JSON.stringify(cfg.myrec||[]);if(RCX.sig===sig)return RCX.list;var map={},out=recBase();out.forEach(function(r){map[nrm(r.t).replace(/\s+/g," ")]=r;});
     (cfg.myrec||[]).forEach(function(m){var it=m.items.filter(function(x){return FT[x[0]]&&x[1]>0;}).map(function(x){return [x[0],"",x[1]];});if(!it.length)return;var mom={},n=0;Object.keys(m.mom||{}).forEach(function(k){mom[k]=1;n++;});
       var r={t:m.t,items:it,note:"Receta propia",mom:mom,times:n||1,plans:[],own:m.id,builtin:true};out.unshift(r);map[nrm(m.t).replace(/\s+/g," ")]=r;});
@@ -9087,34 +9100,39 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function slotTarget(k,sl,idx){var t=tgt(k),su=sum(days[k]),now=new Date(),nm=horaDia()*60+now.getMinutes(),isToday=k===today();
     var future=sl.filter(function(s){return s.m>=nm-60;}),upcoming=isToday&&sl[idx].m>=nm-60;
     var pool=upcoming?future:sl,remK=upcoming?Math.max(0,t.max-su.k):t.max,remP=upcoming?Math.max(0,t.prot-su.p):t.prot,W=pool.reduce(function(a,s){return a+(SLOTW[s.n]||0.1);},0),sh=(SLOTW[sl[idx].n]||0.1)/W;
-    return {k:Math.round(remK*sh),p:Math.round(remP*sh),rem:upcoming,n:pool.length,remK:remK,low:upcoming&&remK*sh<80};}
+    /* Tope por comida: que falte anotar no quiere decir que falte comer. Ninguna sugerencia pasa del 40% del día */
+    var kk=remK*sh,pp=remP*sh,ck=t.max*0.4,tope=kk>ck*1.05;if(tope)kk=ck;pp=Math.min(pp,t.prot*0.4);
+    return {k:Math.round(tope?kk/10:kk)*(tope?10:1),p:Math.round(pp),tope:tope,rem:upcoming,n:pool.length,remK:remK,low:upcoming&&remK*sh<80};}
   function rcPick(r,sc,tg,recent){var e=Math.abs(sc.k-tg.k)/Math.max(150,tg.k)+0.6*Math.max(0,tg.p-sc.p)/Math.max(15,tg.p)+(recent[nrm(r.t)]?0.8:0)-Math.min(0.15,Math.log(r.times+1)*0.04);return e;}
   function renderRc(){var card=$("rc-card");if(!card)return;var book=rcBook(),k=today();
     $("rc-book-s").textContent=book.length?"Recetario de tus planes ("+book.length+" recetas)":"Recetario de tus planes";
-    if(!book.length){renderBook();$("rc-sub").textContent="Cuando cargues tus planes de comida (Más → Tus planes de comida o importando tus datos), acá aparecen sus recetas sugeridas según la hora.";$("rc-slots").textContent="";$("rc-opts").textContent="";$("rc-target").hidden=true;$("rc-more").hidden=true;return;}
-    $("rc-target").hidden=false;$("rc-more").hidden=false;
+    if(!book.length){renderBook();$("rc-target").textContent="Cuando cargues tus planes de comida (Más → Tus planes de comida o importando tus datos), acá aparecen sus recetas sugeridas según la hora.";$("rc-slots").textContent="";$("rc-opts").textContent="";$("rc-more").hidden=true;return;}
+    $("rc-more").hidden=false;
     var sl=daySlots(k),now=new Date(),nm=horaDia()*60+now.getMinutes(),nx=0;for(var i=0;i<sl.length;i++){if(sl[i].m>=nm-45){nx=i;break;}nx=sl.length-1;}
     if(RCX.slot===null||RCX.slot>=sl.length||RCX.day!==k){RCX.slot=nx;RCX.day=k;RCX.off=0;}
     var box=$("rc-slots");box.textContent="";sl.forEach(function(s,i){var b=el("button");b.type="button";b.appendChild(el("span",s.n));b.appendChild(el("small",hhmm(s.m)));b.setAttribute("aria-pressed",i===RCX.slot?"true":"false");if(s.m<nm-60&&i!==RCX.slot)b.classList.add("past");
-      b.addEventListener("click",function(){RCX.slot=i;RCX.off=0;renderRc();});box.appendChild(b);});
+      b.addEventListener("click",function(){RCX.slot=i;RCX.off=0;RCX.open={};renderRc();box.children[i].focus({preventScroll:true});});box.appendChild(b);});
+    if(RCX.vis!==k+RCX.slot)requestAnimationFrame(function(){var e=box.children[RCX.slot];if(e&&box.clientWidth){RCX.vis=k+RCX.slot;box.scrollLeft=e.offsetLeft-box.offsetLeft-(box.clientWidth-e.offsetWidth)/2;}});
     var s=sl[RCX.slot],tg=slotTarget(k,sl,RCX.slot);
     $("rc-sub").textContent="Horario armado con tu hora de levantarte, de dormir"+(trainDay(k)&&cfg.sched&&cfg.sched.train?" y de entrenar":"")+". Las recetas vienen de tus planes de alimentación, de tus recetas propias y de las comidas rápidas de la app; las cantidades se ajustan a lo que te queda del día, primero la proteína y después los carbohidratos.";
     $("rc-target").textContent=tg.low?(tg.remK<80?(tg.remK>0?"Te quedan "+fmt(tg.remK)+" kcal hoy: no alcanzan para otra comida.":"Ya cubriste las calorías de hoy.")+" Si tenés hambre, estas son ideas livianas, con mucha proteína para lo que suman. También podés mirar «Tengo hambre ahora».":
-      s.n+" · "+hhmm(s.m)+": te quedan "+fmt(tg.remK)+" kcal para "+tg.n+(tg.n===1?" comida":" comidas")+", muy poco para repartir. Conviene juntarlas en menos comidas; para ahora, ideas livianas."):s.n+" · "+hhmm(s.m)+": unas "+fmt(tg.k)+" kcal y "+tg.p+" g de proteína"+(tg.rem?" (lo que te queda hoy, "+fmt(tg.remK)+" kcal, repartido en "+tg.n+(tg.n===1?" comida)":" comidas)"):" (parte del día completo)")+".";
+      s.n+", "+hhmm(s.m)+": te quedan "+fmt(tg.remK)+" kcal para "+tg.n+(tg.n===1?" comida":" comidas")+", muy poco para repartir. Conviene juntarlas en menos comidas; para ahora, ideas livianas."):s.n+", "+hhmm(s.m)+": unas "+fmt(tg.k)+" kcal y "+tg.p+" g de proteína"+(tg.tope?". Hoy te quedan "+fmt(tg.remK)+", demasiado para una sola comida. Si ya comiste algo, anotalo y esto se ajusta":tg.rem?" (lo que te queda hoy, "+fmt(tg.remK)+" kcal, repartido en "+tg.n+(tg.n===1?" comida)":" comidas)"):" (parte del día completo)")+".";
     var moms=slotMom(s.n),recent={};for(var j=0;j<3;j++){var dd=days[shift(k,-j)];(dd&&dd.e||[]).forEach(function(x){book.forEach(function(r){if(String(x.n).indexOf(r.t)>=0)recent[nrm(r.t)]=1;});});}
     var fast=!!cfg.rcFast,cand=book.filter(function(r){return !r.tipica&&(!fast||r.quick)&&moms.some(function(m){return r.mom[m];});});if(!cand.length&&fast)cand=book.filter(function(r){return r.quick;});if(!cand.length)cand=book.filter(function(r){return !r.tipica;});$("rc-fast").checked=fast;
     var ranked=cand.map(function(r){var sc=scaleRec(r,tg.k,tg.p,"auto");return {r:r,sc:sc,e:rcPick(r,sc,tg,recent)};}).sort(function(a,b){return a.e-b.e;});
     if(tg.low){var liv=book.filter(function(r){return !r.tipica&&(!fast||r.quick)&&r.k>=30&&r.k<=250&&r.p>=5;});if(liv.length)ranked=liv.map(function(r){return {r:r,sc:null,e:-(r.p*4/r.k)+(recent[nrm(r.t)]?0.2:0)+(moms.some(function(m){return r.mom[m];})?0:0.15)};}).sort(function(a,b){return a.e-b.e;});}
     var start=(RCX.off*3)%Math.max(1,ranked.length),show=ranked.slice(start,start+3);if(show.length<3)show=show.concat(ranked.slice(0,3-show.length));
     var ob=$("rc-opts");ob.textContent="";
-    var alt=null;show.forEach(function(o,i){var op=rcOption(o.r,o.sc,s.n,tg);if(i===0){ob.appendChild(op);return;}if(!alt){alt=el("details",null,"more rc-alts");alt.open=!!RCX.alts;alt.appendChild(el("summary","Ver "+(show.length-1)+(show.length-1===1?" opción más":" opciones más")));alt.addEventListener("toggle",function(){RCX.alts=alt.open;});ob.appendChild(alt);}alt.appendChild(op);});
+    show.forEach(function(o){ob.appendChild(rcOption(o.r,o.sc,s.n,tg,1));});
     $("rc-more").textContent=ranked.length>3?"Ver otras opciones ("+ranked.length+(tg.low?" livianas)":" para "+s.n.toLowerCase()+")"):"Ver otras opciones";
     var sc0=cfg.sched||{};setIf("rc-wake",sc0.wake||"07:00");setIf("rc-bed",cfg.prof.bed||"23:00");setIf("rc-train",sc0.train||"");
     $("rc-why").textContent="Por qué este horario: la proteína repartida en 4 comidas o más, de unos 0,4 g por kilo cada una, aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018). Una comida con carbohidratos 1 a 3 horas antes de entrenar ayuda al rendimiento, y después de entrenar hay un margen amplio: pesa más el total del día que el minuto exacto (Kerksick et al., 2017; Schoenfeld, Aragon y Krieger, 2013). La cena queda unas 2 horas y media antes de dormir, con proteína: tomarla antes de dormir sumó músculo y fuerza durante un programa de entrenamiento (Snijders et al., 2015). Las comidas solo se reparten así: el total diario sigue siendo el de tu fase.";
     renderBook();}
   var FITM=[["auto","Lo que me queda hoy"],["prot","Más proteína (+30%)"],["light","Menos calorías (−20%)"],["carb","Más carbohidratos, antes de entrenar (+15% kcal)"],["orig","Porción original del plan"],["mano","Calorías y proteína a mano"]];
-  function rcOption(r,sc0,slotN,tg){tg=tg||{k:Math.round(r.k),p:Math.round(r.p)};if(tg.low)tg={k:Math.round(r.k),p:Math.round(r.p),low:1,remK:tg.remK};var d=el("div",null,"rc-opt"),uid="o"+Math.random().toString(36).slice(2,8),lowK=tg.low?tg.remK:null,mode=r.tipica||tg.low?"orig":"auto",kT=tg.k,pT=tg.p,cur=null,ovr={};
-    d.appendChild(el("h3",r.t));d.appendChild(el("small",(r.tipica?(r.grp==="san"?"Sanguchería y pizzería · ":"Comida de la zona · ")+r.tipica+" · ":r.quick?"Comida rápida · lista en unos "+r.quick+" minutos · base ":r.own?"Receta propia · base ":"Receta de tus planes · base ")+fmt(Math.round(r.k))+" kcal y "+Math.round(r.p)+" g de proteína"+(r.quick||r.own||r.tipica?"":" · apareció "+r.times+(r.times===1?" vez":" veces"))));
+  /* corta: en «Qué comer ahora» el plato se ve como en una carta y los ajustes se abren aparte. En el recetario va todo a la vista */
+  function rcOption(r,sc0,slotN,tg,corta){tg=tg||{k:Math.round(r.k),p:Math.round(r.p)};if(tg.low)tg={k:Math.round(r.k),p:Math.round(r.p),low:1,remK:tg.remK};var d=el("div",null,"rc-opt"),uid="o"+Math.random().toString(36).slice(2,8),lowK=tg.low?tg.remK:null,mode=r.tipica||tg.low?"orig":"auto",kT=tg.k,pT=tg.p,cur=null,ovr={};
+    var top=d,lleva,kc,pg;if(corta){d.className="rc-opt rc-plato";var hd=el("div",null,"rc-hd"),iz=el("div"),de=el("p",null,"rc-num");iz.appendChild(el("h3",r.t));lleva=el("p",null,"rc-lleva");kc=el("b");pg=el("span");de.appendChild(kc);de.appendChild(pg);hd.appendChild(iz);hd.appendChild(de);top.appendChild(hd);top.appendChild(lleva);d=el("div",null,"rc-det");d.id=uid+"-d";}
+    else d.appendChild(el("h3",r.t));d.appendChild(el("small",(r.tipica?(r.grp==="san"?"Sanguchería y pizzería · ":"Comida de la zona · ")+r.tipica+" · ":r.quick?"Comida rápida · lista en unos "+r.quick+" minutos · base ":r.own?"Receta propia · base ":"Receta de tus planes · base ")+fmt(Math.round(r.k))+" kcal y "+Math.round(r.p)+" g de proteína"+(r.quick||r.own||r.tipica?"":" · apareció "+r.times+(r.times===1?" vez":" veces"))));
     var ctl=el("div",null,"rc-ctl"),fs=el("div",null,"field"),lb=el("label","Ajustar las cantidades para"),se=el("select");se.id=uid+"-m";lb.htmlFor=se.id;FITM.forEach(function(x){if(!(tg.low&&x[0]==="auto"))opt(se,x[0],x[1]);});se.value=mode;fs.appendChild(lb);fs.appendChild(se);ctl.appendChild(fs);
     var man=el("div",null,"grid2");man.hidden=true;var mk=function(id,txt,v){var f0=el("div",null,"field"),l0=el("label",txt),i0=el("input");i0.type="number";i0.inputMode="numeric";i0.id=uid+id;i0.value=v;l0.htmlFor=i0.id;f0.appendChild(l0);f0.appendChild(i0);man.appendChild(f0);return i0;};
     var ik=mk("-k","Calorías",tg.k),ip=mk("-p","Proteína, g",tg.p);ctl.appendChild(man);d.appendChild(ctl);
@@ -9128,6 +9146,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         mi.setAttribute("aria-label","Menos "+FT[x.i][0]);pl.setAttribute("aria-label","Más "+FT[x.i][0]);var vb=el("b",itemQty(x));vb.setAttribute("aria-live","polite");
         mi.addEventListener("click",function(){ovr[i]=Math.max(0,Math.round((x.g-step)*10)/10);draw();});pl.addEventListener("click",function(){ovr[i]=Math.round((x.g+step)*10)/10;draw();});
         st.appendChild(mi);st.appendChild(vb);st.appendChild(pl);li.appendChild(st);ul.appendChild(li);});
+      if(corta){lleva.textContent=(r.quick?"Lista en "+r.quick+" minutos. ":"")+cur.items.filter(function(x){return x.g>0;}).map(function(x){return FT[x.i][0]+" "+fmt(Math.round(x.g))+(isMl(FT[x.i][0])?" ml":" g");}).join(", ")+".";kc.textContent=fmt(cur.k)+" kcal";pg.textContent=dec0(cur.p)+" g proteína";}
       mb.k.textContent=fmt(cur.k);mb.p.textContent=cur.p;mb.c.textContent=cur.c;mb.fa.textContent=cur.fa;
       var man0=Object.keys(ovr).length;fit.textContent=mode==="orig"&&!man0?(r.quick||r.own?"Porción original.":"Cantidades tal cual el plan.")+(lowK!==null?(cur.k>lowK?" Quedarías "+fmt(cur.k-lowK)+" kcal arriba de tu tope de hoy.":" Entra en lo que te queda hoy."):""):"Objetivo: "+fmt(kT)+" kcal y "+pT+" g de proteína. Resultado: "+fmt(cur.k)+" kcal ("+(cur.k>=kT?"+":"")+fmt(cur.k-kT)+") y "+cur.p+" g ("+(cur.p>=pT?"+":"")+(cur.p-pT)+")."+(man0?" Con tus cambios a mano.":"")+
         (mode!=="orig"&&!man0&&(Math.abs(cur.k-kT)>kT*0.15||cur.p<pT*0.8)?" Esta receta no llega bien a ese objetivo sin desarmarse; probá otra o ajustá a mano.":"")+
@@ -9138,9 +9157,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else{if(r.note&&!r.own){var pn=el("p",null,"rc-prep");pn.appendChild(el("b","Indicación del plan: "));pn.appendChild(document.createTextNode(r.note));d.appendChild(pn);}
     var pr=el("p",null,"rc-prep");pr.appendChild(el("b","Preparación sugerida: "));pr.appendChild(document.createTextNode(prepFor(r.t)+(/^Lista para comer|^Poné primero/.test(prepFor(r.t))?"":" Los pesos son en crudo.")));d.appendChild(pr);}
     var rs=el("button","Volver a las cantidades sugeridas","ghost");rs.type="button";rs.addEventListener("click",function(){ovr={};draw();});d.appendChild(rs);
-    var b=el("button","Anotar esta porción","primary");b.type="button";b.addEventListener("click",function(){var c0=cur,it={id:"rc"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:(slotN+" · "+r.t+(Math.abs(c0.k/(r.k||1)-1)>0.05?" ("+fmt(c0.k)+" kcal)":"")).slice(0,200),k:c0.k,p:c0.p,c:c0.c,f:c0.fa,m:0};
-      var rr=rec();rr.e.push(it);save();toast("Anoté "+r.t+": "+fmt(c0.k)+" kcal y "+c0.p+" g de proteína.",{undo:function(){var r2=rec();r2.e=r2.e.filter(function(y){return y.id!==it.id;});save();}});});d.appendChild(b);
-    draw();return d;}
+    var b=el("button",corta?"Anotar":"Anotar esta porción",corta?"rc-an":"primary");b.type="button";if(corta)b.setAttribute("aria-label","Anotar "+r.t);b.addEventListener("click",function(){var c0=cur,it={id:"rc"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),n:(slotN+" · "+r.t+(Math.abs(c0.k/(r.k||1)-1)>0.05?" ("+fmt(c0.k)+" kcal)":"")).slice(0,200),k:c0.k,p:c0.p,c:c0.c,f:c0.fa,m:0};
+      var rr=rec();rr.e.push(it);save();toast("Anoté "+r.t+": "+fmt(c0.k)+" kcal y "+c0.p+" g de proteína.",{undo:function(){var r2=rec();r2.e=r2.e.filter(function(y){return y.id!==it.id;});save();}});});
+    if(corta){var pie=el("div",null,"rc-pie"),ver=el("button","Cantidades y preparación","rc-ver"),abre=function(v){d.hidden=!v;ver.setAttribute("aria-expanded",v?"true":"false");RCX.open[r.t]=v;};ver.type="button";ver.setAttribute("aria-controls",d.id);ver.addEventListener("click",function(){abre(d.hidden);});abre(!!RCX.open[r.t]);pie.appendChild(b);pie.appendChild(ver);top.appendChild(pie);top.appendChild(d);}
+    else d.appendChild(b);
+    draw();return top;}
   function renderBook(){var book=rcBook();$("rcb-empty").hidden=!!book.length;$("rc-list").hidden=!book.length;$("rc-count").hidden=!book.length;if(!book.length)return;var bsig=RCX.sig+"|"+$("rc-q").value+"|"+$("rc-m").value+"|"+RCX.slot+"|"+today()+"|"+Math.round(sum(days[today()]).k/50);if($("rc-list").dataset.sig===bsig)return;$("rc-list").dataset.sig=bsig;var q=nrm($("rc-q").value.trim()).split(/\s+/).filter(Boolean),m=$("rc-m").value,ls=$("rc-list");
     var hits=book.filter(function(r){var h=nrm(r.t+" "+r.items.map(function(x){return FT[x[0]][0];}).join(" "));return (!m||(m==="_rap"?r.quick:m==="_zona"?r.tipica:r.mom[m]))&&q.every(function(w){return h.indexOf(w)>=0;});}).sort(function(a,b){return m==="_rap"?a.quick-b.quick:b.times-a.times;});
     $("rc-count").textContent=hits.length+(hits.length===1?" receta":" recetas")+(hits.length>60?"; se muestran 60, buscá para afinar":"");ls.textContent="";
@@ -9209,7 +9230,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var HOWTO=[
     ["#h-ver",["Tocalo antes de picar algo: te propone opciones según lo que te queda del día.","Si tenés hambre siempre a la misma hora, pasá proteína o verdura a esa comida."],"La proteína y los alimentos con mucho volumen y fibra son los que más sacian por caloría (Holt et al., 1995; Leidy et al., 2015).","B"],
     ["#t-nombre",["Usalo con antojos puntuales: compara el costo en calorías con lo que te queda y con la proteína que aporta.","Si decidís comerlo, tocá «Lo como y lo anoto»: lo que no se anota distorsiona el mantenimiento medido."],"El control flexible de la dieta (permitirse algo planificado) se asocia con menos atracones y menor peso que el control rígido de todo o nada (Westenhoefer et al., 1999).","B"],
-    ["#rc-card",["Cargá en «Tu horario» a qué hora te levantás, entrenás y te acostás: los horarios de las comidas salen de ahí.","Elegí una de las 3 opciones y tocá «Anotar esta porción»: ya trae la cantidad ajustada a lo que te queda del día.","En el recetario podés buscar por ingrediente («atún», «avena») y ver la porción para la comida elegida."],"Repartir la proteína en 4 comidas o más aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018); el total del día pesa más que el horario exacto (Schoenfeld, Aragon y Krieger, 2013).","B"],
+    ["#rc-card",["Cargá en «Tu horario» a qué hora te levantás, entrenás y te acostás: los horarios de las comidas salen de ahí.","Elegí una de las 3 opciones y tocá «Anotar»: ya trae la cantidad ajustada a lo que te queda del día.","En el recetario podés buscar por ingrediente («atún», «avena») y ver la porción para la comida elegida."],"Repartir la proteína en 4 comidas o más aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018); el total del día pesa más que el horario exacto (Schoenfeld, Aragon y Krieger, 2013).","B"],
     ["#qa-txt",["Pesá en crudo cuando puedas: la tabla está en crudo y lo cocido cambia de peso por el agua.","Cargá como alimento propio lo que comés seguido, con su etiqueta: aparece primero en la búsqueda.","Anotá antes de comer, no a la noche: el registro en el momento es más preciso."],"Anotar lo que se come es la conducta más asociada a bajar de peso y sostenerlo (Burke et al., 2011). Aun así, sin pesar se subestima mucho lo que se come: en un estudio clásico, casi la mitad (Lichtman et al., 1992).","A"],
     ["#comidas",["Tocá cada comida cuando la comas: suma sus calorías y macros exactos.","Con «Adaptar las porciones» activado, las cantidades siguen tu fase; no recalcules a mano.","Si cambiás un alimento, anotá el reemplazo en Anotar alimentos y no marques esa comida."],"Repartir la proteína en 3 a 5 comidas de unos 0,4 g por kilo aprovecha mejor la síntesis muscular a lo largo del día (Schoenfeld y Aragon, 2018).","B"],
     ["#cv-palmas",["Calibrá tu palma y tu puño una vez con balanza.","Usalo para comer afuera; en casa, la balanza es más precisa."],"Estimar con la mano es menos preciso que pesar, pero sirve de referencia cuando no hay balanza (Gibson et al., 2016).","B"],
@@ -9511,6 +9532,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("nh-plato").setAttribute("aria-label",tot?"Plato del día. Calorías por macronutriente: proteína "+pc(pk)+"%, carbohidratos "+pc(ck)+"%, grasa "+pc(fk)+"%":"Plato del día, todavía sin comidas anotadas");
     var lg=$("nh-leg");lg.textContent="";[["p","Proteína",s0.p,t.prot,pk],["c","Carbohidratos",s0.c,t.c,ck],["f","Grasa",s0.f,t.f,fk]].forEach(function(x){var li=el("li",null,"lg-"+x[0]);li.appendChild(el("b",x[1]));
       li.appendChild(el("span",fmt(x[2])+(x[3]?" de "+fmt(x[3]):"")+" g"));lg.appendChild(li);});}
+  $("nh-rc").addEventListener("click",function(){reveal($("rc-card"),"nutricion");});
   $("nh-go").addEventListener("click",function(){reveal($("qa-txt"),"nutricion");});
   function avgN(k0,len,f){var a=[];for(var i=0;i<len;i++){var d=days[shift(k0,-i)];var v=d?f(d):null;if(typeof v==="number")a.push(v);}return a.length?{v:avgOf(a),n:a.length}:null;}
   /* Balanza de consultorio: la pesa marca tu promedio de 7 días sobre una regla en kilos; abajo, dónde estabas y dónde te espera el plan */
