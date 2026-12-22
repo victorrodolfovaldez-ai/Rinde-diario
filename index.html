@@ -1191,7 +1191,7 @@ svg.plb text{font-family:var(--body);font-size:9px;font-weight:700}
 #registro .ed-b{min-height:36px;padding:4px 12px;font-size:13px}
 .log button:not(.chip){min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .ed-f{flex:1 1 100%;display:flex;flex-direction:column;gap:10px;padding:10px 0 4px}
-.ed-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ed-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ed-g .ed-mom{grid-column:1/-1}
 #lib-card details>summary,.ex .why summary,.howto summary{min-height:44px}
 .guide h3 a{display:inline-flex;align-items:center;min-height:32px}
 .edex label.chk{min-height:44px}
@@ -3737,10 +3737,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       eb.addEventListener("click",function(){if(li.querySelector(".ed-f")){li.removeChild(li.querySelector(".ed-f"));eb.setAttribute("aria-expanded","false");return;}eb.setAttribute("aria-expanded","true");
         var f=el("div",null,"ed-f"),g=el("div",null,"ed-g"),uid="ed"+Math.random().toString(36).slice(2,7),flds=[["k","kcal",0,5000,1],["p","Proteína, g",0,400,0.1],["c","Carbohidratos, g",0,1000,0.1],["f","Grasa, g",0,400,0.1]];
         flds.forEach(function(q){var fd0=el("div",null,"field"),lb=el("label",q[1]),ip=el("input");ip.type="number";ip.inputMode="decimal";ip.min=q[2];ip.max=q[3];ip.step=q[4];ip.id=uid+"-"+q[0];lb.htmlFor=ip.id;ip.value=typeof x[q[0]]==="number"?String(Math.round(x[q[0]]*10)/10):"";fd0.appendChild(lb);fd0.appendChild(ip);g.appendChild(fd0);});
+        var mf=el("div",null,"field ed-mom"),ml=el("label","Comida"),ms=el("select"),mk1=mealOf(x);ms.id=uid+"-m";ml.htmlFor=ms.id;["des","alm","mer","col","pre","post","cen","otr"].forEach(function(q){var o1=el("option",q==="otr"?"Sin comida asignada":MEAL[q][0]);o1.value=q;ms.appendChild(o1);});ms.value=mk1;mf.appendChild(ml);mf.appendChild(ms);g.appendChild(mf);
         var er=el("p","","err");er.hidden=true;er.setAttribute("role","alert");var row=el("div",null,"lib-btns"),ok=el("button","Guardar cambios","primary"),no=el("button","Cancelar","ghost");ok.type="button";no.type="button";
         ok.addEventListener("click",function(){var v={};for(var i=0;i<flds.length;i++){var q=flds[i],raw=$(uid+"-"+q[0]).value.trim();if(raw===""&&q[0]!=="k"){v[q[0]]=undefined;continue;}var nv=nr(raw.replace(",","."),q[2],q[3]);
             if(nv===null){er.hidden=false;er.textContent=q[1]+": poné un número entre "+q[2]+" y "+fmt(q[3])+".";$(uid+"-"+q[0]).focus();return;}v[q[0]]=nv;}
-          var r=rec(),it=r.e.find(function(y){return y.id===x.id;});if(!it)return;var before=clone(it);it.k=Math.round(v.k);["p","c","f"].forEach(function(q){if(typeof v[q]==="number")it[q]=Math.round(v[q]*10)/10;else delete it[q];});it.ed=1;
+          var r=rec(),it=r.e.find(function(y){return y.id===x.id;});if(!it)return;var before=clone(it);it.k=Math.round(v.k);
+          var nm2=$(uid+"-m").value;if(nm2!==mk1){var base=mk1==="otr"?String(it.n):String(it.n).split(" · ").slice(1).join(" · ");it.n=(nm2==="otr"?base:MEAL[nm2][0]+" · "+base).slice(0,200);}["p","c","f"].forEach(function(q){if(typeof v[q]==="number")it[q]=Math.round(v[q]*10)/10;else delete it[q];});it.ed=1;
           save();opLog("editar","Comida «"+String(it.n).slice(0,60)+"»: "+fmt(before.k)+" → "+fmt(it.k)+" kcal");
           toast("Cambiaste «"+it.n+"».",{undo:function(){var r2=rec(),j=r2.e.findIndex(function(y){return y.id===before.id;});if(j>=0){r2.e[j]=before;save();}}});});
         no.addEventListener("click",function(){li.removeChild(f);eb.setAttribute("aria-expanded","false");eb.focus();});
@@ -7210,7 +7212,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.69";
+  var APPV="31.70";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
