@@ -1307,6 +1307,28 @@ h2.sect[id]{scroll-margin-top:12px}
   @keyframes creceY{from{transform:scaleY(0)}to{transform:none}}
   @keyframes creceX{from{transform:scaleX(0)}to{transform:none}}
 }
+/* Modo foco: lo que se usa en cada serie entra en una pantalla y el botón queda siempre a mano (31.83) */
+#fx .in{gap:10px;padding-block:0 24px}
+#fx .hd{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0 6px}
+#fx .fx-t{min-width:0}
+#fx h2{font-size:24px;outline:none}
+#fx .fx-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+#fx svg.exa{width:132px;height:118px}
+#fx .fx-top .meta{text-align:left;font-size:14px;line-height:1.35}
+#fx #fx-sug{margin-top:4px}
+#fx .stp button{min-height:60px}
+#fx .stp .val input{width:100%;min-width:0;border:0;border-bottom:2px dashed var(--line);border-radius:0;background:transparent;color:var(--fg);text-align:center;font:inherit;padding:0;min-height:48px;appearance:textfield;-moz-appearance:textfield}
+#fx .stp .val input::-webkit-inner-spin-button,#fx .stp .val input::-webkit-outer-spin-button{appearance:none;margin:0}
+#fx .rirs button{min-height:50px}
+#fx .fx-ty button{min-height:46px;font-size:14px}
+#fx .fx-ft{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0;display:flex;flex-direction:column;gap:8px}
+#fx .done{min-height:64px}
+#fx .nav button{min-height:52px}
+#fx .fx-rest{position:relative;display:flex;align-items:center;gap:8px;padding-top:8px}
+#fx .fx-rest[hidden]{display:none}
+#fx .fx-rest::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent);transform:scaleX(var(--p,1));transform-origin:left}
+#fx .fx-rest .rtx{flex:1;text-align:left;font-size:22px}
+@media (max-width:340px){.hero{grid-template-columns:1fr}#fx svg.exa{width:104px;height:94px}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3009,19 +3031,22 @@ h2.sect[id]{scroll-margin-top:12px}
   <p class="meta"><a id="xv-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p>
 </div></div>
 <div id="fx" role="dialog" aria-modal="true" aria-labelledby="fx-n" hidden><div class="in">
-  <div class="hd"><span class="label" id="fx-pos"></span><button class="ghost" type="button" id="fx-x">Salir</button></div>
-  <h2 id="fx-n"></h2><div id="fx-an"></div><ul class="fx-cues" id="fx-cues" aria-label="Claves de técnica"></ul><p class="meta" id="fx-meta"></p><p class="meta" id="fx-sug"></p><p class="meta"><a id="fx-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p>
-  <div class="stp"><button type="button" id="fx-kgm" aria-label="Menos peso">−2,5</button><div class="val" id="fx-kg" aria-live="polite">0<small>kg</small></div><button type="button" id="fx-kgp" aria-label="Más peso">+2,5</button></div>
+  <div class="hd"><div class="fx-t"><span class="label" id="fx-pos"></span><h2 id="fx-n" tabindex="-1"></h2></div><button class="ghost" type="button" id="fx-x">Salir</button></div>
+  <div class="fx-top"><div id="fx-an"></div><div><p class="meta" id="fx-meta"></p><p class="meta" id="fx-sug"></p></div></div>
+  <div class="stp"><button type="button" id="fx-kgm" aria-label="Menos peso">−2,5</button><div class="val"><input type="number" id="fx-kg" inputmode="decimal" step="any" min="0" max="599" aria-label="Peso en kilos"><small>kg</small></div><button type="button" id="fx-kgp" aria-label="Más peso">+2,5</button></div>
   <p class="fx-pl" id="fx-pl" aria-live="polite" hidden></p>
-  <div class="stp"><button type="button" id="fx-rm" aria-label="Una repetición menos">−1</button><div class="val" id="fx-r" aria-live="polite">0<small>repeticiones</small></div><button type="button" id="fx-rp" aria-label="Una repetición más">+1</button></div>
+  <div class="stp"><button type="button" id="fx-rm" aria-label="−1 repetición">−1</button><div class="val"><input type="number" id="fx-r" inputmode="numeric" step="1" min="1" max="30" aria-label="Repeticiones"><small>repeticiones</small></div><button type="button" id="fx-rp" aria-label="+1 repetición">+1</button></div>
   <span class="label">¿Cuántas te quedaban? (RIR)</span><div class="rirs" id="fx-rir"></div>
   <span class="label" id="fx-ty-l">Tipo de serie</span><div class="fx-ty" id="fx-ty" role="group" aria-labelledby="fx-ty-l"></div>
-  <button class="good done" type="button" id="fx-ok">Serie hecha</button>
-  <div class="toast" id="fx-toast" hidden><span id="fx-tt"></span><button type="button" id="fx-undo">Deshacer</button></div>
-  <p class="rtx" id="fx-rt" aria-live="off"></p>
+  <div class="fx-ft">
+    <div class="toast" id="fx-toast" hidden><span id="fx-tt"></span><button type="button" id="fx-undo">Deshacer</button></div>
+    <div class="fx-rest" id="fx-rest" hidden><p class="rtx" id="fx-rt" aria-live="off"></p><button class="ghost" type="button" id="fx-rtp">+15 s</button><button class="ghost" type="button" id="fx-rts">Saltar</button></div>
+    <button class="good done" type="button" id="fx-ok">Serie hecha</button>
+  </div>
   <div class="nav"><button class="ghost" type="button" id="fx-prev">◀ Anterior</button><button class="ghost" type="button" id="fx-next">Siguiente ▶</button></div>
   <button class="ghost" type="button" id="fx-mic" hidden>🎤 Dictar: «cien por ocho, me quedaban dos»</button>
   <p class="note" id="fx-heard" aria-live="polite"></p>
+  <details id="fx-how"><summary>Cómo se hace</summary><ul class="fx-cues" id="fx-cues" aria-label="Claves de técnica"></ul><p class="meta"><a id="fx-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p></details>
   <details id="fx-vbt"><summary>Medir la velocidad por toques (experimental)</summary>
     <p class="note">Tocá el recuadro al empezar la serie y después al terminar cada repetición. Si el recorrido es igual, una repetición más lenta indica que la barra perdió velocidad. No está validado: usalo como guía.</p>
     <button type="button" class="pad" id="fx-pad">Tocá para empezar</button>
@@ -4601,14 +4626,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fxInfo(){var k=today(),d=days[k],sp=splitOf(d,k);return {k:k,sp:sp,info:dayInfo(sp)};}
   function speak(t){try{if(AX().voice&&window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang="es-AR";speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
   function fxOpen(){var I=fxInfo();if(!I.info.ex.length)return;FX.on=true;var g=days[I.k]&&days[I.k].g&&days[I.k].g.s===I.sp?days[I.k].g:null;
-    var first=I.info.ex.findIndex(function(x,i){return !exOf(g,i,x[0]).done;});FX.i=first<0?0:first;fxLoad();$("fx").hidden=false;document.body.classList.add("fxon");lock(true);$("fx-ok").focus();}
+    var first=I.info.ex.findIndex(function(x,i){return !exOf(g,i,x[0]).done;});FX.i=first<0?0:first;fxLoad();$("fx").hidden=false;document.body.classList.add("fxon");lock(true);$("fx").scrollTop=0;$("fx-n").focus({preventScroll:true});}
   function fxClose(){FX.on=false;$("fx").hidden=true;document.body.classList.remove("fxon");if(!RT.run)lock(false);if(FX.dict)try{FX.dict.stop();}catch(e){}save();}
   function fxLoad(){var I=fxInfo(),x=I.info.ex[FX.i];if(!x)return;var d=days[I.k],g=d&&d.g&&d.g.s===I.sp?d.g:null,e=exOf(g,FX.i,x[0]),p=prevSet(x[0],I.k);
     FX.kg=typeof e.kg==="number"?e.kg:p&&p.kg?p.kg:0;FX.r=typeof e.r==="number"?e.r:repLow(x[1])||8;FX.rir=typeof e.rir==="number"?e.rir:rirTarget(!!x[2]);FX.taps=[];FX.ty="n";
     $("fx-pos").textContent="Ejercicio "+(FX.i+1)+" de "+I.info.ex.length;$("fx-n").textContent=x[0];var an=$("fx-an");an.textContent="";var a=exAnim(x[0],x[3],x[4]);if(a)an.appendChild(a);$("fx-vid").href=xVid(x[0]);var cu=$("fx-cues");cu.textContent="";exCues(x[0]).forEach(function(c){cu.appendChild(el("li",c));});FX.bar=!!(XK[exKind(x[0])]&&(XK[exKind(x[0])].ld||[]).some(function(l){return l[0]==="bar";}));
-    var ssx=ssPair(I.sp,x[0],I.info.ex);$("fx-meta").textContent=x[1]+" · "+(tySum(e,setsOf(x[1]))||"series hechas: 0 de "+setsOf(x[1]))+(ssx?" · Superserie con "+ssx.o+".":"");$("fx-sug").textContent=(typeof e.kg!=="number"&&p&&p.kg?"Precargado de tu sesión del "+fd(p.k)+": "+dec0(p.kg)+" kg por "+p.r+". No se guarda hasta que tocás «Serie hecha». ":"")+(suggest(x,I.k)||"");$("fx-vl").textContent="";$("fx-pad").textContent="Tocá para empezar";fxShow();}
+    var ssx=ssPair(I.sp,x[0],I.info.ex);$("fx-meta").textContent=x[1]+" · "+(tySum(e,setsOf(x[1]))||"series hechas: 0 de "+setsOf(x[1]))+(ssx?" · Superserie con "+ssx.o+".":"");$("fx-sug").textContent=(typeof e.kg!=="number"&&p&&p.kg?"Precargado de tu sesión del "+fd(p.k)+": "+dec0(p.kg)+" kg por "+p.r+". No se guarda hasta que tocás «Serie hecha». ":"")+(suggest(x,I.k)||"");$("fx-vl").textContent="";$("fx-pad").textContent="Tocá para empezar";$("fx").scrollTop=0;fxShow();}
   function fxPlates(R){var a=$("fx-an")&&$("fx-an").querySelector("svg.exa");if(!a)return;var C=plCfg();if(a.__plk!==(R?R.list.join("+")+(C.col?"c":""):"")){a.__plk=R?R.list.join("+")+(C.col?"c":""):"";xSetLoad(a,R?R.list:null,C.col);}if(a.__ex)a.__ex.kg=FX.bar?FX.kg:0;}
-  function fxShow(){$("fx-kg").firstChild.nodeValue=dec0(FX.kg)+" ";var xq=fxInfo().info.ex[FX.i];if(xq){var up=ldNext(xq,FX.kg),dn=ldPrev(xq,FX.kg);$("fx-kgp").textContent="+"+fk(Math.round((up-FX.kg)*100)/100);$("fx-kgm").textContent=dn<FX.kg?"−"+fk(Math.round((FX.kg-dn)*100)/100):"−";$("fx-kgp").setAttribute("aria-label","Subir a "+fk(up)+" kg");$("fx-kgm").setAttribute("aria-label","Bajar a "+fk(dn)+" kg");$("fx-kgm").disabled=!(dn<FX.kg);}var C=plCfg(),pl=$("fx-pl");if(FX.bar&&FX.kg>C.bar+(C.col?5:0)){var R=platesFor(FX.kg,C.bar,C.col,C.set);pl.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");pl.hidden=false;}else pl.hidden=true;fxPlates(!pl.hidden?R:null);$("fx-r").firstChild.nodeValue=FX.r+" ";
+  function fxShow(){if(document.activeElement!==$("fx-kg"))$("fx-kg").value=String(FX.kg);var xq=fxInfo().info.ex[FX.i];if(xq){var up=ldNext(xq,FX.kg),dn=ldPrev(xq,FX.kg);$("fx-kgp").textContent="+"+fk(Math.round((up-FX.kg)*100)/100);$("fx-kgm").textContent=dn<FX.kg?"−"+fk(Math.round((FX.kg-dn)*100)/100):"−";$("fx-kgp").setAttribute("aria-label",$("fx-kgp").textContent+" kg: subir a "+fk(up)+" kg");$("fx-kgm").setAttribute("aria-label",$("fx-kgm").textContent+(dn<FX.kg?" kg: bajar a "+fk(dn)+" kg":" Menos peso"));$("fx-kgm").disabled=!(dn<FX.kg);}var C=plCfg(),pl=$("fx-pl");if(FX.bar&&FX.kg>C.bar+(C.col?5:0)){var R=platesFor(FX.kg,C.bar,C.col,C.set);pl.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");pl.hidden=false;}else pl.hidden=true;fxPlates(!pl.hidden?R:null);if(document.activeElement!==$("fx-r"))$("fx-r").value=String(FX.r);
     var rb=$("fx-rir");if(!rb.childNodes.length)[0,1,2,3,4].forEach(function(v){var b=el("button",v===4?"4+":String(v));b.type="button";b.dataset.v=v;b.setAttribute("aria-label","Me quedaban "+(v===4?"4 o más":v));b.addEventListener("click",function(){FX.rir=v;fxShow();});rb.appendChild(b);});
     rb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.v===Math.min(4,FX.rir)?"true":"false");});
     var tb=$("fx-ty");if(!tb.childNodes.length)[["n","Normal"],["w","Calentar"],["d","Descend."],["f","Al fallo"]].forEach(function(t){var b=el("button",t[1]);b.type="button";b.dataset.v=t[0];b.setAttribute("aria-label",STY[t[0]]==="Serie"?"Serie normal":STY[t[0]]);b.addEventListener("click",function(){FX.ty=t[0];if(t[0]==="f")FX.rir=0;fxShow();});tb.appendChild(b);});
@@ -4621,10 +4646,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(ssx&&(ty==="n"||ty==="f")){var oi=I.info.ex.findIndex(function(z){return z[0]===ssx.o;}),oe=exOf(gg,oi,ssx.o);var left=oi>=0&&(oe.sets||0)<setsOf(I.info.ex[oi][1]);if(ssx.first){if(left)go=oi;else{RT.ex=x;rtStart(restFor(x));}}else{RT.ex=x;rtStart(restFor(x));if(left)go=oi;}}
     else if(ty==="n"||ty==="f"){RT.ex=x;rtStart(restFor(x));}
     var msg=ty==="w"?"Calentamiento anotado: "+dec0(FX.kg)+" kg por "+FX.r+". No cuenta como serie.":(ty==="d"?"Descendente":ty==="f"?"Serie al fallo":"Serie")+" "+e.sets+" anotada: "+dec0(FX.kg)+" kg por "+FX.r+", RIR "+FX.rir+"."+(ty==="d"?" Sin descanso: bajá el peso y seguí.":"");
-    if(go>=0)msg+=ssx.first?" Ahora "+ssx.o+", sin descanso.":" Después del descanso, de nuevo "+ssx.o+".";FX.ty="n";try{var PB=prScan(today())[x[0]];if(PB&&PB.e>0&&cur>PB.e*1.005)msg+=" ¡Récord estimado! 1RM ≈ "+fk(Math.round(cur*2)/2)+" kg (antes "+fk(Math.round(PB.e*2)/2)+").";}catch(_){}$("fx-tt").textContent=msg;$("fx-toast").hidden=false;speak(msg);clearTimeout(FX.tt);FX.tt=setTimeout(function(){$("fx-toast").hidden=true;FX.undo=null;},8000);
+    if(go>=0)msg+=ssx.first?" Ahora "+ssx.o+", sin descanso.":" Después del descanso, de nuevo "+ssx.o+".";if(go<0&&ty!=="w"&&e.sets>=setsOf(x[1])&&FX.i>=I.info.ex.length-1)msg+=fxFin(I,gg);FX.ty="n";try{var PB=prScan(today())[x[0]];if(PB&&PB.e>0&&cur>PB.e*1.005)msg+=" ¡Récord estimado! 1RM ≈ "+fk(Math.round(cur*2)/2)+" kg (antes "+fk(Math.round(PB.e*2)/2)+").";}catch(_){}$("fx-tt").textContent=msg;$("fx-toast").hidden=false;speak(msg);clearTimeout(FX.tt);FX.tt=setTimeout(function(){$("fx-toast").hidden=true;FX.undo=null;},8000);
     $("fx-meta").textContent=x[1]+" · "+tySum(e,setsOf(x[1]))+(ssx?" · Superserie con "+ssx.o+".":"");FX.taps=[];$("fx-vl").textContent="";$("fx-pad").textContent="Tocá para empezar";fxShow();
     if(go>=0){setTimeout(function(){if(FX.on){FX.i=go;fxLoad();speak((ssx.first?"Ahora ":"Después del descanso, ")+I.info.ex[go][0]);}},1200);}
     else if(e.sets>=setsOf(x[1])&&FX.i<I.info.ex.length-1){setTimeout(function(){if(FX.on){FX.i++;fxLoad();speak("Siguiente: "+I.info.ex[FX.i][0]);}},1200);}}
+  /* Al completar el último ejercicio: dice si quedó alguno sin terminar o si ya está todo */
+  function fxFin(I,g){var f=I.info.ex.filter(function(z,i){var q=exOf(g,i,z[0]);return !q.done&&(q.sets||0)<setsOf(z[1]);}).map(function(z){return z[0];});
+    return f.length?" Era el último de la lista. Te "+(f.length===1?"falta ":"faltan ")+f.slice(0,3).join(", ")+(f.length>3?" y "+(f.length-3)+" más":"")+".":" ¡Terminaste todos los ejercicios de hoy!";}
   function fxUndo(){if(!FX.undo)return;var gg=gRec(FX.undo.sp);if(Object.keys(FX.undo.prev).length)gg.ex[FX.undo.name]=FX.undo.prev;else delete gg.ex[FX.undo.name];FX.undo=null;$("fx-toast").hidden=true;save();fxLoad();speak("Deshecho");}
   function fxCmd(t){var s0=t.toLowerCase().replace(/,/g,"."),m,did=[];
     var W={"cero":0,"uno":1,"una":1,"dos":2,"tres":3,"cuatro":4,"cinco":5,"seis":6,"siete":7,"ocho":8,"nueve":9,"diez":10,"once":11,"doce":12,"quince":15,"veinte":20,"cien":100,"ciento":100};
@@ -6915,7 +6943,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!on&&wl){wl.release().catch(function(){});wl=null;}}catch(e){}}
   function rtRender(){var left=RT.run?(RT.end-Date.now())/1000:RT.left,paused=!RT.run&&!RT.done&&!!RT.paused;
     $("rt-bar").style.setProperty("--p",RT.done?"0":Math.max(0,Math.min(1,left/(RT.dur||1))).toFixed(3));
-    if(FX.on)$("fx-rt").textContent=RT.done?"¡A la próxima serie!":RT.run?"Descanso: "+mmss(left):paused?"Descanso en pausa: "+mmss(left):"";
+    if(FX.on){$("fx-rt").textContent=RT.done?"¡A la próxima serie!":RT.run?"Descanso: "+mmss(left):paused?"Descanso en pausa: "+mmss(left):"";$("fx-rest").hidden=!(RT.run||paused||RT.done);$("fx-rtp").hidden=RT.done;$("fx-rest").style.setProperty("--p",RT.done?"0":Math.max(0,Math.min(1,left/(RT.dur||1))).toFixed(3));}
     var st=RT.done?"done":RT.run?(left<=10?"warn":"run"):paused?"pause":"idle",txt=RT.done?"¡Serie!":mmss(left);
     $("rt-disp").textContent=txt;$("rt-bar-t").textContent=txt;$("rt-card").dataset.state=st;$("rt-bar").dataset.state=st;
     $("rt-start").textContent=RT.run?"Pausar":paused?"Seguir":"Iniciar "+mmss(RT.dur);
@@ -6990,7 +7018,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("plan-n").addEventListener("change",function(){cfg.plan=+$("plan-n").value;if(cfg.posop){var x=PL.filter(function(q){return q.n===cfg.plan;})[0];cfg.posop.auto=!!(x&&PQRX.test(x.name));}saveCfg();});
   $("plan-adapt").addEventListener("change",function(){cfg.adapt=$("plan-adapt").checked;saveCfg();});
   /* Campos que se guardan solos: fuera de rango avisa y deja el valor anterior. [id, mínimo, máximo, texto] */
-  var RNG=[[/^(g|re)-kg-\d+$/,0.1,599,"Los kilos van de 0,1 a 599 (si es sin peso, dejalos vacíos)"],[/^(g|re)-r-\d+$/,1,30,"Las repeticiones van de 1 a 30"],[/^(g|re)-rir-\d+$/,0,6,"El RIR va de 0 a 6"],
+  var RNG=[[/^fx-kg$/,0,599,"Los kilos van de 0 a 599"],[/^fx-r$/,1,30,"Las repeticiones van de 1 a 30"],[/^(g|re)-kg-\d+$/,0.1,599,"Los kilos van de 0,1 a 599 (si es sin peso, dejalos vacíos)"],[/^(g|re)-r-\d+$/,1,30,"Las repeticiones van de 1 a 30"],[/^(g|re)-rir-\d+$/,0,6,"El RIR va de 0 a 6"],
     [/^(g|o|re)-min$/,1,600,"La duración va de 1 a 600 minutos"],[/^(g|o|re)-rpe$/,1,10,"El esfuerzo va de 1 a 10"],
     [/^pr-(sq|bp|dl)$/,0,699,"El récord va de 0 a 699 kg"],[/^z2$/,0,600,"El cardio suave va de 0 a 600 minutos"],[/^bs-fc$/,120,230,"La frecuencia cardíaca máxima va de 120 a 230"],
     [/^bs-ev-km$/,10,600,"La distancia va de 10 a 600 km"],[/^cal-(palma|puno)$/,50,400,"Los gramos van de 50 a 400"],[/^pf-agua$/,0.5,8,"El agua va de 0,5 a 8 litros por día"],
@@ -7172,7 +7200,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("pg-sel").addEventListener("change",renderPG);
   $("fx-go").addEventListener("click",fxOpen);$("rq-fx").addEventListener("click",fxOpen);$("rq-peso").addEventListener("click",function(){reveal($("peso"),"hoy");});$("fx-x").addEventListener("click",fxClose);$("fx-ok").addEventListener("click",fxDone);$("fx-undo").addEventListener("click",fxUndo);
   $("fx-kgm").addEventListener("click",function(){var x=fxInfo().info.ex[FX.i];FX.kg=x?ldPrev(x,FX.kg):Math.max(0,FX.kg-2.5);fxShow();});$("fx-kgp").addEventListener("click",function(){var x=fxInfo().info.ex[FX.i];FX.kg=x?ldNext(x,FX.kg):FX.kg+2.5;fxShow();});
-  $("fx-rm").addEventListener("click",function(){FX.r=Math.max(1,FX.r-1);fxShow();});$("fx-rp").addEventListener("click",function(){FX.r+=1;fxShow();});
+  $("fx-rm").addEventListener("click",function(){FX.r=Math.max(1,FX.r-1);fxShow();});$("fx-rp").addEventListener("click",function(){FX.r=Math.min(30,FX.r+1);fxShow();});
+  $("fx-kg").addEventListener("change",function(){var v=num("fx-kg");FX.kg=v>=0?Math.round(v*100)/100:0;$("fx-kg").value=String(FX.kg);fxShow();});
+  $("fx-r").addEventListener("change",function(){var v=num("fx-r");if(v>=1)FX.r=Math.round(v);$("fx-r").value=String(FX.r);fxShow();});
+  ["fx-kg","fx-r"].forEach(function(id){$(id).addEventListener("focus",function(){try{$(id).select();}catch(e){}});$(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$(id).blur();}});});
+  $("fx-rtp").addEventListener("click",function(){$("rt-bar-plus").click();});$("fx-rts").addEventListener("click",function(){rtReset();$("fx-rest").hidden=true;$("fx-ok").focus({preventScroll:true});});
   $("fx-prev").addEventListener("click",function(){if(FX.i>0){FX.i--;fxLoad();}});$("fx-next").addEventListener("click",function(){if(FX.i<fxInfo().info.ex.length-1){FX.i++;fxLoad();}});
   $("fx-pad").addEventListener("click",fxTap);$("fx-mic").addEventListener("click",function(){if(FX.dict&&$("fx-mic").textContent.indexOf("Escuchando")>=0){FX.dict.stop();}else{DICTMODE="fx";fxMic();}});
   document.addEventListener("keydown",function(e){if(FX.on&&e.key==="Escape")fxClose();});
@@ -7351,7 +7383,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.82";
+  var APPV="31.83";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
