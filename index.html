@@ -1348,6 +1348,16 @@ h2.sect[id]{scroll-margin-top:12px}
 table:has(td.tv) thead{display:none}
 td.tv{white-space:normal;color:var(--muted);text-align:left}
 #sp-card .sp-it{margin-top:12px}
+/* Entreno y Más: detalles (31.87) */
+.mini-d>summary{font-family:var(--body);font-size:14px;font-weight:600;color:var(--accent);min-height:44px;padding-block:12px}
+.mini-d>p{margin:0 0 8px;font-size:14px;line-height:1.45}
+.bm-list[hidden],.bm-leg[hidden]{display:none}
+.bm-list{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.bm-list[hidden]{display:none}
+#rec-card th,#rec-card td{white-space:normal}
+.bm-list li.bm-0{grid-column:1 / -1}
+.qk-l .toggle{min-height:44px}
+.field:has(>#pf-anim),.field:has(>#pf-athlete){grid-column:1 / -1}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2936,7 +2946,7 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
       <h3><a href="#hoy">Mi día</a></h3>
       <ul><li>Lo que te queda de calorías y proteína, los macros, la indicación del momento, tus accesos rápidos, tu resumen con los indicadores que elijas, el entreno de hoy y los hábitos (pasos, agua, suplementos, sueño, peso y pulso).</li></ul>
       <h3><a href="#entreno">Entreno</a></h3>
-      <ul><li>Arriba: la rutina de hoy con el calentamiento y el modo concentración, el descanso, el resumen de la sesión y la adaptación por tirones.</li>
+      <ul><li>Arriba: la rutina de hoy con el calentamiento y el modo foco, el descanso, el resumen de la sesión y la adaptación por tirones.</li>
         <li>Apartados: Progreso y estadísticas (series por músculo, fuerza, carga, DOTS, Wilks e IPF GL, semana de descarga), Cardio y bici, Biblioteca y teoría.</li></ul>
       <h3><a href="#nutricion">Nutrición</a></h3>
       <ul><li>Arriba: fase y objetivo del día, anotar alimentos (escribiendo, dictando, con foto o por gramos), lo que anotaste hoy, el plan alimentario y qué comer ahora.</li>
@@ -3996,7 +4006,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var sx0={};Object.keys(RD()).forEach(function(dk){var m0={};RD()[dk].ex.forEach(function(x){var n=setsOf(x[1]);m0[x[3]]=(m0[x[3]]||0)+n;(x[4]||[]).forEach(function(s2){m0[s2]=(m0[s2]||0)+n/2;});});
       Object.keys(m0).forEach(function(m){if(m0[m]>11)sx0[m]=Math.max(sx0[m]||0,m0[m]);});});
     var mtp=$("mus-tip"),mk=Object.keys(sx0);mtp.hidden=!mk.length;
-    if(mk.length)mtp.textContent="Más de 11 series fraccionales en una sesión: "+mk.map(function(m){return m+" ("+dec0(sx0[m])+")";}).join(", ")+". Por encima de eso no se ve ganancia extra; repartilas en otro día (Pelland et al., 2025).";
+    if(mk.length)mtp.textContent="Más de 11 series fraccionales en una sesión: "+mk.map(function(m){return m+" ("+dec0(sx0[m])+")";}).join(", ")+". Por encima de eso no se ve ganancia extra; repartilas en otro día (Remmert et al., 2025).";
     $("g-ses").hidden=!info.ex.length;setIf("g-min",d&&d.ses&&d.ses.min?d.ses.min:"");setIf("g-rpe",d&&d.ses&&d.ses.rpe?d.ses.rpe:"");
     setIf("o-min",d&&d.otro&&d.otro.min?d.otro.min:"");setIf("o-rpe",d&&d.otro&&d.otro.rpe?d.otro.rpe:"");
     var fz=fatigue(),gd=$("g-deload");gd.hidden=fz.sig.length<2;
@@ -4921,7 +4931,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       rows:function(i){return o.s.map(function(s0){return okv(s0.v[i])?[s0.name||"Valor",(s0.fmt||ffmt)(s0.v[i]),s0.cls||""]:null;}).filter(Boolean).reverse();},
       pts:function(i){return o.s.map(function(s0){return okv(s0.v[i])?[X(i),Y(s0.v[i]),s0.cls||""]:null;}).filter(Boolean);},
       extra:function(i){return (o.ref||[]).filter(function(r){return r.label;}).map(function(r){return [r.label==="meta"?"Meta":r.label,ffmt(r.y)];});}};
-    (o.marks||[]).forEach(function(m){if(m.i<0||m.i>=n||!okv(m.v))return;var c=sv("circle",{cx:X(m.i),cy:Y(m.v),r:4.5,"class":"dt"},svg);ttl(c,m.label+": "+ffmt(m.v));stx(svg,X(m.i),Y(m.v)-8,m.label,"lb","middle");});
+    (o.marks||[]).forEach(function(m){if(m.i<0||m.i>=n||!okv(m.v))return;var c=sv("circle",{cx:X(m.i),cy:Y(m.v),r:4.5,"class":"dt"},svg);ttl(c,m.label+": "+ffmt(m.v));if(!m.mudo)stx(svg,X(m.i),Y(m.v)-8,m.label,"lb","middle");});
     return svg;}
   function barPath(x,y,w,y0){var h=y0-y,r=Math.max(0,Math.min(4,h,w/2));return "M"+x+","+y0+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+y0+"Z";}
   function barChart(o){var W=320,H=o.h||140,L=34,R=o.r||34,T=16,B=20,n=o.v.length;
@@ -5230,7 +5240,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var hd=el("div",null,"bs-row"),tt=el("div");tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(T)+" · "+S.obj,"meta"));hd.appendChild(tt);li.appendChild(hd);li.appendChild(bsProf(B));
       var row=el("div",null,"bs-row");if(S.d){var sg=el("div",null,"chseg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Duración de "+S.n);S.d.forEach(function(m){var b=el("button",fmtMin(m));b.type="button";b.setAttribute("aria-pressed",m===D?"true":"false");b.addEventListener("click",function(){cfg.bike2.dur=cfg.bike2.dur||{};cfg.bike2.dur[S.id]=m;saveCfg();});sg.appendChild(b);});row.appendChild(sg);}
       var go=el("button","Empezar","primary");go.type="button";go.setAttribute("aria-label","Empezar "+S.n);go.addEventListener("click",function(){bpOpen(S,D);});hd.appendChild(go);
-      var dt=el("details"),sm=el("summary","Por qué y fuente");dt.appendChild(sm);dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));row.appendChild(dt);li.appendChild(row);ul.appendChild(li);});
+      var dt=el("details",null,"mini-d"),sm=el("summary","Por qué y fuente");dt.appendChild(sm);dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));row.appendChild(dt);li.appendChild(row);ul.appendChild(li);});
     renderBEV();}
   /* Plan hacia una salida con fecha */
   function renderBEV(){var out=$("bs-ev-out");if(!out)return;var E=cfg.bike2.ev||{};setIf("bs-ev-d",E.d||"");setIf("bs-ev-km",E.km||"");$("bs-ev-n").checked=!!E.night;out.textContent="";
@@ -5428,7 +5438,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var PRMK=[["sq","sentadilla",/^sentadilla( trasera| con barra| libre)?$/i],["bp","press banca",/^press (de )?banca( plano)?$/i],["dl","peso muerto",/^peso muerto( convencional| sumo)?$/i]];
   function renderPRs(){var tb=$("rec-tb");if(!tb)return;var o=prScan(),L=Object.keys(o).map(function(k){return o[k];}).filter(function(R){return R.e>0;}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.e-a.e;});
     tb.textContent="";var mk=$("rec-mk");mk.textContent="";
-    if(!L.length){var tr0=el("tr"),td0=el("td","Todavía no hay series con kilos y repeticiones anotadas.");td0.colSpan=3;tr0.appendChild(td0);tb.appendChild(tr0);$("rec-n").textContent="";return;}
+    if(!L.length){var tr0=el("tr"),td0=el("td","Todavía no hay series con kilos y repeticiones anotadas.","tv");td0.colSpan=3;tr0.appendChild(td0);tb.appendChild(tr0);$("rec-n").textContent="";return;}
     L.slice(0,15).forEach(function(R){var tr=el("tr"),c0=el("td",R.n);if(R.top>R.s.kg)c0.appendChild(el("small","Más pesada: "+fk(R.top)+" kg ("+fd(R.td)+")"));tr.appendChild(c0);
       tr.appendChild(el("td",fk(Math.round(R.e*2)/2),"num"));var cs=el("td",fk(R.s.kg)+" × "+R.s.r+(R.s.rir!=null?" · RIR "+R.s.rir:""));cs.appendChild(el("small",fd(R.d)));tr.appendChild(cs);tb.appendChild(tr);});
     $("rec-n").textContent=L.length>15?"Se muestran los 15 más recientes de "+L.length+" ejercicios.":"";
@@ -5864,7 +5874,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ul=el("ul",null,"bs-list");bxWeek(w).forEach(function(S){var B=bxBlocks(S),li=el("li",null,"bs-it"),hd=el("div",null,"bs-row"),tt=el("div"),dn=cfg.bag.done[S.id];li.setAttribute("data-id",S.id);
       tt.appendChild(el("h3",S.n.replace(/^Semana \d+ · /,"")));tt.appendChild(el("p",fmtMin(Math.round(bxTot(B)/60))+" · "+bxDesc(B)+(dn?" · ":""),"meta"));if(dn)tt.lastChild.appendChild(el("span","✓ hecha el "+fd(dn),"ok"));hd.appendChild(tt);
       var go=el("button",dn?"Repetir":"Empezar","primary");go.type="button";go.setAttribute("aria-label",(dn?"Repetir ":"Empezar ")+S.n);go.addEventListener("click",function(){xbOpen(S);});hd.appendChild(go);li.appendChild(hd);li.appendChild(bxProf(B));
-      var dt=el("details");dt.appendChild(el("summary","Qué trabajás"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));var r=B.filter(function(x){return x.k==="r";}),seen={};var ul2=el("ul");r.forEach(function(x){if(seen[x.l])return;seen[x.l]=1;ul2.appendChild(el("li",x.l+": "+(x.cb||[]).join(" · ")));});dt.appendChild(ul2);li.appendChild(dt);ul.appendChild(li);});
+      var dt=el("details",null,"mini-d");dt.appendChild(el("summary","Qué trabajás"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));var r=B.filter(function(x){return x.k==="r";}),seen={};var ul2=el("ul");r.forEach(function(x){if(seen[x.l])return;seen[x.l]=1;ul2.appendChild(el("li",x.l+": "+(x.cb||[]).join(" · ")));});dt.appendChild(ul2);li.appendChild(dt);ul.appendChild(li);});
     box.appendChild(ul);var done=bxWeek(w).filter(function(S){return cfg.bag.done[S.id];}).length;box.appendChild(el("p",done+" de 3 sesiones hechas esta semana. Con el powerlifting: la B no el día antes de sentadilla o peso muerto pesado; la A y la C pueden ir el mismo día que el tren superior, después de las pesas.","meta"));
     var rs=el("button","Reiniciar el programa","ghost");rs.type="button";rs.addEventListener("click",function(){if(rs.dataset.c!=="1"){rs.dataset.c="1";rs.textContent="Tocá de nuevo para empezar de cero";setTimeout(function(){rs.dataset.c="";rs.textContent="Reiniciar el programa";},3000);return;}cfg.bag.start=today();cfg.bag.done={};BXV=1;saveCfg();toast("Programa reiniciado: semana 1.");});box.appendChild(rs);}
   var BXG=[["Guardia",["Pies al ancho de hombros, el de adelante apuntando a la bolsa y el de atrás a 45°, con el talón levantado.","Rodillas sueltas, peso repartido. Manos a la altura de las mejillas, codos cerrados cubriendo las costillas.","Mentón abajo y mirada por arriba de los guantes."]],
@@ -5907,7 +5917,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("bx-voz").checked=!!cfg.bag.voz;ul.textContent="";
     XBX.forEach(function(S){var B=bxBlocks(S),li=el("li",null,"bs-it"),hd=el("div",null,"bs-row"),tt=el("div");li.setAttribute("data-id",S.id);tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(Math.round(bxTot(B)/60))+" · "+S.obj+" · "+bxDesc(B),"meta"));hd.appendChild(tt);
       var go=el("button","Empezar","primary");go.type="button";go.setAttribute("aria-label","Empezar "+S.n);go.addEventListener("click",function(){xbOpen(S);});hd.appendChild(go);li.appendChild(hd);li.appendChild(bxProf(B));
-      var dt=el("details");dt.appendChild(el("summary","Por qué y fuente"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));li.appendChild(dt);ul.appendChild(li);});}
+      var dt=el("details",null,"mini-d");dt.appendChild(el("summary","Por qué y fuente"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));li.appendChild(dt);ul.appendChild(li);});}
   function bxSay(t){if(!cfg.bag.voz)return;try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/([1-6])b/g,"$1 al cuerpo").replace(/-/g,", "));u.lang="es-AR";u.rate=1.15;speechSynthesis.speak(u);}}catch(e){}}
   var XB={on:false,S:null,B:[],T:0,t:0,play:true,last:0,i:-1,kind:"",svg:null,iv:null,ci:-1,cb:0,w10:-1,rpe:0};
   function xbAt(t){var a=0;for(var i=0;i<XB.B.length;i++){var e=a+XB.B[i].s*1000;if(t<e)return {i:i,left:e-t,st:a};a=e;}return {i:XB.B.length,left:0,st:a};}
@@ -6073,9 +6083,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderCharts(){var k=today(),t=tgt(k),d=days[k];
     safe(function(){var s0=sum(d);put("ch-kcal",[bulletChart({v:s0.k,lo:t.min,hi:t.max,max:Math.max(t.max*1.15,s0.k),left:"Comiste "+fmt(s0.k)+" kcal",right:"tope "+fmt(t.max),title:fmt(s0.k)+" kcal",aria:"Calorías de hoy contra la franja que cuenta como cumplido"}),cap("La franja verde es lo que cuenta como día cumplido.")]);});
     safe(function(){var ms=muscleSets(k),xs=[],v=[];for(var i=0;i<=36;i++){xs.push(String(i));v.push(Math.log(1+i)/Math.log(32)*100);}
-      var mk=MUSCLES.filter(function(m){return ms.plan[m]>0;}).sort(function(a,b){return ms.plan[b]-ms.plan[a];}).slice(0,4).map(function(m){var x=Math.min(36,Math.round(ms.plan[m]));return {i:x,v:v[x],label:m.slice(0,3)};});
+      var mk=MUSCLES.filter(function(m){return ms.plan[m]>0;}).sort(function(a,b){return ms.plan[b]-ms.plan[a];}).slice(0,4).map(function(m){var x=Math.min(36,Math.round(ms.plan[m]));return {i:x,v:v[x],label:(MUSN[m]||m)+", "+dec0(ms.plan[m])+" series",mudo:1};}),mt=MUSCLES.filter(function(m){return ms.plan[m]>0;}).sort(function(a,b){return ms.plan[b]-ms.plan[a];}).slice(0,4).map(function(m){return (MUSN[m]||m).toLowerCase()+" "+dec0(ms.plan[m]);});
       put("ch-dosis",[el("span","Curva dosis-respuesta del volumen","label"),lineChart({x:xs,s:[{v:v,noEnd:1,name:"Ganancia relativa",fmt:function(y){return Math.round(y)+"%";}}],vref:[{i:10,label:"10"},{i:31,label:"31"}],marks:mk,h:150,aria:"Ganancia relativa de hipertrofia según series fraccionales por semana"}),
-        cap("Más series dan más músculo, cada vez menos por serie. 10 por semana es el umbral del ACSM 2026; por encima de unas 31 no se detecta ventaja (Pelland et al., 2026). Los puntos son tus músculos más trabajados según la rutina.")]);});
+        cap("Más series dan más músculo, cada vez menos por serie. 10 por semana es el umbral del ACSM 2026; por encima de unas 31 no se detecta ventaja (Pelland et al., 2026). "+(mt.length?"Los puntos son los músculos con más series por semana en tu rutina: "+mt.join(", ")+".":""))]);});
     safe(function(){var ms=muscleSets(k);put("ch-mus",[hbarChart({rows:MUSCLES.map(function(m){return {l:m.charAt(0).toUpperCase()+m.slice(1),v:ms.done[m],m:ms.plan[m]};}),band:[10,20],bandLabel:"10-20",max:22,aria:"Series por músculo hechas en 7 días contra lo planeado"}),
       legend([["bd","Zona útil para hipertrofia"]]),cap("Barra: series hechas en 7 días. Raya: lo que planea tu rutina.")]);});
     safe(function(){var L4=[3,2,1,0].map(function(w){return weekLoad(shift(k,-7*w));}),chr=(L4[0].t+L4[1].t+L4[2].t)/3;
@@ -7415,7 +7425,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.86";
+  var APPV="31.87";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7757,7 +7767,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var mins=4+Math.min(4,mob.length*2)+ramps.reduce(function(a,r){return a+(r.sets.length||3);},0);return {sp:sp,n:inf.n,mob:mob,ramps:ramps,mins:Math.round(mins/1)};}
   function renderWU(){var box=$("wu-out"),dt=$("wu-d");if(!box)return;var k=today(),W=wuPlan(k),d=days[k];dt.hidden=!W;if(!W)return;
     var done=!!(d&&d.wu);$("wu-ok").checked=done;dt.dataset.done=done?"1":"";$("wu-min").textContent=done?"Hecho hoy":"Unos "+W.mins+" minutos, armado con los ejercicios de hoy";
-    var sig=W.sp+"|"+JSON.stringify(W.ramps.map(function(r){return r.kg;}))+"|"+(cfg.inj?cfg.inj.z+cfg.inj.lvl:"");if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.textContent="";if(!dt.dataset.init){dt.open=!done;dt.dataset.init="1";}
+    var sig=W.sp+"|"+JSON.stringify(W.ramps.map(function(r){return r.kg;}))+"|"+(cfg.inj?cfg.inj.z+cfg.inj.lvl:"");if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.textContent="";if(!dt.dataset.init){var wc="";try{wc=localStorage.getItem("rd-wu-cerrado")||"";}catch(e){}dt.open=!done&&wc!=="1";dt.dataset.init="1";}
     var ol=el("ol"),li=function(head,body){var l=el("li");l.appendChild(el("span",head,"wst"));if(typeof body==="string")l.appendChild(document.createTextNode(" "+body));else if(body)l.appendChild(body);ol.appendChild(l);return l;};
     li("Entrar en calor, 3 a 5 min:","bici, remo o caminata en pendiente, suave: que puedas hablar sin agitarte.");
     W.mob.forEach(function(g){li(g.t+":",g.d.join(" · ")+".");});
@@ -7767,7 +7777,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       li("Series de aproximación, "+r.x[0]+":",b);});
     box.appendChild(ol);
     if(cfg.inj&&INJZ[cfg.inj.z])box.appendChild(el("p","Con la molestia en "+INJZ[cfg.inj.z].n.toLowerCase().replace(/ \(.*\)/,"")+": movilidad suave y sin dolor en esa zona, sin estirarla fuerte. Mirá el plan adaptado más abajo.","tip warn"));
-    box.appendChild(el("p","Por qué así: calentar antes de entrenar bajó el riesgo de lesión en los estudios que lo midieron (Fradkin et al., J Sci Med Sport 2006; el programa FIFA 11+, Soligard et al., BMJ 2008). Los estiramientos estáticos de más de 60 segundos por músculo justo antes pueden bajar un poco la fuerza (Behm et al., 2016): si los hacés, que sean cortos, o dejalos para después. Las series de aproximación, de pocas repeticiones y sin llegar a cansarte, preparan la técnica para el peso de trabajo.","note"));}
+    var wq=el("details",null,"mini-d");wq.appendChild(el("summary","Por qué calentar así"));box.appendChild(wq);wq.appendChild(el("p","Calentar antes de entrenar bajó el riesgo de lesión en los estudios que lo midieron (Fradkin et al., J Sci Med Sport 2006; el programa FIFA 11+, Soligard et al., BMJ 2008). Los estiramientos estáticos de más de 60 segundos por músculo justo antes pueden bajar un poco la fuerza (Behm et al., 2016): si los hacés, que sean cortos, o dejalos para después. Las series de aproximación, de pocas repeticiones y sin llegar a cansarte, preparan la técnica para el peso de trabajo.","note"));}
+  $("wu-d").querySelector("summary").addEventListener("click",function(){try{localStorage.setItem("rd-wu-cerrado",$("wu-d").open?"1":"0");}catch(e){}});
   $("wu-ok").addEventListener("change",function(){var r=rec();r.wu=$("wu-ok").checked;save();if(r.wu){$("wu-d").open=false;toast("Calentamiento hecho. ¡A entrenar!");}});
 
   /* ---------- Tirón o molestia: adaptar la rutina del día ---------- */
@@ -7836,9 +7847,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     box.querySelectorAll(".bm-z").forEach(function(e){var r=R[e.dataset.mu];e.setAttribute("class","bm-z "+(rec?r.r[0]:r.l[0]));});
     $("bm-sub").textContent=!any?"Todavía no hay ejercicios marcados como hechos en los últimos 7 días. Cuando los marques, el dibujo se pinta músculo por músculo.":rec?"Cuánto descanso lleva cada músculo desde la última vez que lo entrenaste, en los últimos 7 días.":"Series hechas por músculo en los últimos 7 días. Para hipertrofia sirven 10 a 20 (Pelland et al., 2026).";
     var lg=$("bm-leg");lg.textContent="";(rec?[["r1","Recuperándose"],["r2","Casi"],["r3","Listo"],["r0","Sin entrenar"]]:[["l1","Menos de 6"],["l2","6 a 9"],["l3","10 a 20"],["l4","21 a 30"],["l5","Más de 30"]]).forEach(function(x){var s0=el("span");s0.appendChild(el("i",null,x[0]));s0.appendChild(document.createTextNode(x[1]));lg.appendChild(s0);});
-    var ul=$("bm-list");ul.textContent="";
-    MUSCLES.slice().sort(function(a,b){return rec?((R[a].j===null?99:R[a].j)-(R[b].j===null?99:R[b].j)):(R[b].wk-R[a].wk);}).forEach(function(m){var r=R[m],li=el("li");li.appendChild(el("b",MUSN[m]||m));
+    var ul=$("bm-list"),nada=[];ul.textContent="";ul.hidden=lg.hidden=!any;
+    MUSCLES.slice().sort(function(a,b){return rec?((R[a].j===null?99:R[a].j)-(R[b].j===null?99:R[b].j)):(R[b].wk-R[a].wk);}).forEach(function(m){var r=R[m],li=el("li");if(rec?r.j===null:!r.wk){nada.push((MUSN[m]||m).toLowerCase());return;}li.appendChild(el("b",MUSN[m]||m));
       li.appendChild(el("span",rec?(r.j===null?"Sin entrenar en 7 días":r.r[1]+" · "+bmWhen(r.j)+", "+bmSets(r.last)):(r.wk?bmSets(r.wk)+" · "+r.l[1].toLowerCase():"Nada esta semana")));ul.appendChild(li);});
+    if(any&&nada.length){var ln=el("li",null,"bm-0");ln.appendChild(el("b","Sin entrenar en 7 días"));ln.appendChild(el("span",nada.join(", ")));ul.appendChild(ln);}
     var tip=$("bm-tip"),inf=dayInfo(splitOf(days[k],k)),hit=[];
     if(inf&&inf.ex){var mm={};inf.ex.forEach(function(x){mm[x[3]]=(mm[x[3]]||0)+setsOf(x[1]);});Object.keys(mm).forEach(function(m){var r=R[m];if(r&&mm[m]>=2&&r.j!==null&&r.j>=1&&r.r[0]==="r1")hit.push(m);});}
     tip.hidden=!hit.length;if(hit.length)tip.textContent="Hoy tu rutina vuelve a trabajar "+hit.map(function(m){return (MUSN[m]||m).toLowerCase()+" ("+bmSets(R[m].last)+" "+bmWhen(R[m].j)+")";}).join(" y ")+". Si llegás con el músculo cargado o el rendimiento baja, sacá una serie de los accesorios antes que de los básicos.";}
@@ -8829,9 +8841,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#rt-card",["Usá el botón de descanso de cada ejercicio, no el general: trae el tiempo calculado para ese caso.","Si la serie siguiente sale con 2 repeticiones menos con el mismo peso, el descanso fue corto: sumá 30 a 60 segundos.","En superseries, descansá después del par, no entre los dos ejercicios."],"En hipertrofia, descansar más de 60 segundos da una pequeña ventaja y más de 90 casi no suma (Singer et al., 2024). En básicos pesados, 3 minutos o más dan más fuerza (Schoenfeld et al., 2016; Grgic et al., 2018).","A"],
     ["#dl-card",["Activala cuando la app marque dos señales de fatiga, o cada 4 a 8 semanas de bloque duro.","Mantené los mismos ejercicios y días: lo que baja es el volumen y el esfuerzo."],"La mayoría de los atletas de fuerza y físico descargan cada 4 a 8 semanas, unos 7 días, bajando volumen y esfuerzo (Bell et al., 2024). Parar una semana entera no cambió la ganancia de músculo pero restó algo de fuerza en piernas (Coleman et al., 2024).","B"],
     ["#g-titulo",["Anotá kilos, repeticiones y RIR de la serie más pesada: con eso se calcula la sugerencia de la próxima vez.","Si dudás entre dos valores de RIR, anotá el menor.","Abrí «Más opciones» y «Por qué esta carga y este descanso» en cada ejercicio para ver la regla aplicada."],"El RIR ajusta la carga al día: con fatiga o mal sueño, el mismo peso se siente más pesado y el registro lo refleja (Helms et al., 2016). La estimación del RIR es más precisa cuanto más cerca del fallo y con más experiencia (Zourdos et al., 2016).","A"],
-    ["#ses-card",["Miralo al terminar: compará las series de hoy con lo que llevás en la semana.","La zona útil para la mayoría es de 10 a 20 series por músculo por semana."],"El músculo crece más con más series semanales, pero cada serie extra suma menos que la anterior (Schoenfeld et al., 2017; Pelland et al., 2025).","A"],
+    ["#ses-card",["Miralo al terminar: compará las series de hoy con lo que llevás en la semana.","La zona útil para la mayoría es de 10 a 20 series por músculo por semana."],"El músculo crece más con más series semanales, pero cada serie extra suma menos que la anterior (Schoenfeld et al., 2017; Pelland et al., 2026).","A"],
     ["#lib-card",["Escribí lo que buscás como lo dirías: «3 días en casa con mancuernas».","Compará dos programas antes de cambiar: días, volumen y nivel de evidencia.","Sostené un programa 8 a 12 semanas antes de juzgarlo, salvo lesión o falta de tiempo."],"Con el volumen igualado, periodizar mejora un poco la fuerza y no cambia la hipertrofia (Moesgaard et al., 2022). Elegí el que puedas sostener.","A"],
-    ["#mus-tip",["Apuntá a 10 a 20 series por músculo por semana; si uno queda bajo, sumale 2 a 4.","Si un músculo pasa de 11 series en una sesión, repartilas en otro día."],"Contar como media serie el trabajo de los músculos secundarios en un ejercicio compuesto predice mejor el resultado (Pelland et al., 2025).","A"],
+    ["#mus-tip",["Apuntá a 10 a 20 series por músculo por semana; si uno queda bajo, sumale 2 a 4.","Si un músculo pasa de 11 series en una sesión, repartilas en otro día."],"Contar como media serie el trabajo de los músculos secundarios en un ejercicio compuesto predice mejor el resultado (Pelland et al., 2026).","A"],
     ["#f-lifts",["Mirá la tendencia de 3 o 4 semanas, no la sesión del día.","Dos semanas seguidas de caída suelen ser fatiga, no pérdida real de fuerza."],"Las ecuaciones de máximo estimado pierden precisión por encima de unas 10 repeticiones (LeSuer et al., 1997); por eso la app no calcula con series más largas.","B"],
     ["#ch-carga",["Anotá minutos y esfuerzo (1 a 10) de la sesión unos 30 minutos después de terminar.","Si la semana supera en 30% tu promedio, cuidá el sueño y no sumes volumen."],"Minutos por esfuerzo percibido de la sesión es un método validado y simple para seguir la carga interna (Foster et al., 2001).","A"],
     ["#z2",["Hacelo en días distintos o lejos de las piernas pesadas.","Zona 2: podés hablar en frases completas sin cortarte.","Si buscás fuerza, preferí bici o caminata en pendiente antes que correr."],"El cardio casi no interfiere con la hipertrofia ni con la fuerza máxima; sí algo con la potencia (Schumann et al., 2022). Correr interfiere más que pedalear (Wilson et al., 2012).","A"],
@@ -8871,7 +8883,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Buscador de funciones ---------- */
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","fd-q","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
-    ["Entrenar paso a paso (modo concentración)","fx-go","entreno","rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
+    ["Entrenar paso a paso (modo foco)","fx-go","entreno","concentracion rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-reset","nutricion","supermercado"],
