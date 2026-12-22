@@ -1575,6 +1575,10 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .rc-an{border:1.5px solid var(--accent);border-radius:999px;background:none;color:var(--accent);padding:0 22px}.rc-ver{border:0;background:none;color:var(--fg);padding:0;text-decoration:underline;text-underline-offset:3px}
 .rc-det{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:var(--surface-2)}.rc-det[hidden]{display:none}.rc-det .fd-mac>div{background:var(--surface)}
 .nh-rc{justify-self:start;align-self:start;min-height:44px;border:0;background:none;padding:0;color:var(--hero-fg);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* Plan, fase y otros días, plegados (32.11) */
+.card>h2.solo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#plan-card,#rd-card{position:relative}#nut-av{display:flex;flex-direction:column;gap:10px}#nut-av[hidden]{display:none}#nut-av .tip{margin:0}
+.grp .gt small.ojo{color:var(--warn);font-weight:600}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2219,39 +2223,18 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <p class="note" id="rc-why"></p>
       </details>
     </div>
-<div class="card">
-      <span class="label">Fase actual</span>
-      <h2 id="p-fase"></h2>
-      <p class="sub" id="p-fase-sub"></p>
-      <div class="row3">
-        <div><small>Calorías</small><div class="mid" id="p-kcal"></div></div>
-        <div><small>Proteína</small><div class="mid" id="p-prot"></div></div>
-        <div><small>Pasos</small><div class="mid" id="p-pasos"></div></div>
-      </div>
-      <p class="sub" id="p-mac"></p>
+<div id="nut-av" hidden>
       <div class="posop" id="p-posop" hidden aria-live="polite"></div>
       <p class="tip" id="p-alerta" hidden></p>
       <p class="tip warn" id="p-sueno" hidden></p>
-      <p class="note" id="p-trt" hidden>Usás testosterona: los rangos de proteína, grasa y ritmo de pérdida vienen de estudios sin testosterona de afuera. Probablemente conserves mejor el músculo; tomalos como punto de partida y ajustá con tus mediciones.</p>
     </div>
-<div class="card" id="rd-card">
-      <h2>Días anteriores</h2>
-      <p class="sub">Mirá, corregí o completá lo que anotaste otro día: comidas, peso, sueño, pasos y agua.</p>
-      <div id="rd-rw" hidden><h3 id="rd-rt" tabindex="-1"></h3><ul class="rd-rl" id="rd-r"></ul></div>
-      <div class="rd-nav"><button class="ghost" type="button" id="rd-prev" aria-label="Día anterior">‹</button><div class="field"><label for="rd-d">Fecha</label><input type="date" id="rd-d"></div><button class="ghost" type="button" id="rd-next" aria-label="Día siguiente">›</button></div>
-      <h3 id="rd-t" tabindex="-1" aria-live="polite"></h3>
-      <details id="rd-det"><summary id="rd-sm"></summary><ul class="log" id="rd-l"></ul></details>
-      <button class="ghost" type="button" id="rd-add">Anotar una comida en este día</button>
-      <span class="label rd-lb">Peso, descanso y hábitos de ese día</span>
-      <div class="grid2">
-        <div class="field"><label for="rd-peso">Peso en ayunas, kg</label><input type="number" id="rd-peso" inputmode="decimal" step="0.1" min="30" max="300"></div>
-        <div class="field"><label for="rd-sueno">Horas de sueño</label><input type="number" id="rd-sueno" inputmode="decimal" step="0.5" min="0" max="16"></div>
-      </div>
-      <label class="toggle" for="rd-pasos"><span>Hice mis pasos</span><input type="checkbox" id="rd-pasos"></label>
-      <label class="toggle" for="rd-agua"><span id="rd-agua-t">Tomé el agua del día</span><input type="checkbox" id="rd-agua"></label>
-    </div>
-<div class="card">
-      <h2>Plan alimentario</h2>
+<h2 class="sect">Tu plan y otros días</h2>
+<div class="grp-list">
+<details class="grp" id="grp-nut-plan">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.5h8M6.5 4.5h-1a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-14a1 1 0 0 0-1-1h-1M8.5 12l2 2 4-4.5"/></svg></span><span class="gt"><b>Plan alimentario</b><small id="gs-plan"></small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
+<div class="card" id="plan-card">
+      <h2 class="solo">Plan alimentario</h2>
       <div id="plan-on">
         <p class="sub">La app ajusta las porciones a las calorías y la proteína de tu fase. Pesos en crudo. Tocá cada comida cuando la comas.</p>
         <div class="grid2" style="margin-top:12px">
@@ -2270,6 +2253,46 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       </div>
       <p class="empty" id="plan-off">Todavía no tenés un plan de comidas cargado. Armalo o importalo en <a href="#mas" data-go="pb-card">Más → Tus planes de comida</a>. Mientras tanto, anotá lo que comés con «¿Vale la pena?», las medidas a mano o los alimentos de marca.</p>
     </div>
+      </div>
+    </details>
+<details class="grp" id="grp-nut-fase">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/></svg></span><span class="gt"><b>Tu fase</b><small id="gs-fase"></small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
+<div class="card" id="fase-card">
+      <h2 id="p-fase"></h2>
+      <p class="sub" id="p-fase-sub"></p>
+      <div class="row3">
+        <div><small>Calorías</small><div class="mid" id="p-kcal"></div></div>
+        <div><small>Proteína</small><div class="mid" id="p-prot"></div></div>
+        <div><small>Pasos</small><div class="mid" id="p-pasos"></div></div>
+      </div>
+      <p class="sub" id="p-mac"></p>
+      <p class="note" id="p-trt" hidden>Usás testosterona: los rangos de proteína, grasa y ritmo de pérdida vienen de estudios sin testosterona de afuera. Probablemente conserves mejor el músculo; tomalos como punto de partida y ajustá con tus mediciones.</p>
+    </div>
+      </div>
+    </details>
+<details class="grp" id="grp-nut-dias">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4.5 6.5h15v13h-15zM4.5 10.5h15M8.5 4v4M15.5 4v4"/></svg></span><span class="gt"><b>Días anteriores</b><small id="gs-dias"></small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
+<div class="card" id="rd-card">
+      <h2 class="solo">Días anteriores</h2>
+      <p class="sub">Mirá, corregí o completá lo que anotaste otro día: comidas, peso, sueño, pasos y agua.</p>
+      <div id="rd-rw" hidden><h3 id="rd-rt" tabindex="-1"></h3><ul class="rd-rl" id="rd-r"></ul></div>
+      <div class="rd-nav"><button class="ghost" type="button" id="rd-prev" aria-label="Día anterior">‹</button><div class="field"><label for="rd-d">Fecha</label><input type="date" id="rd-d"></div><button class="ghost" type="button" id="rd-next" aria-label="Día siguiente">›</button></div>
+      <h3 id="rd-t" tabindex="-1" aria-live="polite"></h3>
+      <details id="rd-det"><summary id="rd-sm"></summary><ul class="log" id="rd-l"></ul></details>
+      <button class="ghost" type="button" id="rd-add">Anotar una comida en este día</button>
+      <span class="label rd-lb">Peso, descanso y hábitos de ese día</span>
+      <div class="grid2">
+        <div class="field"><label for="rd-peso">Peso en ayunas, kg</label><input type="number" id="rd-peso" inputmode="decimal" step="0.1" min="30" max="300"></div>
+        <div class="field"><label for="rd-sueno">Horas de sueño</label><input type="number" id="rd-sueno" inputmode="decimal" step="0.5" min="0" max="16"></div>
+      </div>
+      <label class="toggle" for="rd-pasos"><span>Hice mis pasos</span><input type="checkbox" id="rd-pasos"></label>
+      <label class="toggle" for="rd-agua"><span id="rd-agua-t">Tomé el agua del día</span><input type="checkbox" id="rd-agua"></label>
+    </div>
+      </div>
+    </details>
+</div>
 <h2 class="sect">Planificar y analizar</h2>
 <div class="grp-list">
 <details class="grp" id="grp-nut-rec">
@@ -4133,8 +4156,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       setIf("plan-dia",String(pd));setIf("plan-n",String(cp.n));$("plan-adapt").checked=on;
       var ad=adaptDay(cp,pd,t,on);
       $("plan-tot").textContent=on?"Plan original: "+fmt(ad.orig[0])+" kcal y "+fmt(ad.orig[1])+" g de proteína. Adaptado a tu objetivo de hoy: "+fmt(ad.tot[0])+" kcal y "+fmt(ad.tot[1])+" g. Calorías estimadas con una tabla general.":"Porciones originales: "+fmt(ad.tot[0])+" kcal y "+fmt(ad.tot[1])+" g de proteína. Tu objetivo de hoy es "+fmt(t.max)+" kcal y "+t.prot+" g.";
+      var hx=ad.meals.filter(function(mm,i){return eaten(d,mm.key);}).length;$("gs-plan").textContent=(cp.name||"Plan "+cp.n)+", día "+(pd+1)+": "+(hx?hx+" de "+ad.meals.length+" comidas hechas":ad.meals.length+" comidas para hoy");
       var mc=$("comidas");mc.textContent="";ad.meals.forEach(function(mm,i){mc.appendChild(mealCard(mm,on,i));});}
 
+    if(!cp)$("gs-plan").textContent=hidP?"Oculto. Tus planes siguen guardados":"Sin plan cargado";
+    /* Quien sigue un plan lo tilda todos los días: se abre solo una vez por visita */
+    if(cp&&!PLANAB){PLANAB=true;$("grp-nut-plan").open=true;}
     /* Con «Editar» abierto y las mismas comidas, no se redibuja la lista: así no se pierde lo que estás escribiendo */
     var ul=$("registro"),ye=days[shift(k,-1)],rsig=k+JSON.stringify([d&&d.e||[],ye&&ye.e||[]]);if(ul.querySelector(".ed-f")&&ul._sig===rsig)ul=el("ul");else{ul._sig=rsig;ul.textContent="";}
     if(!d||!d.e||!d.e.length){var e0=el("li",null,"empty-li");e0.innerHTML='<svg class="empty-svg" viewBox="0 0 120 90" role="img" aria-label="Ilustración: plato vacío" focusable="false"><use href="#il-e-plato"/></svg>';var e1=el("div");e1.appendChild(el("b","Nada todavía."));e1.appendChild(el("span","Anotá tu primera comida del día: escribila, dictala o sacale una foto."));
@@ -4438,6 +4465,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function wilks(t,w,s){var c=WILKS[s],den=c[0]+c[1]*w+c[2]*w*w+c[3]*Math.pow(w,3)+c[4]*Math.pow(w,4)+c[5]*Math.pow(w,5);return t*500/den;}
   function dots(t,w,s){var c=DOTSC[s];w=Math.min(Math.max(w,40),s==="m"?210:150);var den=c[0]*Math.pow(w,4)+c[1]*Math.pow(w,3)+c[2]*w*w+c[3]*w+c[4];return t*500/den;}
   function gl(t,w,s){var c=(GLX[s]||GLX.m)[cfg.glCat||"cl"]||GLC[s];return t*100/(c[0]-c[1]*Math.exp(-c[2]*w));}
+  var PLANAB=false;
+  function nutAv(){$("nut-av").hidden=["p-posop","p-alerta","p-sueno"].every(function(q){return $(q).hidden;});}
   function renderPlan(){
     var k=today(),t=tgt(k),p=phaseOf(k),d=D(),sx=cfg.prof.sex==="f"?"f":"m";
     $("p-fase").textContent=t.name;
@@ -4467,6 +4496,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       $("p-fill").style.width=(frac*100)+"%";$("p-mark").style.left=((a0-d.wMid)/(a0-a2)*100)+"%";
       $("tl-0").textContent=dec(a0);$("tl-1").textContent=dec(d.wMid)+" ("+dec0(cfg.prof.bfMid)+"%)";$("tl-2").textContent=dec(a2)+" ("+dec0(cfg.prof.bfGoal)+"%)";}
     else{$("p-fill").style.width="0";$("tl-0").textContent="";$("tl-1").textContent=d?"Objetivo: "+(cfg.prof.goal==="ganar"?"ganar músculo":"mantener"):"";$("tl-2").textContent="";}
+    nutAv();
+    $("gs-fase").textContent=t.name+(p?", quedan "+Math.max(0,diff(k,p.b))+" días":"")+": "+fmt(t.max)+" kcal y "+t.prot+" g de proteína";
     var tp=$("p-ajuste"),w1=wavg(shift(k,-7),7),w2=wavg(shift(k,-14),7),lossPct=w.n&&w1.n?(w1.v-w.v)/w1.v*100:0,lossPct2=w1.n&&w2.n?(w2.v-w1.v)/w2.v*100:0;
     if(w.n>=3&&w1.n>=3&&w2.n>=3&&w.v>=w1.v-0.1&&w1.v>=w2.v-0.1&&!(p&&(p.pause||p.maint))&&cfg.prof.goal==="perder"){tp.className="tip bad";tp.textContent="Dos semanas sin bajar. Quitá 150 kcal de carbohidratos o sumá 2.000 pasos por día. Solo una de las dos.";}
     else if(w.n>=3&&w1.n>=3&&w2.n>=3&&lossPct>1&&lossPct2>1){tp.className="tip warn";tp.textContent="Estás bajando más del 1% de tu peso por semana. Sumá 150 kcal para no perder músculo (Helms, Aragon y Fitschen, 2014).";}
@@ -7275,7 +7306,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -7762,7 +7793,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.10";
+  var APPV="32.11";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9298,7 +9329,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
   function cmdIndex(){var out=[];CMDX.forEach(function(x){var e=$(x[1]),v=e&&viewOf(e)||x[2];if(e&&shown(e,$("v-"+v)))out.push({t:x[0],v:v,el:e,kw:x[3]});});
     VIEWS.forEach(function(v){var sec=$("v-"+v);out.push({t:VNAME[v],v:v,el:null,kw:"seccion pestaña"});
-      sec.querySelectorAll(".card h2, .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;out.push({t:t,v:v,el:h,kw:g?nrm(txt0(h.querySelector("small")))+" apartado":"",grp:g});});});
+      sec.querySelectorAll(".card h2:not(.solo), .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;out.push({t:t,v:v,el:h,kw:g?nrm(txt0(h.querySelector("small")))+" apartado":"",grp:g});});});
     return out;}
   function cmdRender(){var q=nrm($("cmd-q").value).split(/\s+/).filter(Boolean),ul=$("cmd-l");ul.textContent="";
     CMD.items=CMD.all.filter(function(it){var hay=nrm(it.t+" "+it.kw+" "+VNAME[it.v]);return q.every(function(w){return hay.indexOf(w)>=0;});}).slice(0,40);
@@ -9401,6 +9432,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         var s=sum(d),tt=el("li");tt.appendChild(el("span","Total"));tt.appendChild(el("span",fmt(s.k)+" kcal · "+fmt(s.p)+" g","n"));ul.appendChild(tt);}}
     setIf("rd-peso",d&&typeof d.peso==="number"?String(d.peso):"");setIf("rd-sueno",d&&typeof d.sueno==="number"?String(d.sueno):"");$("rd-pasos").checked=!!(d&&d.steps);$("rd-agua").checked=!!(d&&d.agua);$("rd-agua-t").textContent="Tomé "+aguaTxt()+" de agua";
     var w=$("rd-r"),L=[];for(var n=1;n<=365;n++){var kk=shift(t,-n),dd=days[kk];(dd&&Array.isArray(dd.e)?dd.e:[]).forEach(function(x){if(rdRaro(x))L.push([kk,x]);});}
+    var ya=sum(days[shift(t,-1)]);$("gs-dias").textContent=L.length?(L.length===1?"1 registro para revisar":L.length+" registros para revisar"):ya.k?"Ayer: "+fmt(ya.k)+" kcal y "+fmt(ya.p)+" g de proteína":"Ayer no anotaste comidas";$("gs-dias").classList.toggle("ojo",!!L.length);
     $("rd-rw").hidden=!L.length;var sg=JSON.stringify(L.map(function(z){return [z[0],z[1].id,z[1].k];}));if(w.dataset.sig===sg)return;w.dataset.sig=sg;w.textContent="";
     $("rd-rt").textContent=L.length===1?"1 registro para revisar":L.length+" registros para revisar";
     L.slice(0,3).forEach(function(z){var k=z[0],x=z[1],ops=rdViejo(x),li=el("li"),nm=String(x.n).split(" · ").pop();
