@@ -1387,7 +1387,6 @@ button[aria-pressed="true"],[role="tab"][aria-selected="true"]{forced-color-adju
 h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .primary{text-transform:none;letter-spacing:.01em;font-size:20px}
 .hero-btn{box-shadow:none}
-#setup small{display:block;margin-top:4px;line-height:1.45}#setup br{display:none}#setup{text-align:left;justify-items:start;align-items:flex-start}#setup b{display:block}
 .hero.hero-hoy{display:block;--hero-fg:#fff;--hero-mut:#c5d5e6;padding:20px 14px 18px}
 .hero-hoy .hero-txt{margin-bottom:8px}.hero-hoy .greet button{color:#fff}
 .hero-hoy .greet small{color:var(--hero-mut)}
@@ -1536,6 +1535,31 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .grp .gi{width:28px;height:28px;background:none;border-radius:0}.grp .gi svg{width:26px;height:26px}
 .grp-b{padding-top:4px;padding-bottom:16px}
 @media (forced-colors:active){.cu-g i{background:GrayText}.cu-g i.ok{background:CanvasText;forced-color-adjust:none}.cu-g i.sin{border-color:CanvasText}}
+/* Primer uso (32.8) */
+.primero #hoy-hero,.primero #hoy-res,.primero #dia-act,.primero #ahora,.primero .fr-card,.primero #dash-card,.primero #lk-hoy,.primero #hb-card{display:none!important}
+.hero.pu{min-height:0;padding:20px 16px 16px}.pu[hidden],.pu-m[hidden]{display:none}
+.pu h2:focus{outline:none}
+.pu-bar{position:relative;display:flex;align-items:center;gap:5px;height:84px;margin:10px -16px 14px;padding-left:52px}
+.pu-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;background:#b9c6d4}
+.pu-bar::after{content:"";position:absolute;left:32px;top:50%;width:12px;height:32px;margin-top:-16px;border-radius:3px;background:#dfe7ee}
+.pu-bar i{position:relative;z-index:1;width:26px;border-radius:7px;border:2px solid transparent;opacity:0;transform:translateX(120px)}
+.pu-bar i:nth-child(1){height:84px;background:#e0483e}.pu-bar i:nth-child(2){height:76px;background:#2f7de0}.pu-bar i:nth-child(3){height:66px;background:#f2c22e}.pu-bar i:nth-child(4){height:56px;background:#2f9e5b}.pu-bar i:nth-child(5){height:44px;background:#f4f6f8}
+.pu-bar i.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.pu-bar i{transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .12s}}
+.pu form{display:flex;flex-direction:column;gap:16px}
+.pu-o{border:0;margin:0;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}.pu-o legend,.pu .field label{color:var(--hero-mut);font-size:14px;font-weight:500;padding:0;margin-bottom:6px}
+.pu-o label{position:relative;flex:1 1 auto}.pu-o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pu-o span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;border:1.5px solid #7f9ab6;border-radius:10px;color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.pu-o input:checked+span{background:#fff;border-color:#fff;color:#12304f}.pu-o input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.pu-g{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;max-width:520px}.pu-w{grid-column:1/-1}
+.pu .field input{background:#fff;color:#141a1f;border-color:#fff;color-scheme:light}.pu .field input::placeholder{color:#66717c}
+.pu .field input:focus,.pu .field input:focus-visible,.pu button:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:none}.pu-o{max-width:520px}
+.pu .field small{color:var(--hero-mut);font-size:13px}
+.pu-r{margin:0;color:#fff;font-size:15px;line-height:1.45;max-width:60ch}.pu-r:empty{display:none}.pu-r b{display:block;font-family:var(--display);font-size:25px;line-height:1.2}.pu-r small{display:block;margin-top:4px;font-size:13px;color:var(--hero-mut)}
+.pu .hero-btn{margin:0;background:#fff;color:#12304f}
+.pu-l{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}.pu-l button{border:0;background:none;padding:0;min-height:44px;color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pu-m{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);line-height:1.4}.pu-m button{flex:none}
+@media (forced-colors:active){.pu-bar::before,.pu-bar::after,.pu-bar i{forced-color-adjust:none}.pu-o input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1556,7 +1580,24 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
   <!-- HOY -->
   <section class="view" id="v-hoy">
     <div class="hoy-main">
-<a class="card banner workout" href="#mas" data-go="perfil-card" id="setup" hidden><span><span class="label">Primer paso</span><br><b>Cargá tu perfil</b><br><small>Con tu peso, altura y % de grasa la app calcula tus calorías, tu proteína y tus fases. Si no sabés tu % de grasa, te ayuda a estimarlo. Si ya tenés una copia de tus datos, importala en Más, «Datos y copias de seguridad».</small></span><span>Cargar mis datos</span></a>
+<section class="hero hero-hoy pu" id="setup" aria-labelledby="pu-t" hidden>
+  <h2 id="pu-t" tabindex="-1">Cinco datos y sabés cuánto comer hoy</h2>
+  <div class="pu-bar" id="pu-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <form id="pu-f" novalidate>
+    <fieldset class="pu-o"><legend>Qué querés lograr</legend><label><input type="radio" name="pu-goal" value="perder"><span>Bajar grasa</span></label><label><input type="radio" name="pu-goal" value="mantener"><span>Mantener</span></label><label><input type="radio" name="pu-goal" value="ganar"><span>Ganar músculo</span></label></fieldset>
+    <fieldset class="pu-o"><legend>Sexo, para estimar tu grasa corporal</legend><label><input type="radio" name="pu-sex" value="f"><span>Mujer</span></label><label><input type="radio" name="pu-sex" value="m"><span>Hombre</span></label></fieldset>
+    <div class="pu-g">
+      <div class="field pu-w"><label for="pu-birth">Fecha de nacimiento</label><input type="date" id="pu-birth" autocomplete="bday"></div>
+      <div class="field"><label for="pu-height">Altura, cm</label><input type="number" id="pu-height" inputmode="decimal" step="0.1" placeholder="170"></div>
+      <div class="field"><label for="pu-w0">Peso, kg</label><input type="number" id="pu-w0" inputmode="decimal" step="0.1" placeholder="70"></div>
+      <div class="field pu-w"><label for="pu-cin">Cintura, cm (opcional, mejora la cuenta)</label><input type="number" id="pu-cin" inputmode="decimal" step="0.5" aria-describedby="pu-cin-n"><small id="pu-cin-n">Parado, sin apretar la cinta, justo arriba de los huesos de la cadera.</small></div>
+    </div>
+    <p class="pu-r" id="pu-r" role="status"></p>
+    <button type="submit" class="hero-btn" id="pu-go">Usar estos objetivos</button>
+  </form>
+  <div class="pu-l"><button type="button" id="pu-no">Lo cargo después</button><button type="button" id="pu-imp">Ya tengo una copia</button></div>
+</section>
+<div class="pu-m" id="pu-m" hidden><span>Estos objetivos son de ejemplo: todavía no cargaste tus datos.</span><button type="button" class="ghost" id="pu-ab">Cargarlos</button></div>
 <section class="hero hero-hoy" id="hoy-hero" aria-label="Cómo va tu día">
       <div class="hero-txt">
 <div class="greet" id="greet" hidden><p id="greet-t"></p><small id="greet-s"></small><button type="button" id="greet-set" hidden>Decime cómo te llamás</button></div>
@@ -3991,6 +4032,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(t.note&&!n)return ["open",t.note];
     if(mn&&s.k>mn&&t.max<=mn)return ["bad","Hoy ya estás en superávit: "+fmt(s.k-mn)+" kcal arriba de lo que gastás. Cerrá la cocina."];
     if(s.k>t.max)return ["bad","Te pasaste por "+fmt(s.k-t.max)+" kcal. Lo que queda del día es agua. Cada cosa más te aleja de tu meta."];
+    if(!n&&!Object.keys(days).some(function(q){return days[q]&&Array.isArray(days[q].e)&&days[q].e.length;}))return ["open","Empezá por lo último que comiste. Con eso ya ves cuánto te queda para hoy."];
     if(!n)return hh<11?["open","Anotá cada comida antes de comerla, no después."]
       :["bad","Son las "+hm+" y no anotaste nada. Lo que no se anota es lo que no cambia."];
     if(dayOk(d,k))return ["ok","Día cumplido. No lo regales a último momento."];
@@ -4021,9 +4063,26 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ul=$("h-lista");ul.textContent="";out.forEach(function(o){ul.appendChild(el("li",o));});$("h-resp").hidden=false;
   }
 
+  /* Primer uso: cinco datos en Mi día en vez del formulario completo. Con la app vacía, lo demás espera; si se deja para después, queda un aviso corto. */
+  var PU={force:false};
+  function puNo(v){try{if(v)localStorage.setItem("rd-primero","no");return localStorage.getItem("rd-primero")==="no";}catch(e){return false;}}
+  function renderPU(){var vac=!Object.keys(days).some(function(q){return dayHas(days[q]);}),op=!cfg.setup&&(PU.force||(vac&&!puNo()));$("setup").hidden=!op;$("pu-m").hidden=!!cfg.setup||op;$("v-hoy").classList.toggle("primero",op&&vac);if(op)puCalc();}
+  function puRad(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:"";}
+  /* Lee lo cargado y devuelve el perfil propuesto, o qué falta o no cierra */
+  function puLee(){var g=puRad("pu-goal"),sx=puRad("pu-sex"),b=$("pu-birth").value,h=num("pu-height"),w=num("pu-w0"),c=num("pu-cin"),ed=b?diff(b,today())/365.25:NaN,ok=[!!g,!!sx,ed>0&&ed<110,h>=120&&h<=230,w>=35&&w<=300],o={ok:ok};
+    if(b&&ed>0&&ed<18){o.err="Con menos de 18 años, las calorías las tiene que definir un profesional de la salud. Podés usar la app para anotar: tocá «Lo cargo después».";return o;}
+    if(ok.indexOf(false)>=0){o.falta=[["pu-goal","tu objetivo"],["pu-sex","tu sexo"],["pu-birth","tu fecha de nacimiento"],["pu-height","tu altura en centímetros"],["pu-w0","tu peso en kilos"]].filter(function(x,i){return !ok[i];});return o;}
+    if($("pu-cin").value!==""&&!(c>=40&&c<=200)){o.err="Revisá la cintura: va de 40 a 200 cm.";o.foc="pu-cin";return o;}
+    var e=bfEst(sx,h,w,ed,c),df=BFDEF[sx],mid=+df[0],fin=+df[1],imc=w/Math.pow(h/100,2);
+    if(g==="perder"&&(e.v<=fin||imc<18.5)){o.err="Con estos datos no hay grasa para bajar sin perder músculo. Elegí «Mantener» o «Ganar músculo».";return o;}
+    if(e.v<=mid)mid=fin;o.bf=e.v;o.how=e.how;o.p={sex:sx,birth:b,goal:g,height:h,w0:w,bf0:e.v,bfMid:mid,bfGoal:fin};return o;}
+  function puCalc(){var o=puLee(),t=null;[].forEach.call($("pu-bar").children,function(z,i){z.classList.toggle("on",o.ok[i]);});
+    if(o.p){var pr=cfg.prof;try{cfg.prof=Object.assign({},pr,o.p);computePH();t=tgt(today());}finally{cfg.prof=pr;computePH();}}
+    var x=$("pu-r"),m=o.err||(t?"Hoy: "+fmt(t.max)+" kcal y "+fmt(t.prot)+" g de proteína.":"");if(x.dataset.m!==m){x.dataset.m=m;x.textContent="";if(m)x.appendChild(el(t?"b":"span",m));if(t)x.appendChild(el("small","Calculado con unos "+dec0(o.bf)+"% de grasa, que puede errar 4 puntos o más. Se corrige en Más cuando te midan."));}
+    return o;}
   function renderHoy(){
     var k=today(),t=tgt(k),d=days[k],s=sum(d),p=phaseOf(k),dd=D();
-    $("setup").hidden=!!cfg.setup;
+    renderPU();
     var fl=$("fase-linea");fl.textContent="";
     if(cfg.prof.name&&cfg.greet==="no")fl.appendChild(el("span","Hola, "+cfg.prof.name+"."));
     fl.appendChild(el("b",t.name));
@@ -7456,6 +7515,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var e=bfEst(sx,h,w,edad,cinTxt?cin:NaN);setIf("pf-bf0",String(e.v));$("pf-bf0").value=String(e.v);pfDraft("bf0");
     o.textContent="Unos "+dec0(e.v)+"%. Ya lo puse arriba. "+e.how+". Puede errar 4 puntos o más"+(cinTxt?"":", y de más si tenés mucho músculo")+": sirve para arrancar y lo corregís cuando te midan.";});
   var BFDEF={m:["15","12"],f:["26","22"]};
+  $("pu-f").addEventListener("input",puCalc);$("pu-f").addEventListener("change",puCalc);
+  $("pu-f").addEventListener("submit",function(ev){ev.preventDefault();var o=puCalc();
+    if(!o.p){if(o.falta){var q=o.falta[0][0],x=$("pu-r"),m="Falta "+o.falta.map(function(z){return z[1];}).join(", ").replace(/, ([^,]*)$/," y $1")+".";x.dataset.m=m;x.textContent=m;($(q)||document.querySelector('input[name="'+q+'"]')).focus();}else if(o.foc)$(o.foc).focus();return;}
+    Object.keys(o.p).forEach(function(f){$(pfId(f)).value=String(o.p[f]);});PU.force=false;savePerfil();if(!cfg.setup)return;var t=tgt(today());window.scrollTo({top:0,behavior:"instant"});var h=$("hoy-hero");h.setAttribute("tabindex","-1");h.focus({preventScroll:true});toast("Listo. Hoy: "+fmt(t.max)+" kcal y "+fmt(t.prot)+" g de proteína.");});
+  $("pu-no").addEventListener("click",function(){puNo(1);PU.force=false;render();$("pu-ab").focus();});
+  $("pu-ab").addEventListener("click",function(){PU.force=true;render();$("pu-t").focus();});
+  $("pu-imp").addEventListener("click",function(){reveal($("dt-imp"),"mas");});
   $("pf-sex").addEventListener("change",function(){var sx=$("pf-sex").value,o=BFDEF[sx==="f"?"m":"f"],n=BFDEF[sx];if(cfg.setup)return;
     if($("pf-bfMid").value===o[0]&&$("pf-bfGoal").value===o[1]){$("pf-bfMid").value=n[0];$("pf-bfGoal").value=n[1];pfDraft("bfMid");pfDraft("bfGoal");}});
   function pfGoalUI(){var h=$("pf-goal").value!=="perder";["pf-bfMid","pf-bfGoal","pf-rate"].forEach(function(id){$(id).closest(".field").hidden=h;});}
@@ -7680,7 +7746,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.7";
+  var APPV="32.8";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
