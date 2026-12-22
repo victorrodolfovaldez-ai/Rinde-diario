@@ -1358,6 +1358,11 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
 .bm-list li.bm-0{grid-column:1 / -1}
 .qk-l .toggle{min-height:44px}
 .field:has(>#pf-anim),.field:has(>#pf-athlete){grid-column:1 / -1}
+/* Entreno anterior plegado y notas de la rutina (31.88) */
+.pleg>summary{min-height:44px;padding-block:10px;font-size:15px;font-weight:600;font-family:var(--body)}
+.ed-top{grid-template-columns:minmax(0,1fr) auto}
+.ed-top .full{grid-column:1 / -1}
+.nota-r{min-height:68px;font-size:16px;field-sizing:content;width:100%}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1635,12 +1640,14 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
       <p class="sub">Corregí o completá los kilos, las repeticiones y el RIR de otro día.</p>
       <div class="rd-nav"><button class="ghost" type="button" id="re-prev" aria-label="Entreno del día anterior">‹</button><div class="field"><label for="re-d">Fecha del entreno</label><input type="date" id="re-d"></div><button class="ghost" type="button" id="re-next" aria-label="Entreno del día siguiente">›</button></div>
       <h3 id="re-t" tabindex="-1" aria-live="polite"></h3>
+      <details class="pleg" id="re-det"><summary id="re-sm"></summary>
       <div class="field"><label for="re-split">Qué entrenaste ese día</label><select id="re-split"></select></div>
       <div id="re-l"></div>
       <div class="grid2" id="re-ses">
         <div class="field"><label for="re-min">Duración, min</label><input type="number" id="re-min" inputmode="numeric" min="1" max="600"></div>
         <div class="field"><label for="re-rpe">Esfuerzo, 1 a 10</label><input type="number" id="re-rpe" inputmode="decimal" min="1" max="10" step="0.5"></div>
       </div>
+      </details>
     </div>
 <div class="card adv">
       <h2>Carga de entrenamiento</h2>
@@ -4829,8 +4836,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     {k:"zn",n:"Zinc",u:"mg de zinc elemental por comprimido",dp:15,un:"comprimido",fl:1,mx:40,d:function(c){var mg=c.sx==="f"?8:11;
       return {a:mg,t:mg+" mg por día",w:"De noche, lejos del hierro y del calcio.",y:"Con carne todos los días probablemente ya alcanza. Más de 40 mg por día sostenido baja el cobre."};}},
     {k:"caf",n:"Cafeína",u:"mg por comprimido o taza",dp:100,un:"toma",fl:1,mx:400,train:1,d:function(c){var mg=Math.min(400,Math.round(c.w*3/50)*50),bp=S.bp[S.bp.length-1],hi=bp&&(bp.s>=130||bp.di>=80);if(hi)mg=Math.round(mg/2/50)*50;
-      var bed=(cfg.prof.bed||"23:00").split(":"),bm=(+bed[0])*60+(+bed[1]||0),cut=bm-Math.round((mg>=200?13.2:8.8)*60);cut=((cut%1440)+1440)%1440;var hh=Math.floor(cut/60)+":"+String(cut%60).padStart(2,"0");
-      return {a:mg,t:mg+" mg los días de pesas ("+(hi?"la mitad, por tu presión":"3 mg por kilo")+"; techo 400 mg por día)",w:"Unos 45-60 minutos antes de entrenar. Última toma antes de las "+hh+": "+(mg>=200?"13,2":"8,8")+" h antes de tu hora de dormir (Gardiner et al., 2023).",y:"De 3 a 6 mg por kilo mejoran fuerza y repeticiones un 2 a 4% (Guest et al., 2021). Un café de filtro tiene unos 100 mg. Si tomás antidepresivos o tenés presión alta, empezá con la mitad."};}},
+      var bed=(cfg.prof.bed||"23:00").split(":"),bm=(+bed[0])*60+(+bed[1]||0),cut=bm-Math.round((mg>=200?13.2:8.8)*60);var tm=/^\d\d:\d\d$/.test((cfg.sched||{}).train||"")?cfg.sched.train:"",tn=tm?(+tm.slice(0,2))*60+(+tm.slice(3)):null,bn=bm<720?bm+1440:bm,py="De 3 a 6 mg por kilo mejoran fuerza y repeticiones un 2 a 4% (Guest et al., 2021). Un café de filtro tiene unos 100 mg. Si tomás antidepresivos o tenés presión alta, empezá con la mitad.";
+      /* Si tomarla antes de entrenar la deja demasiado cerca de dormir, no se dan dos horarios que se contradicen */
+      if(tn!==null&&tn-60>bn-Math.round((mg>=200?13.2:8.8)*60)){
+        if(mg>100&&tn-60<=bn-528)return {a:100,t:"100 mg los días de pesas (menos que los "+mg+" mg habituales, por tu horario)",w:"Una hora antes de entrenar. Entrenás a las "+tm+" y con más de 100 mg quedaría demasiado cerca de tu hora de dormir (Gardiner et al., 2023).",y:py};
+        return {a:null,t:"mejor sin cafeína en tu horario",w:"Entrenás a las "+tm+" y dormís a las "+(cfg.prof.bed||"23:00")+". Hasta 100 mg piden unas 8,8 h antes de dormir, y una dosis de 200 mg o más, 13,2 h (Gardiner et al., 2023). Sirve si algún día entrenás más temprano.",y:py};}
+      cut=((cut%1440)+1440)%1440;var hh=Math.floor(cut/60)+":"+String(cut%60).padStart(2,"0");
+      return {a:mg,t:mg+" mg los días de pesas ("+(hi?"la mitad, por tu presión":"3 mg por kilo")+"; techo 400 mg por día)",w:"Unos 45-60 minutos antes de entrenar. Última toma antes de las "+hh+": "+(mg>=200?"13,2":"8,8")+" h antes de tu hora de dormir (Gardiner et al., 2023).",y:py};}},
     {k:"psy",n:"Psyllium",u:"gramos por cucharada",dp:5,un:"cucharada",d:function(c){var hi=c.L.ldl&&c.L.ldl.v>=130,g=hi?10:5;
       return {a:g,t:g+" g por día",w:"Con un vaso grande de agua, antes de una comida.",y:(hi?"Tu LDL dio "+fmt(c.L.ldl.v)+" mg/dL: 10 g por día lo bajan 5 a 10%. ":"")+"Da saciedad en el déficit y ordena el tránsito con mucha proteína."};}},
     {k:"ba",n:"Beta-alanina",u:"gramos por medida",dp:1.6,un:"medida",d:function(c){var g=c.w>=80?4.8:3.2;
@@ -4858,7 +4870,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(u&&u.ev>1){var last=spLast(x.k,shift(k,-1)),nx=last?shift(last,u.ev):k;
         if(!(d&&d.sp&&d.sp[x.k])&&nx>k){rows.push({p:x.n+": próxima toma el "+fd(nx)+"."});return;}}
       rows.push({x:x,dose:dose,w:ds.w});});
-    var sig=JSON.stringify(rows.map(function(r){return r.p||r.x.k+r.dose;}));
+    var sig=JSON.stringify(rows.map(function(r){return r.p||r.x.k+r.dose+r.w;}));
     if(box.dataset.sig!==sig){box.textContent="";box.dataset.sig=sig;box.appendChild(el("span","Suplementos de hoy","label"));
       rows.forEach(function(r){if(r.p){box.appendChild(el("p",r.p));return;}
         var l=el("label",null,"toggle"),sp=el("span"),cb=el("input");cb.type="checkbox";cb.id="sp-"+r.x.k;l.htmlFor=cb.id;
@@ -4868,7 +4880,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         box.appendChild(l);});}
     rows.forEach(function(r){if(r.x)$("sp-"+r.x.k).checked=!!(d&&d.sp&&d.sp[r.x.k]);});}
   function renderSuplMas(){var c=suplCtx(),box=$("sp-list"),act=document.activeElement;
-    var sig=JSON.stringify([cfg.supl,c.w>0?Math.round(c.w/5):0,c.sx,c.def,Object.keys(c.L).map(function(k){return k+c.L[k].v;})]);
+    var bpu=S.bp[S.bp.length-1],sig=JSON.stringify([cfg.supl,(cfg.sched||{}).train,cfg.prof.bed,bpu?[bpu.s,bpu.di]:0,c.w>0?Math.round(c.w/5):0,c.sx,c.def,Object.keys(c.L).map(function(k){return k+c.L[k].v;})]);
     if(box.dataset.sig===sig||(act&&box.contains(act)&&act.tagName==="INPUT"&&act.type==="number"))return;box.dataset.sig=sig;box.textContent="";
     SUPDEF.forEach(function(x){var o=spCfg(x.k),ds=x.d(c),it=el("div",null,"sp-it"),l=el("label",null,"toggle"),cb=el("input");cb.type="checkbox";cb.id="spm-"+x.k;l.htmlFor=cb.id;
       l.appendChild(el("b",x.n));cb.checked=!!o.on;l.appendChild(cb);it.appendChild(l);
@@ -6106,10 +6118,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       put("ch-sueno",[barChart({v:v,x:xs,name:"Sueño",ref:[{y:7,label:"7 h"}],cls:function(i,x){return x<6.5?"ov":"";},lab:function(i,x){return x>0&&x<6.5?"!":"";},unit:" h",aria:"Horas de sueño de las últimas 2 semanas",empty:"Anotá las horas de sueño en Mi día."}),cap("Las barras con ! durmieron menos de 6,5 h.")]);});
     safe(function(){var NW=cfg.chW||42,xs=[],raw=[],avg=[],exp=[];for(var i=NW-1;i>=0;i--){var kk=shift(k,-i),dd=days[kk],w7=wavg(kk,7);xs.push(dShort(kk));raw.push(dd&&typeof dd.peso==="number"?dd.peso:null);avg.push(w7.n>=3?w7.v:null);exp.push(expW(kk));}
       var dd0=D(),ref=dd0&&cfg.prof.goal==="perder"?[{y:dd0.wMid,label:"meta"}]:[];
-      var lastA=avg.filter(okv).pop();
+      var lastA=avg.filter(okv).pop(),hp=exp.some(okv);
       put("ch-peso",[chSeg("Período",[[42,"6 semanas"],[90,"3 meses"],[180,"6 meses"],[365,"1 año"]],NW,function(v){cfg.chW=v;lsSet(LSC,cfg);remoteSet("config");}),
-        lineChart({x:xs,s:[{v:raw,dotsOnly:1,cls:"mu",name:"Pesaje",fmt:function(v){return dec(v)+" kg";}},{v:exp,cls:"mu",noEnd:1,name:"Plan",fmt:function(v){return dec(v)+" kg";}},{v:avg,name:"Promedio 7 días",end:lastA?dec(lastA):"prom.",fmt:function(v){return dec(v)+" kg";}}],ref:ref,r:40,h:180,aria:"Peso de "+(NW===42?"las últimas 6 semanas":NW===90?"los últimos 3 meses":NW===180?"los últimos 6 meses":"el último año"),empty:"Pesate en ayunas para ver la curva."}),
-        legend([["","Promedio de 7 días"],["mu","Plan"],["dot","Pesajes"]])]);});
+        lineChart({x:xs,s:[{v:raw,dotsOnly:1,cls:"mu",name:"Pesaje",fmt:function(v){return dec(v)+" kg";}}].concat(hp?[{v:exp,cls:"mu",noEnd:1,name:"Plan",fmt:function(v){return dec(v)+" kg";}}]:[],[{v:avg,name:"Promedio 7 días",end:lastA?dec(lastA):"prom.",fmt:function(v){return dec(v)+" kg";}}]),ref:ref,r:40,h:180,aria:"Peso de "+(NW===42?"las últimas 6 semanas":NW===90?"los últimos 3 meses":NW===180?"los últimos 6 meses":"el último año"),empty:"Pesate en ayunas para ver la curva."}),
+        legend([["","Promedio de 7 días"]].concat(hp?[["mu","Plan"]]:[],[["dot","Pesajes"]]))]);});
     safe(function(){if(!PHC.length){put("ch-fases",null);return;}var p=phaseOf(k);
       put("ch-fases",[barChart({v:PHC.map(function(x){return x.max;}),x:PHC.map(function(x,i){return x.pause?"P":x.maint?"M":String(i+1);}),cls:function(i){return PHC[i]===p?"":k>PHC[i].b?"mu":"lt";},
         lab:function(i){return PHC[i]===p?"hoy":"";},unit:" kcal",h:130,aria:"Calorías de cada fase"}),cap("Calorías de cada fase. P es pausa a mantenimiento; la barra fuerte es la fase actual.")]);});
@@ -6827,11 +6839,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     keys.forEach(function(kx){var r=RD()[kx],box=el("div",null,"ed");
       var top=el("div",null,"edrow3"),fn=el("div",null,"field"),ln=el("label","Día "+kx),inn=el("input");inn.type="text";inn.id="re-n-"+kx;ln.htmlFor=inn.id;inn.value=r.n;inn.maxLength=40;
       inn.addEventListener("change",function(){r.n=inn.value.trim()||("Día "+kx);saveCfg();});fn.appendChild(ln);fn.appendChild(inn);
-      var fnote=el("div",null,"field"),lnote=el("label","Nota"),inote=el("input");inote.type="text";inote.id="re-note-"+kx;lnote.htmlFor=inote.id;inote.value=r.note||"";inote.maxLength=100;
-      inote.addEventListener("change",function(){r.note=inote.value.trim();saveCfg();});fnote.appendChild(lnote);fnote.appendChild(inote);
+      var fnote=el("div",null,"field"),lnote=el("label","Nota"),inote=el("textarea");inote.rows=2;inote.className="nota-r";inote.id="re-note-"+kx;lnote.htmlFor=inote.id;inote.value=r.note||"";inote.maxLength=300;fnote.classList.add("full");
+      inote.addEventListener("change",function(){r.note=inote.value.replace(/\s+/g," ").trim();saveCfg();});fnote.appendChild(lnote);fnote.appendChild(inote);
       var del=el("button","Borrar día","mini del");del.type="button";del.addEventListener("click",function(){if(del.dataset.c!=="1"){del.dataset.c="1";del.textContent="¿Seguro?";return;}
         delete RD()[kx];cfg.routine.week=cfg.routine.week.map(function(w){return w===kx?"R":w;});saveCfg();renderRutina();});
-      top.appendChild(fn);top.appendChild(fnote);top.appendChild(del);box.appendChild(top);
+      top.classList.add("ed-top");top.appendChild(fn);top.appendChild(del);top.appendChild(fnote);box.appendChild(top);
       r.ex.forEach(function(x,i){var b=el("div",null,"edex"),id="re-"+kx+"-"+i;
         var nm=el("input");nm.type="text";nm.value=x[0];nm.maxLength=50;nm.id=id+"-n";nm.setAttribute("aria-label","Ejercicio");nm.setAttribute("list","re-exlist");nm.autocomplete="off";
         nm.addEventListener("focus",exbDatalist,{once:true});
@@ -7111,6 +7123,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
           e.addEventListener("change",function(){var v=e.value.trim()?num(e.id):null;put(q[0],v===null?null:q[0]==="kg"?v:Math.round(v));});ins.appendChild(e);});
         row.appendChild(ins);box.appendChild(row);});}
     nm.forEach(function(n,i){var e=exOf(g,i,n);$("re-ex-"+i).checked=!!e.done;["kg","r","rir"].forEach(function(f){setIf("re-"+f+"-"+i,typeof e[f]==="number"?e[f]:"");});});
+    var he=0;nm.forEach(function(n,i){var e=exOf(g,i,n);if(e.done||e.kg>0)he++;});$("re-sm").textContent=info.n+(nm.length?": "+(he?he+(he===1?" ejercicio hecho":" ejercicios hechos")+(d&&d.ses&&d.ses.min?", "+d.ses.min+" min":""):"nada anotado"):"");
     $("re-ses").hidden=!nm.length;setIf("re-min",d&&d.ses&&d.ses.min?d.ses.min:"");setIf("re-rpe",d&&d.ses&&d.ses.rpe?d.ses.rpe:"");}
   /* Kilos, repeticiones y RIR seguidos muestran un solo aviso, y «Deshacer» vuelve a como estaba antes del primero */
   var RELAST=null;
@@ -7119,7 +7132,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function reGo(k){if(!DKEY.test(k)||k>=today())return;var a=document.activeElement;if(a&&a.tagName==="INPUT"&&$("re-card").contains(a))a.blur();REK=k;renderRE();}
   $("re-prev").addEventListener("click",function(){reGo(shift(REK,-1));});$("re-next").addEventListener("click",function(){reGo(shift(REK,1));});
   $("re-d").addEventListener("change",function(){var v=$("re-d").value;if(v&&v<today())reGo(v);else{$("re-d").value=REK;toast("Elegí un día anterior a hoy.",{err:true});}});
-  $("g-otro").addEventListener("click",function(){reveal($("re-t"),"entreno");});
+  $("g-otro").addEventListener("click",function(){$("re-det").open=true;reveal($("re-t"),"entreno");});
   $("re-split").addEventListener("change",function(){splitSet(REK,$("re-split").value);});
   ["re-min","re-rpe"].forEach(function(id){$(id).addEventListener("change",function(){var mn=$("re-min").value.trim()?Math.round(num("re-min")):null,rp=$("re-rpe").value.trim()?Math.round(num("re-rpe")*2)/2:null;reSet(REK,function(r){r.ses={min:mn,rpe:rp};},"duración y esfuerzo");});});
   [["g-min","g-rpe","ses"],["o-min","o-rpe","otro"]].forEach(function(x){[x[0],x[1]].forEach(function(id){$(id).addEventListener("change",function(){
@@ -7425,7 +7438,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.87";
+  var APPV="31.88";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8254,7 +8267,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var QFIJO=[[/^cafe con leche (sin azucar|con (edulcorante|stevia))$/,"Café con leche sin azúcar (mitad y mitad)"],[/^huevos? (revueltos?|fritos?|poche|a la plancha)$/,"Huevo de gallina entero"],[/^yemas?( de huevo)?$/,"Yema de huevo"],[/^mani(es)?( tostado| salado| pelado)?$/,"Maní"],
     [/^pan(es)? de (hamburguesa|pancho)s?$/,"Pan de hamburguesa o de pancho"],[/^(pollo,? )?pata( y |-| )muslo( de pollo)?$/,"Pollo, pata y muslo con piel"],[/^(galletitas? )?(oreos?|rellenas?|galletitas? de chocolate)$/,"Galletitas rellenas de chocolate"],[/^bizcoch(it)?os?( de grasa)?$/,"Bizcochitos de grasa"],
     [/^cereal(es)?$/,"Copos de maíz sin azúcar"],[/^tortas?( de (chocolate|vainilla|cumpleanos|naranja|limon|manzana))?$/,"Bizcochuelo"],[/^(vodka|whisky|whiskey|gin|ron|tequila)$/,"Bebida blanca (vodka, whisky, gin, ron)"],[/^(mix de )?frutos secos$/,"Mix de frutos secos"],[/^legumbres( cocidas)?$/,"Lentejas cocidas"],[/^canelon(es)? de (carne|pollo)/,"Canelones de carne con salsa"],[/^canelon(es)?\b/,"Canelones de verdura con salsa"],[/^(piezas? de )?sushis?$/,"Sushi (piezas surtidas)"],[/^(caldo|consome)\b/,"Caldo de verdura o de carne"],[/^(omelet\w*|omelette)( de (jamon y )?queso)?$/,"Omelette de huevo y queso"],[/^(tarta|pie) de manzanas?$/,"Tarta de manzana"],[/^ensaladas?( verde)?$/,"Ensalada mixta sin aceite (lechuga, tomate y cebolla)"],[/^tartas?$/,"Tarta de jamón y queso"],[/^(salsa )?pesto$/,"Pesto"],[/^barr(it)?as? de proteinas?$|^barr(it)?as? proteicas?$/,"Barra de proteína"],[/^tarta de choclo$/,"Tarta de choclo"],[/^(guiso de |buseca de )?(mondongo|buseca)$/,"Guiso de mondongo"],[/^(sopa|crema|sopa crema) de (calabaza|zapallo|zanahoria|choclo)$/,"Sopa crema de verduras (calabaza, zapallo)"],[/^(torta|tarta) de ricota$/,"Torta de ricota"],[/^empanadas? de (roquefort|cuatro quesos|4 quesos|queso azul|queso)$/,"Empanada de queso (roquefort, cuatro quesos)"],[/^milanesas? de (pescado|merluza)$/,"Milanesa de pescado frita"],[/^(arroz con mariscos|paella)$/,"Arroz con mariscos"],[/^carne (al horno|asada|a la (plancha|parrilla))$/,"Vacuno, bife angosto"],[/^tostadas? (integral(es)?|de pan integral|de salvado)$/,"Pan Lactal con salvado"],
-    [/^empanadas? de (humita|choclo)$/,"Empanada de humita"],[/^empanadas? de (verduras?|acelga|espinaca)$/,"Empanada de verdura"],[/^tortillas? de (acelga|espinaca|verduras?|zapallitos?)$/,"Tortilla de verdura (acelga o espinaca)"],[/^milanesas? de (berenjena|zapallito|calabaza)s?$/,"Milanesa de berenjena"],[/^(wok|salteado) de (verduras?|vegetales)$/,"Wok de verduras"],[/^tacos?( de (carne|pollo|cerdo))?$/,"Taco de carne"],[/^burritos?\b/,"Burrito de carne y porotos"],[/^fajitas?\b/,"Fajita de pollo"],[/^nachos?( con (queso|cheddar))?$/,"Nachos con queso"],[/^ceviche\b/,"Ceviche"],[/^pad thai\b/,"Pad thai"],[/^ramen\b/,"Ramen (plato con caldo)"],[/^calzones?\b/,"Calzone de jamón y queso"],[/^huevos? rellenos?$/,"Huevo relleno"],[/^(shawarma|kebab|kebap)s?\b/,"Shawarma o kebab"],[/^(cus ?cus|cous ?cous)$/,"Cuscús cocido"],[/^risottos?\b/,"Risotto"],[/^truchas?\b/,"Trucha"],[/^(rabas?|calamares fritos)( fritas)?$/,"Rabas fritas"],[/^ensalada waldorf$/,"Ensalada Waldorf"],[/^ensalada de (zanahoria y huevo|huevo y zanahoria)$/,"Ensalada de zanahoria y huevo"],[/^alfajor(es)? triples?$/,"Alfajor triple"],[/^bifes? de chorizo$/,"Vacuno, bife angosto"],[/^supremas?( de pollo)?$/,"Pollo, pechuga sin piel"],
+    [/^empanadas? de (humita|choclo)$/,"Empanada de humita"],[/^empanadas? de (verduras?|acelga|espinaca)$/,"Empanada de verdura"],[/^tortillas? de (acelga|espinaca|verduras?|zapallitos?)$/,"Tortilla de verdura (acelga o espinaca)"],[/^milanesas? de (berenjena|zapallito|calabaza)s?$/,"Milanesa de berenjena"],[/^(wok|salteado) de (verduras?|vegetales)$/,"Wok de verduras"],[/^tacos?( de (carne|pollo|cerdo))?$/,"Taco de carne"],[/^burritos?\b/,"Burrito de carne y porotos"],[/^fajitas?\b/,"Fajita de pollo"],[/^nachos?( con (queso|cheddar))?$/,"Nachos con queso"],[/^ceviche\b/,"Ceviche"],[/^pad thai\b/,"Pad thai"],[/^ramen\b/,"Ramen (plato con caldo)"],[/^calzones?\b/,"Calzone de jamón y queso"],[/^huevos? rellenos?$/,"Huevo relleno"],[/^(shawarma|kebab|kebap)s?\b/,"Shawarma o kebab"],[/^(cus ?cus|cous ?cous)$/,"Cuscús cocido"],[/^risottos?\b/,"Risotto"],[/^truchas?\b/,"Trucha"],[/^(rabas?|calamares fritos)( fritas)?$/,"Rabas fritas"],[/^ensalada waldorf$/,"Ensalada Waldorf"],[/^ensalada de (zanahoria y huevo|huevo y zanahoria)$/,"Ensalada de zanahoria y huevo"],[/^alfajor(es)? triples?$/,"Alfajor triple"],[/^bifes? de chorizo$/,"Vacuno, bife angosto"],[/^(asado de )?(costillas?|costillar(es)?)( de (vaca|novillo|ternera|carne))?( a la parrilla| asad[oa]s?| al horno)?$/,"Vacuno, asado de tira"],[/^(costillas?|costillitas?|costillar|ribs|pechito)( de cerdo)( a la parrilla| asad[oa]s?| al horno)?$|^(costillitas?|ribs|pechito)$/,"Cerdo, costilla"],[/^(costeletas?|chuletas?|costeletitas?)( de cerdo)( a la (plancha|parrilla)| al horno)?$/,"Cerdo, carré (chuleta)"],[/^(costeletas?|chuletas?)( de (vaca|novillo|ternera|carne))?( a la (plancha|parrilla)| al horno)?$/,"Vacuno, bife angosto"],[/^supremas?( de pollo)?$/,"Pollo, pechuga sin piel"],
     [/^zapallos? rellenos?\b/,"Zapallo relleno (carne, arroz y queso)"],[/^zapallitos? rellenos?\b/,"Zapallitos rellenos (carne y queso)"],[/^berenjenas? rellenas?\b/,"Berenjena rellena (carne y queso)"],[/^(morron(es)?|pimientos?|ajies|aji) rellenos?\b/,"Morrón relleno (carne y arroz)"],[/^tomates? rellenos?\b/,"Tomate relleno (atún o jamón, arroz y mayonesa)"],[/^albondigas?( de (carne|pollo))?( al horno| fritas?)?( (con|en) (salsa|tuco)( de tomate)?)?$/,"Albóndigas de carne con salsa"],[/^(pescado|merluza|filet( de merluza)?)( rebozad[oa])?( y)? frit[oa]$|^(pescado|merluza|filet( de merluza)?) rebozad[oa]$/,"Pescado rebozado y frito"],[/^matambre a la pizza$/,"Matambre a la pizza"],[/^vitel t(h)?on(n)?e$/,"Vitel toné"],[/^provoletas?\b/,"Provoleta a la parrilla"],[/^mollejas?\b/,"Mollejas a la parrilla"],[/^chinchulin(es)?\b/,"Chinchulines a la parrilla"],[/^(chipas?|pan(es)? de queso)$/,"Chipá"],[/^quesillos?$/,"Quesillo"],[/^(dulce de )?cayotes?$/,"Dulce de cayote"],[/^pastelitos?\b/,"Pastelito de dulce frito"],[/^budin de pan$/,"Budín de pan"],[/^pionono\b/,"Pionono con dulce de leche"],[/^chocotortas?$/,"Chocotorta"],[/^tiramisu$/,"Tiramisú"],[/^papas? (al horno|asadas?)$/,"Papas al horno con aceite"],[/^sopa de fideos$/,"Sopa de fideos"],[/^mates? dulces?$/,"Mate dulce (con azúcar)"],[/^milanesas? (a la )?napolitanas?$/,"Milanesa napolitana (cocida)"],[/^(tarta (de )?(acelga|espinaca|verduras?|zapallitos?|pascualina)|pascualina)$/,"Tarta de verdura (acelga o espinaca)"],[/^ensalada (caesar|cesar)\b/,"Ensalada César con pollo"]];
   function qaFijo(t){t=nrm(t).trim();var h=QFIJO.filter(function(q){return q[0].test(t);})[0];return h?qaFtIdx(h[1]):-1;}
   function qaCands(txt){var fj=qaFijo(txt);if(/^(sal|creatina)$/.test(nrm(txt).trim()))return [{t:"x",n:"Sin calorías",m:{k:0,p:0,c:0,f:0},sc:3}];txt=qaRegion(txt);var tk=qaToks(txt),out=[],own=(cfg.foods||[]);if(!tk.length&&!/\b7 ?up\b/.test(nrm(txt)))return out;var n=" "+nrm(txt)+" ";
