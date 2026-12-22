@@ -1,7 +1,7 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-31.70';
+const VERSION = 'rinde-diario-31.71';
 // Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
 const LIBS = 'rinde-diario-libs-2';
 // Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
