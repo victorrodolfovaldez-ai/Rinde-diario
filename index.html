@@ -1517,6 +1517,25 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .rt-ts button{min-height:48px;min-width:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--fg);font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;cursor:pointer}
 .rt-ts button[aria-pressed="true"]{background:var(--c-ent-s);border-color:var(--c-ent);color:var(--c-ent)}
 @media (max-width:330px){.rt-ts{gap:4px}.rt-ts button{font-size:16px}}
+/* Más: el cuaderno muestra qué días tienen copia; los apartados son una lista (32.7) */
+.hero.hero-mas{display:block;min-height:0;padding:18px 16px 16px;background:#26303a;--hero-fg:#f1f4f6;--hero-mut:#c6cfd7}
+.cu-g{display:flex;align-items:flex-end;gap:3px;height:52px;margin-top:16px;max-width:520px}.cu-g[hidden],.cu-x[hidden],.cu-b[hidden]{display:none}
+.cu-g i{flex:1 1 0;min-width:0;height:5px;border-radius:2px;background:#56636f}
+.cu-g i.ok{height:100%;background:#dfe6eb}
+.cu-g i.sin{height:100%;background:none;border:1.5px solid #f0b45a}
+.cu-x{display:flex;justify-content:space-between;max-width:520px;margin-top:5px;font-size:12px;color:var(--hero-mut)}
+.cu-st{margin:12px 0 0;font-size:15px;color:var(--hero-fg);line-height:1.45;max-width:60ch}
+.cu-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px}.cu-b .hero-btn{margin:0;background:#dfe6eb;color:#1b242c}
+.cu-b a{color:var(--hero-fg);font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+#cu-txt{width:100%;margin-top:8px}
+#up-note:empty,#up-list:empty{display:none}
+.grp-list{gap:0;border-block:1px solid var(--line)}
+.grp+.grp{border-top:1px solid var(--line)}
+.grp > summary,.grp[open] > summary{border:0;border-radius:10px;background:none;box-shadow:none;padding:12px 4px}
+.grp > summary:hover .gt b{text-decoration:underline;text-underline-offset:3px}
+.grp .gi{width:28px;height:28px;background:none;border-radius:0}.grp .gi svg{width:26px;height:26px}
+.grp-b{padding-top:4px;padding-bottom:16px}
+@media (forced-colors:active){.cu-g i{background:GrayText}.cu-g i.ok{background:CanvasText;forced-color-adjust:none}.cu-g i.sin{border-color:CanvasText}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2768,11 +2787,19 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 
   <!-- MÁS -->
   <section class="view" id="v-mas" hidden>
-    <div class="vhead"><h2>Más</h2><p>Perfil, preferencias, datos y la base científica de la app.</p></div>
+    <section class="hero hero-mas" id="mas-hero" aria-labelledby="cu-t">
+      <h2 id="cu-t">Tu cuaderno</h2>
+      <p class="hero-sub" id="cu-n"></p>
+      <div class="cu-g" id="cu-g" role="img" hidden></div>
+      <div class="cu-x" id="cu-x" aria-hidden="true" hidden><span id="cu-x0"></span><span>hoy</span></div>
+      <p class="cu-st" id="cu-st"></p>
+      <div class="cu-b" id="cu-b" hidden><button type="button" class="hero-btn" id="cu-go">Descargar una copia</button><a href="#mas" id="cu-op">Cifrarla o elegir partes</a></div>
+      <p class="hero-sub" id="cu-msg" role="status" hidden></p><p class="hero-sub" id="cu-err" role="alert" hidden></p><textarea id="cu-txt" rows="4" readonly aria-label="Texto de la copia" hidden></textarea>
+    </section>
 <div class="card" id="up-card">
       <h2>Subir archivos</h2>
-      <p class="sub">Subí juntos lo que te dieron: la hoja de medidas, la dieta nueva, los análisis o la captura del reloj. La app reconoce qué es cada cosa y te muestra qué va a cargar antes de guardar.</p>
-      <div class="bw-ph"><label class="qa-photo" id="up-l">📎 Elegir archivos<input type="file" id="up-in" multiple accept="image/*,application/pdf,.pdf,.txt,.csv,.md,.json,text/plain,text/csv,application/json"></label><label class="qa-photo" id="up-cam-l">📷 Sacar foto<input type="file" id="up-cam" accept="image/*" capture="environment"></label></div>
+      <p class="sub">La hoja de medidas, la dieta nueva, los análisis o la captura del reloj, todo junto. Antes de guardar ves qué va a cargar.</p>
+      <div class="bw-ph"><label class="qa-photo" id="up-l">Elegir archivos<input type="file" id="up-in" multiple accept="image/*,application/pdf,.pdf,.txt,.csv,.md,.json,text/plain,text/csv,application/json"></label><label class="qa-photo" id="up-cam-l">Sacar foto<input type="file" id="up-cam" accept="image/*" capture="environment"></label></div>
       <p class="note" id="up-note"></p>
       <ul class="up-list" id="up-list" aria-live="polite"></ul>
       <div class="bs-row" id="up-act" hidden><button class="primary" type="button" id="up-apply">Cargar lo marcado</button><button class="ghost" type="button" id="up-clear">Limpiar</button></div>
@@ -3682,7 +3709,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else if(SYNC.fail){st="err";t="Sin conexión: "+n+(n===1?" cambio espera":" cambios esperan");}
     else if(n){st="pend";t="Guardando…";}else{st="ok";t="Guardado en tu cuenta";}
     el0.dataset.s=st;if(tx.textContent!==t)tx.textContent=t;el0.title=SYNC.last?"Última sincronización: "+new Date(SYNC.last).toLocaleTimeString("es-AR"):"Estado de guardado";
-    storeNote=st==="local"?"Los registros se guardan solo en este dispositivo.":st==="err"?"Hay cambios sin subir a tu cuenta; se reintenta solo.":"";}
+    storeNote=st==="local"?"Los registros se guardan solo en este dispositivo.":st==="err"?"Hay cambios sin subir a tu cuenta; se reintenta solo.":"";safe(renderCua);}
   function saveConflict(id,body,rt,rdev){var c=lsGet("rendicion-conflictos");if(!Array.isArray(c))c=[];c.push({id:id,t:Date.now(),rt:rt,rdev:rdev,body:clone(body)});lsSet("rendicion-conflictos",c.slice(-15));
     toast("Otro dispositivo cambió «"+(DKEY.test(id)?fd(id):id)+"» después que este. Quedó su versión y guardé la tuya en Más → Tus datos.",{ms:10000});renderRec();}
   function renderRec(){var box=$("dt-rec");if(!box)return;box.textContent="";var c=lsGet("rendicion-conflictos"),dam=[];
@@ -7173,7 +7200,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -7513,14 +7540,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function decryptText(o,pass){if(!encOk(o))return Promise.reject(new Error("sobre"));var it=nr(o.iter,100000,5000000);if(!it)return Promise.reject(new Error("iter"));
     return deriveKey(pass,ub64(o.salt),it,"decrypt").then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(o.iv)},k,ub64(o.ct));}).then(function(pt){return new TextDecoder().decode(pt);});}
   function saveFile(name,txt,o){o=o||{};var pf=o.pf||"dt",okT=o.ok||"Copia descargada.",msg=$(pf+"-msg"),er=$(pf+"-err"),ta=$(pf+"-txt");msg.hidden=true;er.hidden=true;ta.hidden=true;
-    var fallback=function(){try{var bl=new Blob([o.bom?"\ufeff"+txt:txt],{type:o.type||"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);msg.hidden=false;msg.textContent=okT;toast(okT);}catch(e){ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.hidden=false;msg.textContent="No se pudo descargar acá. Copiá este texto y guardalo en un archivo "+(o.ext||".json")+".";}};
+    var fallback=function(){try{var bl=new Blob([o.bom?"\ufeff"+txt:txt],{type:o.type||"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);msg.hidden=false;msg.textContent=okT;toast(okT);if(o.done)o.done();}catch(e){ta.hidden=false;ta.value=txt;ta.focus();ta.select();msg.hidden=false;msg.textContent="No se pudo descargar acá. Copiá este texto y guardalo en un archivo "+(o.ext||".json")+".";}};
     var go=window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null);
-    go.then(function(dl){if(!dl){fallback();return;}return dl.save({filename:name,data:o.bom?"\ufeff"+txt:txt}).then(function(){msg.hidden=false;msg.textContent=okT;toast(okT);},
+    go.then(function(dl){if(!dl){fallback();return;}return dl.save({filename:name,data:o.bom?"\ufeff"+txt:txt}).then(function(){msg.hidden=false;msg.textContent=okT;toast(okT);if(o.done)o.done();},
       function(e){if(e&&e.code==="declined"){msg.hidden=false;msg.textContent="Descarga cancelada.";}else fallback();});}).catch(fallback);}
   $("dt-exp-enc").addEventListener("click",function(){var p=$("dt-pass").value,er=$("dt-err");if(p.length<8){er.hidden=false;er.textContent="La contraseña tiene que tener 8 caracteres o más.";$("dt-pass").focus();return;}
     if(!(window.crypto&&crypto.subtle)){er.hidden=false;er.textContent="Este navegador no permite cifrar. Usá la copia común.";return;}er.hidden=true;
     var xp=xParts();if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}
-    signObj(exportObj(xp)).then(function(t){return encryptText(t,p);}).then(function(t){$("dt-pass").value="";if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+"cifrada-"+today()+".json",t);opLog("exportar","Copia cifrada"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa"));},function(){er.hidden=false;er.textContent="No se pudo cifrar la copia.";});});
+    signObj(exportObj(xp)).then(function(t){return encryptText(t,p);}).then(function(t){$("dt-pass").value="";saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+"cifrada-"+today()+".json",t,{done:xp.length===XPARTS.length?markExp:null});opLog("exportar","Copia cifrada"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa"));},function(){er.hidden=false;er.textContent="No se pudo cifrar la copia.";});});
   /* ---------- v31.61: planilla CSV para Excel o Google Sheets ---------- */
   function csvCell(v){if(v===null||v===undefined||v==="")return "";if(typeof v==="number"){if(!isFinite(v))return "";return String(Math.round(v*10)/10).replace(".",",");}
     var t=String(v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[;"\r\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;}
@@ -7543,7 +7570,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("csv-dias").addEventListener("click",function(){csvGo("dias");});
   $("csv-ent").addEventListener("click",function(){csvGo("ent");});
   $("dt-exp").addEventListener("click",function(){var xp=xParts(),er=$("dt-err");if(!xp.length){er.hidden=false;er.textContent="Elegí al menos una parte para incluir en la copia.";return;}er.hidden=true;
-    signObj(exportObj(xp)).then(function(t){if(xp.length===XPARTS.length)markExp();saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+today()+".json",t);opLog("exportar","Copia"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa")+" con huella SHA-256");});});
+    signObj(exportObj(xp)).then(function(t){saveFile("rinde-diario-"+(xp.length<XPARTS.length?"parcial-":"")+today()+".json",t,{done:xp.length===XPARTS.length?markExp:null});opLog("exportar","Copia"+(xp.length<XPARTS.length?" parcial ("+xp.join(", ")+")":" completa")+" con huella SHA-256");});});
   function restoreChecked(bk,done){var go=function(){var nd=Object.keys(bk.dias||{}).length;restoreAll(bk);var ok=Object.keys(days).length===Object.keys(vDays(bk.dias)).length;
       toast(ok?"Volví a tus datos de antes de importar ("+nd+(nd===1?" día":" días")+"). Comprobado.":"Restauré la copia, pero el número de días no coincide. Revisá Tus datos.",ok?{}:{err:1});if(done)done(ok);};
     verifyBk(bk).then(function(st){if(st==="bad"){toast("La copia de recuperación está dañada (su huella no coincide). No la restauré para no empeorar tus datos.",{err:1,ms:10000});if(done)done(false);return;}go();});}
@@ -7603,9 +7630,20 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* v31.38: fecha de la última copia completa descargada y un aviso suave si pasó más de un mes (como máximo una vez por semana) */
   var LSXP="rendicion-ultima-copia",LSXN="rendicion-aviso-copia";
   function lastExp(){try{var v=localStorage.getItem(LSXP)||"";return DKEY.test(v)?v:null;}catch(e){return null;}}
-  function markExp(){try{localStorage.setItem(LSXP,today());}catch(e){}safe(renderLastExp);}
+  function markExp(){try{localStorage.setItem(LSXP,today());}catch(e){}safe(renderLastExp);safe(renderCua);}
+  /* El cuaderno de Más: una hoja por día de las últimas cuatro semanas. Alta si hay algo anotado; hueca si todavía no tiene copia fuera del teléfono. */
+  function dayHas(d){return !!d&&(Array.isArray(d.e)&&d.e.length>0||typeof d.peso==="number"||typeof d.sueno==="number"||!!d.steps||!!d.agua||d.aml>0||trainedOn(d));}
+  function renderCua(){var box=$("cu-g");if(!box)return;var k=today(),L=Object.keys(days).filter(function(q){return DKEY.test(q)&&q<=k&&dayHas(days[q]);}).sort(),n=L.length,l=lastExp(),acc=!!col&&!SYNC.fail&&!Object.keys(SYNC.pend).length,sin=L.filter(function(q){return !l||q>l;}).length;
+    var nm=cfg.prof&&cfg.prof.name;$("cu-t").textContent=nm?"El cuaderno de "+nm:"Tu cuaderno";
+    $("cu-n").textContent=n?n+(n===1?" día anotado, el ":" días anotados desde el ")+fd(L[0])+(L[0].slice(0,4)!==k.slice(0,4)?" de "+L[0].slice(0,4):"")+".":"Todavía no anotaste nada. Cuando empieces, acá vas a ver qué días tienen copia.";
+    ["cu-g","cu-x","cu-b"].forEach(function(q){$(q).hidden=!n;});$("cu-st").hidden=!n;if(!n)return;
+    var f=document.createDocumentFragment(),v=0;for(var i=27;i>=0;i--){var q=shift(k,-i),h=dayHas(days[q]),c=el("i",null,h?(acc||l&&q<=l?"ok":"sin"):"");if(h)v++;f.appendChild(c);}box.textContent="";box.appendChild(f);$("cu-x0").textContent=fd(shift(k,-27));
+    box.setAttribute("aria-label","Últimas cuatro semanas: "+v+(v===1?" día anotado":" días anotados")+(acc?", guardados en tu cuenta.":"."));
+    $("cu-st").textContent=acc?"Se guardan en tu cuenta."+(l?" La última copia en archivo es del "+fd(l)+".":""):!l?(n===1?"Está":"Están")+" solo en este dispositivo. Si se rompe o lo perdés, no "+(n===1?"lo":"los")+" vas a poder recuperar.":sin?"Hay "+sin+(sin===1?" día sin copia":" días sin copia")+(diff(l,k)<=27?(sin===1?", el que se ve hueco":", los que se ven huecos"):"")+". La última es del "+fd(l)+".":"Todo tiene copia, hasta el "+fd(l)+". Guardala fuera del teléfono.";}
   function renderLastExp(){var p=$("dt-last");if(!p)return;var l=lastExp();p.textContent=l?"Última copia completa descargada desde este teléfono: "+fd(l)+(diff(l,today())>=30?". Conviene hacer otra y guardarla fuera del teléfono (Drive, mail o una computadora).":"."):"Todavía no descargaste una copia completa desde este teléfono. Guardala fuera del teléfono: si lo perdés, tus datos no se pierden con él.";}
   safe(renderLastExp);
+  $("cu-go").addEventListener("click",function(){signObj(exportObj()).then(function(t){saveFile("rinde-diario-"+today()+".json",t,{pf:"cu",ok:"Copia descargada. Guardala fuera del teléfono.",done:markExp});opLog("exportar","Copia completa con huella SHA-256");});});
+  $("cu-op").addEventListener("click",function(e){e.preventDefault();reveal($("dt-exp"),"mas");});
   setTimeout(function(){try{var l=lastExp(),n=localStorage.getItem(LSXN)||"",k=today();if(Object.keys(days).length<14)return;if(l&&diff(l,k)<30)return;if(DKEY.test(n)&&diff(n,k)<7)return;
     localStorage.setItem(LSXN,k);toast(l?"Tu última copia completa es del "+fd(l)+". Hacé otra en Más → Tus datos y guardala fuera del teléfono.":"Todavía no guardaste una copia de tus datos fuera del teléfono. Está en Más → Tus datos.",{ms:9000});}catch(e){}},6000);
   try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(function(ok){if(!ok)return navigator.storage.persist();}).catch(function(){});}catch(e){}
@@ -7642,7 +7680,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.6";
+  var APPV="32.7";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
