@@ -58,3 +58,13 @@ El archivo no contiene datos personales. No subas al repositorio las copias de s
 ## Aviso
 
 Las calorías y los cálculos son estimaciones con fines informativos. No reemplazan la consulta con un profesional de la salud.
+
+## Para desarrollar con Claude Code
+
+El repositorio trae la configuración de Claude Code para revisar y probar la app. No es parte de la app y no se publica en ella.
+
+- `.mcp.json`: Playwright, para probar la app como en un celular Android, sin ventana y sin guardar el perfil, y Chrome DevTools, para medir el rendimiento con un celular lento y mala señal. Chrome DevTools va con `--no-usage-statistics` y `--no-performance-crux`, así no le manda a Google datos de uso ni las direcciones medidas.
+- `.claude/settings.json`: los plugins Modern Web Guidance, Security Guidance, Frontend Design y Superpowers (del catálogo oficial), Web Quality Skills (Lighthouse y Core Web Vitals) y Accessibility Agents (WCAG 2.2 AA). Accessibility Agents frena los cambios de archivos de pantalla hasta que pasa su revisión de accesibilidad; sus cinco herramientas GLOW están prohibidas porque mandan archivos a un servicio externo. La telemetría de Superpowers está apagada.
+- `.mwgrc`: apaga la telemetría de Modern Web Guidance.
+
+Para probar con estas herramientas, usá un perfil inventado: nunca tus datos de salud reales ni una copia de seguridad.

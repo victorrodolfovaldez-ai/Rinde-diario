@@ -2,3 +2,6 @@
 *.json
 # Excepción: datos abiertos que usa la app (no son datos personales)
 !libs/data/**/*.json
+# Excepción: configuración de Claude Code (no tiene datos personales)
+!.mcp.json
+!.claude/settings.json
