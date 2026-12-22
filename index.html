@@ -1444,7 +1444,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <button class="primary" type="button" id="fx-go" hidden>Modo foco: botones grandes</button>
       <div id="g-lista"></div>
       <div class="grid2 adv" id="g-ses">
-        <div class="field"><label for="g-min">Duración de la sesión, min</label><input type="number" id="g-min" inputmode="numeric" min="1" max="400"></div>
+        <div class="field"><label for="g-min">Duración de la sesión, min</label><input type="number" id="g-min" inputmode="numeric" min="1" max="600"></div>
         <div class="field"><label for="g-rpe">Esfuerzo de la sesión, 1 a 10</label><input type="number" id="g-rpe" inputmode="decimal" min="1" max="10" step="0.5"></div>
       </div>
     </div>
@@ -6922,6 +6922,18 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("plan-dia").addEventListener("change",function(){rec().pd=+$("plan-dia").value;save();});
   $("plan-n").addEventListener("change",function(){cfg.plan=+$("plan-n").value;if(cfg.posop){var x=PL.filter(function(q){return q.n===cfg.plan;})[0];cfg.posop.auto=!!(x&&PQRX.test(x.name));}saveCfg();});
   $("plan-adapt").addEventListener("change",function(){cfg.adapt=$("plan-adapt").checked;saveCfg();});
+  /* Campos que se guardan solos: fuera de rango avisa y deja el valor anterior. [id, mínimo, máximo, texto] */
+  var RNG=[[/^g-kg-\d+$/,0,599,"Los kilos van de 0 a 599"],[/^g-r-\d+$/,1,30,"Las repeticiones van de 1 a 30"],[/^g-rir-\d+$/,0,6,"El RIR va de 0 a 6"],
+    [/^[go]-min$/,1,600,"La duración va de 1 a 600 minutos"],[/^[go]-rpe$/,1,10,"El esfuerzo va de 1 a 10"],
+    [/^pr-(sq|bp|dl)$/,0,699,"El récord va de 0 a 699 kg"],[/^z2$/,0,600,"El cardio suave va de 0 a 600 minutos"],[/^bs-fc$/,120,230,"La frecuencia cardíaca máxima va de 120 a 230"],
+    [/^bs-ev-km$/,10,600,"La distancia va de 10 a 600 km"],[/^cal-(palma|puno)$/,50,400,"Los gramos van de 50 a 400"],[/^pf-agua$/,0.5,8,"El agua va de 0,5 a 8 litros por día"],
+    [/^md-medevery$/,1,60,"Los días van de 1 a 60"],[/^md-bikegoal$/,10,1000,"La meta va de 10 a 1.000 km"],[/^pz-/,1,99999999,"El precio tiene que ser mayor que 0"],
+    [/^pb-\d+-g\d+$/,1,2999,"Los gramos van de 1 a 2.999"],[/^spm-(per|ev)-/,0.01,99999,"Tiene que ser un número mayor que 0"]];
+  function rngOf(e){return e&&e.type==="number"&&e.id?RNG.filter(function(r){return r[0].test(e.id);})[0]:null;}
+  document.addEventListener("focusin",function(ev){if(rngOf(ev.target))ev.target._prev=ev.target.value;});
+  document.addEventListener("change",function(ev){var e=ev.target,r=rngOf(e);if(!r)return;var raw=e.value.trim(),bad=e.validity&&e.validity.badInput;if(!raw&&!bad)return;
+    var v=parseFloat(raw.replace(",","."));if(!bad&&v>=r[1]&&v<=r[2]){e._prev=e.value;return;}
+    ev.stopPropagation();e.value=e._prev||"";toast((bad?"Eso no es un número. ":"")+r[3]+". No lo cambié.",{err:true});},true);
   $("peso").addEventListener("change",function(){var r=rec(),prev=typeof r.peso==="number"?r.peso:null;
     /* vacío borra; fuera de rango avisa y deja el valor anterior (antes se borraba sin aviso) */
     if(!$("peso").value.trim()){r.peso=null;save();return;}
@@ -7225,7 +7237,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.73";
+  var APPV="31.74";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
