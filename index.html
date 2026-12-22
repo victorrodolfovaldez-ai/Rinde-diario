@@ -1584,6 +1584,17 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 #p-ritmo[hidden]{display:none}#p-ritmo .p-eta{margin-top:12px}
 /* Recetas y comidas (32.13) */
 .vermas{width:100%;margin-top:12px}.vermas[hidden]{display:none}
+/* Análisis nutricional (32.14) */
+.na-res{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.15;margin:0}.na-res[hidden]{display:none}
+.na-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.na-l li{display:grid;grid-template-columns:52px 1fr 74px;column-gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.na-l .na-d{font-size:14px;font-weight:600}.na-l .na-k{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.na-l small{grid-column:2/4;font-size:13px;color:var(--muted)}
+.na-t{position:relative;height:14px;display:block;border-bottom:1px solid var(--muted)}
+.na-t i{position:absolute;top:0;bottom:0;background:var(--accent-soft);border-inline:1px solid var(--accent)}
+.na-t b{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent)}
+.na-l .mal .na-t b{background:var(--surface);border:3px solid var(--fg)}.na-l .hoy .na-t b{background:var(--surface);border:2px solid var(--muted)}
+@media (forced-colors:active){.na-t i{border-color:CanvasText}.na-t b{background:CanvasText}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2445,38 +2456,30 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       </div>
     </details>
 <details class="grp" id="grp-nut-adh">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6.5h9M4 12h6M4 17.5h9"/><path d="m14.5 12.5 2.5 2.5 4.5-5"/></svg></span><span class="gt"><b>Adherencia e historial</b><small>Tu semana de comidas, racha y últimos 14 días</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 6.5h9M4 12h6M4 17.5h9"/><path d="m14.5 12.5 2.5 2.5 4.5-5"/></svg></span><span class="gt"><b>Análisis nutricional</b><small id="gs-adh">Tu semana, constancia y hábitos</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="na-card">
       <h2>Tu semana de comidas<span class="kd kd-dec">Declarado</span></h2>
+      <p class="na-res" id="na-res"></p>
       <p class="sub" id="na-sub"></p>
-      <div class="tbl"><table><caption class="sr">Calorías y proteína anotadas contra el objetivo, hoy y los 7 días anteriores</caption><thead><tr><th>Día</th><th class="num">kcal <small>objetivo</small></th><th class="num">Prot. g <small>objetivo</small></th><th>Estado</th></tr></thead><tbody id="na-rows"></tbody></table></div>
-      <span class="label">Controles</span>
-      <ul class="rules" id="na-obs"></ul>
-      <span class="label">Lo que más anotás (30 días)</span>
-      <ul class="log" id="na-freq"></ul>
-      <p class="note">Fibra: la tabla de alimentos de la app todavía no tiene fibra con una fuente verificada, así que no se calcula. Está en la lista de pendientes.</p>
+      <ol class="na-l" id="na-dias" aria-label="Calorías de hoy y de los 7 días anteriores contra el objetivo"></ol>
+      <p class="note" id="na-ley">La franja es tu objetivo de calorías de cada día; el punto, lo que anotaste.</p>
+      <div id="na-obs-w" hidden><span class="label">Para revisar</span>
+      <ul class="rules" id="na-obs"></ul></div>
+      <details class="more"><summary>Ver los números</summary><div class="tbl"><table><caption class="sr">Calorías y proteína anotadas contra el objetivo, hoy y los 7 días anteriores</caption><thead><tr><th>Día</th><th class="num">kcal <small>objetivo</small></th><th class="num">Prot. g <small>mínimo</small></th><th>Estado</th></tr></thead><tbody id="na-rows"></tbody></table></div></details>
+      <details class="more"><summary>Ver lo que más anotás</summary><ul class="log" id="na-freq" aria-label="Lo que más anotaste en 30 días"></ul></details>
     </div>
-<div class="stats">
-      <div class="stat"><span class="label">Racha</span><b id="s-racha">0</b><small>días seguidos cumplidos</small></div>
-      <div class="stat"><span class="label">Dijiste que no</span><b id="s-res">0</b><small id="s-res-sub">veces en 7 días</small></div>
-      <div class="stat"><span class="label" id="s-eta-l">Meta</span><b id="s-eta">–</b><small id="s-eta-sub"></small></div>
-    </div>
-<div class="section">
-      <span class="label">Últimos 14 días</span>
-      <div class="strip" id="tira"></div>
-      <p class="legend"><span>✓ cumplido</span><span>✕ no cumplido</span><span>– sin anotar</span></p>
-    </div>
-<div class="section">
-      <span class="label">Constancia, últimas 16 semanas</span>
+<div class="card" id="cal-card">
+      <h2>Constancia</h2>
+      <p class="sub"><span id="s-racha"></span><span id="s-res"></span></p>
       <div class="chbox" id="ch-cal"></div>
       <p class="note hm-sel" id="ch-cal-sel" aria-live="polite"></p>
+      <p class="note" id="nota"></p>
     </div>
-<div class="section">
-      <span class="label">Hábitos por semana</span>
+<div class="card" id="hab-card">
+      <h2>Hábitos por semana</h2>
       <div class="chbox" id="ch-hab"></div>
     </div>
-<p class="note" id="nota"></p>
       </div>
     </details>
 <details class="grp" id="grp-nut-comp">
@@ -2868,7 +2871,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 <div class="card hub" id="ta-card">
       <ul class="hub-l">
         <li><a href="#entreno" data-go="grp-ent-prog"><b>Análisis de entrenamiento</b><small>Series por músculo, fuerza estimada, carga y DOTS · Entreno</small></a></li>
-        <li><a href="#nutricion" data-go="grp-nut-adh"><b>Análisis nutricional</b><small>Tu semana contra el objetivo, racha y últimos 14 días · Nutrición</small></a></li>
+        <li><a href="#nutricion" data-go="grp-nut-adh"><b>Análisis nutricional</b><small>Tu semana contra el objetivo, constancia y hábitos · Nutrición</small></a></li>
       </ul>
     </div>
   </section>
@@ -3223,7 +3226,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <li>Apartados: Progreso y estadísticas (series por músculo, fuerza, carga, DOTS, Wilks e IPF GL, semana de descarga), Cardio y bici, Biblioteca y teoría.</li></ul>
       <h3><a href="#nutricion">Nutrición</a></h3>
       <ul><li>Arriba: fase y objetivo del día, anotar alimentos (escribiendo, dictando, con foto o por gramos), lo que anotaste hoy, el plan alimentario y qué comer ahora.</li>
-        <li>Apartados: Recetas y comidas, Objetivos y fases, Adherencia e historial (tu semana, racha y últimos 14 días), Compras y cocina.</li></ul>
+        <li>Apartados: Recetas y comidas, Objetivos y fases, Análisis nutricional (tu semana, constancia y hábitos), Compras y cocina.</li></ul>
       <h3><a href="#salud">Salud y progreso</a></h3>
       <ul><li>Evolución corporal: el peso y el apartado Medidas y composición corporal.</li>
         <li>Controles de salud: medicación, controles de testosterona, presión, y los apartados Laboratorio y observaciones y Suplementación.</li>
@@ -4193,23 +4196,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     setIf("peso",d&&typeof d.peso==="number"?d.peso:"");setIf("sueno",d&&typeof d.sueno==="number"?d.sueno:"");setIf("fc",d&&typeof d.fc==="number"?d.fc:"");
     if(dd&&!$("peso").value)$("peso").placeholder=dec(cfg.prof.w0);
 
-    $("s-racha").textContent=streak();
+    var rch=streak();$("s-racha").textContent=rch?"Llevás "+rch+(rch===1?" día cumplido.":" días seguidos cumplidos."):"Hoy no hay una racha en curso.";
     var res=0;for(var j=0;j<7;j++){var dx=days[shift(k,-j)];if(dx)res+=+dx.res||0;}
-    $("s-res").textContent=res;$("s-res-sub").textContent=(res===1?"vez":"veces")+" en 7 días";
-    if(dd&&cfg.prof.goal==="perder"){var tgW=dd.wMid,md=midDate();$("s-eta-l").textContent=dec0(Math.round(tgW*10)/10)+" kg";
-      var w0=wavg(k,7),w2=wavg(shift(k,-14),7);
-      if(w0.n>=3&&w2.n>=3){var rate=(w2.v-w0.v)/2;
-        if(w0.v<=tgW){$("s-eta").textContent="Llegaste";$("s-eta-sub").textContent="promedio "+dec(w0.v)+" kg";}
-        else if(rate>0.05){var e=new Date();e.setDate(e.getDate()+Math.ceil((w0.v-tgW)/rate*7));
-          $("s-eta").textContent=e.getDate()+" "+MES[e.getMonth()];$("s-eta-sub").textContent="a tu ritmo: "+dec(rate,2)+" kg por semana";}
-        else{$("s-eta").textContent="Frenado";$("s-eta-sub").textContent="tu peso no baja hace 2 semanas";}
-      }else{$("s-eta").textContent=md?fd(md):"–";$("s-eta-sub").textContent="según el plan; pesate para afinarlo";}}
-    else{$("s-eta-l").textContent="Meta";$("s-eta").textContent=dd?"–":"Sin perfil";$("s-eta-sub").textContent=dd?"objetivo: "+(cfg.prof.goal==="ganar"?"ganar músculo":"mantener"):"cargalo en Más";}
-
-    var tira=$("tira");tira.textContent="";
-    for(var a=13;a>=0;a--){var kk=shift(k,-a),ss=status(kk),c=el("div",null,"day"+(ss!=="none"?" "+ss:"")+(a===0?" today":""));
-      c.appendChild(el("i",ss==="ok"?"✓":ss==="bad"?"✕":ss==="miss"?"–":"·"));c.appendChild(el("span",String(parse(kk).getDate())));tira.appendChild(c);}
-    $("nota").textContent="Un día cuenta como cumplido con "+fmt(t.min)+" a "+fmt(t.max)+" kcal, al menos "+(t.prot-15)+" g de proteína"+(t.steps?" y los pasos hechos":"")+". Las calorías son aproximadas."+(storeNote?" "+storeNote:"");
+    $("s-res").textContent=res?" En los últimos 7 días dijiste que no a "+res+(res===1?" antojo.":" antojos."):"";
+    $("nota").textContent="Un día está cumplido si las calorías entran en la franja de ese día, llegás a "+(t.prot-15)+" g de proteína"+(t.steps?" y hacés los pasos":"")+". El objetivo de proteína es "+t.prot+" g: se aceptan 15 menos."+(storeNote?" "+storeNote:"");
   }
 
   /* ---------- ENTRENO ---------- */
@@ -5448,7 +5438,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     return svg;}
   function hmPick(kk){HMSEL=kk;var box=$("ch-cal-sel");if(!box)return;var d=days[kk],s1=d&&Array.isArray(d.e)&&d.e.length?sum(d):null,st=status(kk),t=tgt(kk);
     box.textContent=DIA[parse(kk).getDay()].charAt(0).toUpperCase()+DIA[parse(kk).getDay()].slice(1)+" "+fd(kk)+": "+(kk===today()&&st!=="ok"?"hoy, en curso":HMN[st])+
-      (s1?". "+fmt(s1.k)+" kcal (objetivo "+fmt(t.min)+" a "+fmt(t.max)+") y "+fmt(s1.p)+" g de proteína (meta "+t.prot+" g)":"")+(d&&typeof d.peso==="number"?". Peso "+dec(d.peso)+" kg":"")+".";}
+      (s1?". "+fmt(s1.k)+" kcal (objetivo "+fmt(t.min)+" a "+fmt(t.max)+") y "+fmt(s1.p)+" g de proteína (mínimo "+(t.prot-15)+" g)":"")+(d&&typeof d.peso==="number"?". Peso "+dec(d.peso)+" kg":"")+".";}
 
   /* ---------- v31.16: segunda tanda de gráficos ---------- */
   function labState(F,k){var bad=F.flags.some(function(f){return f.k===k&&f.l==="bad";}),s0=F.st(k);return bad?["bad","Revisar"]:s0===1&&k!=="hdl"?["warn","Alto"]:s0===-1?["warn","Bajo"]:["ok","Normal"];}
@@ -6540,8 +6530,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         el("span","Masa magra, kilos","label"),lineChart({x:xs,s:[{v:lean,dots:1,name:"Masa magra",fmt:kg}],span:10,h:120,r:40,aria:"Masa magra en kilos según tus evaluaciones"}),
         cap("Desde "+(pts[0].ini?"el inicio":fd(pts[0].d))+": grasa "+sg(fat[fat.length-1]-fat[0])+" y masa magra "+sg(L1-lean[0])+". Sale de peso × % de grasa de cada evaluación. La meta es la grasa que tendrías con "+g0+"% manteniendo tu masa magra actual. Los métodos de % de grasa tienen error de 3 a 5 puntos: compará evaluaciones hechas con el mismo método.")]);});
     safe(function chHab(){if(!$("ch-hab"))return;var xs=[],P0=[],A0=[],Z0=[],has={p:0,a:0,z:0};
-      for(var w=7;w>=0;w--){var end=shift(k,-7*w),n=0,p=0,a=0,z=0,zn=0;for(var i=0;i<7;i++){var kk=shift(end,-i);if(kk>k)continue;var dd=days[kk];if(!dd)continue;n++;if(dd.steps){p++;has.p=1;}if(dd.agua){a++;has.a=1;}if(typeof dd.sueno==="number"){zn++;has.z=1;if(dd.sueno>=7)z++;}}
-        xs.push(w?"−"+w:"esta");P0.push(n?Math.round(p/n*100):null);A0.push(n?Math.round(a/n*100):null);Z0.push(zn?Math.round(z/zn*100):null);}
+      for(var w=7;w>=0;w--){var end=shift(k,-7*w),n=0,na=0,p=0,a=0,z=0,zn=0;for(var i=0;i<7;i++){var kk=shift(end,-i);if(kk>k)continue;var dd=days[kk];if(!dd)continue;/* hoy no terminó: suma lo hecho, pero lo que falta no baja el porcentaje */if(kk<k||dd.steps)n++;if(kk<k||dd.agua)na++;if(dd.steps){p++;has.p=1;}if(dd.agua){a++;has.a=1;}if(typeof dd.sueno==="number"){zn++;has.z=1;if(dd.sueno>=7)z++;}}
+        xs.push(w?"−"+w:"esta");P0.push(n?Math.round(p/n*100):null);A0.push(na?Math.round(a/na*100):null);Z0.push(zn?Math.round(z/zn*100):null);}
       var S1=[];if(has.p)S1.push({v:P0,name:"Pasos hechos",cls:"mp",dots:1,fmt:function(x){return x+"%";}});if(has.a)S1.push({v:A0,name:"Agua",cls:"mc",dots:1,fmt:function(x){return x+"%";}});if(has.z)S1.push({v:Z0,name:"Sueño de 7 h o más",cls:"mf",dots:1,fmt:function(x){return x+"%";}});
       if(!S1.length){put("ch-hab",cap("Marcá pasos, agua y horas de sueño en Mi día para ver cómo te va cada semana."));return;}
       put("ch-hab",[lineChart({x:xs,s:S1,area:false,zero:true,h:150,aria:"Porcentaje de días por semana con cada hábito"}),S1.length>1?legend(S1.map(function(x){return ["l"+x.cls,x.name];})):null,
@@ -7813,7 +7803,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.13";
+  var APPV="32.14";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7887,20 +7877,35 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* Tu semana de comidas */
   function foodKey(n){return String(n).replace(/^[^·]*·\s*/,"").replace(/\s+\d[\d.,]*\s*(g|ml|kg|u|unidad(es)?|porci[oó]n(es)?)?\b.*$/i,"").replace(/\s*\(.*$/,"").trim();}
-  function renderNA(){var tb=$("na-rows");if(!tb)return;tb.textContent="";var k=today(),an=0,ok=0,sk=0,sp=0,tk=0,tp=0,est=0,inc=[];
+  /* El alcohol aporta 7 kcal por gramo y no es proteína, carbohidrato ni grasa: que los macros no sumen es lo esperable */
+  var ALCRX=/cerveza|birra|vino|fernet|vodka|whisky|\bgin\b|\bron\b|bebida blanca|sidra|espumante|champan|champagne|vermut|aperitivo|aperol|spritz|gancia|campari|licor|trago|daikiri|mojito|caipi/;
+  function renderNA(){var tb=$("na-rows");if(!tb)return;tb.textContent="";var k=today(),an=0,ok=0,sk=0,sp=0,tk=0,tp=0,est=0,inc=[],fa={k:0,m:0,p:0,s:0},ol=$("na-dias"),lo=1e9,hi=0;ol.textContent="";
+    for(var i0=0;i0<=7;i0++){var t0=tgt(shift(k,-i0));lo=Math.min(lo,t0.min);hi=Math.max(hi,t0.max);}lo-=500;hi+=500;
+    var X=function(v){return Math.max(1.5,Math.min(98.5,(v-lo)/(hi-lo)*100));};
     for(var i=0;i<=7;i++){var kk=shift(k,-i),d=days[kk],t=tgt(kk),has=!!(d&&Array.isArray(d.e)&&d.e.length),s0=has?sum(d):null,tr=el("tr");
       var st=!has?"Sin anotar":i===0?"En curso":dayOk(d,kk)?"Cumplido":s0.k>t.max?"Arriba del rango":s0.k<t.min?"Abajo del rango":s0.p<t.prot-15?"Faltó proteína":"Faltaron los pasos";
-      var c1=el("td",has?fmt(s0.k):"–","num"),c2=el("td",has?fmt(s0.p):"–","num");c1.appendChild(el("small",fmt(t.min)+"–"+fmt(t.max)));c2.appendChild(el("small",fmt(t.prot)));
+      var c1=el("td",has?fmt(s0.k):"–","num"),c2=el("td",has?fmt(s0.p):"–","num");c1.appendChild(el("small",fmt(t.min)+"–"+fmt(t.max)));c2.appendChild(el("small",fmt(t.prot-15)));
       tr.appendChild(el("td",i===0?"Hoy":fd(kk)));tr.appendChild(c1);tr.appendChild(c2);tr.appendChild(el("td",st));tb.appendChild(tr);
+      /* Fila de la semana: franja del objetivo, punto con lo anotado y qué faltó */
+      var q=[],bien=st==="Cumplido";
+      if(has&&i>0&&!bien){if(s0.k>t.max){q.push("te pasaste "+fmt(s0.k-t.max)+" kcal");fa.k++;}else if(s0.k<t.min){q.push("faltaron "+fmt(t.min-s0.k)+" kcal");fa.m++;}
+        if(s0.p<t.prot-15){q.push("faltaron "+fmt(Math.ceil(t.prot-15-s0.p))+" g de proteína");fa.p++;}if(t.steps&&!d.steps){q.push("faltaron los pasos");fa.s++;}}
+      var li=el("li",null,!has?"nada":i===0?"hoy":bien?"bien":"mal"),tk0=el("span",null,"na-t"),bd=el("i"),wd=DIA[parse(kk).getDay()].slice(0,3);tk0.setAttribute("aria-hidden","true");
+      bd.style.left=X(t.min)+"%";bd.style.width=(X(t.max)-X(t.min))+"%";tk0.appendChild(bd);if(has){var pt=el("b");pt.style.left=X(s0.k)+"%";tk0.appendChild(pt);}
+      li.appendChild(el("span",i===0?"Hoy":wd+" "+parse(kk).getDate(),"na-d"));li.appendChild(tk0);li.appendChild(el("span",has?fmt(s0.k)+" kcal":"–","na-k"));
+      var tx=!has?(i===0?"Todavía sin comidas":"Sin anotar"):i===0?"En curso":bien?"Cumplido":q.map(function(z,n){return n&&/^faltaron/.test(q[n-1])?z.replace("faltaron ",""):z;}).join(", ").replace(/, ([^,]*)$/," y $1");li.appendChild(el("small",tx.charAt(0).toUpperCase()+tx.slice(1)));ol.appendChild(li);
       if(has&&i>0){an++;sk+=s0.k;sp+=s0.p;tk+=(t.min+t.max)/2;tp+=t.prot;if(st==="Cumplido")ok++;est+=s0.est;}
-      if(has)d.e.forEach(function(x){if(typeof x.c==="number"&&typeof x.f==="number"&&x.k>=50){var kc=4*x.p+4*x.c+9*x.f;if(Math.abs(kc-x.k)>Math.max(25,x.k*0.2))inc.push({d:kk,x:x,kc:kc});}});}
-    $("na-sub").textContent=an?"En los 7 días anteriores anotaste "+an+": promedio de "+fmt(sk/an)+" kcal contra un objetivo de "+fmt(tk/an)+" ("+sgn((sk/an-tk/an)/(tk/an)*100,0)+"\u00a0%) y "+fmt(sp/an)+" g de proteína contra "+fmt(tp/an)+" g. Cumpliste "+ok+" de "+an+".":"Todavía no hay días anteriores con comidas anotadas. Con 3 o más, esta tarjeta compara lo que comiste con tu objetivo.";
+      if(has)d.e.forEach(function(x){if(typeof x.c==="number"&&typeof x.f==="number"&&x.k>=50){var kc=4*x.p+4*x.c+9*x.f;if(kc<x.k&&(kc===0||ALCRX.test(nrm(x.n))))return;if(Math.abs(kc-x.k)>Math.max(25,x.k*0.2))inc.push({d:kk,x:x,kc:kc});}});}
+    var dif=an?Math.round((sk-tk)/tk*100):0,mf=[["p","la proteína"],["m","llegar a las calorías"],["k","no pasarte de calorías"],["s","los pasos"]].map(function(x){return [fa[x[0]],x[1]];}).sort(function(a,b){return b[0]-a[0];}),mx=mf[0][0],mt=mf.filter(function(x){return x[0]===mx;});
+    $("na-res").textContent=an?"Cumpliste "+ok+" de "+an+(an===1?" día anotado":" días anotados"):"";$("na-res").hidden=!an;
+    $("na-sub").textContent=an?"Promedio: "+fmt(sk/an)+" kcal por día"+(dif?", "+Math.abs(dif)+"\u00a0% "+(dif>0?"más":"menos")+" que tu objetivo,":", justo en tu objetivo,")+" y "+fmt(sp/an)+" g de proteína (mínimo "+fmt(tp/an-15)+")."+(mx>1&&mt.length<3?" Lo que más costó: "+mt.map(function(x){return x[1];}).join(" y ")+", en "+mx+" días"+(mt.length>1?" cada cosa.":"."):""):"Todavía no hay días anteriores con comidas anotadas. Con 3 o más, acá ves cómo venís contra tu objetivo.";
+    $("gs-adh").textContent=an?"Cumpliste "+ok+" de "+an+(an===1?" día anotado":" días anotados")+" esta semana":"Tu semana, constancia y hábitos";
     var ul=$("na-obs");ul.textContent="";
     if(an&&an<5)ul.appendChild(el("li","Con "+an+(an===1?" día":" días")+" anotados el promedio todavía se mueve mucho. Anotá al menos 5 de 7 para leerlo con confianza."));
     if(est)ul.appendChild(el("li",est+(est===1?" registro no trae":" registros no traen")+" carbohidratos y grasa: la app los estima repartiendo las calorías que no son proteína."));
     inc.slice(0,5).forEach(function(z){ul.appendChild(el("li","«"+foodKey(z.x.n)+"» ("+(z.d===k?"hoy":fd(z.d))+"): dice "+fmt(z.x.k)+" kcal pero sus macros suman "+fmt(z.kc)+" kcal (4 × P + 4 × C + 9 × G). Revisá la etiqueta o la cantidad."));});
-    if(!ul.childNodes.length)ul.appendChild(el("li",an?"Calorías y macros coinciden en todos los registros de estos días (diferencia menor a 25 kcal o al 20 %).":"Sin datos para controlar."));
-    var cnt={},fl=$("na-freq");fl.textContent="";for(var j=0;j<30;j++){var dj=days[shift(k,-j)];if(dj&&Array.isArray(dj.e))dj.e.forEach(function(x){var n=foodKey(x.n);if(n)cnt[n]=(cnt[n]||0)+1;});}
+    $("na-obs-w").hidden=!ul.childNodes.length;
+    var cnt={},nom={},fl=$("na-freq");fl.textContent="";for(var j=0;j<30;j++){var dj=days[shift(k,-j)];if(dj&&Array.isArray(dj.e))dj.e.forEach(function(x){var n=foodKey(x.n),q=nrm(n);if(!n)return;if(!nom[q])nom[q]=n;q=nom[q];cnt[q]=(cnt[q]||0)+1;});}
     var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a.localeCompare(b);}).slice(0,5);
     if(!top.length)fl.appendChild(el("li","Todavía no hay comidas anotadas en los últimos 30 días."));
     top.forEach(function(n){var li=el("li");li.appendChild(el("span",n));li.appendChild(el("span",cnt[n]+(cnt[n]===1?" vez":" veces"),"n"));fl.appendChild(li);});}
@@ -9365,7 +9370,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
     ["Somatotipo: somatocarta y cambio entre evaluaciones","isak-card","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
     ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","isak-card","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
-    ["Corregir comidas, peso, sueño, pasos o agua de otro día","rd-card","nutricion","ayer dia anterior pasado olvide corregir editar completar fecha"],["Corregir el entreno de otro día","re-card","entreno","ayer dia anterior pasado olvide corregir editar kilos repeticiones rir fecha"],["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y últimos 14 días","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
+    ["Corregir comidas, peso, sueño, pasos o agua de otro día","rd-card","nutricion","ayer dia anterior pasado olvide corregir editar completar fecha"],["Corregir el entreno de otro día","re-card","entreno","ayer dia anterior pasado olvide corregir editar kilos repeticiones rir fecha"],["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT: cada cuántos días, próxima aplicación y aviso","trav-card","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y constancia de las últimas semanas","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
