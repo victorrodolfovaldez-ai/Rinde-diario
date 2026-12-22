@@ -1595,6 +1595,11 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .na-t b{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent)}
 .na-l .mal .na-t b{background:var(--surface);border:3px solid var(--fg)}.na-l .hoy .na-t b{background:var(--surface);border:2px solid var(--muted)}
 @media (forced-colors:active){.na-t i{border-color:CanvasText}.na-t b{background:CanvasText}}
+/* Compras y cocina (32.15) */
+.shop-ctl{display:flex;flex-direction:column;gap:10px}.shop-ctl[hidden],.shop-ctl .chk[hidden],#cook-card[hidden]{display:none}
+.shop-ctl .chseg button{min-height:44px;font-size:14px}.shop-n{margin:0;font-family:var(--display);font-size:20px;font-weight:700}
+.shop-ctl .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.shop-ctl .chk input{width:20px;height:20px;accent-color:var(--ok)}
+#shop-send:not([hidden]) + #shop-reset{margin-top:0}.prep details.more > summary{white-space:normal}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2483,17 +2488,24 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       </div>
     </details>
 <details class="grp" id="grp-nut-comp">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 4.5h2.2l2.3 10.5h10l2.2-7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg></span><span class="gt"><b>Compras y cocina</b><small>Lista de compras, cocinar en tandas, medidas y marcas</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 4.5h2.2l2.3 10.5h10l2.2-7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg></span><span class="gt"><b>Compras y cocina</b><small id="gs-comp">Lista de compras, cocinar en tandas, medidas y marcas</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card">
       <h2>Lista de compras</h2>
       <p class="sub" id="shop-sub"></p>
+      <button class="primary" type="button" id="shop-plan" hidden>Cargar un plan</button>
+      <div id="shop-ctl" class="shop-ctl">
+        <div class="chseg" role="group" aria-label="Qué semana ver"><button type="button" id="shop-w0" aria-pressed="true">Esta semana</button><button type="button" id="shop-w1" aria-pressed="false">La que viene</button></div>
+        <p class="shop-n" id="shop-n" role="status"></p>
+        <label class="chk"><input type="checkbox" id="shop-f"> Ver solo lo que falta</label>
+      </div>
       <div id="shop"></div>
-      <button class="ghost" type="button" id="shop-reset">Empezar la lista de nuevo</button>
+      <button class="ghost" type="button" id="shop-send" hidden>Enviar la lista</button>
+      <button class="ghost" type="button" id="shop-reset" hidden>Destildar todo</button>
     </div>
-<div class="card">
+<div class="card" id="cook-card">
       <h2>Cocinar en dos tandas</h2>
-      <p class="sub">Lo cocido dura 3 a 4 días en la heladera, por eso son dos tandas. Cantidades de esta semana según tu plan, en crudo.</p>
+      <p class="sub">Lo cocido dura 3 a 4 días en la heladera, por eso son dos tandas. Cantidades de la semana elegida arriba, en crudo.</p>
       <div class="prep" id="prep"></div>
       <ul class="rules">
         <li>Pollo y carne a la plancha o al horno, sin salsas: se condimentan al servir.</li>
@@ -2568,6 +2580,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <div class="field"><label for="cat-sort">Ordenar por</label><select id="cat-sort"><option value="p100">Proteína cada 100 kcal</option><option value="cost">Costo de la proteína</option><option value="name">Nombre</option></select></div>
       </div>
       <div id="cat-list"></div>
+      <button class="ghost vermas" type="button" id="cat-mas" hidden></button>
     </details>
       </div>
     </details>
@@ -3782,7 +3795,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     return {list:p.list.filter(function(x){return isObj(x)&&typeof x.n==="number"&&Array.isArray(x.d);}).slice(0,200).map(function(x){
       return {n:x.n,name:String(x.name||"").slice(0,80),f:String(x.f||"").slice(0,40),d:x.d.slice(0,7).map(function(day){return (Array.isArray(day)?day:[]).filter(Array.isArray).slice(0,12).map(function(m){
         return [String(m[0]||"Almuerzo").slice(0,30),String(m[1]||"").slice(0,80),String(m[2]||"").slice(0,300),(Array.isArray(m[3])?m[3]:[]).filter(function(it){return Array.isArray(it)&&typeof it[0]==="number"&&FT[it[0]]&&nr(it[2],0,5000)!==null;}).slice(0,30).map(function(it){return [it[0],String(it[1]||"").slice(0,60),it[2]];})];});})};})};}
-  function vShop(b){b=stripMeta(sanit(b,0));return isObj(b)&&typeof b.w==="string"&&isObj(b.c)?{w:b.w.slice(0,12),c:b.c}:null;}
+  function vShop(b){b=stripMeta(sanit(b,0));return isObj(b)&&typeof b.w==="string"&&isObj(b.c)?Object.assign({w:b.w.slice(0,12),c:b.c},isObj(b.o)&&typeof b.o.w==="string"&&isObj(b.o.c)?{o:{w:b.o.w.slice(0,12),c:b.o.c}}:{}):null;}
   var DEV=(function(){var x="";try{x=localStorage.getItem("rendicion-dev")||"";if(!/^[a-z0-9]{6,16}$/.test(x)){x=Math.random().toString(36).slice(2,10);localStorage.setItem("rendicion-dev",x);}}catch(e){x="anon";}return x;})();
   var SYNC={pend:{},meta:{},busy:{},fail:0,timer:null,state:"local",last:0,err:""};
   (function(){var p=lsGet("rendicion-pend"),m=lsGet("rendicion-meta");if(isObj(p))Object.keys(p).forEach(function(k){if(nr(p[k],0,1e14)!==null)SYNC.pend[k]=p[k];});if(isObj(m))SYNC.meta=m;})();
@@ -3825,6 +3838,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function save(){lsSet(LS,days);render();remoteSet(today());}
   function saveSalud(){lsSet(LSS,S);render();remoteSet("salud");}
   function saveCfg(){lsSet(LSC,cfg);render();remoteSet("config");}
+  /* Lo tildado se guarda para esta semana y para la que viene: cambiar de una a otra no borra nada */
+  var SHN=null,SHF=false,PRO={};
+  function shopNext(){if(SHN!==null)return SHN;var w=parse(today()).getDay();return w===6||w===0;}
+  function shopWk(){return shift(monday(today()),shopNext()?7:0);}
+  function shopC(wk){if(B.w===wk)return B.c;if(B.o&&B.o.w===wk)return B.o.c;var c0=monday(today()),viva=function(x){return x&&(x.w===c0||x.w===shift(c0,7))?{w:x.w,c:x.c}:null;},q=viva(B)||viva(B.o);B={w:wk,c:{}};if(q)B.o=q;return B.c;}
   function saveShop(){lsSet(LSB,B);render();remoteSet("compras");}
   function savePlanes(){lsSet(LSPL,{list:PL});render();remoteSet("planes");}
 
@@ -3881,8 +3899,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function sum(d){var k=0,p=0,c=0,f=0,est=0;(d&&d.e||[]).forEach(function(x){var kk=+x.k||0,pp=+x.p||0;k+=kk;p+=pp;
       if(typeof x.c==="number"&&typeof x.f==="number"){c+=x.c;f+=x.f;}else{var r=Math.max(0,kk-4*pp);c+=r*0.5/4;f+=r*0.5/9;if(kk>0)est++;}});
     return {k:k,p:p,c:c,f:f,est:est};}
+  /* Anotar a ojo tiene más error que esto: 50 kcal para cada lado no cambian si el día se cumplió */
+  var KMAR=50;
   function dayOk(d,k){if(!d)return false;if(!Array.isArray(d.e))return !!d.ok;var t=tgt(k),s=sum(d);
-    return (t.steps?!!d.steps:true)&&s.k<=t.max&&s.k>=t.min&&s.p>=t.prot-15;}
+    return (t.steps?!!d.steps:true)&&s.k<=t.max+KMAR&&s.k>=t.min-KMAR&&s.p>=t.prot-15;}
   function start(){var ks=Object.keys(days).sort();return ks.length?ks[0]:today();}
   function status(k){var t=today(),d=days[k];
     if(k===t)return dayOk(d,k)?"ok":"none";
@@ -4056,7 +4076,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       m.k=Math.round(m.k);m.p=Math.round(m.p);m.c=Math.round(m.c);m.f=Math.round(m.f);T[0]+=m.k;T[1]+=m.p;T[2]+=m.c;T[3]+=m.f;});
     return {meals:meals,orig:T0,tot:T};
   }
-  function ingName(i){return FT[i][0].replace("Vacuno, ","Carne: ").replace(" de gallina","").replace("Proteína de suero de leche","Proteína en polvo (whey)");}
+  function ingName(i){return FT[i][0].replace("Vacuno, carne picada","Carne picada").replace("Vacuno, ","Carne: ").replace(" ó "," o ").replace("Pan Lactal","Pan lactal").replace("Leche parcialmente descremada Fluida deslactosada con vitaminas A y D","Leche deslactosada parcialmente descremada").replace(" de gallina","").replace("Proteína de suero de leche","Proteína en polvo (whey)");}
   function itemTxt(it,on){var f=FT[it.i],name=ingName(it.i),un=isMl(f[0])?" ml":" g";
     var amt=it.u!==null&&it.u!==undefined?unitTxt(it.i,it.u)+" ("+fmt(it.g)+un+")":(f[3]==="V"&&/gusto/i.test(it.q||"")?"a gusto, unos "+fmt(it.g)+un:fmt(it.g)+un);
     if(it.extra)return "+ "+name+": "+amt+". Agregado para llegar a tu proteína.";
@@ -4075,10 +4095,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       save();});
     return b;}
   function shopQty(n,g){var f=FT[FTI[n]];
-    if(f[6]==="scoop")return kgTxt(Math.ceil(g))+" ("+Math.ceil(g/30)+" scoops)";
-    if(f[6]==="clara")return Math.ceil(g/35)+" claras (o "+kgTxt(Math.ceil(g/10)*10)+" de claras líquidas)";
-    if(f[5]&&WHOLE[f[6]])return Math.ceil(g/f[5])+" "+(PLURAL[f[6]]||f[6]);
-    if(isMl(n))return dec(g/1000,1)+" L";
+    if(f[6]==="scoop")return kgTxt(Math.ceil(g))+" ("+Math.ceil(g/30)+(Math.ceil(g/30)===1?" scoop)":" scoops)");
+    if(f[6]==="clara")return Math.ceil(g/35)+(Math.ceil(g/35)===1?" clara":" claras")+" (o "+kgTxt(Math.ceil(g/10)*10)+" de claras líquidas)";
+    if(f[5]&&WHOLE[f[6]]){var u=Math.ceil(g/f[5]);return u+" "+(u===1?f[6]:PLURAL[f[6]]||f[6]);}
+    if(isMl(n))return g<1000?fmt(Math.ceil(g/50)*50)+"\u00a0ml":dec(Math.ceil(g/100)/10,1).replace(",0","")+"\u00a0L";
     return kgTxt(Math.ceil(g/10)*10);}
 
   /* ---------- HOY ---------- */
@@ -4199,7 +4219,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var rch=streak();$("s-racha").textContent=rch?"Llevás "+rch+(rch===1?" día cumplido.":" días seguidos cumplidos."):"Hoy no hay una racha en curso.";
     var res=0;for(var j=0;j<7;j++){var dx=days[shift(k,-j)];if(dx)res+=+dx.res||0;}
     $("s-res").textContent=res?" En los últimos 7 días dijiste que no a "+res+(res===1?" antojo.":" antojos."):"";
-    $("nota").textContent="Un día está cumplido si las calorías entran en la franja de ese día, llegás a "+(t.prot-15)+" g de proteína"+(t.steps?" y hacés los pasos":"")+". El objetivo de proteína es "+t.prot+" g: se aceptan 15 menos."+(storeNote?" "+storeNote:"");
+    $("nota").textContent="Un día está cumplido si las calorías entran en la franja de ese día, llegás a "+(t.prot-15)+" g de proteína"+(t.steps?" y hacés los pasos":"")+". Se aceptan "+KMAR+" kcal de diferencia para cada lado, y 15 g de proteína menos que tu objetivo de "+t.prot+"."+(storeNote?" "+storeNote:"");
   }
 
   /* ---------- ENTRENO ---------- */
@@ -4435,29 +4455,37 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else{sd.className="tip";sd.textContent="Anotá las horas de sueño cada mañana en Mi día. Con unas semanas de datos, acá vas a ver si dormir poco te hace fallar la dieta.";}
 
     var cp=cfg.usePlan===false?null:curPlan(),pr=$("prep"),sh=$("shop");pr.textContent="";sh.textContent="";
-    var wk=monday(k);if(B.w!==wk){B={w:wk,c:{}};}
-    if(!cp){pr.appendChild(el("p",cfg.usePlan===false?"El plan está oculto: cociná lo que solés comer. Para armar la lista y las tandas con el plan, mostralo de nuevo en «Plan alimentario».":"Cargá un plan de comidas en Más para ver qué cocinar.","empty"));$("shop-sub").textContent=cfg.usePlan===false?"Con el plan oculto, la lista no se arma sola.":"La lista se arma sola con tu plan de comidas.";$("shop-reset").hidden=true;return;}
+    var prx=shopNext(),wk=shopWk(),BC=shopC(wk);$("shop-ctl").hidden=$("cook-card").hidden=!cp;$("shop-plan").hidden=!!cp||cfg.usePlan===false;
+    $("shop-w0").setAttribute("aria-pressed",prx?"false":"true");$("shop-w1").setAttribute("aria-pressed",prx?"true":"false");$("gs-comp").textContent="Lista de compras, cocinar en tandas, medidas y marcas";
+    if(!cp){$("shop-sub").textContent=cfg.usePlan===false?"Con el plan oculto, la lista no se arma sola.":"Con un plan de comidas cargado, la lista y las tandas para cocinar se arman solas.";$("shop-reset").hidden=true;return;}
     $("shop-reset").hidden=false;
     var on=cfg.adapt!==false,wkd=[];for(var di=0;di<7;di++)wkd.push(adaptDay(cp,Math.min(di,cp.d.length-1),tgt(shift(wk,di)),on));
-    [["Domingo: para lunes, martes y miércoles",[0,1,2]],["Miércoles a la noche: para jueves, viernes y sábado",[3,4,5]],["Domingo: se cocina en el momento",[6]]].forEach(function(blk){
+    [["Domingo: para lunes, martes y miércoles",[0,1,2]],["Miércoles a la noche: para jueves, viernes y sábado",[3,4,5]],["Domingo: se cocina en el momento",[6]]].forEach(function(blk,bi){
       var tot={},order=[];blk[1].forEach(function(x){wkd[x].meals.forEach(function(m){m.items.forEach(function(it){var f=FT[it.i];
         var cook=(f[3]==="P"&&f[4]!=="Huevos"&&f[0]!=="Atún en agua"&&f[0]!=="Proteína de suero de leche")||COOK.indexOf(f[0])>=0;
         if(!cook)return;if(!tot[f[0]]){tot[f[0]]=0;order.push(f[0]);}tot[f[0]]+=it.g;});});});
-      pr.appendChild(el("h3",blk[0]));var ul=el("ul",null,"log");
+      /* Abierta queda la tanda que toca cocinar */
+      var dw=parse(k).getDay(),toca=prx?0:dw>=1&&dw<=3?1:dw===0?2:1,dt=el("details",null,"more"),op=PRO[bi]!==undefined?PRO[bi]:bi===toca;dt.appendChild(el("summary",blk[0]));dt.open=op;dt.addEventListener("toggle",function(){PRO[bi]=dt.open;});
+      var ul=el("ul",null,"log");
       if(!order.length)ul.appendChild(el("li","Nada para cocinar."));
-      order.forEach(function(n){var li=el("li");li.appendChild(el("span",n.replace("Vacuno, ","Carne: ")));li.appendChild(el("span",kgTxt(Math.round(tot[n]/10)*10),"n"));ul.appendChild(li);});
-      pr.appendChild(ul);});
-    $("shop-sub").textContent="Semana del "+fd(wk)+": "+(cp.name||"plan "+cp.n)+(on?", con las porciones adaptadas a tu fase":", con las porciones originales")+". Tildá lo que ya compraste.";
+      order.forEach(function(n){var li=el("li");li.appendChild(el("span",ingName(FTI[n])));li.appendChild(el("span",kgTxt(Math.round(tot[n]/10)*10),"n"));ul.appendChild(li);});
+      dt.appendChild(ul);pr.appendChild(dt);});
+    $("shop-sub").textContent="Semana del "+fd(wk)+": "+(cp.name||"plan "+cp.n)+(on?", con las porciones adaptadas a tu fase.":", con las porciones originales.");
     var agg={};wkd.forEach(function(a2){a2.meals.forEach(function(m){m.items.forEach(function(it){var n=FT[it.i][0];agg[n]=(agg[n]||0)+it.g;});});});
     var got=0,total=0;
     CATORD.forEach(function(cat){var names=Object.keys(agg).filter(function(n){return FT[FTI[n]][4]===cat;}).sort();if(!names.length)return;
+      var fal=names.filter(function(n){return !BC[n];});if(SHF&&!fal.length){total+=names.length;got+=names.length;return;}
       sh.appendChild(el("span",cat,"label shop-cat"));
-      names.forEach(function(n){total++;var id="shop-"+FTI[n],on2=!!B.c[n];if(on2)got++;
+      names.forEach(function(n){total++;var id="shop-"+FTI[n],on2=!!BC[n];if(on2)got++;if(SHF&&on2)return;
         var row=el("div",null,"shop"+(on2?" got":"")),cb=el("input");cb.type="checkbox";cb.id=id;cb.checked=on2;
         var lab=el("label");lab.htmlFor=id;lab.appendChild(el("span",ingName(FTI[n])));lab.appendChild(el("span",shopQty(n,agg[n])));
-        cb.addEventListener("change",function(){if(cb.checked)B.c[n]=1;else delete B.c[n];saveShop();});
+        cb.addEventListener("change",function(){var c=shopC(wk),pos=[].indexOf.call(document.querySelectorAll("#shop input"),cb);if(cb.checked)c[n]=1;else delete c[n];saveShop();
+          /* la lista se vuelve a dibujar: el foco sigue en el mismo producto o en el que ocupa su lugar */
+          var q=$(id)||document.querySelectorAll("#shop input")[pos]||$("shop-f");if(q)q.focus({preventScroll:true});});
         row.appendChild(cb);row.appendChild(lab);sh.appendChild(row);});});
-    $("shop-reset").textContent=got?"Empezar la lista de nuevo ("+got+" de "+total+" tildados)":"Empezar la lista de nuevo";
+    $("shop-n").textContent=!total?"El plan no tiene comidas para esta semana.":got===total?"Compraste todo.":got?"Compraste "+got+" de "+total+".":"Son "+total+(total===1?" producto.":" productos.");
+    $("shop-reset").hidden=!got;$("shop-send").hidden=got===total;$("shop-f").parentNode.hidden=!got&&!SHF;$("shop-f").checked=SHF;
+    if(total)$("gs-comp").textContent=(prx?"Semana que viene: ":"Esta semana: ")+(got===total?"ya compraste todo":got?"faltan "+(total-got)+" de "+total+" productos":total+" productos para comprar");
   }
 
   /* ---------- PLAN ---------- */
@@ -7263,6 +7291,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function priceOf(f){var u=cfg.prices&&cfg.prices[f[0]];if(u&&u.v>0)return {v:u.v,src:"tu precio, "+fd(u.d)};if(f[9])return {v:f[9],src:f[10]};return null;}
   function costPer10(f){var p=priceOf(f),pp=protPerUnit(f);return p&&pp>0?p.v/(pp/10):null;}
   function per100(f){return f[5]?f[6]/f[5]*100:0;}
+  var CATQ="",CATN=10;
   function renderCatalog(){
     var cf=$("cat-f").value,so=$("cat-sort").value;
     var list=FOODS.filter(function(f){return cf==="all"||(cf==="trap"?!!f[11]:f[1]===cf);});
@@ -7274,7 +7303,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!top.length){var tr0=el("tr");tr0.appendChild(el("td","Cargá precios para ver la comparación."));tb.appendChild(tr0);}
     top.forEach(function(f){var tr=el("tr");tr.appendChild(el("td",f[2]));tr.appendChild(el("td","$"+fmt(costPer10(f)),"num"));tb.appendChild(tr);});
     var box=$("cat-list");box.textContent="";
-    list.forEach(function(f){var it=el("div",null,"prod");
+    var cq=cf+"|"+so;if(CATQ!==cq){CATQ=cq;CATN=10;}var cm=$("cat-mas"),cr=list.length-CATN;cm.hidden=cr<=0;cm.textContent="Mostrar "+Math.min(20,cr)+" más";cm.onclick=function(){var n0=CATN;CATN+=20;renderCatalog();var x=box.children[n0];if(x)x.querySelector("button").focus();};
+    list.slice(0,CATN).forEach(function(f){var it=el("div",null,"prod");
       it.appendChild(el("b",f[2]));
       it.appendChild(el("small",f[3]+" · "+fmt(f[5])+" kcal · "+dec0(f[6])+" g de proteína · "+dec(per100(f))+" g cada 100 kcal"));
       var p=priceOf(f),c=costPer10(f);
@@ -7522,7 +7552,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("res-copy").addEventListener("click",function(){var ta=$("res-txt"),msg=$("res-msg"),txt=ta.value;
     var done=function(ok){msg.hidden=false;msg.textContent=ok?"Copiado.":"Seleccioné el texto: copialo con el menú del teléfono.";if(!ok){ta.focus();ta.select();}};
     try{navigator.clipboard.writeText(txt).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}});
-  $("shop-reset").addEventListener("click",function(){B={w:monday(today()),c:{}};saveShop();});
+  $("shop-reset").addEventListener("click",function(){var c=shopC(shopWk()),a=Object.assign({},c),n=Object.keys(a).length;if(!n)return;Object.keys(a).forEach(function(x){delete c[x];});saveShop();
+    toast("Destildé "+n+(n===1?" producto.":" productos."),{undo:function(){Object.assign(c=shopC(shopWk()),a);saveShop();}});});
+  [["shop-w0",false],["shop-w1",true]].forEach(function(x){$(x[0]).addEventListener("click",function(){SHN=x[1];PRO={};renderSemana();});});
+  $("shop-f").addEventListener("change",function(){SHF=$("shop-f").checked;renderSemana();});
+  $("shop-plan").addEventListener("click",function(){reveal($("pb-card").querySelector("summary"),"mas");});
+  $("shop-send").addEventListener("click",function(){var txt=shopTxt();if(!txt)return;
+    if(navigator.share){navigator.share({title:"Lista de compras",text:txt}).catch(function(e){if(!(e&&e.name==="AbortError"))shopCopy(txt);});}else shopCopy(txt);});
+  function shopCopy(txt){var mal=function(){toast("No se pudo copiar la lista. Probá desde otro navegador.");};try{navigator.clipboard.writeText(txt).then(function(){toast("Copié la lista. Pegala donde quieras.");},mal);}catch(e){mal();}}
+  function shopTxt(){var out=[],c=null;document.querySelectorAll("#shop > *").forEach(function(x){if(x.classList.contains("shop-cat")){c=x.textContent;return;}if(x.classList.contains("got"))return;if(c){out.push("",c);c=null;}var l=x.querySelectorAll("label span");out.push("- "+l[0].textContent+": "+l[1].textContent);});
+    return out.length?"Lista de compras, semana del "+fd(shopWk())+"\n"+out.join("\n").replace(/\u00a0/g," "):"";}
   /* v31.38: compartir el resumen con el menú del teléfono (WhatsApp, mail…). Solo aparece si el navegador lo permite. */
   if(navigator.share)$("res-share").hidden=false;
   $("res-share").addEventListener("click",function(){var txt=$("res-txt").value,msg=$("res-msg");if(!navigator.share||!txt)return;
@@ -7803,7 +7842,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.14";
+  var APPV="32.15";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7883,12 +7922,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     for(var i0=0;i0<=7;i0++){var t0=tgt(shift(k,-i0));lo=Math.min(lo,t0.min);hi=Math.max(hi,t0.max);}lo-=500;hi+=500;
     var X=function(v){return Math.max(1.5,Math.min(98.5,(v-lo)/(hi-lo)*100));};
     for(var i=0;i<=7;i++){var kk=shift(k,-i),d=days[kk],t=tgt(kk),has=!!(d&&Array.isArray(d.e)&&d.e.length),s0=has?sum(d):null,tr=el("tr");
-      var st=!has?"Sin anotar":i===0?"En curso":dayOk(d,kk)?"Cumplido":s0.k>t.max?"Arriba del rango":s0.k<t.min?"Abajo del rango":s0.p<t.prot-15?"Faltó proteína":"Faltaron los pasos";
+      var st=!has?"Sin anotar":i===0?"En curso":dayOk(d,kk)?"Cumplido":s0.k>t.max+KMAR?"Arriba del rango":s0.k<t.min-KMAR?"Abajo del rango":s0.p<t.prot-15?"Faltó proteína":"Faltaron los pasos";
       var c1=el("td",has?fmt(s0.k):"–","num"),c2=el("td",has?fmt(s0.p):"–","num");c1.appendChild(el("small",fmt(t.min)+"–"+fmt(t.max)));c2.appendChild(el("small",fmt(t.prot-15)));
       tr.appendChild(el("td",i===0?"Hoy":fd(kk)));tr.appendChild(c1);tr.appendChild(c2);tr.appendChild(el("td",st));tb.appendChild(tr);
       /* Fila de la semana: franja del objetivo, punto con lo anotado y qué faltó */
       var q=[],bien=st==="Cumplido";
-      if(has&&i>0&&!bien){if(s0.k>t.max){q.push("te pasaste "+fmt(s0.k-t.max)+" kcal");fa.k++;}else if(s0.k<t.min){q.push("faltaron "+fmt(t.min-s0.k)+" kcal");fa.m++;}
+      if(has&&i>0&&!bien){if(s0.k>t.max+KMAR){q.push("te pasaste "+fmt(s0.k-t.max)+" kcal");fa.k++;}else if(s0.k<t.min-KMAR){q.push("faltaron "+fmt(t.min-s0.k)+" kcal");fa.m++;}
         if(s0.p<t.prot-15){q.push("faltaron "+fmt(Math.ceil(t.prot-15-s0.p))+" g de proteína");fa.p++;}if(t.steps&&!d.steps){q.push("faltaron los pasos");fa.s++;}}
       var li=el("li",null,!has?"nada":i===0?"hoy":bien?"bien":"mal"),tk0=el("span",null,"na-t"),bd=el("i"),wd=DIA[parse(kk).getDay()].slice(0,3);tk0.setAttribute("aria-hidden","true");
       bd.style.left=X(t.min)+"%";bd.style.width=(X(t.max)-X(t.min))+"%";tk0.appendChild(bd);if(has){var pt=el("b");pt.style.left=X(s0.k)+"%";tk0.appendChild(pt);}
@@ -8093,7 +8132,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     {n:"Control calorías contra macros",f:"aviso si |kcal − (4P + 4C + 9G)| > máx(25 kcal; 20 % de las kcal) en un registro, o > 25 % en un alimento propio",u:"kcal",in:"registro o etiqueta",src:"Criterio de la app",ver:"v31",val:"Registros de 50 kcal o más con los tres macros",edge:"No corrige nada: solo avisa."},
     {n:"Cocido a crudo",f:"arroz, fideos y legumbres: crudo = cocido ÷ 2,6; carne vacuna, pollo, merluza e hígado: crudo = cocido ÷ 0,75",u:"g",in:"gramos cocidos",src:"Factores de rendimiento promedio; varían con el tiempo de cocción",ver:"v27",val:"Cocción en agua o a la plancha",edge:"Las medidas a mano de Medidas sin balanza usan redondeos (× 3 y × 1,4); quedó pendiente unificarlos."},
     {n:"Filtrado glomerular",f:"CKD-EPI 2021 por creatinina, por cistatina C y combinado (sin coeficiente de raza)",u:"mL/min/1,73 m²",in:"creatinina, cistatina C, edad, sexo",src:"Inker et al., N Engl J Med 2021",ver:"v19",val:"Adultos",edge:"Con mucha masa muscular la creatinina sola subestima el filtrado: la app sugiere cistatina C."},
-    {n:"Adherencia",f:"días cumplidos ÷ días anotados; cumplido = kcal dentro del rango, proteína ≥ objetivo − 15 g y pasos si tu fase los pide",u:"días",in:"comidas, pasos, objetivo del día",src:"Criterio de la app",ver:"v20",val:"Días cerrados",edge:"Los días sin anotar no cuentan."},
+    {n:"Adherencia",f:"días cumplidos ÷ días anotados; cumplido = kcal dentro del rango (con 50 de margen para cada lado), proteína ≥ objetivo − 15 g y pasos si tu fase los pide",u:"días",in:"comidas, pasos, objetivo del día",src:"Criterio de la app",ver:"v20",val:"Días cerrados",edge:"Los días sin anotar no cuentan."},
     {n:"Correlación de Pearson",f:"r = Σ(x − x̄)(y − ȳ) ÷ √(Σ(x − x̄)² · Σ(y − ȳ)²)",u:"sin unidad, de −1 a 1",in:"pares de días con los dos datos",src:"Estadística descriptiva",ver:"v31",val:"Se muestra con 10 pares o más",edge:"Mide asociación lineal; no prueba causa."},
     {n:"Grasa por pliegues",f:"densidad: Jackson-Pollock de 3 pliegues (hombres 1,10938 − 0,0008267·S + 0,0000016·S² − 0,0002574·edad; mujeres 1,0994921 − 0,0009929·S + 0,0000023·S² − 0,0001392·edad) o Durnin-Womersley de 4 pliegues por edad; % de grasa = 495 ÷ densidad − 450 (Siri)",u:"%",in:"suma de pliegues S en mm, edad, sexo",src:"Jackson y Pollock (1978); Jackson, Pollock y Ward (1980); Durnin y Womersley (1974); Siri (1961)",ver:"v18",val:"Adultos; error típico de 3 a 5 puntos",edge:"El resultado se acota entre 2 % y 60 %."},
     {n:"FFMI",f:"masa libre de grasa ÷ altura²; normalizado = FFMI + 6,1 × (1,8 − altura)",u:"kg/m²",in:"masa libre de grasa, altura en m",src:"Kouri et al. (1995)",ver:"v18",val:"Comparar tu propio progreso",edge:"Con testosterona de afuera no sirve para saber si alguien es natural."},
@@ -9328,7 +9367,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#coach-card",["Pedí el análisis una vez por semana, con al menos 5 días anotados.","Aceptá 1 o 2 ajustes por semana: si cambiás todo junto, no se sabe qué funcionó."],"El entrenador lee tus datos y propone ajustes medibles. No reemplaza al médico y nunca indica dosis de medicación.","C"],
     ["t:Sueño y dieta",["Si dormís menos de 6,5 horas, priorizá la proteína y no recortes más calorías ese día.","Cortá la cafeína a la hora que indica Tus suplementos."],"Con 5,5 horas de sueño en déficit, se perdió 55% menos grasa y 60% más masa magra que con 8,5 horas (Nedeltcheva et al., 2010).","B"],
     ["t:Cocinar en dos tandas",["Cociná la proteína y el carbohidrato base dos veces por semana; variá con salsas y verduras.","Porcioná en recipientes al cocinar: la porción ya decidida evita servirse de más."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
-    ["t:Lista de compras",["Generala después de elegir el plan de la semana y tachá lo que ya tenés.","Cargá precios para ver el costo semanal."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
+    ["t:Lista de compras",["Antes de salir, tildá lo que ya tenés en casa.","El sábado y el domingo muestra la semana que viene, para comprar y cocinar con tiempo."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
     ["#p-fase",["Seguí la fase actual sin saltearla: cada una tiene su meta de peso y su fecha.","Si llegás antes a la meta, la app pasa a la siguiente; no hace falta forzar."],"Bajar entre 0,5 y 1% del peso por semana preserva mejor la masa magra en atletas que ir más rápido (Garthe et al., 2011; Helms et al., 2014).","B"],
     ["#p-ajuste",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana.","Compará el promedio de 7 días con el peso esperado, no el número del día."],"El promedio de 7 días filtra las variaciones de agua; la diferencia con lo esperado es lo que decide si hay que ajustar.","C"],
     ["#td-real",["Anotá todo y pesate seguido: con 10 días anotados y 8 pesajes empieza a calcular.","Si el medido y el estimado difieren más de 150 kcal, confiá en el medido."],"Las fórmulas de gasto aciertan dentro del 10% en la mayoría de las personas, pero pueden errar más en individuos (Frankenfield et al., 2005). El medido sale de tu propio peso y lo que comiste (Hall, 2008).","B"],
@@ -9362,7 +9401,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Entrenar paso a paso (modo foco)","fx-go","entreno","concentracion rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
-    ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-reset","nutricion","supermercado"],
+    ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-sub","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
     ["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
@@ -10048,7 +10087,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     hambre:["Tengo hambre",'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',"h-ver"],
     presion:["Presión",'<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',"bp-card"],
     medicacion:["Medicación",'<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.7 8.7 4.6 6.6"/>',"med-card"],
-    compras:["Compras",'<path d="M3 4.5h2.2l2.3 10.5h10l2.2-7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>',"shop-reset"],
+    compras:["Compras",'<path d="M3 4.5h2.2l2.3 10.5h10l2.2-7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>',"shop-sub"],
     buscar:["Buscar",'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',null]};
   function qkGo(q){if(q==="buscar"){cmdOpen();return;}var t=$(QK[q][2]);if(!t)return;
     for(var p=t;p&&p.nodeType===1&&!p.classList.contains("view");p=p.parentNode){if(p.hidden){toast("«"+QK[q][0]+"» está apagado. Activalo en Más → Rutina, planes y controles.",{label:"Ir",undo:function(){reveal($("md-card").querySelector("summary"),"mas");}});return;}}
