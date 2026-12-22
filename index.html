@@ -2545,6 +2545,7 @@ h2.sect[id]{scroll-margin-top:12px}
         <div class="field"><label for="pf-athlete">Nivel de detalle</label><select id="pf-athlete"><option value="atleta">Completo: RIR, macros, cargas y coeficientes</option><option value="basico">Básico: calorías, proteína y pasos</option></select></div>
       </div>
       <p class="err" id="pf-err" hidden></p>
+      <p class="note" id="pf-dirty" role="status" hidden>Tenés cambios sin guardar. Tocá «Guardar y calcular» para que cuenten.</p>
       <button class="primary" type="button" id="pf-save">Guardar y calcular</button>
       <p class="okmsg" id="pf-ok" hidden></p>
       <div class="kvs" id="pf-calc"></div>
@@ -6652,8 +6653,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- MÁS: perfil ---------- */
   var PF=["name","sex","birth","height","w0","bf0","goal","start","bfMid","bfGoal","rate","protFFM","mant","kcalFloor","steps1","steps2"];
   function pfId(f){return "pf-"+(f==="kcalFloor"?"floor":f);}
+  /* Lo que escribiste en el perfil y todavía no guardaste: id del campo -> valor guardado cuando empezaste a cambiarlo */
+  var PFD={};
+  function pfVal(f){var v=cfg.prof[f];return v===null||v===undefined?"":String(v);}
+  function pfDirty(){var e=$("pf-dirty");if(e)e.hidden=!Object.keys(PFD).length;}
+  function pfDraft(f){var id=pfId(f),v=pfVal(f);if($(id).value===v)delete PFD[id];else if(!(id in PFD))PFD[id]=v;pfDirty();}
   function renderPerfil(){var p=cfg.prof;
-    PF.forEach(function(f){var v=p[f];setIf(pfId(f),v===null||v===undefined?"":String(v));});
+    PF.forEach(function(f){var id=pfId(f),v=pfVal(f);if(PFD[id]===v)return;delete PFD[id];setIf(id,v);});pfDirty();
     var d=D(),c=$("pf-calc");c.textContent="";
     if(d){var a=age(),rows=[["Edad",a!==null?a+" años":"–"],["Masa magra",dec(d.ffm)+" kg"],["Mantenimiento",fmt(d.mant)+" kcal"+(cfg.prof.mant>0?" (el tuyo)":" (estimado)")],
         ["Proteína",d.prot+" g por día ("+dec(d.prot/cfg.prof.w0)+" g/kg)"],["Piso de calorías",fmt(d.floor)+" kcal"]];
@@ -6672,7 +6678,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(bad){e.textContent=bad;e.hidden=false;return;}
     e.hidden=true;if(!(p.bfMid>0))p.bfMid=p.bfGoal;if(p.goal==="perder"&&p.bfMid<p.bfGoal)p.bfMid=p.bfGoal;
     p.protFFM=p.protFFM||2.4;p.steps1=p.steps1||8000;p.steps2=p.steps2||10000;
-    cfg.prof=p;cfg.setup=true;saveCfg();$("pf-ok").hidden=false;$("pf-ok").textContent="Guardado. Tus objetivos y fases ya se actualizaron.";setTimeout(function(){$("pf-ok").hidden=true;},4000);}
+    cfg.prof=p;cfg.setup=true;PFD={};saveCfg();$("pf-ok").hidden=false;$("pf-ok").textContent="Guardado. Tus objetivos y fases ya se actualizaron.";setTimeout(function(){$("pf-ok").hidden=true;},4000);}
 
   /* ---------- MÁS: rutina ---------- */
   function restOpts(sel){[60,90,120,150,180,240,300].forEach(function(s){opt(sel,String(s),mmss(s));});}
@@ -7014,6 +7020,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Eventos: Más ---------- */
   $("pf-save").addEventListener("click",savePerfil);
+  PF.forEach(function(f){["input","change"].forEach(function(t){$(pfId(f)).addEventListener(t,function(){pfDraft(f);});});});
   $("pf-recalc").addEventListener("click",function(){cfg.phases=null;saveCfg();});
   restOpts($("rs-b"));restOpts($("rs-a"));
   $("rs-auto").addEventListener("change",function(){cfg.restAuto=$("rs-auto").checked;saveCfg();});
@@ -7218,7 +7225,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.72";
+  var APPV="31.73";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
