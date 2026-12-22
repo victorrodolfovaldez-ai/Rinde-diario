@@ -1825,6 +1825,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div class="field"><label for="fd-q">Alimento</label><input type="search" id="fd-q" autocomplete="off" placeholder="Arroz, pollo, huevo, yogur…" aria-controls="fd-res" aria-describedby="fd-cnt"></div>
       <p class="note" id="fd-cnt" aria-live="polite"></p>
       <div class="fd-favs" id="fd-favs-w" hidden><span class="label">Tus favoritos</span><div class="qa-freq" id="fd-favs"></div></div>
+      <div class="fd-favs" id="fd-rec-w" hidden><span class="label">Lo último que anotaste</span><div class="qa-freq" id="fd-rec"></div></div>
       <ul class="fd-res" id="fd-res" aria-label="Alimentos encontrados"></ul>
       <div class="fd-sel" id="fd-sel" hidden>
         <div class="fd-hd"><h3 id="fd-name"></h3><button class="ghost fd-fav" type="button" id="fd-fav" aria-pressed="false">☆ Favorito</button></div>
@@ -6821,7 +6822,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();var n=new Date();$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad();if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -7209,7 +7210,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.68";
+  var APPV="31.69";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7773,7 +7774,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fdUpd(){if(!FD.sel)return;var cf=cookFactor(FD.sel.n),gram=$("fd-u").value==="g";$("fd-st-w").hidden=!(cf&&gram);if(!(cf&&gram))$("fd-st").value="t";var m=fdCalc(),ck=$("fd-cook");
     ck.hidden=!fdCooked();if(fdCooked())ck.textContent=fmt(+$("fd-cant").value)+" g cocido ≈ "+fmt(m.g)+" g en crudo: "+cf.t+" (estimación).";
     $("fd-fav").setAttribute("aria-pressed",(cfg.fav||[]).indexOf(FD.sel.n)>=0?"true":"false");$("fd-fav").textContent=(cfg.fav||[]).indexOf(FD.sel.n)>=0?"★ Favorito":"☆ Favorito";$("fd-k").textContent=fmt(m.k);$("fd-p").textContent=dec0(m.p);$("fd-c").textContent=dec0(m.c);$("fd-f").textContent=dec0(m.f);$("fd-add").disabled=!(m.g>0&&m.g<=5000);fdQuick();}
-  function fdFavs(){var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("fd-q").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
+  /* Últimos alimentos anotados (30 días), sin repetir y sin los favoritos */
+  function fdRecent(){var L=foodList(),out=[],seen={},fav=cfg.fav||[],k=today();for(var j=0;j<30&&out.length<8;j++){var d=days[shift(k,-j)];if(!d||!Array.isArray(d.e))continue;
+      for(var i=d.e.length-1;i>=0&&out.length<8;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw,best=null;
+        L.forEach(function(x){if(nm.indexOf(x.n+" ")===0&&(!best||x.n.length>best.n.length))best=x;});if(best&&!seen[best.n]&&fav.indexOf(best.n)<0){seen[best.n]=1;out.push(best);}}}return out;}
+  function fdRecs(){var w=$("fd-rec-w"),box=$("fd-rec");if(!w)return;box.textContent="";if($("fd-q").value.trim()||FD.sel){w.hidden=true;return;}var R=fdRecent();w.hidden=!R.length;
+    R.forEach(function(x){var b=el("button",x.n,"chip");b.type="button";b.addEventListener("click",function(){fdPick(x);});box.appendChild(b);});}
+  function fdFavs(){if(!FD||!$("fd-q"))return;fdRecs();var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("fd-q").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
     w.hidden=!!q||!L.length||!!FD.sel;L.forEach(function(n){var b=el("button",n,"chip");b.type="button";b.addEventListener("click",function(){var x=foodList().find(function(y){return y.n===n;});if(x)fdPick(x);});box.appendChild(b);});}
   function fdSearch(){var q=nrm($("fd-q").value.trim()),ul=$("fd-res");ul.textContent="";fdFavs();if(!q){$("fd-cnt").textContent="";return;}
     var ws=fdWords(q),all=foodList().filter(function(x){x.nm=fdHas(nrm(x.n),ws)||(ws.length===1&&fdVars(ws[0]).some(function(v){return v.length>3&&fdCat(x).indexOf(v)===0;}));return x.nm||fdHas(nrm(x.n),ws,fdCat(x));});
@@ -7782,7 +7789,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var near=false;if(!all.length&&q.length>=4){all=foodList().filter(function(x){x.nd=fdNear(nrm(x.n),ws);return x.nd>=0;});all.sort(function(a,b){return a.nd-b.nd||a.n.length-b.n.length;});near=all.length>0;}
     FD.res=all.slice(0,30);$("fd-cnt").textContent=near?"No encontré «"+$("fd-q").value.trim()+"». Te muestro "+(all.length===1?"uno parecido":"los parecidos")+"; si no es ninguno, crealo abajo.":all.length?(all.length===1?"1 alimento":all.length+" alimentos")+(all.length>30?"; se muestran 30, escribí más para afinar":""):"No está en la lista. Crealo abajo con los datos de la etiqueta.";
     if(!all.length)$("fd-own-d").open=true;
-    FD.res.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(el("span",x.n+(x.own?" · propio":"")));b.appendChild(el("small",fmt(x.k)+" kcal · "+dec0(x.p)+" g prot. por 100 g"));
+    FD.res.forEach(function(x){var li=el("li"),b=el("button");b.type="button";b.appendChild(el("span",x.n+(x.own?" · propio":"")));b.appendChild(el("small",fmt(x.k)+" kcal · "+dec0(x.p)+" g prot. por 100 g"+(x.ug?" · 1 "+(x.u||"unidad")+" ≈ "+fmt(x.k*x.ug/100)+" kcal":"")));
       b.setAttribute("aria-pressed",FD.sel&&FD.sel.n===x.n?"true":"false");b.addEventListener("click",function(){fdPick(x);});li.appendChild(b);ul.appendChild(li);});}
   /* Cantidad de la última vez que anotaste ese alimento (últimos 90 días) */
   function fdLast(x){var k=today();for(var j=0;j<90;j++){var dk=shift(k,-j),d=days[dk];if(!d||!Array.isArray(d.e))continue;for(var i=d.e.length-1;i>=0;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw;
@@ -7803,7 +7810,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function fdClose(){FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();}
   $("fd-st").addEventListener("change",fdUpd);
   $("fd-fav").addEventListener("click",function(){var x=FD.sel;if(!x)return;var L=(cfg.fav||[]).filter(function(n){return n!==x.n;}),on=L.length===(cfg.fav||[]).length;if(on)L.unshift(x.n);cfg.fav=L.slice(0,60);lsSet(LSC,cfg);remoteSet("config");fdUpd();toast(on?"«"+x.n+"» quedó en tus favoritos.":"Saqué «"+x.n+"» de tus favoritos.");});
-  $("fd-q").addEventListener("input",fdSearch);
+  $("fd-q").addEventListener("input",fdSearch);safe(fdFavs);
   $("fd-q").addEventListener("keydown",function(e){if(e.key==="Enter"&&FD.res[0]){e.preventDefault();fdPick(FD.res[0]);}});
   $("fd-cant").addEventListener("input",fdUpd);$("fd-u").addEventListener("change",function(){var x=FD.sel;if(x&&x.ug){var q=+$("fd-cant").value||0;$("fd-cant").value=$("fd-u").value==="u"?String(Math.round(q/x.ug*10)/10||1):String(Math.round(q*x.ug)||100);}fdUpd();});
   $("fd-x").addEventListener("click",fdClose);
