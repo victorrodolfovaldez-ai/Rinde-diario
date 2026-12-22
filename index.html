@@ -1478,6 +1478,15 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .hero-sal .ind-i{border:0}.hero-sal .ind-i .pips{margin:3px 0 2px}
 @media (min-width:760px){.hero-sal .ind{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 @media (forced-colors:active){.rg-b{fill:Canvas;stroke:CanvasText}.rg-t,.rg-m{stroke:CanvasText}.rg-n,.rg-l{fill:CanvasText}.pesa path{fill:Highlight;stroke:CanvasText}.rg-k{stroke:CanvasText}.rg-k.pl{fill:CanvasText}.regla{forced-color-adjust:none}}
+/* Mi día más corta (32.3) */
+#l-p-bar:not(.over){background:var(--m-p)}#l-c-bar:not(.over){background:var(--m-c)}#l-f-bar:not(.over){background:var(--m-f)}
+.hoy-side .grid2{align-items:end}#dash small{display:block;overflow:visible;-webkit-line-clamp:none;line-clamp:none}
+#l-mac .label{letter-spacing:0;font-size:12px}
+#hoy-res .res-row{gap:6px}#hoy-res .pill{padding-inline:12px}
+#hb-sub:empty{display:none}
+.hb-top.more{margin-top:0;gap:8px}
+.dash{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.dia-act .act-ent{border-top:0;padding-top:0}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1554,7 +1563,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       <h2 id="hb-title">Completar el día con lo que solés comer</h2>
       <p class="sub" id="hb-sub"></p>
       <ul class="log hb-l" id="hb-list"></ul>
-      <details class="hb-top" id="hb-top"><summary>Lo que más comés</summary><p class="sub">Aprendido de lo que anotaste en los últimos 60 días. Tocá «Repetir» para anotarlo en la comida que sigue.</p><ul class="log hb-l" id="hb-freq"></ul></details>
+      <details class="hb-top more" id="hb-top"><summary>Lo que más comés</summary><p class="sub">Aprendido de lo que anotaste en los últimos 60 días. Tocá «Repetir» para anotarlo en la comida que sigue.</p><ul class="log hb-l" id="hb-freq"></ul></details>
       <p class="note">Las sugerencias salen de tus propios registros, no del plan. Cuanto más anotes, mejor aprende.</p>
     </div>
 <div class="tip warn tr-tip" id="tr-tip" hidden><span id="tr-tip-t" class="sens"></span><button class="chip" type="button" id="tr-tip-ok">Ya me la apliqué</button></div>
@@ -1563,12 +1572,6 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 <p class="tip fatix adv" id="fat-idx" hidden></p>
 <p class="tip ok" id="coach-hoy" hidden></p>
 <div class="tip ok bev-hoy" id="bev-hoy" hidden><span id="bev-hoy-t"></span> <button class="ghost" type="button" id="bev-hoy-b">Ver el plan</button></div>
-<div class="card" id="dash-card">
-      <div class="dash-h"><h2>Tu resumen</h2><button class="ghost" type="button" id="dash-edit" aria-expanded="false" aria-controls="dash-cfg-w">Elegir indicadores</button></div>
-      <div class="dash" id="dash"></div>
-      <p class="note" id="dash-empty" hidden>No elegiste indicadores. Tocá «Elegir indicadores».</p>
-      <div id="dash-cfg-w" hidden><p class="sub">Elegí qué ver acá. Cada indicador dice de dónde sale el dato y abre la tarjeta con el detalle.</p><div class="dash-cfg" id="dash-cfg"></div></div>
-    </div>
 </div>
 <div class="hoy-side">
 <div class="card">
@@ -1598,6 +1601,12 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <button class="ghost" type="button" id="fr-it-ok">Guardar el plan</button>
       </div>
       <div class="fr-fb"><span>¿Te sirvió?</span><button type="button" id="fr-si-b">Sí</button><button type="button" id="fr-no-b">No</button><button type="button" id="fr-otra">Otra frase</button></div>
+    </div>
+<div class="card" id="dash-card">
+      <div class="dash-h"><h2>Tu resumen</h2><button class="ghost" type="button" id="dash-edit" aria-expanded="false" aria-controls="dash-cfg-w">Elegir indicadores</button></div>
+      <div class="dash" id="dash"></div>
+      <p class="note" id="dash-empty" hidden>No elegiste indicadores. Tocá «Elegir indicadores».</p>
+      <div id="dash-cfg-w" hidden><p class="sub">Elegí qué ver acá. Cada indicador dice de dónde sale el dato y abre la tarjeta con el detalle.</p><div class="dash-cfg" id="dash-cfg"></div></div>
     </div>
 </div>
   </section>
@@ -7596,7 +7605,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.2";
+  var APPV="32.3";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9314,7 +9323,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     // anillo de calorías y barra de proteína (mismos números que el resto de Mi día)
     countTo($("kcal-in"),Math.round(s0.k),fmt);$("kcal-of").textContent="de "+fmt(t.max)+" kcal";setRing("kcal-ring",t.max?s0.k/t.max:0);$("kcal-ring").classList.toggle("over",s0.k>t.max);
     $("l-p").textContent=fmt(s0.p)+" de "+fmt(t.prot)+" g";var pb=$("l-p-bar");pb.style.width=(t.prot?Math.min(100,s0.p/t.prot*100):0)+"%";
-    var ab=$("hoy-agua"),aml=typeof d.aml==="number"?d.aml:0;ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=d.agua?"Tomaste "+aguaTxt()+" de agua":aml?"Agua: "+mlTxt(aml)+" de "+aguaTxt():"¿Tomaste "+aguaTxt()+" de agua? Marcalo";}
+    var ab=$("hoy-agua"),aml=typeof d.aml==="number"?d.aml:0;ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=aml&&!d.agua?"Agua: "+mlTxt(aml)+" de "+aguaTxt():"Tomé "+aguaTxt()+" de agua";ab.querySelector("use").setAttribute("href",d.agua?"#ic-ok":"#ic-gota");}
   $("hoy-agua").addEventListener("click",function(){$("agua").click();});
   $("hoy-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-bot").addEventListener("click",function(){aguaAdd(500);});$("ag-menos").addEventListener("click",function(){aguaAdd(-250);});
   function renderEntHero(){var k=today(),d=days[k],sp=splitOf(d,k),inf=dayInfo(sp),g=d&&d.g&&d.g.s===sp?d.g:null;
@@ -9732,7 +9741,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(left<=100){$("hb-title").textContent="Ya llegaste a tus calorías de hoy";$("hb-sub").textContent=left<0?"Te pasaste por "+fmt(-left)+" kcal. Si tenés hambre: infusiones, agua o verduras de hoja.":"Te quedan "+fmt(left)+" kcal: alcanza para una infusión o verduras.";return;}
     var kT=Math.max(150,Math.min(left,Math.round(left/Math.max(1,sn.rest)))),pT=pF>0?Math.min(pF,Math.round(pF/Math.max(1,sn.rest)*1.3)):0,opts=hbOptions(sn.slot,kT,pT,left,3);
     $("hb-title").textContent="Para tu "+sn.slot.toLowerCase()+", con lo que solés comer";
-    $("hb-sub").textContent="Te quedan "+fmt(left)+" kcal y "+fmt(pF)+" g de proteína"+(sn.rest>1?" para "+sn.rest+" comidas: apunto a unas "+fmt(kT)+" kcal"+(pT?" y "+pT+" g ahora.":" ahora."):".");
+    $("hb-sub").textContent=sn.rest>1?"Lo que te queda, repartido en "+sn.rest+" comidas: unas "+fmt(kT)+" kcal"+(pT?" y "+pT+" g de proteína ahora.":" ahora."):"";
     if(!opts.length){ul.appendChild(el("li","Ninguna de tus comidas habituales entra en lo que te queda. Probá con «Tengo hambre ahora» o «Cómo cerrar el día».","empty"));return;}
     opts.forEach(function(o){var li=el("li"),sp=el("span");sp.appendChild(el("b",o.g.map(function(x){return x.name;}).join(" + ")));sp.appendChild(el("small",fmt(o.k)+" kcal · "+o.p+" g prot. · "+o.c+" g carb. · "+o.f+" g grasa"));li.appendChild(sp);
       var b=el("button","Anotar","chip");b.type="button";b.setAttribute("aria-label","Anotar "+o.g.map(function(x){return x.name;}).join(" y "));b.addEventListener("click",function(){hbAdd(sn.slot,o.g,"Sugerencia");});li.appendChild(b);ul.appendChild(li);});}
@@ -9792,8 +9801,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function qkGo(q){if(q==="buscar"){cmdOpen();return;}var t=$(QK[q][2]);if(!t)return;
     for(var p=t;p&&p.nodeType===1&&!p.classList.contains("view");p=p.parentNode){if(p.hidden){toast("«"+QK[q][0]+"» está apagado. Activalo en Más → Rutina, planes y controles.",{label:"Ir",undo:function(){reveal($("md-card").querySelector("summary"),"mas");}});return;}}
     reveal(t,viewOf(t)||"hoy");}
-  function renderHoyCons(){var e=$("hoy-cons-t");if(!e)return;var d=days[today()],n=d&&Array.isArray(d.e)?d.e.length:0,sm=n?sum(d):null;
-    e.textContent=n?"Comiste "+fmt(sm.k)+" kcal y "+fmt(sm.p)+" g de proteína en "+n+(n===1?" registro.":" registros."):"Todavía no anotaste comidas hoy.";}
+  function renderHoyCons(){var e=$("hoy-cons-t");if(!e)return;var d=days[today()],n=d&&Array.isArray(d.e)?d.e.length:0;
+    e.textContent=n?n+(n===1?" alimento anotado.":" alimentos anotados."):"Todavía no anotaste comidas hoy.";}
   function renderQuick(){var nav=document.querySelector("nav.quick"),on=Array.isArray(cfg.qk)&&cfg.qk.length?cfg.qk:["comidas","peso","entreno","recetas"],sig=on.join(",");
     if(nav&&nav.dataset.sig!==sig){nav.dataset.sig=sig;nav.textContent="";nav.style.setProperty("--qn",on.length);
       on.forEach(function(q){var b=el("button",null);b.type="button";b.dataset.q=q;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+QK[q][1]+'</svg>';b.appendChild(el("span",QK[q][0]));nav.appendChild(b);});}
