@@ -1341,6 +1341,13 @@ h2.sect[id]{scroll-margin-top:12px}
 .lnk-m{background:none;border:0;color:var(--accent);font-weight:600;font-size:14px;min-height:44px;padding:6px 4px}
 #rd-det>summary{min-height:44px;font-size:15px;font-weight:600;font-family:var(--body)}
 #rd-det.vacio>summary{display:none}
+/* Tablas y suplementos de Salud (31.86) */
+.chtools th,.chtools td{white-space:normal}
+.tbl.alta{max-height:340px;overflow:auto}
+.tbl.alta thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+table:has(td.tv) thead{display:none}
+td.tv{white-space:normal;color:var(--muted);text-align:left}
+#sp-card .sp-it{margin-top:12px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -4091,6 +4098,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(g.lo.n>=3&&g.hi.n>=3){var a=g.lo.ok/g.lo.n,b2=g.hi.ok/g.hi.n;
       if(b2-a>=0.15){sd.className="tip bad";sd.textContent="Los días que dormís poco cumplís la dieta "+Math.round((b2-a)*100)+" puntos menos. Dormir es parte del plan.";}
       else{sd.className="tip ok";sd.textContent="Por ahora dormir poco no te está rompiendo la dieta. Igual, 7 horas cuidan la masa muscular en déficit.";}}
+    else if(g.lo.n+g.hi.n>=7){var nn=function(n){return n===0?"ninguna noche":n===1?"1 noche":n+" noches";};
+      if(g.lo.n<3){sd.className="tip ok";sd.textContent="Dormiste 7 h o más en "+nn(g.hi.n)+" y menos de 6,5 h en "+nn(g.lo.n)+". Hay muy pocas noches cortas para comparar cómo comés después de dormir mal: buena señal.";}
+      else{sd.className="tip warn";sd.textContent="Dormiste menos de 6,5 h en "+nn(g.lo.n)+" y 7 h o más en "+nn(g.hi.n)+". Faltan noches largas para comparar cómo comés después de dormir bien. Probá acostarte antes algunos días.";}}
     else{sd.className="tip";sd.textContent="Anotá las horas de sueño cada mañana en Mi día. Con unas semanas de datos, acá vas a ver si dormir poco te hace fallar la dieta.";}
 
     var cp=cfg.usePlan===false?null:curPlan(),pr=$("prep"),sh=$("shop");pr.textContent="";sh.textContent="";
@@ -4152,7 +4162,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!ps.hidden)ps.textContent="Dormís "+dec(sla)+" h de promedio. En déficit, dormir 5,5 h en vez de 8,5 h hizo perder 60% más de masa magra (Nedeltcheva et al., 2010). Antes de bajar calorías, priorizá el sueño o sumá 150-200 kcal.";
     $("p-trt").hidden=!trtOn();
     var w=wavg(k,7),ex=expW(k);
-    $("p-prom").textContent=w.n?dec(w.v):"–";$("p-esp").textContent=ex?dec(ex):"–";
+    $("p-prom").textContent=w.n?dec(w.v):"–";$("p-esp").textContent=ex?dec(ex):"–";$("p-esp").parentNode.hidden=!ex;$("p-fill").parentNode.hidden=!(d&&cfg.prof.goal==="perder");
     if(d&&cfg.prof.goal==="perder"){var a0=cfg.prof.w0,a2=d.wGoal,cur=w.n?w.v:a0,frac=a0>a2?Math.min(1,Math.max(0,(a0-cur)/(a0-a2))):(cur<=a2?1:0);
       $("p-fill").style.width=(frac*100)+"%";$("p-mark").style.left=((a0-d.wMid)/(a0-a2)*100)+"%";
       $("tl-0").textContent=dec(a0);$("tl-1").textContent=dec(d.wMid)+" ("+dec0(cfg.prof.bfMid)+"%)";$("tl-2").textContent=dec(a2)+" ("+dec0(cfg.prof.bfGoal)+"%)";}
@@ -4162,7 +4172,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else if(w.n>=3&&w1.n>=3&&w2.n>=3&&lossPct>1&&lossPct2>1){tp.className="tip warn";tp.textContent="Estás bajando más del 1% de tu peso por semana. Sumá 150 kcal para no perder músculo (Helms, Aragon y Fitschen, 2014).";}
     else if(w.n>=3&&ex){var dif=w.v-ex;tp.className=dif>0.8?"tip warn":"tip ok";
       tp.textContent=dif>0.8?"Estás "+dec(dif)+" kg arriba de lo esperado. Revisá la tira de días: ahí está la diferencia.":dif<-0.8?"Vas "+dec(-dif)+" kg adelantado. No aceleres: el plan está calculado para conservar músculo.":"Vas en línea con el plan.";}
-    else{tp.className="tip";tp.textContent="Pesate en ayunas al menos 3 veces por semana para ver si vas en línea con el plan.";}
+    else if(w.n>=3){tp.className="tip";tp.textContent=!d?"Ya tenés pesajes para ver la tendencia. Cargá tu perfil en Más para compararla con lo esperado según tu objetivo.":"Mirá la tendencia en el gráfico: hoy tu objetivo no tiene un peso esperado para comparar.";}
+    else{tp.className="tip";tp.textContent="Pesate en ayunas al menos 3 veces por semana para ver "+(d?"si vas en línea con el plan.":"tu tendencia.");}
     safe(function renderEtaS(){renderEta(k,w,d);});
     var tb=$("p-semanas");tb.textContent="";
     for(var i=0;i<4;i++){var end=shift(k,-7*i),a=wavg(end,7),tr=el("tr"),e2=expW(shift(end,-3));
@@ -4272,7 +4283,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!$("lv-d").value)$("lv-d").value=today();
     var F=labFlags(),tb=$("lv-tbl");tb.textContent="";
     var keys=LABDEF.filter(function(L){return F.M[L[0]];});
-    if(!keys.length){var tr0=el("tr");var td0=el("td","Cargá los valores de tu último análisis para ver la lectura con contexto.");td0.colSpan=4;tr0.appendChild(td0);tb.appendChild(tr0);}
+    if(!keys.length){var tr0=el("tr");var td0=el("td","Cargá los valores de tu último análisis para ver la lectura con contexto.","tv");td0.colSpan=4;tr0.appendChild(td0);tb.appendChild(tr0);}
     keys.forEach(function(L){var m=F.M[L[0]],s0=F.st(L[0]),bad=F.flags.some(function(f){return f.k===L[0]&&f.l==="bad";}),tr=el("tr");
       var nm=el("td");nm.appendChild(document.createTextNode(L[1]));nm.appendChild(el("small"," · "+fd(m.d),"muted"));tr.appendChild(nm);
       var ar=m.p?(m.v>m.p.v?" ↑":m.v<m.p.v?" ↓":" ="):"";tr.appendChild(el("td",fv(m.v)+ar,"num"));
@@ -4981,8 +4992,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ch=arr.filter(function(n0){return n0&&n0.__tbl;})[0];if(!ch||!ch.__tbl.r.length)return;var tl=el("div",null,"chtools"),dt=el("details");if(op)dt.open=true;dt.appendChild(el("summary","Ver como tabla"));
     /* la tabla se nombra con la descripción del gráfico (no «Ver como tabla») y ninguna columna queda sin nombre */
     var w=el("div",null,"tbl"),tb=el("table"),hr=el("tr"),cl=ch.getAttribute&&ch.getAttribute("aria-label");w.tabIndex=0;w.setAttribute("role","region");var tn="Tabla: "+(cl?cl.split(". ")[0]:"datos del gráfico"),tk=1;while(document.querySelector('.tbl[aria-label="'+(tk>1?tn+" ("+tk+")":tn).replace(/"/g,'\\"')+'"]'))tk++;w.setAttribute("aria-label",tk>1?tn+" ("+tk+")":tn);
-    ch.__tbl.h.forEach(function(h){var th=el("th",h||null);if(!h)th.appendChild(el("span","Categoría","sr"));th.scope="col";hr.appendChild(th);});var th0=el("thead");th0.appendChild(hr);tb.appendChild(th0);var bd=el("tbody");
-    ch.__tbl.r.forEach(function(r){var tr=el("tr");r.forEach(function(c,i){tr.appendChild(el("td",c,i?"num":null));});bd.appendChild(tr);});tb.appendChild(bd);w.appendChild(tb);dt.appendChild(w);
+    /* sin columnas vacías; lo más nuevo primero si las filas son fechas o semanas; título alineado con sus números */
+    var H=ch.__tbl.h,F=ch.__tbl.r.slice(),kp=H.map(function(_,i){return i===0||F.some(function(q){return q[i]!=="–";});}),ul0=F.length?String(F[F.length-1][0]):"";
+    if(F.length>1&&(/^\d{1,2}\/\d{1,2}$/.test(ul0)&&/^\d{1,2}\/\d{1,2}$/.test(String(F[0][0]))&&!/^Semana del$/.test(H[0])||/^(esta|hoy)$/i.test(ul0)))F.reverse();
+    H=H.filter(function(_,i){return kp[i];});F=F.map(function(q){return q.filter(function(_,i){return kp[i];});});if(F.length>10)w.classList.add("alta");if(!H[0]&&/^\d{1,2}\/\d{1,2}$/.test(ul0))H[0]="Día";
+    H.forEach(function(h,hi){var th=el("th",h||null,hi?"num":null);if(!h)th.appendChild(el("span","Categoría","sr"));th.scope="col";hr.appendChild(th);});var th0=el("thead");th0.appendChild(hr);tb.appendChild(th0);var bd=el("tbody");
+    F.forEach(function(r){var tr=el("tr");r.forEach(function(c,i){tr.appendChild(el("td",c,i?"num":null));});bd.appendChild(tr);});tb.appendChild(bd);w.appendChild(tb);dt.appendChild(w);
     if(AX().son&&ch.__son){var sb=el("button","Escuchar","mini");sb.type="button";sb.setAttribute("aria-label","Escuchar el gráfico como sonido");sb.addEventListener("click",function(){sonify(ch.__son);});tl.appendChild(sb);}
     tl.appendChild(dt);b.appendChild(tl);}
   function sonify(o){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();var v=o.v.filter(okv);if(!v.length)return;
@@ -6744,7 +6759,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         li.appendChild(el("span",dec0(x.v)+" cm"+(H?" · cintura/talla "+dec(x.v/H,2):""),"n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
       var lw=ws[0];$("w-sub").textContent=(lw&&H?"Cintura/talla "+dec(lw.v/H,2)+". La referencia de salud es menos de 0,5, o sea menos de "+Math.round(H/2)+" cm. ":H?"La referencia de salud es menos de la mitad de tu altura: "+Math.round(H/2)+" cm. ":"")+(lw&&diff(lw.d,k)>14?"Te toca medir.":"Medí cada dos semanas, a la altura del ombligo.");}
     if(M.isak){var il=$("isak-list");il.textContent="";
-      if(!S.isak.length){var tr0=el("tr");tr0.appendChild(el("td","Todavía no hay evaluaciones."));il.appendChild(tr0);}
+      if(!S.isak.length){var tr0=el("tr"),tv0=el("td","Todavía no hay evaluaciones.","tv");tv0.colSpan=4;tr0.appendChild(tv0);il.appendChild(tr0);}
       S.isak.slice().sort(function(a,b){return a.d<b.d?1:-1;}).forEach(function(x){var tr=el("tr");tr.appendChild(el("td",fd(x.d)));
         tr.appendChild(el("td",typeof x.peso==="number"?dec(x.peso):"–","num"));tr.appendChild(el("td",typeof x.g==="number"?dec(x.g,2).replace(/0$/,""):"–","num"));
         tr.appendChild(el("td",typeof x.s6==="number"?dec(x.s6):"–","num"));il.appendChild(tr);});
@@ -7400,7 +7415,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.85";
+  var APPV="31.86";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
