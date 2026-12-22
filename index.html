@@ -1577,8 +1577,11 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .nh-rc{justify-self:start;align-self:start;min-height:44px;border:0;background:none;padding:0;color:var(--hero-fg);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 /* Plan, fase y otros días, plegados (32.11) */
 .card>h2.solo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#plan-card,#rd-card{position:relative}#nut-av{display:flex;flex-direction:column;gap:10px}#nut-av[hidden]{display:none}#nut-av .tip{margin:0}
+#plan-card,#rd-card,#bp-card,#rep-card{position:relative}#nut-av{display:flex;flex-direction:column;gap:10px}#nut-av[hidden]{display:none}#nut-av .tip{margin:0}
 .grp .gt small.ojo{color:var(--warn);font-weight:600}
+/* Salud más corta (32.12) */
+#ta-card{background:none;border:0;box-shadow:none;padding:0 4px}#ta-card .hub-l a{min-height:60px}
+#p-ritmo[hidden]{display:none}#p-ritmo .p-eta{margin-top:12px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2579,16 +2582,14 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 <h2 class="sect">Evolución corporal</h2>
 <div class="card" id="peso-card">
       <h2>Evolución del peso</h2>
-      <div class="grid2">
-        <div><small>Promedio 7 días</small><div class="big" id="p-prom">–</div></div>
-        <div><small>Esperado hoy según el plan</small><div class="big" id="p-esp">–</div></div>
-      </div>
       <div class="track" aria-hidden="true"><div class="fill" id="p-fill"></div><div class="mark" id="p-mark"></div></div>
       <div class="trackl"><span id="tl-0"></span><span id="tl-1"></span><span id="tl-2"></span></div>
       <p class="tip" id="p-ajuste"></p>
-      <p class="note p-eta" id="p-eta" hidden></p>
       <div class="chbox" id="ch-peso"></div>
+      <details class="more" id="p-ritmo"><summary>Ver ritmo y fecha estimada</summary>
       <div class="chbox" id="ch-ritmo"></div>
+      <p class="note p-eta" id="p-eta" hidden></p>
+      </details>
       <details class="more"><summary>Ver semana por semana</summary><div class="tbl"><table><thead><tr><th>Semana</th><th class="num">Promedio</th><th class="num">Esperado</th><th class="num">Pesajes</th></tr></thead><tbody id="p-semanas"></tbody></table></div></details>
     </div>
 <div class="grp-list">
@@ -2689,8 +2690,13 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       </ul>
       <p class="note">Fuente: Bhasin et al., guía de la Endocrine Society, J Clin Endocrinol Metab 103:1715 (2018). La app informa y avisa; las decisiones sobre el tratamiento son de tu médico.</p>
     </div>
+<div class="tip bad" id="bp-alert" role="alert" tabindex="-1" hidden></div>
+<div class="grp-list">
+<details class="grp" id="grp-sal-bp">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></span><span class="gt"><b>Presión arterial</b><small id="gs-bp"></small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
 <div class="card" id="bp-card">
-      <h2>Presión arterial</h2>
+      <h2 class="solo">Presión arterial</h2>
       <p class="sub" id="bp-sub"></p>
       <div class="row3">
         <div class="field"><label for="bp-s">Máxima</label><input type="number" id="bp-s" inputmode="numeric" placeholder="120"></div>
@@ -2698,23 +2704,12 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <div class="field"><label for="bp-p">Pulso</label><input type="number" id="bp-p" inputmode="numeric" placeholder="65"></div>
       </div>
       <p class="err" id="bp-err" hidden></p>
-      <div class="tip bad" id="bp-alert" role="alert" tabindex="-1" hidden></div>
       <button class="ghost" type="button" id="bp-add">Guardar medición</button>
       <div class="chbox" id="ch-bp"></div>
       <ul class="log" id="bp-list"></ul>
     </div>
-<div class="card" id="rep-card">
-      <h2>Informe para la consulta</h2>
-      <p class="sub">Una hoja con tus registros para llevarle al médico o al nutricionista: peso y medidas, presión, análisis, medicación y hábitos. Se arma en el teléfono y no sale de acá hasta que la imprimas o la compartas.</p>
-      <div class="field"><label for="rep-n">Período</label><select id="rep-n"><option value="28">Últimas 4 semanas</option><option value="56">Últimas 8 semanas</option><option value="84">Últimas 12 semanas</option></select></div>
-      <div class="grid2">
-        <button class="primary" type="button" id="rep-go">Imprimir o guardar en PDF</button>
-        <button class="ghost" type="button" id="rep-ver" aria-expanded="false" aria-controls="rep-doc">Ver antes</button>
       </div>
-      <div class="rep-doc" id="rep-doc" hidden></div>
-      <p class="note">En el teléfono, en la ventana de impresión elegí «Guardar como PDF». Los análisis salen con su último valor aunque sean de antes del período.</p>
-    </div>
-<div class="grp-list">
+    </details>
 <details class="grp" id="grp-sal-lab">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3.5h5M10.5 3.5v6l-5 8.5a1.8 1.8 0 0 0 1.6 2.6h9.8a1.8 1.8 0 0 0 1.6-2.6l-5-8.5v-6"/><path d="M7.5 15h9"/></svg></span><span class="gt"><b>Laboratorio y observaciones</b><small>Análisis de sangre y notas con fecha</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
@@ -2813,7 +2808,23 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
     </div>
       </div>
     </details>
+    <details class="grp" id="grp-sal-rep">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.5 3.5h8l3.5 3.5v13.5h-11.5zM14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><span class="gt"><b>Informe para la consulta</b><small>Peso, presión, análisis y medicación en una hoja</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
+<div class="card" id="rep-card">
+      <h2 class="solo">Informe para la consulta</h2>
+      <p class="sub">Una hoja con tus registros para llevarle al médico o al nutricionista: peso y medidas, presión, análisis, medicación y hábitos. Se arma en el teléfono y no sale de acá hasta que la imprimas o la compartas.</p>
+      <div class="field"><label for="rep-n">Período</label><select id="rep-n"><option value="28">Últimas 4 semanas</option><option value="56">Últimas 8 semanas</option><option value="84">Últimas 12 semanas</option></select></div>
+      <div class="grid2">
+        <button class="primary" type="button" id="rep-go">Imprimir o guardar en PDF</button>
+        <button class="ghost" type="button" id="rep-ver" aria-expanded="false" aria-controls="rep-doc">Ver antes</button>
+      </div>
+      <div class="rep-doc" id="rep-doc" hidden></div>
+      <p class="note">En el teléfono, en la ventana de impresión elegí «Guardar como PDF». Los análisis salen con su último valor aunque sean de antes del período.</p>
     </div>
+      </div>
+    </details>
+</div>
 <h2 class="sect" id="tendencias">Tendencias y análisis</h2>
 
 <div class="grp-list">
@@ -2851,7 +2862,6 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
     </details>
     </div>
 <div class="card hub" id="ta-card">
-      <p class="sub">Los análisis de entrenamiento y de nutrición están en su sección, junto a los datos que analizan. Desde acá llegás directo.</p>
       <ul class="hub-l">
         <li><a href="#entreno" data-go="grp-ent-prog"><b>Análisis de entrenamiento</b><small>Series por músculo, fuerza estimada, carga y DOTS · Entreno</small></a></li>
         <li><a href="#nutricion" data-go="grp-nut-adh"><b>Análisis nutricional</b><small>Tu semana contra el objetivo, racha y últimos 14 días · Nutrición</small></a></li>
@@ -4491,7 +4501,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!ps.hidden)ps.textContent="Dormís "+dec(sla)+" h de promedio. En déficit, dormir 5,5 h en vez de 8,5 h hizo perder 60% más de masa magra (Nedeltcheva et al., 2010). Antes de bajar calorías, priorizá el sueño o sumá 150-200 kcal.";
     $("p-trt").hidden=!trtOn();
     var w=wavg(k,7),ex=expW(k);
-    $("p-prom").textContent=w.n?dec(w.v):"–";$("p-esp").textContent=ex?dec(ex):"–";$("p-esp").parentNode.hidden=!ex;$("p-fill").parentNode.hidden=!(d&&cfg.prof.goal==="perder");
+    $("p-fill").parentNode.hidden=!(d&&cfg.prof.goal==="perder");
     if(d&&cfg.prof.goal==="perder"){var a0=cfg.prof.w0,a2=d.wGoal,cur=w.n?w.v:a0,frac=a0>a2?Math.min(1,Math.max(0,(a0-cur)/(a0-a2))):(cur<=a2?1:0);
       $("p-fill").style.width=(frac*100)+"%";$("p-mark").style.left=((a0-d.wMid)/(a0-a2)*100)+"%";
       $("tl-0").textContent=dec(a0);$("tl-1").textContent=dec(d.wMid)+" ("+dec0(cfg.prof.bfMid)+"%)";$("tl-2").textContent=dec(a2)+" ("+dec0(cfg.prof.bfGoal)+"%)";}
@@ -4501,10 +4511,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var tp=$("p-ajuste"),w1=wavg(shift(k,-7),7),w2=wavg(shift(k,-14),7),lossPct=w.n&&w1.n?(w1.v-w.v)/w1.v*100:0,lossPct2=w1.n&&w2.n?(w2.v-w1.v)/w2.v*100:0;
     if(w.n>=3&&w1.n>=3&&w2.n>=3&&w.v>=w1.v-0.1&&w1.v>=w2.v-0.1&&!(p&&(p.pause||p.maint))&&cfg.prof.goal==="perder"){tp.className="tip bad";tp.textContent="Dos semanas sin bajar. Quitá 150 kcal de carbohidratos o sumá 2.000 pasos por día. Solo una de las dos.";}
     else if(w.n>=3&&w1.n>=3&&w2.n>=3&&lossPct>1&&lossPct2>1){tp.className="tip warn";tp.textContent="Estás bajando más del 1% de tu peso por semana. Sumá 150 kcal para no perder músculo (Helms, Aragon y Fitschen, 2014).";}
+    /* Cerca del plan hoy, pero bajando a menos de la mitad de lo previsto hace dos semanas: no es «en línea» */
+    else if(w.n>=3&&w2.n>=3&&ex&&cfg.prof.goal==="perder"&&!(p&&(p.pause||p.maint))&&Math.abs(w.v-ex)<=0.8&&w.v-ex>0.2&&expW(shift(k,-14))-ex>0.3&&w2.v-w.v<(expW(shift(k,-14))-ex)*0.5){tp.className="tip warn";
+      tp.textContent="Estás a "+dec(w.v-ex)+" kg de lo esperado, pero venís más lento que el plan: "+dec(Math.max(0,(w2.v-w.v)/2),2)+" kg por semana en vez de "+dec((expW(shift(k,-14))-ex)/2,2)+". Antes de tocar las calorías, revisá que esté todo anotado.";}
     else if(w.n>=3&&ex){var dif=w.v-ex;tp.className=dif>0.8?"tip warn":"tip ok";
       tp.textContent=dif>0.8?"Estás "+dec(dif)+" kg arriba de lo esperado. Revisá la tira de días: ahí está la diferencia.":dif<-0.8?"Vas "+dec(-dif)+" kg adelantado. No aceleres: el plan está calculado para conservar músculo.":"Vas en línea con el plan.";}
     else if(w.n>=3){tp.className="tip";tp.textContent=!d?"Ya tenés pesajes para ver la tendencia. Cargá tu perfil en Más para compararla con lo esperado según tu objetivo.":"Mirá la tendencia en el gráfico: hoy tu objetivo no tiene un peso esperado para comparar.";}
     else{tp.className="tip";tp.textContent="Pesate en ayunas al menos 3 veces por semana para ver "+(d?"si vas en línea con el plan.":"tu tendencia.");}
+    $("p-ritmo").hidden=!(w.n>=2&&w1.n>=2);
     safe(function renderEtaS(){renderEta(k,w,d);});
     var tb=$("p-semanas");tb.textContent="";
     for(var i=0;i<4;i++){var end=shift(k,-7*i),a=wavg(end,7),tr=el("tr"),e2=expW(shift(end,-3));
@@ -7092,11 +7106,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       else{$("trt-prox").textContent="–";$("trt-sub").textContent="Todavía no hay registros.";}
       $("trt-hoy").disabled=last===k;$("trt-undo").hidden=last!==k;
       $("trt-hist").textContent=trt.length?"Anotadas: "+trt.slice(-5).reverse().map(fd).join(", "):"";}
+    if(!M.bp)$("bp-alert").hidden=true;
     if(M.bp){var bl=$("bp-list");bl.textContent="";var bp=S.bp.slice().reverse();
       bp.slice(0,6).forEach(function(x){var c=bpClass(x.s,x.di),li=el("li");li.appendChild(el("span",fd(x.d)+": "+x.s+"/"+x.di+(x.p?" · pulso "+x.p:"")));
         li.appendChild(el("span",c[1],"pill "+c[0]));li.appendChild(delBtn("Borrar la presión del "+fd(x.d),function(){delSal("bp",x,"presión "+x.s+"/"+x.di+" del "+fd(x.d));}));bl.appendChild(li);});
       var lastBp=bp[0],alr=$("bp-alert"),hot=!!(lastBp&&bpCrisis(lastBp.s,lastBp.di)&&diff(lastBp.d,k)<=1);alr.hidden=!hot;
       if(hot)alr.textContent="Tu última presión es muy alta: "+lastBp.s+"/"+lastBp.di+" ("+fd(lastBp.d)+"). Sentate, descansá 5 minutos y volvé a medir. Si sigue en 180/120 o más, consultá con urgencia a un médico. Si además tenés dolor de pecho, falta de aire, dolor de cabeza fuerte, visión borrosa, debilidad o dificultad para hablar, andá a una guardia o llamá al 107. Esta app no reemplaza la atención médica.";
+      var toca=!!lastBp&&diff(lastBp.d,k)>7;$("gs-bp").textContent=!lastBp?"Sin mediciones todavía":toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días":"Última: "+lastBp.s+"/"+lastBp.di+", "+fd(lastBp.d);$("gs-bp").classList.toggle("ojo",toca);
       $("bp-sub").textContent=!lastBp?"Una vez por semana, sentado y en reposo. Todavía no hay mediciones.":diff(lastBp.d,k)>7?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días.":"Una vez por semana, sentado y en reposo.";}
     if(M.waist){var H=cfg.prof.height,wl=$("w-list");wl.textContent="";var ws=S.waist.slice().reverse();
       ws.slice(0,6).forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d)));
@@ -7793,7 +7809,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.11";
+  var APPV="32.12";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -7841,7 +7857,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function sgn(v,p){return (v>0?"+":v<0?"−":"")+dec(Math.abs(v),p==null?1:p);}
   function dashData(key){var k=today();
     if(key==="peso"){var w=wavg(k,7),t=wTrend(28);if(!w.n)return {v:"–",s:"Anotá el peso en ayunas en Hábitos de hoy.",kd:"med",go:"peso"};
-      return {v:dec(w.v)+" kg",s:"promedio de "+w.n+(w.n===1?" pesaje":" pesajes")+(t&&t.n>=5?"; "+sgn(t.wk,2)+" kg por semana":""),kd:"cal",go:"p-prom"};}
+      return {v:dec(w.v)+" kg",s:"promedio de "+w.n+(w.n===1?" pesaje":" pesajes")+(t&&t.n>=5?"; "+sgn(t.wk,2)+" kg por semana":""),kd:"cal",go:"p-ajuste"};}
     if(key==="adh"){var ok=0,an=0;for(var i=1;i<=7;i++){var st=status(shift(k,-i));if(st==="ok"||st==="bad"){an++;if(st==="ok")ok++;}}
       return an?{v:ok+" de "+an,s:"días cumplidos, sin contar hoy",kd:"cal",go:"na-card"}:{v:"–",s:"Todavía no hay días anotados.",kd:"cal",go:"qa-txt"};}
     if(key==="semana"){var sk=0,n=0,tg=0;for(var j=1;j<=7;j++){var kj=shift(k,-j),dj=days[kj];if(dj&&Array.isArray(dj.e)&&dj.e.length){var tj=tgt(kj);sk+=sum(dj).k;tg+=(tj.min+tj.max)/2;n++;}}
@@ -7992,7 +8008,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","p-prom","p-esp","ch-peso","td-real","td-est","trt-prox","trt-sub","trt-hist","ch-med","bp-list","ch-bp","w-list","ch-hto","obs-list","p-semanas"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","trt-prox","trt-sub","trt-hist","ch-med","bp-list","ch-bp","w-list","ch-hto","obs-list","p-semanas"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
@@ -8556,7 +8572,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var day=Math.floor(Date.now()/864e5);return ok[day%ok.length];}
   function frAct(mom){var a={abrir:["Anotar una comida",function(){reveal($("qa-txt"),"hoy");}],sinAnotar:["Anotar ahora",function(){reveal($("qa-txt"),"hoy");}],pasado:["Anotar todo lo que comí",function(){reveal($("qa-txt"),"hoy");}],
       pasos:["Marcar los pasos",function(){reveal($("pasos"),"hoy");}],pre:["Ir a la rutina",function(){reveal($("g-titulo"),"entreno");}],post:["Anotar las cargas",function(){reveal($("g-titulo"),"entreno");}],
-      salto:["Ver la rutina de hoy",function(){reveal($("g-titulo"),"entreno");}],bajo:["Ver el peso",function(){reveal($("p-prom"),"plan");}],estanco:["Revisar el peso y el registro",function(){reveal($("p-prom"),"plan");}],
+      salto:["Ver la rutina de hoy",function(){reveal($("g-titulo"),"entreno");}],bajo:["Ver el peso",function(){reveal($("p-ajuste"),"salud");}],estanco:["Revisar el peso y el registro",function(){reveal($("p-ajuste"),"salud");}],
       cuidado:["Ver las calorías de hoy",function(){reveal($("comidas"),"hoy");}]};return a[mom]||null;}
   function renderFrase(force){var card=$("fr-card");if(!card)return;var mode=cfg.frases||"mixto";setIf("px-fr",mode);
     $("px-fr-n").textContent=mode==="no"?"No se muestran frases.":mode==="mixto"?"Las frases duras aparecen antes y después de entrenar, si saltaste un entreno o te faltan los pasos. Con la comida, siempre motivadoras.":mode==="d"?"Duras en todos los momentos. Igual nunca apuntan al cuerpo ni proponen compensar comiendo menos.":"Motivadoras en todos los momentos.";
@@ -9215,7 +9231,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#ses-card","Resumen de la sesión",2,"entreno"],["t:Cómo entrenar en déficit","Cómo entrenar en déficit",2,"entreno"],["#z2","Cardio Zona 2",2,"entreno"],["#mus-tip","Series por músculo",2,"entreno"],
     ["#f-lifts","Progreso de fuerza",3,"entreno"],["#ch-carga","Carga de entrenamiento",3,"entreno"],["#dl-go","Semana de descarga",3,"entreno"],
     ["t:Resumen de la semana","Resumen de la semana",2,"salud"],["t:Sueño y dieta","Sueño y dieta",2,"salud"],["t:Cocinar en dos tandas","Cocinar en dos tandas",2,"nutricion"],["t:Lista de compras","Lista de compras",2,"nutricion"],["#coach-card","Entrenador semanal",4,"salud"],
-    ["#p-prom","Peso promedio y esperado",2,"salud"],["t:Las fases","Las fases",2,"nutricion"],["#td-real","Mantenimiento medido",3,"nutricion"],["t:Cuándo ajustar","Cuándo ajustar",3,"nutricion"],["t:Fuerza relativa","Fuerza relativa (DOTS, Wilks, IPF GL)",3,"entreno"],["t:Objetivos a mano","Objetivos a mano",4,"nutricion"],
+    ["#p-ajuste","Peso promedio y esperado",2,"salud"],["t:Las fases","Las fases",2,"nutricion"],["#td-real","Mantenimiento medido",3,"nutricion"],["t:Cuándo ajustar","Cuándo ajustar",3,"nutricion"],["t:Fuerza relativa","Fuerza relativa (DOTS, Wilks, IPF GL)",3,"entreno"],["t:Objetivos a mano","Objetivos a mano",4,"nutricion"],
     ["#isak-card","Evaluaciones de composición corporal",2,"salud"],["#bc-card","Calculadora de composición corporal",2,"salud"],
     ["#kd-card","Cómo leer los números",2,"mas"],["#sp-card","Tus suplementos",2,"salud"],["t:Base teórica","Base teórica",4,"mas"],["t:Autores de referencia","Autores de referencia",4,"mas"],["t:Ruta de estudio","Ruta de estudio",4,"mas"]];
   /* Mientras corre applyLevels se recuerda cada búsqueda: buscar una tarjeta por su título recorre toda la página */
@@ -9283,7 +9299,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["t:Cocinar en dos tandas",["Cociná la proteína y el carbohidrato base dos veces por semana; variá con salsas y verduras.","Porcioná en recipientes al cocinar: la porción ya decidida evita servirse de más."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
     ["t:Lista de compras",["Generala después de elegir el plan de la semana y tachá lo que ya tenés.","Cargá precios para ver el costo semanal."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
     ["#p-fase",["Seguí la fase actual sin saltearla: cada una tiene su meta de peso y su fecha.","Si llegás antes a la meta, la app pasa a la siguiente; no hace falta forzar."],"Bajar entre 0,5 y 1% del peso por semana preserva mejor la masa magra en atletas que ir más rápido (Garthe et al., 2011; Helms et al., 2014).","B"],
-    ["#p-prom",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana.","Compará el promedio de 7 días con el peso esperado, no el número del día."],"El promedio de 7 días filtra las variaciones de agua; la diferencia con lo esperado es lo que decide si hay que ajustar.","C"],
+    ["#p-ajuste",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana.","Compará el promedio de 7 días con el peso esperado, no el número del día."],"El promedio de 7 días filtra las variaciones de agua; la diferencia con lo esperado es lo que decide si hay que ajustar.","C"],
     ["#td-real",["Anotá todo y pesate seguido: con 10 días anotados y 8 pesajes empieza a calcular.","Si el medido y el estimado difieren más de 150 kcal, confiá en el medido."],"Las fórmulas de gasto aciertan dentro del 10% en la mayoría de las personas, pero pueden errar más en individuos (Frankenfield et al., 2005). El medido sale de tu propio peso y lo que comiste (Hall, 2008).","B"],
     ["t:Las fases",["Planificá pausas a mantenimiento de 1 o 2 semanas cada 6 a 12 semanas de déficit.","En las pausas no recortes entrenamiento: es cuando más rinde."],"Alternar 2 semanas de déficit con 2 de mantenimiento dio más pérdida de grasa que el déficit continuo en hombres con obesidad (Byrne et al., 2018).","B"],
     ["t:Cuándo ajustar",["No ajustes por una semana mala: esperá 2 semanas seguidas de desvío.","Cambiá una sola cosa por vez (calorías o pasos), no las dos."],"Un cambio por vez permite saber qué funcionó; dos semanas filtran el ruido del agua.","C"],
