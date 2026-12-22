@@ -686,14 +686,8 @@ ul.rules{margin:0;padding-left:18px;font-size:15px;display:flex;flex-direction:c
 .prod-row{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:6px}
 .prod-row .ghost{padding:8px 10px;font-size:14px}
 .prod-row input{padding:8px 10px;font-size:14px}
-.rt-disp{font-family:var(--display);font-weight:700;font-size:76px;line-height:1;text-align:center;font-variant-numeric:tabular-nums;margin:4px 0}
-#rt-card[data-state="warn"] .rt-disp,#rt-bar[data-state="warn"] #rt-bar-t{color:var(--warn)}
-#rt-card[data-state="done"] .rt-disp,#rt-bar[data-state="done"] #rt-bar-t{color:var(--ok)}
-#rt-card[data-state="pause"] .rt-disp{color:var(--muted)}
-.rt-ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px}
 .rt-ex{grid-column:2 / -1;justify-self:start;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--accent)}
 #rt-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#rt-bar .label{flex:none}
 #rt-bar-t{font-family:var(--display);font-weight:700;font-size:32px;line-height:1;font-variant-numeric:tabular-nums;flex:1;min-width:0}
 #rt-bar button{padding:8px 10px;font-size:14px}
 body.rt-on{padding-bottom:100px}
@@ -1278,8 +1272,6 @@ h2.sect[id]{scroll-margin-top:12px}
 /* La barra de descanso va arriba del menú: una regla posterior la dejaba tapada */
 @media (max-width:959px){#rt-bar{bottom:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:10px}body.rt-on{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}body.rt-on .toasts{bottom:calc(148px + env(safe-area-inset-bottom,0px))}}
 /* Movimiento de la interfaz (31.82) */
-#rt-bar::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--accent);transform:scaleX(var(--p,1));transform-origin:left}
-#rt-bar[data-state="warn"]::before{background:var(--warn)}
 @media (prefers-reduced-motion: no-preference){
   #rt-bar::before{transition:transform .25s linear}
   #rt-bar:not([hidden]){animation:sube .24s cubic-bezier(.2,.8,.3,1)}
@@ -1511,6 +1503,20 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .ex.fold>*{display:none}.ex.fold>input,.ex.fold>.ex-ed{display:block}.ex.fold>label{display:flex;grid-column:2}
 .ex.fold>.ex-ed{grid-column:3;grid-row:1}
 .ex.fold>label>*{display:none}.ex.fold>label>b{display:block}.ex.fold>label>.ex-re{display:block;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* Descanso: la barra se vacía entera y dice qué serie sigue; la tarjeta queda en una fila de tiempos (32.6) */
+#rt-bar{--accent:var(--c-ent);flex-wrap:wrap;gap:4px 8px;overflow:hidden}
+#rt-bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c-ent-s);transform:scaleX(var(--p,1));transform-origin:left}
+#rt-bar[data-state="done"]::before{background:color-mix(in srgb,var(--ok) 16%,var(--surface));transform:none}
+#rt-bar[data-state="done"] #rt-bar-t{color:var(--ok)}
+#rt-bar[data-state="pause"]::before{opacity:.55}
+#rt-bar-n{flex:1 0 100%;min-width:0;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rt-bar-t{font-size:38px}
+#rt-bar button{background:var(--surface)}#rt-bar button.good{background:var(--ok)}
+@media (max-width:959px){#rt-bar{bottom:calc(65px + env(safe-area-inset-bottom,0px))}body.rt-on{padding-bottom:calc(192px + env(safe-area-inset-bottom,0px))}body.rt-on .toasts{bottom:calc(174px + env(safe-area-inset-bottom,0px))}}
+.rt-ts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:520px}
+.rt-ts button{min-height:48px;min-width:0;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--fg);font-family:var(--display);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;cursor:pointer}
+.rt-ts button[aria-pressed="true"]{background:var(--c-ent-s);border-color:var(--c-ent);color:var(--c-ent)}
+@media (max-width:330px){.rt-ts{gap:4px}.rt-ts button{font-size:16px}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1698,18 +1704,13 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
     </div>
 <div class="card" id="rt-card" data-state="idle">
       <h2>Descanso</h2>
-      <div class="chips" id="rt-presets"></div>
-      <div class="rt-disp" id="rt-disp" aria-live="polite">2:00</div>
-      <p class="sub" id="rt-sub" style="text-align:center"></p>
-      <p id="rt-why" hidden></p>
-      <div class="rt-ctrl">
-        <button class="ghost" type="button" id="rt-minus">−15 s</button>
-        <button class="primary" type="button" id="rt-start">Iniciar</button>
-        <button class="ghost" type="button" id="rt-plus">+15 s</button>
-      </div>
-      <button class="ghost" type="button" id="rt-reset">Reiniciar</button>
-      <p class="rt-tip" id="rt-tip" hidden></p>
-      <p class="note" id="rt-note"></p>
+      <p class="sub">Arranca solo cuando anotás una serie. Para usarlo aparte, tocá un tiempo.</p>
+      <div class="rt-ts" id="rt-presets" role="group" aria-label="Empezar un descanso"></div>
+      <details class="more" id="rt-det"><summary>Cómo se elige el tiempo</summary>
+        <p id="rt-why" hidden></p>
+        <p class="note" id="rt-note"></p>
+        <p class="rt-tip" id="rt-tip" hidden></p>
+      </details>
     </div>
 <div class="card" id="ses-card" hidden>
       <h2>Resumen de la sesión</h2>
@@ -3132,8 +3133,9 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
   </section>
 
   </main>
-  <div id="rt-bar" data-state="idle" hidden>
-    <span class="label">Descanso</span>
+  <span class="sr" id="rt-live" role="status"></span>
+  <div id="rt-bar" data-state="idle" role="group" aria-label="Descanso" hidden>
+    <span id="rt-bar-n"></span>
     <span id="rt-bar-t">2:00</span>
     <button class="ghost" type="button" id="rt-bar-plus">+15 s</button>
     <button class="good" type="button" id="rt-bar-p">Pausar</button>
@@ -7182,35 +7184,36 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.5,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.25);o.start(t0);o.stop(t0+0.3);}}catch(e){}}
   function lock(on){try{if(on&&!wl&&navigator.wakeLock)navigator.wakeLock.request("screen").then(function(l){wl=l;}).catch(function(){});
     if(!on&&wl){wl.release().catch(function(){});wl=null;}}catch(e){}}
+  /* Qué serie sigue: la próxima del mismo ejercicio (o de su par, en superserie); si ya está completo, la del primero sin terminar */
+  function rtNext(){var k=today(),d=days[k],sp=splitOf(d,k),ex=dayInfo(sp).ex,g=d&&d.g&&d.g.s===sp?d.g:null,st=ex.map(function(x,i){var e=exOf(g,i,x[0]),n=setsOf(x[1]);return {x:x,n:n,h:e.done?n:Math.min(n,e.sets||0)};}),by=function(n){return st.filter(function(q){return q.x[0]===n&&q.h<q.n;})[0];};
+    var pr=RT.last?ssPair(sp,RT.last,ex):null,q=RT.last?(pr&&!pr.first&&by(pr.o)||by(RT.last)):null;if(!q)q=st.filter(function(z){return z.h<z.n;})[0];
+    return q?"Sigue la serie "+(q.h+1)+" de "+q.n+": "+q.x[0]:st.length?"Terminaste las series de hoy":"Descanso";}
+  function rtSay(t){$("rt-live").textContent=t;}
   function rtRender(){var left=RT.run?(RT.end-Date.now())/1000:RT.left,paused=!RT.run&&!RT.done&&!!RT.paused;
     $("rt-bar").style.setProperty("--p",RT.done?"0":Math.max(0,Math.min(1,left/(RT.dur||1))).toFixed(3));
     if(FX.on){$("fx-rt").textContent=RT.done?"¡A la próxima serie!":RT.run?"Descanso: "+mmss(left):paused?"Descanso en pausa: "+mmss(left):"";$("fx-rest").hidden=!(RT.run||paused||RT.done);$("fx-rtp").hidden=RT.done;$("fx-rest").style.setProperty("--p",RT.done?"0":Math.max(0,Math.min(1,left/(RT.dur||1))).toFixed(3));}
     var st=RT.done?"done":RT.run?(left<=10?"warn":"run"):paused?"pause":"idle",txt=RT.done?"¡Serie!":mmss(left);
-    $("rt-disp").textContent=txt;$("rt-bar-t").textContent=txt;$("rt-card").dataset.state=st;$("rt-bar").dataset.state=st;
-    $("rt-start").textContent=RT.run?"Pausar":paused?"Seguir":"Iniciar "+mmss(RT.dur);
+    $("rt-bar-t").textContent=txt;$("rt-bar").dataset.state=st;$("rt-bar-plus").hidden=RT.done;
     $("rt-bar-p").textContent=RT.run?"Pausar":"Seguir";$("rt-bar-p").hidden=RT.done;
-    var active=RT.run||paused||RT.done;$("rt-bar").hidden=!active;document.body.classList.toggle("rt-on",active);
-    $("rt-sub").textContent=RT.done?"Descanso terminado. A la próxima serie.":"Descanso de "+mmss(RT.dur);
+    var active=RT.run||paused||RT.done;$("rt-bar").hidden=!active;if(active){var nx=rtNext();if($("rt-bar-n").textContent!==nx)$("rt-bar-n").textContent=nx;}document.body.classList.toggle("rt-on",active);
     $("rt-note").textContent=(cfg.restAuto===false?"Cada ejercicio tiene su botón de descanso: "+mmss(cfg.restB||180)+" en los básicos y "+mmss(cfg.restA||120)+" en el resto, como elegiste en Más.":"Cada ejercicio trae su descanso según sea básico, accesorio o de un solo músculo, y según tu objetivo. Abrí «Más opciones» en cada ejercicio para ver la regla.")+" Al terminar suena y vibra. Dejá la pantalla prendida: con el teléfono bloqueado el sonido puede no salir.";
-    document.querySelectorAll("#rt-presets .chip").forEach(function(c){c.setAttribute("aria-pressed",+c.dataset.s===RT.dur?"true":"false");});}
+    document.querySelectorAll("#rt-presets button").forEach(function(c){c.setAttribute("aria-pressed",active&&!RT.done&&+c.dataset.s===RT.dur?"true":"false");});}
   function rtLoop(){if(!RT.run)return;var left=(RT.end-Date.now())/1000;
-    if(left<=0){RT.run=false;RT.left=0;RT.done=true;lock(false);beep(3);try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}
+    if(left<=0){RT.run=false;RT.left=0;RT.done=true;rtSay("Descanso terminado. "+rtNext()+".");lock(false);beep(3);try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300]);}catch(e){}
       clearInterval(rtTick);rtTick=null;clearTimeout(rtDoneT);rtDoneT=setTimeout(function(){if(RT.done){RT.done=false;RT.left=RT.dur;rtRender();}},8000);}
     rtRender();}
   function rtStart(sec){clearTimeout(rtDoneT);var rw=$("rt-why");if(RT.ex&&sec){var rp1=restPlan(RT.ex);rw.textContent=rp1.short+" "+rp1.why.split(" Ajuste fino")[0];rw.hidden=false;}else if(sec)rw.hidden=true;if(sec&&cfg.ax&&cfg.ax.tipsOff!==true){var tp=tipFor(RT.ex||null),rt=$("rt-tip");rt.textContent="";rt.appendChild(el("span",tp[0]));var sp0=el("span",tp[1]);sp0.appendChild(el("span",tp[2],"ac"));rt.appendChild(sp0);
-      var xb=el("button","×");xb.type="button";xb.setAttribute("aria-label","Ocultar el dato");xb.addEventListener("click",function(){rt.hidden=true;});rt.appendChild(xb);rt.hidden=false;}RT.ex=null;if(sec){RT.dur=sec;RT.left=sec;try{localStorage.setItem("rendicion-rt",String(sec));}catch(e){}}
+      var xb=el("button","×");xb.type="button";xb.setAttribute("aria-label","Ocultar el dato");xb.addEventListener("click",function(){rt.hidden=true;});rt.appendChild(xb);rt.hidden=false;}if(sec)RT.last=RT.ex?RT.ex[0]:null;RT.ex=null;if(sec){RT.dur=sec;RT.left=sec;try{localStorage.setItem("rendicion-rt",String(sec));}catch(e){}}
     if(RT.done||RT.left<=0)RT.left=RT.dur;RT.done=false;RT.paused=false;RT.end=Date.now()+RT.left*1000;RT.run=true;beep(0);lock(true);
-    if(!rtTick)rtTick=setInterval(rtLoop,250);rtRender();}
+    if(!rtTick)rtTick=setInterval(rtLoop,250);rtRender();if(sec)rtSay("Descanso de "+mmss(sec)+". "+rtNext()+".");}
   function rtPause(){if(!RT.run)return;RT.left=Math.max(0,(RT.end-Date.now())/1000);RT.run=false;RT.paused=true;lock(false);rtRender();}
   function rtReset(){clearTimeout(rtDoneT);RT.run=false;RT.done=false;RT.paused=false;RT.left=RT.dur;lock(false);clearInterval(rtTick);rtTick=null;rtRender();}
   function rtAdd(s){if(RT.done)return;if(RT.run){RT.end=Math.max(Date.now()+1000,RT.end+s*1000);}else{RT.left=Math.max(5,RT.left+s);}rtRender();}
-  [60,90,120,180,240,300].forEach(function(s){var b=el("button",mmss(s),"chip");b.type="button";b.dataset.s=String(s);
-    b.addEventListener("click",function(){if(RT.run)rtStart(s);else{RT.dur=s;RT.left=s;RT.done=false;RT.paused=false;try{localStorage.setItem("rendicion-rt",String(s));}catch(e){}rtRender();}});$("rt-presets").appendChild(b);});
-  $("rt-start").addEventListener("click",function(){if(RT.run)rtPause();else rtStart();});
+  [60,90,120,180,240,300].forEach(function(s){var b=el("button",mmss(s));b.type="button";b.dataset.s=String(s);b.setAttribute("aria-label","Descansar "+mmss(s));
+    b.addEventListener("click",function(){rtStart(s);});$("rt-presets").appendChild(b);});
   $("rt-bar-p").addEventListener("click",function(){if(RT.run)rtPause();else rtStart();});
-  $("rt-plus").addEventListener("click",function(){rtAdd(15);});$("rt-bar-plus").addEventListener("click",function(){rtAdd(15);});
-  $("rt-minus").addEventListener("click",function(){rtAdd(-15);});
-  $("rt-reset").addEventListener("click",rtReset);$("rt-bar-x").addEventListener("click",rtReset);
+  $("rt-bar-plus").addEventListener("click",function(){rtAdd(15);});
+  $("rt-bar-x").addEventListener("click",rtReset);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&RT.run){rtLoop();lock(true);}});
 
   /* ---------- Eventos: ¿Vale la pena? y hambre ---------- */
@@ -7639,7 +7642,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.5";
+  var APPV="32.6";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
