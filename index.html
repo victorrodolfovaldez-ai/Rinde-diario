@@ -1382,6 +1382,16 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
 .tile small{overflow-wrap:break-word}
 @media (max-width:480px){#off-list li{flex-direction:column;align-items:flex-start;gap:2px}#off-list li > span:first-child{flex:none}#rep-card .grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:350px){#l-mac{gap:8px}#l-mac .label{font-size:10.5px;letter-spacing:0}}
+/* Accesibilidad (31.98): letra más separada o más grande, y modo de alto contraste del sistema */
+#hoy-agua{white-space:normal;text-align:left;max-width:100%}#hoy-agua span{min-width:0;overflow-wrap:anywhere}#th-list .ac{overflow-wrap:anywhere}
+@media (forced-colors:active){
+.hero,.toast-i,.primary,.hero-btn{border:2px solid ButtonText}.hero,.toast-i{border-color:CanvasText}
+.primary:disabled,.hero-btn:disabled{border-color:GrayText}
+.tabs a[aria-current="page"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;outline-color:HighlightText}
+button[aria-pressed="true"],[role="tab"][aria-selected="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+.split,.split i,.nh-leg b::before,.legend i,.bm-leg i,.ch-leg i,.pleg i,.bar,.bar i,.bar span,.bar b,.track,.track .fill,.track .mark{forced-color-adjust:none}
+.split,.bar,.track{outline:1px solid CanvasText}
+}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1390,7 +1400,7 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
 <div class="wrap">
   <header class="top">
     <div class="tl"><h1 class="brand">Rinde diario</h1><div class="meta"><span class="date" id="fecha"></span><span class="sync" id="sync" data-s="local" title="Estado de guardado" role="status"><i aria-hidden="true"></i><span id="sync-t">Solo en este dispositivo</span></span><span class="saved" id="saved" aria-hidden="true" hidden>✓ Guardado</span></div></div>
-    <div class="acts"><button type="button" class="ibtn" id="cmd-open" aria-label="Buscar una función" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd></button></div>
+    <div class="acts"><button type="button" class="ibtn" id="cmd-open" aria-label="Buscar una función, Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd></button></div>
   </header>
   <nav class="tabs" aria-label="Secciones">
     <a href="#hoy" id="tab-hoy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Mi día</span></a><a href="#entreno" id="tab-entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entreno</span></a><a href="#nutricion" id="tab-nutricion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 21V3c-2 0-3.5 2.5-3.5 6v4h3.5"/></svg><span>Nutrición</span></a><a href="#salud" id="tab-salud"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12.5H10l1.4-2.4 2 4 1.4-1.6h1.7"/></svg><span>Salud</span></a><a href="#mas" id="tab-mas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Más</span></a>
@@ -3354,7 +3364,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var close=function(){if(!t.parentNode||t.classList.contains("out"))return;if(RMO||document.hidden){t.parentNode.removeChild(t);return;}t.classList.add("out");setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},200);};
     if(o.key){Array.prototype.slice.call(box.childNodes).forEach(function(x){if(x.dataset.key===o.key)box.removeChild(x);});t.dataset.key=o.key;}
     if(o.undo){var b=el("button",o.label||"Deshacer");b.type="button";b.addEventListener("click",function(){close();o.undo();});t.appendChild(b);}
-    box.appendChild(t);while(box.childNodes.length>3)box.removeChild(box.firstChild);setTimeout(close,o.ms||(o.undo?8000:5000));}
+    box.appendChild(t);while(box.childNodes.length>3)box.removeChild(box.firstChild);
+    /* Mientras se lo señala o tiene el foco, el aviso no se va: da tiempo a leerlo o a tocar «Deshacer» */
+    var ms=o.ms||(o.undo?8000:5000),h=0,go=function(){clearTimeout(h);h=setTimeout(close,ms);},stop=function(){clearTimeout(h);},sigue=function(){if(!t.matches(":hover")&&!t.contains(document.activeElement))go();};
+    t.addEventListener("pointerenter",stop);t.addEventListener("focusin",stop);t.addEventListener("pointerleave",sigue);t.addEventListener("focusout",function(){setTimeout(sigue,0);});go();}
+  /* Con teclado, el control enfocado nunca queda debajo de un aviso */
+  document.addEventListener("focusin",function(e){var x=e.target,bx=$("toasts");if(!bx||!bx.childNodes.length||bx.contains(x)||!x.matches||!x.matches(":focus-visible")||/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)&&document.body.classList.contains("typing"))return;
+    setTimeout(function(){if(document.activeElement!==x||!bx.childNodes.length)return;var a=x.getBoundingClientRect(),b=bx.getBoundingClientRect();if(a.bottom>b.top-8&&a.top<b.bottom)scrollBy(0,Math.min(a.bottom-b.top+16,Math.max(0,a.top-80)));},RMO?0:350);});
   function r50(x){return Math.round(x/50)*50;}
   function opt(sel,val,txt){var o=el("option",txt);o.value=val;sel.appendChild(o);return o;}
 
@@ -7488,7 +7504,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.97";
+  var APPV="31.98";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
