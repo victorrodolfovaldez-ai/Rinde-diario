@@ -902,6 +902,9 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .ring-k{width:110px;height:110px}
 #l-mac{grid-template-columns:repeat(3,minmax(0,1fr))}
 .res-row{display:flex;flex-wrap:wrap;gap:8px}
+.ag-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 12px;border-bottom:1px solid var(--line)}.ag-row button{min-height:44px;min-width:44px;flex:none}.ag-mid{flex:1 1 100%;order:-1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:14px;font-variant-numeric:tabular-nums}
+.ag-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ag-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+@media (prefers-reduced-motion: no-preference){.ag-bar i{transition:width .3s ease}}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-weight:600;font-size:14px}
 .pill svg{width:20px;height:20px;color:var(--accent)}
 .pill[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
@@ -1310,7 +1313,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <div><span class="label">Carbohidratos</span><span class="mv" id="l-c">–</span><div class="bar" aria-hidden="true"><i id="l-c-bar"></i></div></div>
       <div><span class="label">Grasa</span><span class="mv" id="l-f">–</span><div class="bar" aria-hidden="true"><i id="l-f-bar"></i></div></div>
     </div>
-<div class="res-row"><button type="button" class="pill" id="hoy-agua" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#ic-gota"/></svg><span id="hoy-agua-t">Agua</span></button></div>
+<div class="res-row"><button type="button" class="pill" id="hoy-agua" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#ic-gota"/></svg><span id="hoy-agua-t">Agua</span></button><button type="button" class="pill" id="hoy-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button></div>
 <p class="hoy-cons" id="hoy-cons"><span id="hoy-cons-t"></span> <a href="#nutricion" data-go="reg-card">Ver lo anotado</a></p>
 <details class="more"><summary>Ver detalle del día</summary><p class="note adv" id="l-mac-note" hidden></p><p class="note adv" id="l-pdist" hidden></p><div class="chbox" id="ch-kcal"></div></details>
     </div>
@@ -1364,6 +1367,7 @@ h2.sect[id]{scroll-margin-top:12px}
       <h2>Hábitos de hoy</h2>
       <label class="toggle" for="pasos"><span id="pasos-label">Hice mis pasos</span><input type="checkbox" id="pasos"></label>
       <label class="toggle" for="agua"><span id="agua-t">Tomé 3 litros de agua</span><input type="checkbox" id="agua"></label>
+      <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span id="ag-txt" aria-live="polite">0 ml</span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
       <label class="toggle" for="supl" id="supl-l">Tomé creatina y suplementos<input type="checkbox" id="supl"></label>
       <div class="sp-hoy" id="sp-hoy" hidden></div>
       <p class="note" id="sp-hint" hidden>Elegí tus suplementos en <a href="#salud" data-go="sp-card">Salud → Suplementación</a> para tildarlos uno por uno, con la dosis que te conviene.</p>
@@ -3161,6 +3165,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function dec(n,p){if(typeof n!=="number"||!isFinite(n))return "–";return n.toFixed(p==null?1:p).replace(".",",");}
   function dec0(n){return dec(n).replace(/,0$/,"");}
   function aguaL(){var v=cfg&&cfg.prof&&+cfg.prof.agua;return v>=0.5&&v<=8?v:3;}
+  function mlTxt(ml){return ml>=1000?String(Math.round(ml/10)/100).replace(".",",")+(ml===1000?" litro":" litros"):fmt(ml)+" ml";}
+  function aguaRow(d){var ml=d&&typeof d.aml==="number"?d.aml:0,goal=aguaL()*1000;if(!$("ag-txt"))return;$("ag-txt").textContent=(ml?mlTxt(ml):"0 ml")+" de "+aguaTxt()+(ml>=goal?" ✓":"");$("ag-fill").style.width=Math.min(100,ml/goal*100)+"%";$("ag-menos").disabled=!ml;}
+  /* Sumar o quitar agua por vasos; al llegar al objetivo se tilda sola */
+  function aguaAdd(ml){var r=rec(),before={agua:r.agua},goal=aguaL()*1000,cur=typeof r.aml==="number"?r.aml:0,nv=Math.max(0,Math.min(15000,cur+ml));if(nv===cur)return;
+    r.aml=nv;if(nv>=goal)r.agua=true;else if(cur>=goal&&ml<0)r.agua=false;save();
+    toast((ml>0?"Sumaste ":"Quitaste ")+mlTxt(Math.abs(ml))+": vas "+mlTxt(nv)+" de "+aguaTxt()+".",{undo:function(){var r2=rec(),a=Math.max(0,Math.min(15000,(typeof r2.aml==="number"?r2.aml:0)-(nv-cur)));if(a)r2.aml=a;else delete r2.aml;if(a>=goal||before.agua)r2.agua=true;else delete r2.agua;save();}});}
   function aguaTxt(){var v=aguaL();return String(v).replace(".",",")+(v===1?" litro":" litros");}
   function fd(k){var d=parse(k);return k.length===7?MES[d.getMonth()]+" "+d.getFullYear():d.getDate()+" "+MES[d.getMonth()];}
   function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
@@ -3305,7 +3315,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if("e" in d)o.e=Array.isArray(d.e)?d.e.filter(isObj).map(function(x){var y={id:String(x.id||Math.random().toString(36).slice(2)).slice(0,48),n:String(x.n==null?"Sin nombre":x.n).slice(0,200),k:nr(x.k,0,20000)||0,p:nr(x.p,0,2000)||0,m:typeof x.m==="string"?x.m.slice(0,40):0};
       if(nr(x.c,0,3000)!==null)y.c=x.c;if(nr(x.f,0,2000)!==null)y.f=x.f;return y;}).slice(0,300):[];
     if(o.e&&o.e.length>1){var seen={};o.e=o.e.filter(function(y){var sg=y.n+"|"+y.k+"|"+y.p+"|"+y.c+"|"+y.f;if(!(y.id in seen)){seen[y.id]=sg;return true;}if(seen[y.id]===sg){DEDUP++;return false;}y.id=y.id.slice(0,40)+"-"+Math.random().toString(36).slice(2,6);seen[y.id]=sg;return true;});}
-    [["peso",30,300],["sueno",0,16],["fc",30,130],["z2",0,600],["res",0,999],["pd",0,30]].forEach(function(r){if(r[0] in o){var v=nr(o[r[0]],r[1],r[2]);if(v===null)delete o[r[0]];else o[r[0]]=v;}});
+    [["peso",30,300],["sueno",0,16],["fc",30,130],["z2",0,600],["res",0,999],["pd",0,30],["aml",0,15000]].forEach(function(r){if(r[0] in o){var v=nr(o[r[0]],r[1],r[2]);if(v===null)delete o[r[0]];else o[r[0]]=v;}});
     ["steps","agua","supl","wu"].forEach(function(f){if(f in o)o[f]=!!o[f];});
     if("g" in o){if(isObj(o.g)&&typeof o.g.s==="string"){var ex={};if(isObj(o.g.ex))Object.keys(o.g.ex).slice(0,60).forEach(function(n){var e=o.g.ex[n];if(!isObj(e))return;var z={};if(e.done)z.done=true;
         if(nr(e.kg,0,700)!==null)z.kg=e.kg;if(nr(e.r,0,100)!==null)z.r=Math.round(e.r);if(nr(e.rir,0,10)!==null)z.rir=e.rir;if(nr(e.sets,0,60)!==null)z.sets=Math.round(e.sets);if(typeof e.ty==="string"&&/^[nwdf]{0,40}$/.test(e.ty)){z.ty=e.ty;z.sets=e.ty.replace(/w/g,"").length;}ex[n.slice(0,80)]=z;});
@@ -3744,7 +3754,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
     $("pasos-label").textContent=t.steps?"Hice "+fmt(t.steps)+" pasos o más":"Pasos (hoy no cuentan para cumplir)";
     $("agua-t").textContent="Tomé "+aguaTxt()+" de agua";
-    $("pasos").checked=!!(d&&d.steps);$("agua").checked=!!(d&&d.agua);$("supl").checked=!!(d&&d.supl);
+    $("pasos").checked=!!(d&&d.steps);$("agua").checked=!!(d&&d.agua);aguaRow(d);$("supl").checked=!!(d&&d.supl);
     setIf("peso",d&&typeof d.peso==="number"?d.peso:"");setIf("sueno",d&&typeof d.sueno==="number"?d.sueno:"");setIf("fc",d&&typeof d.fc==="number"?d.fc:"");
     if(dd&&!$("peso").value)$("peso").placeholder=dec(cfg.prof.w0);
 
@@ -7199,7 +7209,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="31.67";
+  var APPV="31.68";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8698,8 +8708,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     // anillo de calorías y barra de proteína (mismos números que el resto de Mi día)
     countTo($("kcal-in"),Math.round(s0.k),fmt);$("kcal-of").textContent="de "+fmt(t.max)+" kcal";setRing("kcal-ring",t.max?s0.k/t.max:0);$("kcal-ring").classList.toggle("over",s0.k>t.max);
     $("l-p").textContent=fmt(s0.p)+" de "+fmt(t.prot)+" g";var pb=$("l-p-bar");pb.style.width=(t.prot?Math.min(100,s0.p/t.prot*100):0)+"%";
-    var ab=$("hoy-agua");ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=d.agua?"Tomaste "+aguaTxt()+" de agua":"¿Tomaste "+aguaTxt()+" de agua? Marcalo";}
+    var ab=$("hoy-agua"),aml=typeof d.aml==="number"?d.aml:0;ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=d.agua?"Tomaste "+aguaTxt()+" de agua":aml?"Agua: "+mlTxt(aml)+" de "+aguaTxt():"¿Tomaste "+aguaTxt()+" de agua? Marcalo";}
   $("hoy-agua").addEventListener("click",function(){$("agua").click();});
+  $("hoy-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-bot").addEventListener("click",function(){aguaAdd(500);});$("ag-menos").addEventListener("click",function(){aguaAdd(-250);});
   function renderEntHero(){var k=today(),d=days[k],sp=splitOf(d,k),inf=dayInfo(sp),g=d&&d.g&&d.g.s===sp?d.g:null;
     $("eh-n").textContent=inf.ex.length?"Hoy: "+inf.n:"Hoy: descanso activo";var mm={};inf.ex.forEach(function(x){mm[x[3]]=(mm[x[3]]||0)+setsOf(x[1]);});
     var mb=$("eh-mus");mb.textContent="";Object.keys(mm).sort(function(a,b){return mm[b]-mm[a];}).slice(0,4).forEach(function(m0){mb.appendChild(el("span",MUSN[m0]||m0,"hchip"));});
