@@ -1619,6 +1619,10 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 .cl-tb .n0{color:var(--ok)}.cl-tb .n1{color:var(--warn)}.cl-tb .n2,.cl-tb .n3{color:var(--bad)}.cl-tb td:last-child,.cl-tb th:last-child{padding-left:12px}#cl-hh{margin-bottom:12px}
 @media(max-width:350px){.cl-tb th,.cl-tb td{padding-left:2px;padding-right:2px;font-size:13px}.cl-tb td:last-child,.cl-tb th:last-child{padding-left:6px}}
 .cl-tb td small{display:block;color:var(--muted);font-size:12px}#cl-res .chseg button{min-height:44px}
+/* Cardio y bici (32.20) */
+.bs-zt td:last-child,.bs-zt th:last-child{white-space:normal;padding-left:8px}
+@media(max-width:350px){.bs-zt th,.bs-zt td{font-size:13px}}
+#bs-list>li[hidden],#bx-list>li[hidden]{display:none}#z2~small,.field #z2+small{color:var(--muted)}#bs-zd .field{margin-top:8px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2001,40 +2005,9 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 <div class="card">
       <h2>Cardio Zona 2</h2>
       <p class="sub" id="z2-sub"></p>
-      <div class="field"><label for="z2">Minutos de cardio suave hoy</label><input type="number" id="z2" inputmode="numeric" min="0" max="600" placeholder="0"></div>
+      <div class="field"><label for="z2">Minutos de cardio suave hoy</label><input type="number" id="z2" inputmode="numeric" min="0" max="600" placeholder="0"><small>Sin contar la bici: esos minutos se suman solos.</small></div>
       <p class="tip" id="z2-tip"></p>
       <div class="chbox" id="ch-z2"></div>
-    </div>
-<div class="card" id="bx-card">
-      <h2>Entrenos de bolsa</h2>
-      <p class="sub">Rounds guiados en la bolsa: la app te marca el tiempo, el descanso y la combinación a tirar. Alcanza con guantes y la bolsa: no hace falta ningún otro elemento.</p>
-      <div class="tbl"><table class="bx-num"><caption class="sr">Números de los golpes</caption><thead><tr><th class="num">N.º</th><th>Golpe</th></tr></thead><tbody id="bx-leg"></tbody></table></div>
-      <p class="meta">«b» después del número = al cuerpo (por ejemplo 1-2b: jab a la cara y recto al cuerpo).</p>
-      <label class="toggle" for="bx-voz">Decir las combinaciones en voz alta<input type="checkbox" id="bx-voz"></label>
-      <div class="bxp" id="bx-prog"></div>
-      <details class="more" id="bx-guia"><summary>Técnica con el profe</summary><div id="bx-guia-in"></div></details>
-      <h3 class="bw-h">Sesiones sueltas</h3>
-      <ul class="bs-list" id="bx-list"></ul>
-      <p class="note">Si nunca entrenaste en bolsa, empezá con «Técnica» o «Cardio suave» y pegá al 60-70 %: la muñeca recta y el puño cerrado al impacto evitan la mayoría de las lesiones de mano.</p>
-    </div>
-<div class="card" id="bs-card">
-      <h2>Entrenos de bici</h2>
-      <p class="sub">Sesiones guiadas por zonas de pulso. Tocá «Empezar» y la app te va marcando cada tramo con cuenta regresiva y aviso.</p>
-      <div class="grid2">
-        <div class="field"><label for="bs-fc">Tu FC máxima (pulsaciones)</label><input type="number" id="bs-fc" inputmode="numeric" min="120" max="230" placeholder=""></div>
-        <div class="field"><span class="label">Dónde</span><label class="toggle" for="bs-tr">En rodillo<input type="checkbox" id="bs-tr"></label></div>
-      </div>
-      <p class="note" id="bs-fc-note"></p>
-      <div class="tbl"><table class="bs-zt"><caption class="sr">Zonas de entrenamiento</caption><thead><tr><th>Zona</th><th class="num">Pulsaciones</th><th>Cómo se siente</th></tr></thead><tbody id="bs-zones"></tbody></table></div>
-      <ul class="bs-list" id="bs-list"></ul>
-      <details class="more" id="bs-ev-box"><summary>Preparar una salida con fecha</summary>
-        <div class="grid2">
-          <div class="field"><label for="bs-ev-d">Fecha de la salida</label><input type="date" id="bs-ev-d"></div>
-          <div class="field"><label for="bs-ev-km">Kilómetros</label><input type="number" id="bs-ev-km" inputmode="decimal" min="10" max="600" step="1"></div>
-        </div>
-        <label class="toggle" for="bs-ev-n">Salgo de noche o vuelvo de noche<input type="checkbox" id="bs-ev-n"></label>
-        <div id="bs-ev-out" aria-live="polite"></div>
-      </details>
     </div>
 <div class="card" id="bike-card">
       <h2 id="b-titulo">Salidas largas en bici</h2>
@@ -2052,13 +2025,33 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <div class="chbox" id="ch-bike"></div>
       <ul class="log" id="b-list"></ul>
       <details class="more"><summary>Cómo progresar</summary><ul class="rules">
-        <li>Alargá la salida larga hasta 10% por semana, una sola por semana.</li>
-        <li>Los días de 60 km o más, la app te sube las calorías a mantenimiento. Comé durante la salida: 40-60 g de carbohidratos por hora desde la segunda hora.</li>
+        <li>Alargá la salida larga una vez por semana: 5 km más, o 10% si ya pasás los 50 km.</li>
+        <li>Los días de 60 km o más, la app te sube las calorías a mantenimiento. Comé durante la salida, desde la primera hora: 30 a 60 g de carbohidratos por hora si dura hasta 2 horas y media, 60 a 90 g si dura más (Jeukendrup, 2014).</li>
         <li>No hagas la salida larga el día antes de piernas.</li>
       </ul></details>
     </div>
-<div class="card" id="bw-card">
-      <h2>Mis salidas con el reloj</h2>
+<div class="card" id="bs-card">
+      <h2>Entrenos de bici</h2>
+      <p class="sub">Sesiones guiadas por zonas de pulso. Tocá «Empezar» y la app te va marcando cada tramo con cuenta regresiva y aviso.</p>
+      <label class="toggle" for="bs-tr">Entreno en rodillo<input type="checkbox" id="bs-tr"></label>
+      <details class="more" id="bs-zd"><summary>Tus zonas de pulso</summary>
+        <div class="field"><label for="bs-fc">Tu FC máxima (pulsaciones)</label><input type="number" id="bs-fc" inputmode="numeric" min="120" max="230" placeholder=""></div>
+        <p class="note" id="bs-fc-note"></p>
+        <div class="tbl"><table class="bs-zt"><caption class="sr">Zonas de entrenamiento</caption><thead><tr><th>Zona</th><th class="num">Pulsaciones</th><th>Cómo se siente</th></tr></thead><tbody id="bs-zones"></tbody></table></div>
+      </details>
+      <ul class="bs-list" id="bs-list"></ul>
+      <button class="ghost vermas" type="button" id="bs-list-mas" hidden></button>
+      <details class="more" id="bs-ev-box"><summary>Preparar una salida con fecha</summary>
+        <div class="grid2">
+          <div class="field"><label for="bs-ev-d">Fecha de la salida</label><input type="date" id="bs-ev-d"></div>
+          <div class="field"><label for="bs-ev-km">Kilómetros</label><input type="number" id="bs-ev-km" inputmode="decimal" min="10" max="600" step="1"></div>
+        </div>
+        <label class="toggle" for="bs-ev-n">Salgo de noche o vuelvo de noche<input type="checkbox" id="bs-ev-n"></label>
+        <div id="bs-ev-out" aria-live="polite"></div>
+      </details>
+    </div>
+<details class="card" id="bw-card">
+      <summary>Mis salidas con el reloj</summary>
       <p class="sub">Subí la foto del resumen del reloj o de la app (Garmin, Strava, Huawei, Polar…) y anotá los números. Si bajaste la actividad como archivo GPX o TCX, la app saca los números del archivo, en el teléfono. Así comparás una salida con otra.</p>
       <div class="bw-ph"><label class="qa-photo" id="bw-cam-l">📷 Sacar foto<input type="file" id="bw-cam" accept="image/*" capture="environment"></label><label class="qa-photo" id="bw-gal-l">🖼️ Galería<input type="file" id="bw-gal" accept="image/*"></label><label class="qa-photo" id="bw-gpx-l">📄 Archivo GPX o TCX<input type="file" id="bw-gpx"></label></div>
       <div class="bw-prev" id="bw-prev" hidden><img id="bw-img" alt="Foto del reloj que vas a guardar"><div class="bs-row"><button class="ghost" type="button" id="bw-read">Leer los números de la foto</button><button class="ghost" type="button" id="bw-rmph">Quitar la foto</button></div></div>
@@ -2069,13 +2062,17 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <div class="field"><label for="bw-km">Kilómetros</label><input type="number" id="bw-km" inputmode="decimal" step="0.01" min="0" max="600"></div>
         <div class="field"><label for="bw-time">Tiempo</label><input type="text" id="bw-time" inputmode="numeric" placeholder="1:25:00" autocomplete="off"><small id="bw-time-h"></small></div>
         <div class="field"><label for="bw-hr">FC media</label><input type="number" id="bw-hr" inputmode="numeric" min="40" max="230"></div>
-        <div class="field"><label for="bw-hrx">FC máxima</label><input type="number" id="bw-hrx" inputmode="numeric" min="40" max="240"></div>
         <div class="field"><label for="bw-v">Velocidad media (km/h)</label><input type="number" id="bw-v" inputmode="decimal" step="0.1" min="1" max="80"><small id="bw-v-h"></small></div>
+      </div>
+      <details class="more" id="bw-mas"><summary>Más datos del reloj</summary>
+      <div class="grid2">
+        <div class="field"><label for="bw-hrx">FC máxima</label><input type="number" id="bw-hrx" inputmode="numeric" min="40" max="240"></div>
         <div class="field"><label for="bw-kc">Calorías del reloj</label><input type="number" id="bw-kc" inputmode="numeric" min="0" max="20000"></div>
         <div class="field"><label for="bw-cad">Cadencia media (rpm)</label><input type="number" id="bw-cad" inputmode="numeric" min="20" max="200"></div>
         <div class="field"><label for="bw-up">Desnivel positivo (m)</label><input type="number" id="bw-up" inputmode="numeric" min="0" max="10000"></div>
       </div>
       <div class="field"><label for="bw-n">Nota</label><input type="text" id="bw-n" maxlength="120" placeholder="Ruta, viento, calor, cómo te sentiste"></div>
+      </details>
       <label class="toggle" for="bw-add" id="bw-add-l">Sumar los km a la bici de ese día<input type="checkbox" id="bw-add"></label>
       <p class="err" id="bw-err" role="alert" hidden></p>
       <div class="bs-row"><button class="primary" type="button" id="bw-save">Guardar salida</button><button class="ghost" type="button" id="bw-clear">Limpiar</button></div>
@@ -2091,7 +2088,20 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <li>«Metros por latido» es la velocidad dividida por el pulso. Si en la misma ruta sube, tu base aeróbica mejora (en entrenamiento se lo llama factor de eficiencia).</li>
         <li>Las calorías son la estimación de tu reloj. La app las muestra para comparar, pero no las usa para tu meta del día.</li>
       </ul></details>
-    </div>
+    </details>
+<details class="card" id="bx-card">
+      <summary>Entrenos de bolsa</summary>
+      <p class="sub">Rounds guiados en la bolsa: la app te marca el tiempo, el descanso y la combinación a tirar. Alcanza con guantes y la bolsa: no hace falta ningún otro elemento.</p>
+            <details class="more" id="bx-num-d"><summary>Qué golpe es cada número</summary><div class="tbl"><table class="bx-num"><caption class="sr">Números de los golpes</caption><thead><tr><th class="num">N.º</th><th>Golpe</th></tr></thead><tbody id="bx-leg"></tbody></table></div>
+      <p class="note">«b» después del número = al cuerpo (por ejemplo 1-2b: jab a la cara y recto al cuerpo).</p></details>
+      <label class="toggle" for="bx-voz">Decir las combinaciones en voz alta<input type="checkbox" id="bx-voz"></label>
+      <div class="bxp" id="bx-prog"></div>
+      <details class="more" id="bx-guia"><summary>Técnica con el profe</summary><div id="bx-guia-in"></div></details>
+      <h3 class="bw-h">Sesiones sueltas</h3>
+      <ul class="bs-list" id="bx-list"></ul>
+      <button class="ghost vermas" type="button" id="bx-list-mas" hidden></button>
+      <p class="note">Si nunca entrenaste en bolsa, empezá con «Técnica» o «Cardio suave» y pegá al 60-70 %: la muñeca recta y el puño cerrado al impacto evitan la mayoría de las lesiones de mano.</p>
+    </details>
       </div>
     </details>
 <details class="grp" id="grp-ent-lib">
@@ -3420,10 +3430,10 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
   </details>
 </div></div>
 <script>
-/* La app instalada solo puede conectarse con su propio sitio y con el pronóstico del tiempo (32.19), que recibe una zona y nada de lo guardado (31.97).
+/* La app instalada solo puede conectarse con su propio sitio (31.97), con el pronóstico del tiempo, que recibe una zona (32.19), y con Open Food Facts, que recibe un código de barras (32.20). Nada de lo guardado sale.
    Dentro de claude.ai no se aplica, porque ahí la página trae sus propias reglas. */
 (function(){if(window.claude||window.top!==window||!/^https?:$/.test(location.protocol))return;var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
-  m.content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.appendChild(m);})();
+  m.content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://api.open-meteo.com https://world.openfoodfacts.org; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.appendChild(m);})();
 (function(){
   var LS="rendicion-dias-v2", LSC="rendicion-config-v2", LSS="rendicion-salud-v1", LSB="rendicion-compras-v1", LSPL="rendicion-planes-v1";
 var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol",884,0,"F","Otros",null,null,0,100],["Aceite de oliva",884,0,"F","Otros",null,null,0,100],["Aceituna verde pulpa encurtida",145,1,"F","Otros",null,null,4,15],["Acelga",19,1.8,"V","Verduras",null,null,3.7,0.2],["Almendra",579,21,"F","Otros",null,null,22,50],["Apio",16,0.7,"V","Verduras",null,null,3,0.2],["Arroz blanco",360,7,"O","Cereales y panes",null,null,80,0.6],["Arroz integral",362,7.5,"O","Cereales y panes",null,null,76,2.7],["Arveja fresca",81,5.4,"V","Verduras",null,null,14,0.4],["Arveja fresca enlatada",68,4.4,"V","Verduras",null,null,12,0.4],["Atún en agua",116,26,"P","Pescados",null,null,0,1],["Avena arrollada",375,13,"O","Cereales y panes",null,null,60,7],["Banana",89,1.1,"O","Frutas",null,null,23,0.3],["Barra de arroz (Yogu Bar Gallo)",400,5,"O","Cereales y panes",20,"barra",75,9],["Berenjena",25,1,"V","Verduras",null,null,6,0.2],["Brócoli",34,2.8,"V","Verduras",null,null,7,0.4],["Cebolla",40,1.1,"V","Verduras",null,null,9,0.1],["Champiñones",22,3.1,"V","Verduras",null,null,3.3,0.3],["Chaucha",31,1.8,"V","Verduras",null,null,7,0.2],["Choclo enlatado en grano",81,2.3,"O","Verduras",null,null,17,1],["Choclo fresco",86,3.3,"O","Verduras",null,null,19,1.2],["Choco enlatado cremoso",72,1.7,"O","Verduras",null,null,17,0.5],["Coco rallado",660,6.9,"F","Otros",null,null,24,65],["Durazno fresco",39,0.9,"O","Frutas",null,null,10,0.3],["Espinaca",23,2.9,"V","Verduras",null,null,3.6,0.4],["Fideos secos",371,13,"O","Cereales y panes",null,null,75,1.5],["Frutilla cruda",32,0.7,"O","Frutas",null,null,7.7,0.3],["Garbanzos",364,19,"O","Cereales y panes",null,null,61,6],["Granola",433,10,"O","Cereales y panes",null,null,64,15],["Hamburguesas industrializadas de pollo",200,14,"P","Carnes",null,null,8,12],["Harina de Trigo integral",340,13,"O","Cereales y panes",null,null,72,2.5],["Harina de arroz",366,6,"O","Cereales y panes",null,null,80,1.4],["Huevo de gallina clara",52,11,"P","Huevos",35,"clara",0.7,0.2],["Huevo de gallina entero",143,12.6,"O","Huevos",50,"huevo",0.7,9.5],["Hígado",135,20,"P","Carnes",null,null,4,3.6],["Jamón cocido",105,17,"O","Carnes",15,"feta",1.5,3.5],["Kiwi",61,1.1,"O","Frutas",null,null,15,0.5],["Leche de vaca parcialmente descremada",40,3,"O","Lácteos",null,null,4.8,1],["Leche en polvo deslactosada con vitaminas A y D",496,26,"O","Lácteos",null,null,38,26],["Leche parcialmente descremada Fluida deslactosada con vitaminas A y D",40,3,"O","Lácteos",null,null,4.8,1],["Lechuga",15,1.4,"V","Verduras",null,null,2.9,0.2],["Lentejas",352,24,"O","Cereales y panes",null,null,60,1],["Manteca",717,0.9,"F","Otros",null,null,0.1,81],["Mantequilla de maní sin azúcar",588,25,"F","Otros",null,null,20,50],["Manzana con piel",52,0.3,"O","Frutas",null,null,14,0.2],["Masa de empanadas",300,7,"O","Cereales y panes",null,null,50,8],["Masa para tacos comercial",300,8,"O","Cereales y panes",25,"tortilla",50,7.5],["Mayonesa",680,1,"F","Otros",null,null,0.6,75],["Mayonesa reducida en calorías",300,1,"F","Otros",null,null,6,30],["Merluza",80,17,"P","Pescados",null,null,0,1.3],["Mermelada de frutas",250,0.4,"O","Otros",null,null,62,0.1],["Miel",304,0.3,"O","Otros",null,null,82,0],["Morrón rojo",31,1,"V","Verduras",null,null,6,0.3],["Morrón verde ó amarillo",20,0.9,"V","Verduras",null,null,4.6,0.2],["Mostaza",66,4,"V","Otros",null,null,5,4],["Naranja",47,0.9,"O","Frutas",null,null,12,0.1],["Nuez Pelada",654,15,"F","Otros",null,null,14,65],["Palta",160,2,"F","Frutas",null,null,8.5,15],["Pan Lactal con salvado",230,10.8,"O","Cereales y panes",25,"rebanada",41,2.5],["Pan frances",270,9,"O","Cereales y panes",null,null,56,1],["Pan lactal",258,10,"O","Cereales y panes",25,"rebanada",46,3.8],["Pan rallado",395,13,"O","Cereales y panes",null,null,72,6],["Papa",77,2,"O","Verduras",null,null,17,0.1],["Pera",57,0.4,"O","Frutas",null,null,15,0.1],["Pollo sin piel",120,22,"P","Carnes",null,null,0,3.5],["Proteína de suero de leche",400,80,"P","Otros",30,"scoop",8,5.3],["Puerro",61,1.5,"V","Verduras",null,null,14,0.3],["Queso Cuartirolo",290,20,"O","Lácteos",null,null,2,22],["Queso Reggianito",390,32,"O","Lácteos",null,null,3,28],["Queso de máquina",340,25,"O","Lácteos",10,"feta",1,26],["Queso descremado untable",150,15,"O","Lácteos",null,null,4,8],["Quinoa (peso en crudo)",368,14,"O","Cereales y panes",null,null,64,6],["Ravioles frescos",260,10,"O","Cereales y panes",null,null,35,9],["Remolacha",43,1.6,"V","Verduras",null,null,10,0.1],["Ricota",150,11,"O","Lácteos",null,null,4,10],["Rúcula",25,2.6,"V","Verduras",null,null,3.7,0.7],["Semilla de Lino",534,18,"F","Otros",null,null,29,42],["Semilla de chía",486,17,"F","Otros",null,null,42,31],["Sorrentinos",250,10,"O","Cereales y panes",null,null,35,8],["Tomate conserva en lata",25,1.2,"V","Verduras",null,null,4.5,0.2],["Tomate fresco",18,0.9,"V","Verduras",null,null,3.9,0.2],["Trigo Burgol",342,12,"O","Cereales y panes",null,null,76,1.3],["Turron",392,8.8,"O","Otros",25,"turrón",60,13],["Uva fresca",69,0.7,"O","Frutas",null,null,18,0.2],["Vacuno, asado vacio",250,18,"P","Carnes",null,null,0,20],["Vacuno, bife angosto",190,21,"P","Carnes",null,null,0,12],["Vacuno, bola de lomo",125,21,"P","Carnes",null,null,0,4.5],["Vacuno, carne picada especial",200,19,"P","Carnes",null,null,0,14],["Vacuno, cuadril",140,21,"P","Carnes",null,null,0,6.2],["Vacuno, nalga",125,21,"P","Carnes",null,null,0,4.5],["Vacuno, paleta",150,20,"P","Carnes",null,null,0,7.8],["Yogur descremado",45,4,"O","Lácteos",null,null,6,0.5],["Yogur descremado bebible",40,3,"O","Lácteos",null,null,6,0.4],["Yogur entero natural",62,3.5,"O","Lácteos",null,null,4.7,3.2],["Yogur griego comercial",100,7,"O","Lácteos",100,"pote",9,4],["Zanahoria",41,0.9,"V","Verduras",null,null,9.6,0.2],["Zapallito",17,1.2,"V","Verduras",null,null,3.1,0.2],["Zapallo",26,1,"V","Verduras",null,null,6.5,0.1],
@@ -4464,22 +4474,21 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else{ft.className="tip";ft.textContent="Si un básico baja dos semanas seguidas, la app te avisa para adelantar la pausa.";}
 
     var p=phaseOf(k),ses=0;for(var q=0;q<7;q++){if(z2min(days[shift(k,-q)])>=20)ses++;}
-    $("z2-sub").textContent="Objetivo"+(p?" de "+p.n.toLowerCase():"")+": "+(p?p.z2:"3")+" sesiones de 30-40 minutos por semana. Llevás "+ses+" en los últimos 7 días.";
+    var zg=parseInt(p&&p.z2,10)||3;$("z2-sub").textContent=(p?p.n+": ":"Tu meta: ")+(p?p.z2:"3")+" sesiones por semana, de 30 a 40 minutos. Llevás "+ses+" en los últimos 7 días.";
     setIf("z2",d&&+d.z2?d.z2:"");
     var zt=$("z2-tip"),legDay=info.ex.some(function(x){return x[3]==="cuádriceps"||x[3]==="isquios";});
     if(progObj()==="potencia"&&d&&+d.z2>0&&info.ex.length){zt.className="tip warn";zt.textContent="Tu objetivo es potencia: el cardio el mismo día frena la fuerza explosiva. Separalo 3 h o más, o hacé la fuerza primero (Schumann et al., 2022).";}
     else if(legDay&&d&&+d.z2>0){zt.className="tip";zt.textContent="Para fuerza y músculo, el cardio no te frena (Schumann et al., 2022). Si es el mismo día, hacé las pesas primero.";}
-    else if(ses>=4){zt.className="tip ok";zt.textContent="Cumpliste el cardio de la semana.";}
+    else if(ses>=zg){zt.className="tip ok";zt.textContent="Cumpliste el cardio de la semana.";}
     else{zt.className="tip";zt.textContent="Zona 2 es poder hablar en frases cortas mientras pedaleás. Separala de las pesas por varias horas (Schumann et al., 2022).";}
 
     var bk=cfg.mods.bike&&cfg.bikeGoal>0;$("bike-card").hidden=!bk;
     if(bk){var goal=cfg.bikeGoal;$("b-titulo").textContent="Camino a los "+fmt(goal)+" km";
       var rides=[];Object.keys(days).sort().forEach(function(kk){var b=days[kk].bike;if(b&&b.km>0)rides.push({k:kk,km:b.km,min:b.min});});
-      var mx=rides.reduce(function(m2,r){return r.km>m2?r.km:m2;},0);
+      var BK=bkBase(),mx=BK.mx,nx=Math.min(goal,mx?Math.round(BK.re?bkNext(BK.re):BK.b):20),wks=bkWeeks(BK.b,goal);
       $("b-max").textContent=mx?dec0(mx)+" km":"–";
-      $("b-next").textContent=(mx?Math.min(goal,Math.round(Math.max(mx*1.1,mx+5))):Math.min(goal,40))+" km";
-      var weeks=mx&&mx<goal?Math.ceil(Math.log(goal/mx)/Math.log(1.1)):0;
-      $("b-sub").textContent=!mx?"Anotá tu primera salida para calcular la progresión.":mx>=goal?"Llegaste a tu meta.":"Alargando 10% por semana, llegás en unas "+weeks+" semanas.";
+      $("b-next").textContent=mx>=goal&&BK.re?"Hecha":nx+" km";
+      $("b-sub").textContent=!mx?"Anotá tu primera salida para calcular la progresión.":!BK.re?"Hace más de 6 semanas que no anotás una salida. Retomá con unos "+nx+" km y volvé a subir de a poco.":mx>=goal?"Llegaste a tu meta.":"Sumando 5 km o 10% por semana, lo que sea más, llegás en "+(wks===1?"1 semana.":"unas "+wks+" semanas.");
       setIf("b-km",d&&d.bike&&d.bike.km?d.bike.km:"");setIf("b-min",d&&d.bike&&d.bike.min?d.bike.min:"");
       var bl=$("b-list");bl.textContent="";
       rides.slice(-5).reverse().forEach(function(r){var li=el("li");li.appendChild(el("span",fd(r.k)));
@@ -5659,7 +5668,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- v31.24: entrenos de bici ---------- */
   var BZ=[[0.5,0.6,"Muy fácil","Respirás tranquilo"],[0.6,0.7,"Fácil","Podés charlar"],[0.7,0.8,"Moderado","Frases cortas"],[0.8,0.9,"Fuerte","Pocas palabras"],[0.9,1,"Muy fuerte","No podés hablar"]];
   function bsFc(){var f=cfg.bike2.fc;if(f>=120)return {v:f,est:false};var a=age();return {v:a?Math.round(208-0.7*a):null,est:true};}
-  function bsHr(z){var F=bsFc();if(!F.v)return "";var Z=BZ[z-1];return Math.round(F.v*Z[0])+"–"+Math.round(F.v*Z[1]);}
+  function bsHr(z){var F=bsFc();if(!F.v)return "";var Z=BZ[z-1];return (Math.round(F.v*Z[0])+(z>1?1:0))+"–"+Math.round(F.v*Z[1]);}
   function bsRep(n,a,b){var o=[];for(var i=0;i<n;i++){o=o.concat(a);if(b&&i<n-1)o=o.concat(b);}return o;}
   var XBS=[
     {id:"z2",n:"Rodaje en zona 2",d:[45,60,90],dd:60,obj:"Base aeróbica",b:function(D){return [[10,1,"Entrada en calor suave","85-95"],[D-15,2,"Zona 2 constante","85-95"],[5,1,"Vuelta a la calma",""]];},
@@ -5690,29 +5699,31 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function bsDesc(B){var z={};B.forEach(function(b){z[b.z]=(z[b.z]||0)+b.m;});return Object.keys(z).sort().map(function(k){return "zona "+k+" "+fmtMin(z[k]);}).join(", ");}
   function fmtMin(m){return m>=60?Math.floor(m/60)+" h"+(Math.round(m%60)?" "+Math.round(m%60)+" min":""):(m%1?String(Math.round(m*10)/10).replace(".",","):m)+" min";}
   function bsKind(S,b){var tr=cfg.bike2.tr;if(S.climb&&b.z>=4)return tr?"biketr":"bikeclimb";if(S.sprint&&b.z>=5)return tr?"biketr":"bikeaero";return tr?"biketr":"bike";}
+  var BSN={"bs-list":3,"bx-list":3};
+  function bsMas(id){var ul=$(id),b=$(id+"-mas"),L=[].slice.call(ul.children),n=BSN[id];L.forEach(function(x,i){x.hidden=i>=n;});b.hidden=L.length<=n;b.textContent="Mostrar "+(L.length-n)+" más";b.onclick=function(){var n0=BSN[id];BSN[id]=99;bsMas(id);var f=ul.children[n0]&&ul.children[n0].querySelector("button.primary");if(f)f.focus();};}
   function renderBS(){var ul=$("bs-list");if(!ul)return;var F=bsFc();$("bs-fc").placeholder=F.est&&F.v?"Estimada: "+F.v:"";
     $("bs-fc-note").textContent=F.v?(F.est?"Estimada con tu edad (208 − 0,7 × edad, Tanaka 2001): puede errar 10 pulsaciones o más. Si conocés tu máxima real, cargala.":"Usando tu FC máxima de "+F.v+"."):"Cargá tu fecha de nacimiento en Perfil o tu FC máxima para ver las pulsaciones.";
     $("bs-tr").checked=!!cfg.bike2.tr;if(document.activeElement!==$("bs-fc"))setIf("bs-fc",cfg.bike2.fc>=120?cfg.bike2.fc:"");
     var zt=$("bs-zones");zt.textContent="";BZ.forEach(function(Z,i){var tr=el("tr"),td=el("td"),c=el("span","Z"+(i+1),"zc z"+(i+1));td.appendChild(c);tr.appendChild(td);tr.appendChild(el("td",F.v?bsHr(i+1):Math.round(Z[0]*100)+"–"+Math.round(Z[1]*100)+"%","num"));tr.appendChild(el("td",Z[2]+": "+Z[3].toLowerCase()));zt.appendChild(tr);});
     ul.textContent="";XBS.forEach(function(S){var li=el("li",null,"bs-it"),D=(cfg.bike2.dur||{})[S.id]||S.dd,B=bsBlocks(S,D),T=bsTotal(B);li.setAttribute("data-id",S.id);
-      var hd=el("div",null,"bs-row"),tt=el("div");tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(T)+" · "+S.obj,"meta"));hd.appendChild(tt);li.appendChild(hd);li.appendChild(bsProf(B));
+      var hd=el("div",null,"bs-row"),tt=el("div");tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(Math.round(T))+", "+S.obj.toLowerCase(),"meta"));hd.appendChild(tt);li.appendChild(hd);li.appendChild(bsProf(B));
       var row=el("div",null,"bs-row");if(S.d){var sg=el("div",null,"chseg");sg.setAttribute("role","group");sg.setAttribute("aria-label","Duración de "+S.n);S.d.forEach(function(m){var b=el("button",fmtMin(m));b.type="button";b.setAttribute("aria-pressed",m===D?"true":"false");b.addEventListener("click",function(){cfg.bike2.dur=cfg.bike2.dur||{};cfg.bike2.dur[S.id]=m;saveCfg();});sg.appendChild(b);});row.appendChild(sg);}
       var go=el("button","Empezar","primary");go.type="button";go.setAttribute("aria-label","Empezar "+S.n);go.addEventListener("click",function(){bpOpen(S,D);});hd.appendChild(go);
-      var dt=el("details",null,"mini-d"),sm=el("summary","Por qué y fuente");dt.appendChild(sm);dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));row.appendChild(dt);li.appendChild(row);ul.appendChild(li);});
+      var dt=el("details",null,"mini-d"),sm=el("summary","Por qué y fuente");dt.appendChild(sm);dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));row.appendChild(dt);li.appendChild(row);ul.appendChild(li);});bsMas("bs-list");
     renderBEV();}
   /* Plan hacia una salida con fecha */
   function renderBEV(){var out=$("bs-ev-out");if(!out)return;var E=cfg.bike2.ev||{};setIf("bs-ev-d",E.d||"");setIf("bs-ev-km",E.km||"");$("bs-ev-n").checked=!!E.night;out.textContent="";
     if(!E.d||!(E.km>0)){out.appendChild(el("p","Poné la fecha y los kilómetros y la app te dice qué hacer cada semana hasta ese día.","note"));return;}
-    var dd=diff(today(),E.d),km=E.km,mx=0;Object.keys(days).forEach(function(k){var b=days[k].bike;if(b&&b.km>mx)mx=b.km;});
+    var dd=diff(today(),E.d),km=E.km,BK=bkBase(),mx=BK.mx;
     var L=[],h=el("p",null,"pl-txt");h.textContent=dd<0?"La fecha ya pasó.":dd===0?"Hoy es el día: "+dec0(km)+" km.":"Faltan "+dd+(dd===1?" día":" días")+" para los "+dec0(km)+" km.";out.appendChild(h);if(dd<0)return;
     var r10=function(v){return Math.round(v/5)*5;};
     if(dd===0){L.push("Ritmo de zona 2 la primera mitad: si llegás entero a la mitad, el resto sale.","Comé desde la primera hora: 60 a 90 g de carbohidratos por hora (geles, banana, pan con dulce, bebida con azúcar). Jeukendrup, 2014.","Tomá líquido seguido, como punto de partida 400 a 800 ml por hora; con calor, más. ACSM, 2007.","Hoy no es día de déficit: la app te sube las calorías si anotás 60 km o más.");}
     else if(dd<=2)L.push("Descanso o 20 a 30 minutos muy suave con 3 aceleraciones de 30 segundos.","Comé más carbohidratos que de costumbre y no hagas déficit estos días.","Dormí bien y prepará la bici: presión de cubiertas, cadena, frenos, repuestos y cámara.");
     else if(dd<=7)L.push("Semana de descarga: bajá el volumen entre 40 y 60% y mantené algo corto e intenso (por ejemplo 4 × 4 a mitad de semana). Bosquet y col., 2007.","Sin salidas largas: la resistencia ya está; ahora se trata de llegar descansado.","Si estás bajando de peso, esta semana comé en mantenimiento.");
-    else if(dd<=14)L.push("Última salida larga: hasta unos "+r10(km*0.65)+" km este fin de semana; después empezás a bajar.","Una sesión de calidad (tempo o 30/15) y el resto en zona 2.");
-    else{var wk=Math.floor((dd-14)/7),cur=Math.max(mx,20),plan=[];for(var i=1;i<=Math.min(wk,8);i++){cur=Math.min(km*0.75,cur*1.1);plan.push(cur<60?Math.round(cur):r10(cur));}
-      L.push("Construcción: una salida larga por semana subiendo hasta 10%"+(plan.length?": "+plan.join(", ")+" km":"")+", hasta llegar a unos "+r10(km*0.75)+" km dos o tres semanas antes.","Una sesión de calidad por semana (tempo, umbral o 30/15) y 1 o 2 rodajes en zona 2.","No hagas la larga el día antes de piernas en el gimnasio.");
-      if(wk>=8||(plan.length&&plan[plan.length-1]<km*0.6))L.push(wk>=8?"Falta bastante: las primeras semanas alcanza con sumar regularidad; la progresión de arriba es para las próximas 8.":"Subiendo 10% por semana no llegás a una salida larga de "+r10(km*0.6)+" km antes de la fecha. No subas más rápido: conviene una salida más corta, ir con paradas planificadas o mover la fecha.");}
+    else if(dd<=14)L.push("Última salida larga: hasta unos "+r10(Math.min(km*0.65,bkNext(BK.b||15)))+" km este fin de semana; después empezás a bajar.","Una sesión de calidad (tempo o 30/15) y el resto en zona 2.");
+    else{var wk=Math.max(1,Math.floor((dd-14)/7)),cur=BK.b||15,top=km*0.75,ya=cur>=top,plan=[];for(var i=1;i<=Math.min(wk,8);i++){cur=Math.min(top,bkNext(cur));plan.push(cur<60?Math.round(cur):r10(cur));}
+      L.push(ya?"Construcción: ya hacés salidas de "+dec0(BK.b)+" km. Mantené una larga por semana de unos "+r10(top)+" km hasta dos semanas antes.":"Construcción: una salida larga por semana, sumando 5 km o 10%: "+plan.filter(function(v,ix){return !ix||v!==plan[ix-1];}).join(", ")+" km.","Una sesión de calidad por semana (tempo, umbral o 30/15) y 1 o 2 rodajes en zona 2.","No hagas la larga el día antes de piernas en el gimnasio.");
+      if(wk>=8||(plan.length&&plan[plan.length-1]<km*0.6))L.push(wk>=8?"Falta bastante: las primeras semanas alcanza con sumar regularidad; la progresión de arriba es para las próximas 8.":"Subiendo de a poco no llegás a una salida larga de "+r10(km*0.6)+" km antes de la fecha. No subas más rápido: conviene una salida más corta, ir con paradas planificadas o mover la fecha.");}
     if(mx>0&&mx<km*0.5&&dd<=14)L.push("Tu salida más larga anotada es de "+dec0(mx)+" km, menos de la mitad: salí bien suave, planificá paradas para comer y tené un plan para acortar si hace falta.");
     if(E.night)L.push("De noche: luz delantera fuerte y trasera roja (con baterías de repuesto), ropa o chaleco reflectivo, ruta conocida y alguien que sepa tu recorrido y la hora estimada de llegada.");
     var ul=el("ul");L.forEach(function(t){ul.appendChild(el("li",t));});out.appendChild(ul);bsFuel(out,E);}
@@ -5827,7 +5838,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       bwSt($("bw-st").textContent.replace(" con la foto","")+(extra.length?" "+extra.join(" "):"")+" Del archivo "+(o.kind==="gpx"?"GPX":"TCX")+" ("+fmt(o.pts)+" puntos): el archivo no se guarda.");
       opLog("bici","Salida leída de un archivo "+(o.kind==="gpx"?"GPX":"TCX"));};
     rd.readAsText(f);}
-  function bwHints(){var s0=bwSec($("bw-time").value),t=$("bw-time").value.trim();$("bw-time-h").textContent=t?(s0?"= "+(s0>=3600?Math.floor(s0/3600)+" h ":"")+Math.floor(s0%3600/60)+" min"+(s0%60?" "+s0%60+" s":""):"No entiendo ese tiempo. Escribilo como 1:25:00"):"";
+  function bwMas(){if(["bw-hrx","bw-kc","bw-cad","bw-up","bw-n"].some(function(id){return $(id).value.trim()!=="";}))$("bw-mas").open=true;}
+  function bwHints(){bwMas();var s0=bwSec($("bw-time").value),t=$("bw-time").value.trim();$("bw-time-h").textContent=t?(s0?"= "+(s0>=3600?Math.floor(s0/3600)+" h ":"")+Math.floor(s0%3600/60)+" min"+(s0%60?" "+s0%60+" s":""):"No entiendo ese tiempo. Escribilo como 1:25:00"):"";
     var km=num("bw-km");$("bw-v-h").textContent=!$("bw-v").value&&km>0&&s0?"Calculada: "+dec(km/(s0/3600))+" km/h":"";}
   function bwAddDefault(){var k=$("bw-d").value,b=days[k]&&days[k].bike;$("bw-add").checked=!(b&&b.km>0);}
   function bwClear(){BW.edit=null;bwSetPhoto(null);["bw-km","bw-time","bw-hr","bw-hrx","bw-v","bw-kc","bw-cad","bw-up","bw-n"].forEach(function(id){$(id).value="";});$("bw-d").value=today();$("bw-t").value="";
@@ -5836,7 +5848,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!DKEY.test(k)||k>today()){er.textContent="Elegí una fecha válida, que no sea futura.";er.hidden=false;return;}
     BWF.forEach(function(f){var t=String($(f[1]).value).trim();if(t==="")return;var v=num(f[1]);if(nr(v,f[2],f[3])===null)bad.push($(f[1]).labels[0].textContent);else r[f[0]]=Math.round(v*100)/100;});
     var tt=$("bw-time").value.trim(),sec=tt?bwSec(tt):null;if(tt&&!(sec>0&&sec<=86400))bad.push("Tiempo");else if(sec)r.s=sec;
-    if(bad.length){er.textContent="Revisá: "+bad.join(", ")+".";er.hidden=false;return;}
+    if(bad.length){bwMas();er.textContent="Revisá: "+bad.join(", ")+".";er.hidden=false;return;}
     if(!(r.km>0)&&!(r.s>0)){er.textContent="Poné al menos los kilómetros o el tiempo.";er.hidden=false;return;}
     var ty=$("bw-t").value;if(ty)r.t=ty.slice(0,60);var nt=$("bw-n").value.trim();if(nt)r.n=nt.slice(0,120);
     var E=BW.edit,id=E?E.id:"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.id=id;
@@ -6036,6 +6048,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("pq-go").addEventListener("click",cargarPosop);$("pq-off").addEventListener("click",quitarPosop);
   ["pq-cx","pq-kr","pq-kd","pq-pr"].forEach(function(id){$(id).addEventListener("input",pqPrev);});
   /* velocidad para estimar la duración: primero las salidas con reloj, después la bici anotada en el día */
+  /* La salida más larga de siempre (mx) y desde dónde seguir (b): la más larga de las últimas 6 semanas, o el 60% de la mejor si hace más que no salís */
+  function bkBase(){var t=today(),mx=0,re=0;Object.keys(days).forEach(function(k){var b=days[k]&&days[k].bike;if(!b||!(b.km>0)||k>t)return;mx=Math.max(mx,b.km);if(diff(k,t)<=42)re=Math.max(re,b.km);});return {mx:mx,re:re,b:re||(mx?Math.max(10,Math.round(mx*0.6)):0)};}
+  function bkNext(v){return Math.max(v*1.1,v+5);}
+  function bkWeeks(v,g){var n=0;while(v<g-1e-9&&n<200){v=bkNext(v);n++;}return n;}
   function bsSpeed(){var a=bwAll().filter(function(r){return r.km>0&&r.s>0;}).slice(-5),km=0,h=0;a.forEach(function(r){km+=r.km;h+=r.s/3600;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+a.length+(a.length===1?" salida":" salidas")+" con reloj"};
     var b=Object.keys(days).sort().map(function(k){return days[k].bike;}).filter(function(x){return x&&x.km>0&&x.min>0;}).slice(-5);km=0;h=0;b.forEach(function(x){km+=x.km;h+=x.min/60;});if(h>0.3)return {v:km/h,src:"tu promedio de las últimas "+b.length+" salidas anotadas"};
     return {v:20,src:"un supuesto de 20 km/h: anotá salidas con el reloj para usar tu velocidad",est:1};}
@@ -6043,7 +6059,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function bsKitTot(E){var t=0,K=E.kit||{};bsKitList().forEach(function(f){t+=(K[f.id]||0)*f.c;});(E.kc||[]).forEach(function(x){t+=x.c*x.q;});return Math.round(t);}
   var BFCHK=["Casco","Luz delantera y trasera cargadas (y batería de repuesto)","Chaleco o ropa reflectiva","Cámara de repuesto, parches y desarmadores","Inflador o CO₂","Multiherramienta","Caramañolas llenas","La comida para el camino","Celular cargado y batería externa","Documento, credencial de la obra social y algo de plata","Abrigo para cuando baje la temperatura","Avisar el recorrido y la hora estimada de llegada"];
   function bsFuel(out,E){var S=bsSpeed(),h=E.km/S.v,rate=h>=2.5?[60,90]:h>=1?[30,60]:[0,0],box=el("div",null,"bev-fuel");box.appendChild(el("h3","Comida y bebida para la salida"));
-    box.appendChild(el("p","Tiempo pedaleando: unas "+Math.floor(h)+" h "+Math.round(h%1*60)+" min a "+dec(S.v)+" km/h ("+S.src+"). Sin contar paradas."));
+    box.appendChild(el("p","Tiempo pedaleando: unas "+fmtMin(Math.round(h*60))+" a "+dec(S.v)+" km/h ("+S.src+"). Sin contar paradas."));
     if(rate[0]){var lo=Math.round(rate[0]*h/10)*10,hi=Math.round(rate[1]*h/10)*10;box.appendChild(el("p","Carbohidratos: "+rate[0]+" a "+rate[1]+" g por hora, unos "+fmt(lo)+" a "+fmt(hi)+" g en total. Empezá en la primera hora y comé de a poco cada 20-30 minutos. Jeukendrup, 2014."+(rate[1]>60?" Más de 60 g por hora conviene probarlo antes en una salida larga.":"")));}
     else box.appendChild(el("p","Con menos de una hora no hace falta comer en el camino."));
     box.appendChild(el("p","Líquido: 0,4 a 0,8 L por hora como punto de partida, unos "+dec(0.4*h)+" a "+dec(0.8*h)+" L. Con calor, más, y sumá sodio (bebida deportiva o sales). ACSM, 2007."));
@@ -6376,9 +6392,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(now!=null)svg.__now=sv("line",{x1:0,x2:0,y1:0,y2:H,"class":"now"},svg);return svg;}
   function renderBX(){var ul=$("bx-list");if(!ul)return;var lg=$("bx-leg");if(!lg.childNodes.length)BXN.forEach(function(x){var tr=el("tr");tr.appendChild(el("td",x[0],"num"));tr.appendChild(el("td",x[1]));lg.appendChild(tr);});
     $("bx-voz").checked=!!cfg.bag.voz;ul.textContent="";
-    XBX.forEach(function(S){var B=bxBlocks(S),li=el("li",null,"bs-it"),hd=el("div",null,"bs-row"),tt=el("div");li.setAttribute("data-id",S.id);tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(Math.round(bxTot(B)/60))+" · "+S.obj+" · "+bxDesc(B),"meta"));hd.appendChild(tt);
+    XBX.slice().sort(function(a,b){var o=["tec","suave"],x=o.indexOf(a.id),y=o.indexOf(b.id);return (x<0?9:x)-(y<0?9:y);}).forEach(function(S){var B=bxBlocks(S),li=el("li",null,"bs-it"),hd=el("div",null,"bs-row"),tt=el("div");li.setAttribute("data-id",S.id);tt.appendChild(el("h3",S.n));tt.appendChild(el("p",fmtMin(Math.round(bxTot(B)/60))+" · "+S.obj+" · "+bxDesc(B),"meta"));hd.appendChild(tt);
       var go=el("button","Empezar","primary");go.type="button";go.setAttribute("aria-label","Empezar "+S.n);go.addEventListener("click",function(){xbOpen(S);});hd.appendChild(go);li.appendChild(hd);li.appendChild(bxProf(B));
-      var dt=el("details",null,"mini-d");dt.appendChild(el("summary","Por qué y fuente"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));li.appendChild(dt);ul.appendChild(li);});}
+      var dt=el("details",null,"mini-d");dt.appendChild(el("summary","Por qué y fuente"));dt.appendChild(el("p",S.why+" Fuente: "+S.src+"."));li.appendChild(dt);ul.appendChild(li);});bsMas("bx-list");
+    if(!renderBX.ok){renderBX.ok=1;if(cfg.bag.start)$("bx-card").open=true;}}
   function bxSay(t){if(!cfg.bag.voz)return;try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/([1-6])b/g,"$1 al cuerpo").replace(/-/g,", "));u.lang="es-AR";u.rate=1.15;speechSynthesis.speak(u);}}catch(e){}}
   var XB={on:false,S:null,B:[],T:0,t:0,play:true,last:0,i:-1,kind:"",svg:null,iv:null,ci:-1,cb:0,w10:-1,rpe:0};
   function xbAt(t){var a=0;for(var i=0;i<XB.B.length;i++){var e=a+XB.B[i].s*1000;if(t<e)return {i:i,left:e-t,st:a};a=e;}return {i:XB.B.length,left:0,st:a};}
@@ -6554,7 +6571,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     safe(function(){var L4=[3,2,1,0].map(function(w){return weekLoad(shift(k,-7*w));}),chr=cargaBase(k).v;
       put("ch-carga",barChart({v:L4.map(function(w){return w.t;}),x:[3,2,1,0].map(function(w){return w?"hace "+w+" sem":"últimos 7";}),ref:chr>0?[{y:chr*1.3,label:"+30%",cls:"warn"}]:[],cls:function(i,v){return i===3&&chr>0&&v>chr*1.3?"ov":"";},lab:function(i,v){return i===3?fmt(v):"";},aria:"Carga de entrenamiento de las últimas 4 semanas",empty:"Anotá duración y esfuerzo de las sesiones para ver la carga."}));});
     safe(function(){var p=phaseOf(k),goal=(parseInt(p&&p.z2,10)||3)*35,wk=[3,2,1,0].map(function(w){var m=0;for(var i=0;i<7;i++)m+=z2min(days[shift(k,-7*w-i)]);return m;});
-      put("ch-z2",[barChart({v:wk,x:["hace 3 sem","hace 2","hace 1","últimos 7"],ref:[{y:goal,label:"meta"}],unit:" min",aria:"Minutos de cardio por semana",empty:"Sin cardio anotado en las últimas 4 semanas."}),cap("Minutos de cardio suave por semana; la línea es tu meta de la fase.")]);});
+      put("ch-z2",[barChart({v:wk,x:["hace 3 sem","hace 2","hace 1","últimos 7"],ref:[{y:goal,label:"meta"}],unit:" min",aria:"Minutos de cardio por semana",empty:"Sin cardio anotado en las últimas 4 semanas."}),cap("Minutos de cardio por semana, con la bici incluida. La línea es tu meta de la fase.")]);});
     safe(function(){if(!(cfg.mods.bike&&cfg.bikeGoal>0))return;var rides=[];Object.keys(days).sort().forEach(function(kk){var b=days[kk].bike;if(b&&b.km>0)rides.push([kk,b.km]);});rides=rides.slice(-12);
       put("ch-bike",lineChart({x:rides.map(function(r){return dShort(r[0]);}),s:[{v:rides.map(function(r){return r[1];}),dots:1,fmt:function(v){return dec0(v)+" km";}}],ref:[{y:cfg.bikeGoal,label:"meta"}],zero:true,aria:"Kilómetros de tus últimas salidas",empty:"Anotá tus salidas para ver la progresión."}));});
     safe(function(){var N=cfg.chN||14,xs=[],kc=[],pr=[];for(var i=N-1;i>=0;i--){var kk=shift(k,-i),dd=days[kk],s1=dd&&dd.e&&dd.e.length?sum(dd):null;xs.push(dShort(kk));kc.push(s1?s1.k:0);pr.push(s1?s1.p:0);}
@@ -7639,8 +7656,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     }).then(function(){coachBusy=false;b.disabled=false;});});
   $("z2").addEventListener("change",function(){var v=parseInt($("z2").value,10);rec().z2=v>0&&v<=600?v:0;save();});
   $("b-add").addEventListener("click",function(){var km=num("b-km"),mn=parseInt($("b-min").value,10);
-    if(!(km>0&&km<=400)){$("b-err").textContent="Poné los kilómetros de la salida.";$("b-err").hidden=false;return;}
-    $("b-err").hidden=true;rec().bike={km:Math.round(km*10)/10,min:mn>0&&mn<=900?mn:null};save();});
+    var R0=rec(),v0=R0.bike,mal=function(t){$("b-err").textContent=t;$("b-err").hidden=false;};
+    if($("b-km").value.trim()===""&&$("b-min").value.trim()===""&&v0){$("b-err").hidden=true;delete R0.bike;save();toast("Borré la salida de hoy.",{undo:function(){rec().bike=v0;save();}});return;}
+    if(!(km>0&&km<=400)){mal("Poné los kilómetros de la salida.");return;}if($("b-min").value.trim()!==""&&!(mn>0&&mn<=900)){mal("Revisá los minutos: van de 1 a 900.");return;}
+    $("b-err").hidden=true;R0.bike={km:Math.round(km*10)/10,min:mn>0?mn:null};if(v0&&v0.t)R0.bike.t=v0.t;save();toast("Guardé la salida de hoy: "+dec0(R0.bike.km)+" km.");});
 
   /* ---------- Eventos: Semana ---------- */
   $("res-copy").addEventListener("click",function(){var ta=$("res-txt"),msg=$("res-msg"),txt=ta.value;
@@ -7941,7 +7960,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.19";
+  var APPV="32.20";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10349,7 +10368,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   }
   window.addEventListener("online",function(){SYNC.fail=0;flush(0);});
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Object.keys(SYNC.pend).length)flush(0);});
-  if(window.__RD_TEST__)window.RD={clParse:clParse,clHour:clHour,clWins:clWins,clPeor:clPeor,CL:CL,renderCl:renderCl,e1x:e1x,cargaBase:cargaBase,fatigue:fatigue,days:function(){return days;},suggest:suggest,ldNear:ldNear,ldNext:ldNext,ldPrev:ldPrev,eqOf:eqOf,photoPrep:photoPrep,ocrRead:ocrRead,lxLabel:lxLabel,cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,lxFases:lxFases,upPhases:upPhases,upParts:upParts,XBX:XBX,bxWeek:bxWeek,bxPunch:bxPunch,bxCurW:bxCurW,bxBlocks:bxBlocks,bxTot:bxTot,xbOpen:xbOpen,XB:XB,lxParse:lxParse,upParts:upParts,upAdd:upAdd,UP:UP,upApply:upApply,pdfRead:pdfRead,renderUP:renderUP,PL:function(){return PL;},prScan:prScan,bsSpeed:bsSpeed,bsKitTot:bsKitTot,bsKitList:bsKitList,xSetLoad:xSetLoad,xGrind:xGrind,xvBreath:xvBreath,xvHeavy:xvHeavy,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
+  if(window.__RD_TEST__)window.RD={bkBase:bkBase,bkNext:bkNext,bkWeeks:bkWeeks,bsHr:bsHr,clParse:clParse,clHour:clHour,clWins:clWins,clPeor:clPeor,CL:CL,renderCl:renderCl,e1x:e1x,cargaBase:cargaBase,fatigue:fatigue,days:function(){return days;},suggest:suggest,ldNear:ldNear,ldNext:ldNext,ldPrev:ldPrev,eqOf:eqOf,photoPrep:photoPrep,ocrRead:ocrRead,lxLabel:lxLabel,cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,lxFases:lxFases,upPhases:upPhases,upParts:upParts,XBX:XBX,bxWeek:bxWeek,bxPunch:bxPunch,bxCurW:bxCurW,bxBlocks:bxBlocks,bxTot:bxTot,xbOpen:xbOpen,XB:XB,lxParse:lxParse,upParts:upParts,upAdd:upAdd,UP:UP,upApply:upApply,pdfRead:pdfRead,renderUP:renderUP,PL:function(){return PL;},prScan:prScan,bsSpeed:bsSpeed,bsKitTot:bsKitTot,bsKitList:bsKitList,xSetLoad:xSetLoad,xGrind:xGrind,xvBreath:xvBreath,xvHeavy:xvHeavy,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
   connect();
 })();
 </script>
