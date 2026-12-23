@@ -379,10 +379,17 @@ h1.brand{margin:0;line-height:1.1}
 .quick button svg{color:var(--accent)}
 .cmd{position:fixed;inset:0;z-index:70;background:var(--scrim);display:flex;justify-content:center;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
 .cmd-in{background:var(--surface);color:var(--fg);border-radius:16px;width:100%;max-width:560px;margin-top:6vh;padding:12px;display:flex;flex-direction:column;gap:8px;max-height:80vh;box-shadow:0 12px 40px rgba(0,0,0,.25)}
-.cmd-in ul{list-style:none;margin:0;padding:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
-.cmd-in li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;min-height:44px;border-radius:10px;cursor:pointer;font-size:15px}
-.cmd-in li small{flex:none}
-.cmd-in li[aria-selected="true"]{background:var(--accent-soft);outline:2px solid var(--accent);outline-offset:-2px}
+.cmd-h{display:flex;gap:8px;align-items:center}.cmd-h input{flex:1;min-width:0}.cmd-h .ghost{flex:none;min-height:46px}
+.cmd-in ul{list-style:none;margin:0;padding:0}
+#cmd-l{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.cmd-g{display:block;padding:12px 10px 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.cmd-o{padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px;line-height:1.3}
+.cmd-o b{display:block;font-size:16px;font-weight:600}.cmd-o small{display:block;font-size:14px;color:var(--muted)}
+.cmd-o[aria-selected="true"]{background:var(--accent-soft)}.cmd-o[aria-selected="true"] small{color:var(--fg)}
+.cmd-no{margin:4px 10px 0;font-size:16px}.cmd-no[hidden]{display:none}
+@media (hover:none),(max-width:600px){#cmd-n{display:none}}
+@media (max-width:600px){.cmd{padding:0}.cmd-in{max-width:none;margin:0;height:100%;max-height:none;border-radius:0;box-shadow:none;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(12px,env(safe-area-inset-left,0px))}}
+@media (forced-colors:active){.cmd-o[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}}
 .cmd-in .note{margin:0;font-size:13px}
 .flash{animation:none}
 .xv-dib{margin:10px 0}
@@ -1675,7 +1682,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 <div class="wrap">
   <header class="top">
     <div class="tl"><h1 class="brand">Rinde diario</h1><div class="meta"><span class="date" id="fecha"></span><span class="sync" id="sync" data-s="local" title="Estado de guardado" role="status"><i aria-hidden="true"></i><span id="sync-t">Solo en este dispositivo</span></span><span class="saved" id="saved" aria-hidden="true" hidden>✓ Guardado</span></div></div>
-    <div class="acts"><button type="button" class="ibtn" id="cmd-open" aria-label="Buscar una función, Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd></button></div>
+    <div class="acts"><button type="button" class="ibtn" id="cmd-open" aria-label="Buscar en la app, Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd></button></div>
   </header>
   <nav class="tabs" aria-label="Secciones">
     <a href="#hoy" id="tab-hoy"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg><span>Mi día</span></a><a href="#entreno" id="tab-entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entreno</span></a><a href="#nutricion" id="tab-nutricion"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 21V3c-2 0-3.5 2.5-3.5 6v4h3.5"/></svg><span>Nutrición</span></a><a href="#salud" id="tab-salud"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M7.5 12.5H10l1.4-2.4 2 4 1.4-1.6h1.7"/></svg><span>Salud</span></a><a href="#mas" id="tab-mas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg><span>Más</span></a>
@@ -3407,10 +3414,12 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
 <div id="cmd" class="cmd" role="dialog" aria-modal="true" aria-labelledby="cmd-t" hidden>
   <div class="cmd-in">
-    <h2 id="cmd-t" class="sr">Buscar una función</h2>
-    <label for="cmd-q" class="sr">Qué querés encontrar</label>
-    <input type="search" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-autocomplete="list" autocomplete="off" placeholder="Proteína, descanso, análisis, copia…">
-    <ul id="cmd-l" role="listbox" aria-label="Resultados"></ul>
+    <h2 id="cmd-t" class="sr">Buscar en la app</h2>
+    <div class="cmd-h"><label for="cmd-q" class="sr">Qué querés encontrar</label>
+      <input type="search" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-autocomplete="list" autocomplete="off" enterkeyhint="go" placeholder="Queso, sentadilla, copia…"><button type="button" class="ghost" id="cmd-x">Cerrar</button></div>
+    <p class="sr" id="cmd-st" role="status"></p>
+    <p class="cmd-no" id="cmd-no" hidden></p>
+    <div id="cmd-l" role="listbox" aria-label="Resultados"></div>
     <p class="note" id="cmd-n">Flechas para elegir, Enter para abrir, Esc para cerrar.</p>
   </div>
 </div>
@@ -8128,7 +8137,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.26";
+  var APPV="32.27";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9777,8 +9786,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   ["cl-dia","cl-lug","cl-dur"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-v]");if(!b)return;var v=b.dataset.v;if(id==="cl-dia")CL.dia=+v;else{var o=clLoad();if(id==="cl-lug")o.lug=v;else o.dur=+v;clStore();}renderCl();});});
   document.addEventListener("visibilitychange",function(){if(!document.hidden){safe(renderCl);safe(clAuto);}});window.addEventListener("online",function(){safe(clAuto);});
   /* ---------- Buscador de funciones ---------- */
-  var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
-  var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","qa-txt","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla simple: la serie que toca y los tildes","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
+  var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud",mas:"Más",rapido:"Entreno"};
+  var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","qa-txt","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla simple: la serie que toca y los tildes","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir dormi pulso pese kg kilos hoy"],["Agua, pasos y suplementos de hoy","agua","hoy","agua vaso litros tome tomar hidratacion caminar camine creatina suplementos tildar"],
     ["Entrenar paso a paso (modo foco)","fx-go","entreno","concentracion rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
@@ -9786,7 +9795,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
     ["A qué hora conviene entrenar según el clima","cl-card","entreno","clima tiempo temperatura calor frio lluvia tormenta viento uv horario hora pronostico salir correr bici"],["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
-    ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
+    ["Papelera: recuperar lo que borré","tr-card","mas","borrar borre borrado recuperar eliminar deshacer papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
     ["Somatotipo: somatocarta y cambio entre evaluaciones","isak-card","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
     ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","isak-card","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
@@ -9794,20 +9803,45 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
-  function cmdIndex(){var out=[];CMDX.forEach(function(x){var e=$(x[1]),v=e&&viewOf(e)||x[2];if(e&&shown(e,$("v-"+v)))out.push({t:x[0],v:v,el:e,kw:x[3]});});
-    VIEWS.forEach(function(v){var sec=$("v-"+v);out.push({t:VNAME[v],v:v,el:null,kw:"seccion pestaña"});
-      sec.querySelectorAll(".card h2:not(.solo), .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;out.push({t:t,v:v,el:h,kw:g?nrm(txt0(h.querySelector("small")))+" apartado":"",grp:g});});});
+  /* v32.27: además de funciones, busca en la rutina propia, los alimentos y la biblioteca. Un resultado por destino */
+  function cmdIndex(){var out=[],por={};CMDX.forEach(function(x){var e=$(x[1]),v=e&&viewOf(e)||x[2];if(e&&shown(e,$("v-"+v))){var o={t:x[0],v:v,el:e,kw:x[3]};out.push(o);if(!por[x[1]])por[x[1]]=o;}});
+    VIEWS.forEach(function(v){if(v==="rapido")return;var sec=$("v-"+v);out.push({t:VNAME[v],v:v,el:null,kw:"seccion pestaña"});
+      sec.querySelectorAll(".card h2:not(.solo), .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;
+        var cd=!g&&h.closest(".card"),ya=cd&&cd.id&&por[cd.id];if(ya){ya.kw+=" "+t;return;}
+        out.push({t:t,v:v,el:h,kw:g?nrm(txt0(h.querySelector("small")))+" apartado":"",grp:g});});});
     return out;}
-  function cmdRender(){var q=nrm($("cmd-q").value).split(/\s+/).filter(Boolean),ul=$("cmd-l");ul.textContent="";
-    CMD.items=CMD.all.filter(function(it){var hay=nrm(it.t+" "+it.kw+" "+VNAME[it.v]);return q.every(function(w){return hay.indexOf(w)>=0;});}).slice(0,40);
-    var qs=$("cmd-q").value.trim();if(qs.length>=3){if(EXB.d){var ws=exbQuery(qs),q0=nrm(qs);EXB.d.filter(function(x){return exbMatch(x,ws,"","");}).sort(function(a,b){return (nrm(exbName(a)).indexOf(q0)===0?0:1)-(nrm(exbName(b)).indexOf(q0)===0?0:1);}).slice(0,6).forEach(function(x){CMD.items.push({t:exbName(x),v:"entreno",el:null,ex:x});});}
+  var CMDV=/^(que|como|cuanto|cuanta|cuantos|cuantas|cuando|donde|mi|mis|de|del|la|el|los|las|lo|un|una|para|por|en|con|a|al|y|me|se)$/;
+  function cmdWords(t){var a=nrm(t).split(/[^a-z0-9ñ]+/).filter(Boolean),b=a.filter(function(w){return !CMDV.test(w)&&!/^\d+$/.test(w);});return b.length?b:a;}
+  /* 0: el título empieza así; 1: una palabra del título; 2: solo por palabra clave; -1: no */
+  function cmdRank(t,kw,ws){var a=" "+nrm(t).replace(/[^a-z0-9ñ]+/g," "),b=a+" "+nrm(kw||"").replace(/[^a-z0-9ñ]+/g," "),en=function(h,w){return h.indexOf(" "+w)>=0;};if(!ws.length||!ws.every(function(w){return en(b,w);}))return -1;return !ws.every(function(w){return en(a,w);})?2:a.indexOf(" "+ws[0])===0?0:1;}
+  function cmdTop(L,n){return L.filter(function(o){return o.rk>=0;}).map(function(o,i){o.ix=i;return o;}).sort(function(a,b){return a.rk-b.rk||a.ix-b.ix;}).slice(0,n);}
+  function cmdLugar(it){if(!it.el)return "Pestaña";var g=!it.grp&&it.el.closest&&it.el.closest("details.grp");return VNAME[it.v]+(g?", "+txt0(g.querySelector("summary b")):"");}
+  function cmdMios(ws){var hoy=splitOf(days[today()],today()),R=RD(),out=[],ya={};[hoy].concat(Object.keys(R)).forEach(function(sp){var D=R[sp];if(!D||!D.ex)return;D.ex.forEach(function(x,i){if(ya[x[0]])return;ya[x[0]]=1;
+      out.push({t:x[0],s:sp===hoy?"Hoy, "+x[1]:D.n,rk:cmdRank(x[0],x[3]+" "+(x[4]||[]).join(" "),ws),go:function(){if(sp===hoy){/* Entreno se dibuja recién al abrirlo */location.hash="entreno";setTimeout(function(){reveal($("g-ex-"+i)||$("g-titulo"),"entreno");},120);return;}$("cmd-open").focus();if(XK[exKind(x[0])])xvOpen({name:x[0],mus:x[3],sec:x[4]});else reveal($("rh-sel"),"entreno");}});});});return cmdTop(out,5);}
+  function cmdAnotar(txt,calc){var q=$("qa-txt");q.value=txt;q.dispatchEvent(new Event("input",{bubbles:true}));reveal(q,"nutricion");if(calc)setTimeout(function(){$("qa-go").click();if(!$("qa-add").offsetHeight)return;$("qa-res").scrollIntoView({block:"center"});$("qa-add").focus({preventScroll:true});},140);}
+  function cmdComida(txt,cerca){var ws=fdWords(nrm(txt)),L=foodList(),out=[];if(!ws.length)return out;
+    var S=L.filter(function(x){return cerca?fdNear(nrm(x.n),ws)>=0:fdHas(nrm(x.n),ws);}).map(function(x){return {x:x,rk:cerca?2:nrm(x.n).indexOf(ws[0])===0?0:1};}).sort(function(a,b){return a.rk-b.rk||a.x.n.length-b.x.n.length;});
+    if(!S.length||/\d/.test(txt)){var rq=qaParse(txt);if(rq.items.length&&!rq.miss.length&&!rq.items.some(function(i){return i.duda;}))out.push({t:"Calcular «"+txt+"»",s:rq.items.map(qaNm).join(" + ")+": "+fmt(rq.items.reduce(function(a,i){return a+qaMac(i).k;},0))+" kcal",rk:0,go:function(){cmdAnotar(txt,true);}});}
+    S.slice(0,4).forEach(function(o){out.push({t:o.x.n,s:fmt(o.x.k)+" kcal por 100 g",rk:o.rk,go:function(){cmdAnotar(o.x.n);setTimeout(function(){fdPick(o.x);},140);}});});return out;}
+  function cmdBusca(txt){var ws=cmdWords(txt),G=[];if(!ws.length){var ini=[["Anotar una comida","qa-txt"],["Anotar peso y sueño","peso"],["Entrenar paso a paso","fx-go"],["Qué comer ahora","rc-card"],["Descargar una copia de mis datos","dt-exp"],["Cambiar mis datos y objetivos","grp-mas-perfil"]].map(function(x){var e=$(x[1]);if(e&&e.classList.contains("grp"))e=e.querySelector("summary");return e?{t:x[0],el:e,v:viewOf(e)}:null;}).filter(function(o){return o&&shown(o.el,$("v-"+o.v));});return [{n:"Atajos",L:ini}];}
+    var corta=nrm(txt).trim().length<3,mios=corta?[]:cmdMios(ws),en={};mios.forEach(function(o){en[nrm(o.t)]=1;});
+    G.push({n:"En tu rutina",L:mios},{n:"En la app",L:cmdTop(CMD.all.map(function(o){return Object.assign({},o,{rk:cmdRank(o.t,o.kw,ws)});}),7)},{n:"Anotar en tus comidas",L:corta?[]:cmdComida(txt.trim())});
+    if(!corta){if(EXB.d){var wx=exbQuery(txt);G.push({n:"Biblioteca de ejercicios",L:cmdTop(EXB.d.filter(function(x){return !en[nrm(exbName(x))]&&exbMatch(x,wx,"","");}).map(function(x){return {t:exbName(x),s:"",rk:(cmdRank(exbName(x),"",ws)+3)%3,ex:x};}),5).map(function(o){o.rk=Math.max(1,o.rk);return o;})});}
       else exbData().then(function(){if(!$("cmd").hidden)cmdRender();},function(){});}
-    if(CMD.sel>=CMD.items.length)CMD.sel=0;
-    CMD.items.forEach(function(it,i){var li=el("li",null);li.id="cmd-o-"+i;li.setAttribute("role","option");li.setAttribute("aria-selected",i===CMD.sel?"true":"false");
-      li.appendChild(el("span",it.t));li.appendChild(el("small",it.ex?"Ejercicio de la biblioteca":it.el?VNAME[it.v]+(it.grp?" · apartado":(function(){var g=it.el.closest&&it.el.closest("details.grp");return g?" → "+txt0(g.querySelector("summary b")):"";})()):"Sección"));li.addEventListener("click",function(){cmdGo(it);});ul.appendChild(li);});
-    if(!CMD.items.length)ul.appendChild(el("li","No encontré nada con esas palabras. Probá con otra, por ejemplo «proteína» o «copia»."));
+    G=G.filter(function(g){return g.L.length;});
+    /* Primero el grupo que mejor coincide con lo escrito; si empatan, el orden de arriba */
+    G.forEach(function(g,i){g.ix=i;g.rk=Math.min.apply(null,g.L.map(function(o){return o.rk;}));});G.sort(function(a,b){return a.rk-b.rk||a.ix-b.ix;});
+    if(!G.length&&!corta){var c=cmdComida(txt.trim(),true).slice(0,3);if(c.length)G.push({n:"Alimentos parecidos",L:c});}
+    return G;}
+  function cmdRender(){var txt=$("cmd-q").value,ul=$("cmd-l"),G=cmdBusca(txt),no=$("cmd-no"),nada=!G.length;ul.textContent="";
+    if(nada&&txt.trim().length>=3)G=[{n:"Podés",L:[{t:"Crear «"+txt.trim()+"» como alimento propio",s:"Con los datos de la etiqueta",go:function(){var f=$("fo-n");f.value=txt.trim().slice(0,60);reveal(f,"nutricion");}}]}];
+    no.hidden=!nada;no.textContent=nada?"No encontré «"+txt.trim()+"» en la app, en tu rutina ni en los alimentos.":"";
+    CMD.items=[];G.forEach(function(g){g.L.forEach(function(o){CMD.items.push(o);});});if(CMD.sel>=CMD.items.length)CMD.sel=0;
+    var i=0;G.forEach(function(g,k){var li=el("div"),h=el("span",g.n,"cmd-g"),u2=el("ul");li.setAttribute("role","group");li.setAttribute("aria-label",g.n);h.setAttribute("aria-hidden","true");u2.setAttribute("role","none");li.appendChild(h);
+      g.L.forEach(function(it){var o=el("li",null,"cmd-o"),n=i++;o.id="cmd-o-"+n;o.setAttribute("role","option");o.setAttribute("aria-selected",n===CMD.sel?"true":"false");o.appendChild(el("b",it.t));var sm=it.s!==undefined?it.s:cmdLugar(it);if(sm){o.appendChild(document.createTextNode(" "));o.appendChild(el("small",sm));}o.addEventListener("click",function(){cmdGo(it);});u2.appendChild(o);});li.appendChild(u2);ul.appendChild(li);});
+    $("cmd-st").textContent=nada?no.textContent:CMD.items.length+(CMD.items.length===1?" resultado":" resultados");
     $("cmd-q").setAttribute("aria-activedescendant",CMD.items.length?"cmd-o-"+CMD.sel:"");
-    var cur=$("cmd-o-"+CMD.sel);if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:"nearest"});}catch(e){}}
+    var cur=$("cmd-o-"+CMD.sel);if(CMD.sel&&cur)try{cur.scrollIntoView({block:"nearest"});}catch(e){}else ul.scrollTop=0;}
   function cmdOpen(){CMD.ret=document.activeElement;CMD.all=cmdIndex();CMD.sel=0;$("cmd").hidden=false;$("cmd-q").value="";cmdRender();$("cmd-q").focus();}
   function cmdClose(back){$("cmd").hidden=true;if(back!==false&&CMD.ret&&CMD.ret.focus)CMD.ret.focus();}
   function reveal(target,v){if(target&&target.closest&&target.closest("#dash-card")){ESTOK=true;$("v-hoy").classList.remove("estreno");}var vv=target&&target.closest?viewOf(target):null;if(vv)v=vv;var go=function(){if(!target){$("main").focus();return;}for(var a0=target;a0;a0=a0.parentNode){if(a0.tagName==="DETAILS")a0.open=true;}if(target.tagName==="SUMMARY")target.parentNode.open=true;
@@ -9815,12 +9849,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
       var f=/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(target.tagName)?target:(card.querySelector("h2")||target);if(f.tagName==="H2"&&!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true});};
     if(location.hash!=="#"+v){location.hash=v;setTimeout(go,80);}else go();}
-  function cmdGo(it){cmdClose(false);if(it.ex){var c=$("fx-card");c.open=true;exbLoad();exbShow(it.ex);return;}reveal(it.el,it.v);}
+  function cmdGo(it){cmdClose(false);if(it.go){it.go();return;}if(it.ex){var c=$("fx-card");c.open=true;exbLoad();exbShow(it.ex);return;}reveal(it.el,it.v);}
   $("cmd-open").addEventListener("click",cmdOpen);
   $("cmd").addEventListener("click",function(e){if(e.target===$("cmd"))cmdClose();});
   $("cmd-q").addEventListener("input",function(){CMD.sel=0;cmdRender();});
   $("cmd-q").addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();var n=CMD.items.length;if(n){CMD.sel=(CMD.sel+(e.key==="ArrowDown"?1:n-1))%n;cmdRender();}}
-    else if(e.key==="Enter"){e.preventDefault();if(CMD.items[CMD.sel])cmdGo(CMD.items[CMD.sel]);}else if(e.key==="Escape"){e.preventDefault();cmdClose();}else if(e.key==="Tab"){e.preventDefault();}});
+    else if(e.key==="Enter"){e.preventDefault();if(CMD.items[CMD.sel])cmdGo(CMD.items[CMD.sel]);}else if(e.key==="Escape"){e.preventDefault();cmdClose();}else if(e.key==="Tab"){e.preventDefault();$("cmd-x").focus();}});
+  $("cmd-x").addEventListener("click",function(){cmdClose();});$("cmd-x").addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();cmdClose();}else if(e.key==="Tab"){e.preventDefault();$("cmd-q").focus();}});
   document.addEventListener("keydown",function(e){var t=e.target&&e.target.tagName;if((e.key==="k"||e.key==="K")&&(e.ctrlKey||e.metaKey)){e.preventDefault();if($("cmd").hidden)cmdOpen();else cmdClose();}
     else if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(t)&&$("cmd").hidden&&!FX.on){e.preventDefault();cmdOpen();}});
 
