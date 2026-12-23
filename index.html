@@ -6667,10 +6667,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("xb-sal").textContent=(XB.sal?"Los tramos que salteaste no cuentan. ":"")+(mins?kc?"En los rounds gastaste unas "+fmt(kc)+" kcal. Es una estimación (MET 5,5 para bolsa, Compendio de actividades físicas).":"":"No alcanza para guardarlo.");$("xb-pre").hidden=$("xb-save").hidden=!mins;$("xb-back").hidden=full;if(full)xbBell(3);
     var rp=$("xb-rpe");rp.textContent="";for(var i=1;i<=10;i++)(function(v){var bt=el("button",String(v));bt.type="button";bt.setAttribute("aria-pressed",v===XB.rpe?"true":"false");bt.addEventListener("click",function(){XB.rpe=v;[].forEach.call(rp.children,function(c){c.setAttribute("aria-pressed",c===bt?"true":"false");});xbSvTxt();});rp.appendChild(bt);})(i);
     xbSvTxt();(mins?$("xb-save"):full?$("xb-nosave"):$("xb-back")).focus();}
-  function xbSvTxt(){var o=rec().otro,mins=Math.round(XB.h/60000);$("xb-sv").textContent=o&&o.min>0?"Hoy ya tenías "+o.min+" min de otro deporte (esfuerzo "+dec(o.rpe||0)+"): se suman los minutos y el esfuerzo queda promediado para que la carga sea la misma.":"Se anota en «Otro deporte hoy»: "+mins+" min con esfuerzo "+XB.rpe+".";}
+  /* Suma otro deporte a lo que ya hay ese día. Con los dos esfuerzos queda el promedio según los minutos, así la carga es la misma; si falta uno, vale el que está */
+  function otroMas(o,mins,rp){var a=o&&o.min>0?o.min:0,ra=a&&o.rpe>0?o.rpe:0,tm=a+mins;return {min:Math.min(600,tm),rpe:ra&&rp?Math.round((a*ra+mins*rp)/tm*2)/2:ra||rp||null};}
+  function xbSvTxt(){var o=rec().otro,mins=Math.round(XB.h/60000),n=otroMas(o,mins,XB.rpe);$("xb-sv").textContent=o&&o.min>0?"Hoy ya tenías "+o.min+" min de otro deporte"+(o.rpe>0?" con esfuerzo "+dec0(o.rpe)+": se suman los minutos y el esfuerzo queda promediado para que la carga sea la misma.":" sin esfuerzo: quedarían "+n.min+" min con esfuerzo "+dec0(n.rpe)+"."):"Se anota en «Otro deporte hoy»: "+mins+" min con esfuerzo "+XB.rpe+".";}
   function xbClose(){XB.on=false;clearInterval(XB.iv);lock(false);try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}$("xb").hidden=true;$("xb-an").textContent="";XB.svg=null;document.body.style.overflow="";jugFoco(XB.S.id);}
   function xbSave(){var mins=Math.round(XB.h/60000);if(!(mins>0)){xbClose();return;}var r=rec(),o=r.otro,rp=XB.rpe||XB.S.rpe;
-    if(o&&o.min>0&&o.rpe>0){var tm=o.min+mins;r.otro={min:Math.min(600,tm),rpe:Math.round((o.min*o.rpe+mins*rp)/tm*2)/2};}else r.otro={min:Math.min(600,mins),rpe:rp};
+    r.otro=otroMas(o,mins,rp);
     if(/^w[1-8][ABC]$/.test(XB.S.id)){cfg.bag.done=Object.assign({},cfg.bag.done);cfg.bag.done[XB.S.id]=today();saveCfg();}
     save();opLog("bolsa","Entreno de bolsa guardado: "+XB.S.n+", "+mins+" min, esfuerzo "+rp);toast("Guardé "+XB.S.n+": "+mins+" min, esfuerzo "+rp+".");xbClose();}
   /* ---------- v31.23: contextura y tono de piel de las animaciones ---------- */
@@ -8223,7 +8225,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.32";
+  var APPV="32.33";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9911,6 +9913,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     S.slice(0,4).forEach(function(o){out.push({t:o.x.n,s:fmt(o.x.k)+" kcal por 100 g",rk:o.rk,go:function(){cmdAnotar(o.x.n);setTimeout(function(){fdPick(o.x);},140);}});});return out;}
   /* v32.28: «dormí 7», «80 kg», «pulso 58», «2 vasos de agua». Solo si se entiende la frase entera: con una palabra de más («ayer», «peso muerto») no ofrece nada.
      Devuelve {t,s,go} o {err}. No guarda: guarda al elegir la fila, y se puede deshacer */
+  /* Deportes que entiende el buscador: cómo se escriben y cómo se nombran. Pesas y bici tienen su propio lugar */
+  var CMDD=[[/ (?:bolsa(?:  de  boxeo)?) /g,"bolsa"],[/ (?:boxeo|boxee|sparring) /g,"boxeo"],[/ futbol(?:  (?:5|7|8|11)(?!  (?:m|min|mins|minutos|h|hs|hora|horas) ))? /g,"fútbol"],[/ (?:correr|corri|running|trote|trotar|trotando|corriendo) /g,"correr"],[/ (?:caminata|caminar|camine|caminando) /g,"caminata"],[/ (?:natacion|nadar|nade|nadando) /g,"natación"],[/ tenis /g,"tenis"],[/ (?:padel|paddle) /g,"pádel"],[/ (?:basquet|basket|basquetbol) /g,"básquet"],[/ (?:voley|volley|voleibol) /g,"vóley"],[/ hockey /g,"hockey"],[/ rugby /g,"rugby"],[/ handball /g,"handball"],[/ yoga /g,"yoga"],[/ pilates /g,"pilates"],[/ (?:crossfit|funcional) /g,"funcional"],[/ zumba /g,"zumba"],[/ (?:baile|bailar|bailando|danza) /g,"baile"],[/ (?:karate|judo|taekwondo|kickboxing|mma|jiu  jitsu|muay  thai|artes  marciales) /g,"artes marciales"],[/ remo /g,"remo"],[/ (?:escalada|escalar) /g,"escalada"],[/ (?:patin|patinar|patinaje) /g,"patín"],[/ (?:eliptico|eliptica) /g,"elíptico"],[/ otro  deporte /g,"otro deporte"]];
   var CMDN={un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12};
   function cmdDato(txt){var t=" "+nrm(txt).replace(/[¿?¡!]/g," ").replace(/[.,](?=\s|$)/g," ").replace(/(\d)([a-z])/g,"$1 $2").replace(/\s+/g," ").trim()+" ";
     t=t.replace(/ medio (?=litro)/g," 0.5 ").replace(/ [a-z]+(?= )/g,function(w){var n=CMDN[w.slice(1)];return n?" "+n:w;});
@@ -9928,13 +9932,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         toast("Anoté "+tx+nom+(hoy?"":" para el "+FK)+".",{undo:function(){recOf(K)[f]=pv;saveDay(K);}});}};}
     var t0=t;
     /* Bici: minutos, kilómetros o las dos cosas. Se suma a lo que ya haya ese día, igual que el entreno guiado */
+    var hu=0,bm=0;function come(rx,fn){var q=rx.exec(t);if(!q)return false;fn(q);t=t.replace(rx," ");hu++;return true;}
+    function comeMin(){return come(/ (\d{1,2}) ?: ?(\d{2})(?: (?:h|hs|horas))?(?= )/,function(q){bm=+q[2]<60?+q[1]*60+ +q[2]:NaN;})||come(/ (\d{1,2}(?:[.,]\d+)?) (?:h|hs|hora|horas)(?:(?: y)? (media|cuarto)|(?: y)? (\d{1,2}) (?:m|min|mins|minuto|minutos)|(?: y)? (\d{2}))?(?= )/,function(q){var e=+(q[3]||q[4]||0);bm=e<60?nu(q[1])*60+(q[2]==="media"?30:q[2]==="cuarto"?15:e):NaN;})
+      ||come(/ hora y media(?= )/,function(){bm=90;})||come(/ media hora(?= )/,function(){bm=30;})||come(/ (\d{1,4}) (?:m|min|mins|minuto|minutos)(?= )/,function(q){bm=+q[1];});}
+    function vacio(){return /^( y)* $/.test(t.replace(/\s+/g," "));}
     if(saca(/ (bici|bicicleta|pedalee|pedaleando) /g)){saca(/ (hice|anduve|sali|salida|hoy|en|de|la|mi|con|por|unos|unas|como|casi|fija|total) /g);
-      var bm=0,bk=0,hu=0,come=function(rx,fn){var q=rx.exec(t);if(!q)return false;fn(q);t=t.replace(rx," ");hu++;return true;};
+      var bk=0;
       come(/ (\d{1,4}(?:[.,]\d+)?) (?:km|kms|kilometro|kilometros)( y medio)?(?= )/,function(q){bk=nu(q[1])+(q[2]?.5:0);});
-      come(/ (\d{1,2}) ?: ?(\d{2})(?: (?:h|hs|horas))?(?= )/,function(q){bm=+q[2]<60?+q[1]*60+ +q[2]:NaN;})||come(/ (\d{1,2}(?:[.,]\d+)?) (?:h|hs|hora|horas)(?:(?: y)? (media|cuarto)|(?: y)? (\d{1,2}) (?:m|min|mins|minuto|minutos)|(?: y)? (\d{2}))?(?= )/,function(q){var e=+(q[3]||q[4]||0);bm=e<60?nu(q[1])*60+(q[2]==="media"?30:q[2]==="cuarto"?15:e):NaN;})
-        ||come(/ hora y media(?= )/,function(){bm=90;})||come(/ media hora(?= )/,function(){bm=30;})||come(/ (\d{1,4}) (?:m|min|mins|minuto|minutos)(?= )/,function(q){bm=+q[1];});
+      comeMin();
       t=t.replace(/ y (?=y )/g," ");if(!hu)return /^\d{1,3}(?:[.,]\d+)?$/.test(t.trim())?{err:"Aclará si son minutos o kilómetros: «bici 40 min» o «bici 12 km»."}:null;
-      if(!/^( y)? $/.test(t.replace(/\s+/g," "))||bm!==bm)return null;
+      if(!vacio()||bm!==bm)return null;
       if(!(cfg.mods.bike&&cfg.bikeGoal>0))return {t:"Activar las salidas en bici",s:"Para poder anotarlas. Se guardan cuando las actives y lo escribas de nuevo",go:function(){reveal($("md-bike"),"mas");}};
       bm=Math.round(bm);bk=Math.round(bk*10)/10;if(bm>900||bk>400||!bm&&!bk)return {err:"Una salida puede tener hasta 900 minutos y 400 km."};
       var b0=isObj(d.bike)?d.bike:null,ya=b0&&(b0.min>0||b0.km>0),bt=function(a,c){return [a?a+" min":"",c?dec0(c)+" km":""].filter(Boolean).join(" y ");},TM=(b0&&b0.min||0)+bm,TK=Math.round(((b0&&b0.km||0)+bk)*10)/10,vel=bm&&bk?bk/bm*60:0;
@@ -9942,6 +9949,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       return {t:(ya?"Sumar ":"Anotar ")+bt(bm,bk)+" de bici"+(hoy?"":ya?" a "+CU:" "+CU),s:[ya?(hoy?"Hoy":"El "+FK)+" ya tenés "+bt(b0.min,b0.km)+", quedaría en "+bt(TM,TK):hoy?"Queda en el día de hoy":"Va al "+FK,vel>50?"Son "+Math.round(vel)+" km por hora de promedio, fijate si está bien":""].filter(Boolean).join(". "),
         go:function(){var R=recOf(K),pv=isObj(R.bike)?clone(R.bike):null,nv={km:TK,min:TM||null};if(pv&&pv.t)nv.t=pv.t;R.bike=nv;saveDay(K);$("cmd-open").focus();
           toast("Anoté "+bt(bm,bk)+" de bici"+(hoy?"":" para el "+FK)+(ya?". En total, "+bt(TM,TK):"")+".",{undo:function(){var R2=recOf(K);if(pv)R2.bike=pv;else delete R2.bike;saveDay(K);}});}};}
+    /* Bolsa y otros deportes: minutos y esfuerzo. La app los guarda juntos, en «Otro deporte» */
+    var dep=null;for(var di=0;di<CMDD.length&&!dep;di++)if(saca(CMDD[di][0]))dep=CMDD[di][1];
+    if(dep){var rp=0;saca(/ (hice|jugue|jugamos|fui|practique|entrene|entreno|sali|clase|clases|partido|sesion|hoy|a|al|en|el|la|unos|unas|como|casi) /g);
+      come(/ (?:con )?(?:esfuerzo|rpe|intensidad) (?:de )?(\d{1,2}(?:[.,]\d+)?)(?: ?\/ ?10| (?:de|sobre) 10)?(?= )/,function(q){rp=nu(q[1]);hu=0;});var km=/ \d+(?:[.,]\d+)? (km|kms|kilometros?) /.test(t);if(km)t=t.replace(/ \d+(?:[.,]\d+)? (km|kms|kilometros?)(?= )/," ");comeMin();saca(/ (de|con|por|1) /g);
+      if(!hu)return km&&vacio()?{err:"De otros deportes se guardan los minutos y el esfuerzo, no los kilómetros. Escribilo con los minutos."}:/^( y)* \d{1,3} $/.test(t)?{err:"Aclará que son minutos: «"+dep+" 40 min»."}:null;
+      if(!vacio()||bm!==bm)return null;bm=Math.round(bm);if(rp&&!(rp>=1&&rp<=10))return {err:"El esfuerzo va de 1, muy suave, a 10, al máximo."};if(!(bm>=1&&bm<=600))return {err:"Podés anotar entre 1 y 600 minutos."};rp=Math.round(rp*2)/2;
+      var o0=isObj(d.otro)&&d.otro.min>0?d.otro:null,o1=otroMas(o0,bm,rp),ot=function(o){return o.min+" min"+(o.rpe>0?" con esfuerzo "+dec0(o.rpe):"");};if(o0&&o0.min+bm>600)return {err:"Con eso, el día pasaría de 600 minutos de otro deporte."};
+      return {t:(o0?"Sumar ":"Anotar ")+bm+" min de "+dep+(hoy?"":o0?" a "+CU:" "+CU),s:[o0?(hoy?"Hoy":"El "+FK)+" ya tenés "+ot(o0)+" de otro deporte, quedaría en "+ot(o1):(hoy?"Queda en el día de hoy":"Va al "+FK)+" como otro deporte"+(rp?", con esfuerzo "+dec0(rp):""),o1.rpe?"":"Para que sume a tu carga, agregá «esfuerzo» y un número del 1 al 10",km?"Los kilómetros no se guardan":""].filter(Boolean).join(". "),
+        go:function(){var R=recOf(K),pv=isObj(R.otro)?clone(R.otro):null;R.otro=o1;saveDay(K);$("cmd-open").focus();
+          toast("Anoté "+bm+" min de "+dep+(hoy?"":" para el "+FK)+(o0?". En total, "+ot(o1):rp?", con esfuerzo "+dec0(rp):"")+".",{undo:function(){var R2=recOf(K);if(pv)R2.otro=pv;else delete R2.otro;saveDay(K);}});}};}
     if(saca(/ (dormi|sueno) /g)){saca(/ (anoche|hoy|de|unas|como|casi) /g);m=lee(/^(\d{1,2}(?:[.,]\d+)?)(?: ?(?:h|hs|hora|horas))?(?:(?: y)? (media|cuarto)|(?: y| ?:)? ?(\d{2})(?: (?:m|min|minutos))?)?$/);
       if(!m||m[3]&&(+m[3]>59||/[.,]/.test(m[1])))return null;var h=nu(m[1])+(m[2]==="media"?.5:m[2]==="cuarto"?.25:m[3]?+m[3]/60:0);if(h>16)return {err:"Las horas de sueño van de 0 a 16."};
       var hr=Math.round(h*2)/2;return campo("sueno",hr," h"," de sueño",Math.abs(hr-h)>.01?"El sueño se guarda de a media hora":"");}
