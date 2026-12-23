@@ -10139,7 +10139,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function depSes(x){return x.min+" min"+(x.rpe?", esfuerzo "+dec0(x.rpe):"");}
   function depLista(L){var a=L.map(function(x){return x.n.charAt(0).toLowerCase()+x.n.slice(1)+" "+x.min+" min";});return a.length>1?a.slice(0,-1).join(", ")+" y "+a[a.length-1]:a[0];}
   function depCabe(d,m){var L=depL(d),t=depMin(d);return L.length>=20?"Ese día ya tiene 20 sesiones. Borrá alguna para anotar otra.":t+m>600?"Con eso, el día pasaría de 600 minutos de otros deportes.":"";}
-  function depUsados(){var v={};Object.keys(days).forEach(function(k){depL(days[k]).forEach(function(x){v[nrm(x.n)]=x.n;});});delete v[nrm("Otro deporte")];return Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return b.length-a.length;});}
+  function depUsados(){var v=Object.create(null);/* sin prototipo: el nombre es texto libre y podría ser «constructor» */Object.keys(days).forEach(function(k){depL(days[k]).forEach(function(x){v[nrm(x.n)]=x.n;});});delete v[nrm("Otro deporte")];return Object.keys(v).map(function(k){return v[k];}).sort(function(a,b){return b.length-a.length;});}
   /* Mismo deporte, mismo nombre: «futbol», «Fútbol 5» y «fútbol» quedan juntos */
   function depCanon(t){var n=depNom(t),q=" "+nrm(n).replace(/ /g,"  ")+" ";for(var i=0;i<CMDD.length;i++){CMDD[i][0].lastIndex=0;if(q.replace(CMDD[i][0],"").trim()==="")return depNom(CMDD[i][1]);}
     return depUsados().filter(function(x){return nrm(x)===nrm(n);})[0]||n;}
@@ -10156,8 +10156,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   [["o-",function(){return today();}],["rd-o",function(){return RDK;}]].forEach(function(a){var P=a[0];$(P+"add").addEventListener("click",function(){depAdd(P,a[1]());});$(P+"no").addEventListener("click",function(){depFin(P);$(P+"dep").focus();});
     ["dep","min","rpe"].forEach(function(f){$(P+f).addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();depAdd(P,a[1]());}});});});
   function renderDep(){var k=today(),L=depL(days[k]);depRender("o-",k);$("dp-sub").textContent=L.length?"Hoy llevás "+fmtMin(depMin(days[k]))+".":"Todo lo que no es pesas, bici ni cardio suave.";
-    var dl=$("dp-n"),us=depUsados(),v={},ns=us.concat(CMDD.map(function(x){return depNom(x[1]);})).filter(function(n){var q=nrm(n);if(v[q]||q===nrm("Otro deporte"))return false;return v[q]=true;}).sort(function(a,b){return a.localeCompare(b,"es");}),sg=ns.join("|");if(dl._s!==sg){dl._s=sg;dl.textContent="";ns.forEach(function(n){var o=el("option");o.value=n;dl.appendChild(o);});}
-    var hay=Object.keys(days).some(function(x){return depL(days[x]).length;}),T={},tm=0,tn=0;$("dp-res").hidden=!hay;if(!hay)return;
+    var dl=$("dp-n"),us=depUsados(),v=Object.create(null),ns=us.concat(CMDD.map(function(x){return depNom(x[1]);})).filter(function(n){var q=nrm(n);if(v[q]||q===nrm("Otro deporte"))return false;return v[q]=true;}).sort(function(a,b){return a.localeCompare(b,"es");}),sg=ns.join("|");if(dl._s!==sg){dl._s=sg;dl.textContent="";ns.forEach(function(n){var o=el("option");o.value=n;dl.appendChild(o);});}
+    var hay=Object.keys(days).some(function(x){return depL(days[x]).length;}),T=Object.create(null),tm=0,tn=0;$("dp-res").hidden=!hay;if(!hay)return;
     for(var i=0;i<DEPN;i++)depL(days[shift(k,-i)]).forEach(function(x){var q=nrm(x.n),t=T[q]=T[q]||{n:x.n,m:0,c:0};t.m+=x.min;t.c++;tm+=x.min;tn++;});
     var A=Object.keys(T).map(function(q){return T[q];}).sort(function(a,b){return b.m-a.m||a.n.localeCompare(b.n,"es");}),mx=A.length?A[0].m:1,u=$("dp-r");u.textContent="";
     $("dp-tot").textContent=A.length?(tn===1?"1 sesión":tn+" sesiones")+", "+fmtMin(tm)+" en total.":"No anotaste otros deportes en este período.";
@@ -10695,13 +10695,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   ["bs-ev-d","bs-ev-km","bs-ev-n"].forEach(function(id){$(id).addEventListener("change",function(){var d=$("bs-ev-d").value,k=num("bs-ev-km");cfg.bike2.ev=Object.assign({},cfg.bike2.ev,{d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:"",km:k>=10&&k<=600?Math.round(k):0,night:$("bs-ev-n").checked});saveCfg();});});
   $("bp-play").addEventListener("click",function(){bpPlay(!BP.play);});
   $("bp-skip").addEventListener("click",function(){bpTick();if(!$("bp-end").hidden)return;var A=bpAt(BP.t);BP.sal=true;BP.t=Math.min(BP.T,A.st+(BP.B[A.i]?BP.B[A.i].m*60000:0));bpTick();});
-  $("bp-x").addEventListener("click",function(){if(!$("bp-end").hidden){bpClose();return;}var b=$("bp-x");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Terminar? Tocá otra vez";setTimeout(function(){b.dataset.c="";b.textContent="Terminar";},3000);return;}b.dataset.c="";b.textContent="Terminar";bpEnd(false);});
+  $("bp-x").addEventListener("click",function(){if(!$("bp-end").hidden){bpClose();return;}var b=$("bp-x");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Terminar? Tocá otra vez";b.__t=setTimeout(function(){b.dataset.c="";b.textContent="Terminar";},3000);return;}clearTimeout(b.__t);b.dataset.c="";b.textContent="Terminar";bpEnd(false);});
   $("bp-save").addEventListener("click",bpSave);$("bp-back").addEventListener("click",bpGo);$("xb-back").addEventListener("click",xbGo);
   document.addEventListener("keydown",function(e){if(e.key!=="Escape"||e.defaultPrevented||!$("cmd").hidden)return;var w=BP.on?"bp":XB.on?"xb":"";if(w&&$(w+"-end").hidden){e.preventDefault();$(w+"-x").click();}});
   $("bx-voz").addEventListener("change",function(){cfg.bag.voz=$("bx-voz").checked;saveCfg();if(cfg.bag.voz)bxSay("1, 2");});
   $("xb-play").addEventListener("click",function(){xbPlay(!XB.play);});
   $("xb-skip").addEventListener("click",function(){xbTick();if(!$("xb-end").hidden)return;var A=xbAt(XB.t);XB.sal=true;XB.t=Math.min(XB.T,A.st+(XB.B[A.i]?XB.B[A.i].s*1000:0));xbTick();});
-  $("xb-x").addEventListener("click",function(){if(!$("xb-end").hidden){xbClose();return;}var b=$("xb-x");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Terminar? Tocá otra vez";setTimeout(function(){b.dataset.c="";b.textContent="Terminar";},3000);return;}b.dataset.c="";b.textContent="Terminar";xbEnd(false);});
+  $("xb-x").addEventListener("click",function(){if(!$("xb-end").hidden){xbClose();return;}var b=$("xb-x");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Terminar? Tocá otra vez";b.__t=setTimeout(function(){b.dataset.c="";b.textContent="Terminar";},3000);return;}clearTimeout(b.__t);b.dataset.c="";b.textContent="Terminar";xbEnd(false);});
   $("xb-save").addEventListener("click",xbSave);$("xb-nosave").addEventListener("click",xbClose);
   ["up-in","up-cam"].forEach(function(id){$(id).addEventListener("change",function(){var fl=$(id).files;if(fl&&fl.length)upAdd(fl);$(id).value="";$("up-ok").hidden=true;});});
   $("up-apply").addEventListener("click",upApply);$("up-clear").addEventListener("click",function(){UP.files=[];$("up-ok").hidden=true;renderUP();});
