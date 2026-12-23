@@ -1605,6 +1605,20 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 /* Entreno (32.17): la unidad queda a la vista con el número cargado */
 .exin .un-i{position:relative;display:block;min-width:0}.exin .un-i input[type=number]{width:100%;padding:8px 38px 8px 6px;-moz-appearance:textfield;appearance:textfield}
 .exin .un-i input::-webkit-inner-spin-button{display:none}@media(max-width:350px){.exin .un-i input[type=number]{padding:8px 27px 8px 3px;font-size:16px}.exin .un-i small{right:5px!important;font-size:11px!important}}.exin .un-i small{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}
+/* Progreso y estadísticas (32.18) */
+button.lift{width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;color:inherit;text-align:left;font:inherit;min-height:52px;padding:8px 6px;grid-template-columns:minmax(0,1fr) 84px auto;cursor:pointer}
+button.lift:disabled{opacity:1;cursor:default}button.lift svg{width:84px}.lift .lf-n{display:flex;flex-direction:column;min-width:0}.lift .lf-n small{color:var(--muted);font-size:13px}
+button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));box-shadow:inset 3px 0 0 currentColor}
+@media(max-width:350px){button.lift{grid-template-columns:minmax(0,1fr) 48px auto;gap:8px}button.lift svg{width:48px}}
+.rec-tb td:last-child{white-space:nowrap}.rec-tb td:focus{outline:none}#bm-det[hidden]{display:none}
+/* Horarios según el clima (32.19) */
+.cl-out{margin:12px 0}.cl-out .cl-det{margin:4px 0 0;color:var(--muted)}.cl-alt{list-style:none;margin:8px 0 0;padding:0}.cl-alt li{padding:8px 0;border-top:1px solid var(--line)}
+.cl-tira{display:flex;align-items:flex-end;gap:2px;height:84px;margin-top:8px}.cl-tira>span{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--muted);line-height:16px}
+.cl-tira i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--ok);height:56px}.cl-tira .l1 i{background:var(--warn);height:36px}.cl-tira .l2 i{background:var(--bad);height:18px}.cl-tira .l3 i{background:var(--bad);height:6px}
+.cl-tira b{display:block;width:100%;height:4px;margin-top:2px}.cl-tira .el b{background:var(--fg,currentColor)}.cl-tira em{font-style:normal;height:16px;white-space:nowrap}
+.cl-tb .n0{color:var(--ok)}.cl-tb .n1{color:var(--warn)}.cl-tb .n2,.cl-tb .n3{color:var(--bad)}.cl-tb td:last-child,.cl-tb th:last-child{padding-left:12px}#cl-hh{margin-bottom:12px}
+@media(max-width:350px){.cl-tb th,.cl-tb td{padding-left:2px;padding-right:2px;font-size:13px}.cl-tb td:last-child,.cl-tb th:last-child{padding-left:6px}}
+.cl-tb td small{display:block;color:var(--muted);font-size:12px}#cl-res .chseg button{min-height:44px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1845,48 +1859,54 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
     </details>
 <h2 class="sect">Progreso y más herramientas</h2>
 <div class="grp-list">
+<details class="grp" id="grp-ent-clima">
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span><span class="gt"><b>Horarios según el clima</b><small id="gs-cl">Elegí tu ciudad y te digo a qué hora conviene entrenar</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <div class="grp-b">
+<div class="card" id="cl-card">
+      <h2>A qué hora conviene entrenar</h2>
+      <div id="cl-res" hidden>
+        <div class="chseg" role="group" aria-label="Día" id="cl-dia"><button type="button" data-v="0">Hoy</button><button type="button" data-v="1">Mañana</button><button type="button" data-v="2">Pasado</button></div>
+        <div class="cl-out" aria-live="polite"><p class="shop-n" id="cl-best"></p><p class="cl-det" id="cl-det"></p><p class="tip" id="cl-tip" hidden></p><ul class="cl-alt" id="cl-alt"></ul></div>
+        <div id="cl-tira-w"><div class="cl-tira" id="cl-tira" aria-hidden="true"></div><p class="note" aria-hidden="true">Cuanto más alta la barra, mejor la hora. La línea de abajo marca el horario elegido.</p></div>
+        <details class="more" id="cl-hh"><summary>Ver hora por hora</summary><div class="tbl"><table class="cl-tb"><caption class="sr">Pronóstico hora por hora</caption><thead><tr><th>Hora</th><th class="num">Sensación</th><th class="num">Lluvia</th><th class="num">UV</th><th>Para entrenar</th></tr></thead><tbody id="cl-tb"></tbody></table></div></details>
+        <div class="field"><span class="label">Dónde entrenás</span><div class="chseg" role="group" aria-label="Dónde entrenás" id="cl-lug"><button type="button" data-v="out">Afuera</button><button type="button" data-v="in">Adentro, sin aire</button></div></div>
+        <div class="field"><span class="label">Cuánto dura</span><div class="chseg" role="group" aria-label="Cuánto dura" id="cl-dur"><button type="button" data-v="30">30 min</button><button type="button" data-v="60">1 h</button><button type="button" data-v="90">1 h 30</button><button type="button" data-v="120">2 h</button></div></div>
+      </div>
+      <div class="field"><label for="cl-ciu">Ciudad</label><select id="cl-ciu"></select></div>
+      <div class="lib-btns"><button class="ghost" type="button" id="cl-gps">Usar mi ubicación</button><button class="ghost" type="button" id="cl-act" hidden>Actualizar</button><button class="ghost" type="button" id="cl-off" hidden>Dejar de usarlo</button></div>
+      <p class="note" id="cl-st" aria-live="polite"></p>
+      <p class="note">Al elegir una ciudad, sus coordenadas van a <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>, que manda el pronóstico (datos con licencia CC BY 4.0). Si usás tu ubicación, se redondea a una zona de unos 10 km. No se manda nada más.</p>
+      <details class="more"><summary>Cómo se elige la hora</summary><p class="note">Se comparan las horas entre que te levantás y te acostás. Manda la sensación térmica, que junta temperatura, humedad, viento y sol: desde 27 °C pide cuidado, desde 32 °C conviene otro horario y desde 39 °C hay peligro (categorías del Servicio Meteorológico de Estados Unidos). También restan la lluvia, las ráfagas, la noche y el índice UV desde 3. Con tormenta no se recomienda salir, ni la hora anterior ni la siguiente. «Adentro, sin aire» usa la temperatura y la humedad de afuera: un lugar cerrado puede estar más caliente. El peso de cada factor es un criterio práctico de la app, no sale de un estudio.</p></details>
+    </div>
+      </div>
+    </details>
 <details class="grp" id="grp-ent-prog">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="gt"><b>Progreso y estadísticas</b><small id="gs-ep">Mapa del cuerpo, series por músculo, fuerza estimada, carga y DOTS</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="rec-card">
       <h2>Tus récords</h2>
-      <p class="sub">La mejor serie de cada ejercicio pasada a 1RM estimado (tabla RPE con tus kilos, repeticiones y RIR). Es una estimación, no un intento máximo.</p>
+      <p class="sub">Tu mejor serie de cada ejercicio y cuánto podrías levantar una sola vez (1RM estimado).</p>
       <div id="rec-mk"></div>
       <div class="tbl"><table class="rec-tb"><caption class="sr">Récords por ejercicio</caption><thead><tr><th>Ejercicio</th><th class="num">1RM est.</th><th>Mejor serie</th></tr></thead><tbody id="rec-tb"></tbody></table></div>
-      <p class="meta" id="rec-n"></p>
+      <button class="ghost vermas" type="button" id="rec-mas" hidden></button>
+      <p class="note" id="rec-n" hidden>En dominadas y fondos los kilos son el lastre. Para estimar el máximo se suma tu peso corporal.</p>
       <div class="field rh-f"><label for="rh-sel">Historial de un ejercicio</label><select id="rh-sel" disabled><option value="">Todavía no hay ejercicios anotados</option></select></div>
       <div id="rh-box" aria-live="polite"></div>
+    </div>
+<div class="card adv">
+      <h2>Progreso de fuerza<span class="kd kd-est">Estimación</span></h2>
+      <p class="sub">Cuánto podrías levantar una vez, según tu mejor serie de cada semana, y cuánto cambió en 8 semanas. Tocá un ejercicio para ver su curva.</p>
+      <div id="f-lifts"></div>
+      <div class="chbox" id="ch-fza"></div>
+      <div class="chbox" id="ch-ton"></div>
+      <p class="tip" id="f-tip"></p>
+      <details class="more"><summary>Cómo se calcula</summary><p class="note">Suma las repeticiones en reserva a las hechas y usa la tabla RPE de Tuchscherer hasta 12 repeticiones totales (Epley más arriba). Solo cuenta series de 10 repeticiones o menos. En dominadas y fondos suma tu peso al lastre.</p></details>
     </div>
 <div class="card" id="frec-card">
       <h2>Frecuencia e historial</h2>
       <p class="sub">Días con al menos un ejercicio hecho o con kilos anotados, por semana (−1 es la semana pasada). La línea marca los días que pide tu rutina.</p>
       <div class="chbox" id="ch-frec"></div>
       <details class="more"><summary>Ver las últimas sesiones</summary><ul class="log ses-hist" id="ses-hist"></ul></details>
-    </div>
-<div class="card" id="bm-card">
-      <h2>Mapa del cuerpo<span class="kd kd-est">Estimación</span></h2>
-      <p class="sub" id="bm-sub">Lo que entrenaste en los últimos 7 días, sobre el mismo dibujo que usás para marcar una molestia.</p>
-      <div class="chseg bm-seg" role="group" aria-label="Qué mostrar en el mapa" id="bm-seg"><button type="button" data-m="ser" aria-pressed="true">Series de la semana</button><button type="button" data-m="rec" aria-pressed="false">Recuperación</button></div>
-      <div class="bmap bm-map" id="bm-map"></div>
-      <div class="ch-leg bm-leg" id="bm-leg" aria-hidden="true"></div>
-      <ul class="bm-list" id="bm-list"></ul>
-      <p class="tip" id="bm-tip" hidden></p>
-      <p class="note">Cuenta las series de los ejercicios que marcaste como hechos: 1 para el músculo principal y 0,5 para el secundario. La recuperación es una regla simple: después de un entreno, la fatiga tarda hasta 72 horas en irse (Thomas et al., 2018). Más series ese día, más tiempo.</p>
-    </div>
-<div class="card adv">
-      <h2>Series por músculo</h2>
-      <p class="sub">Series fraccionales por semana según tu rutina: la serie del músculo principal cuenta 1 y la del secundario, 0,5. Para hipertrofia sirven 10-20; por encima de unas 31 no se ve ventaja extra (Pelland et al., 2026).</p>
-      <div class="chbox" id="ch-dosis"></div><div class="chbox" id="ch-mus"></div>
-      <details class="more"><summary>Ver detalle por músculo</summary><div class="tbl"><table><thead><tr><th>Músculo</th><th class="num">Plan</th><th class="num">Hechas, 7 días</th><th class="num">Nivel</th></tr></thead><tbody id="mus-tbl"></tbody></table></div></details>
-      <p class="tip warn" id="mus-tip" hidden></p>
-    </div>
-<div class="card adv">
-      <h2>Progreso de fuerza<span class="kd kd-est">Estimación</span></h2>
-      <p class="sub">Máximo estimado por semana con la serie más pesada: suma las repeticiones en reserva a las hechas y usa la tabla RPE de Tuchscherer hasta 12 repeticiones totales (Epley más arriba). Solo cuenta series de 10 repeticiones o menos. Últimas 8 semanas.</p>
-      <div id="f-lifts"></div>
-      <div class="chbox" id="ch-fza"></div>
-      <div class="chbox" id="ch-ton"></div>
-      <p class="tip" id="f-tip"></p>
     </div>
 <div class="card" id="re-card">
       <h2>Entrenamientos anteriores</h2>
@@ -1903,6 +1923,24 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       <details class="more" id="re-mv"><summary>Pasar este entreno a otro día</summary><p class="note">Se lleva los ejercicios, la duración y el esfuerzo. Si ese día ya tiene parte de la misma rutina, se juntan.</p><div class="field"><label for="re-mv-d">Día al que lo pasás</label><input type="date" id="re-mv-d"></div><p class="err" id="re-mv-e" role="alert" hidden></p><button class="ghost" type="button" id="re-mv-ok">Pasar entreno</button></details>
       </details>
     </div>
+<div class="card" id="bm-card">
+      <h2>Mapa del cuerpo<span class="kd kd-est">Estimación</span></h2>
+      <p class="sub" id="bm-sub">Lo que entrenaste en los últimos 7 días, sobre el mismo dibujo que usás para marcar una molestia.</p>
+      <div class="chseg bm-seg" role="group" aria-label="Qué mostrar en el mapa" id="bm-seg"><button type="button" data-m="ser" aria-pressed="true">Series de la semana</button><button type="button" data-m="rec" aria-pressed="false">Recuperación</button></div>
+      <div class="bmap bm-map" id="bm-map"></div>
+      <div class="ch-leg bm-leg" id="bm-leg" aria-hidden="true"></div>
+      <p class="tip" id="bm-tip" hidden></p>
+      <details class="more" id="bm-det"><summary>Ver músculo por músculo</summary><ul class="bm-list" id="bm-list"></ul>
+      <p class="note">Cuenta las series que anotaste, o las del plan si solo marcaste el ejercicio: 1 para el músculo principal y 0,5 para el secundario. La recuperación es una regla simple: después de un entreno, la fatiga tarda hasta 72 horas en irse (Thomas et al., 2018). Más series ese día, más tiempo.</p></details>
+    </div>
+<div class="card adv">
+      <h2>Series por músculo</h2>
+      <p class="sub">Series fraccionales por semana según tu rutina: la serie del músculo principal cuenta 1 y la del secundario, 0,5. Para hipertrofia sirven 10-20; por encima de unas 31 no se ve ventaja extra (Pelland et al., 2026).</p>
+      <div class="chbox" id="ch-mus"></div>
+      <p class="tip warn" id="mus-tip" hidden></p>
+      <details class="more" id="dosis-det"><summary>Cuánto suma cada serie</summary><div class="chbox" id="ch-dosis"></div></details>
+      <details class="more"><summary>Ver detalle por músculo</summary><div class="tbl"><table><thead><tr><th>Músculo</th><th class="num">Plan</th><th class="num">Hechas, 7 días</th><th class="num">Nivel</th></tr></thead><tbody id="mus-tbl"></tbody></table></div></details>
+    </div>
 <div class="card adv">
       <h2>Carga de entrenamiento</h2>
       <p class="sub">Carga de sesión (Foster, 2001): minutos por esfuerzo percibido de 1 a 10. El cardio suave cuenta como esfuerzo 3. Cada fila suma 7 días.</p>
@@ -1915,21 +1953,30 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
       <p class="tip" id="carga-tip"></p>
       <p class="note" id="carga-mono"></p>
     </div>
-<div class="card adv">
-      <h2>Fuerza relativa<span class="kd kd-est">Estimación</span></h2>
-      <p class="sub" id="p-total"></p>
-      <details class="more"><summary>Ver puntajes según el peso corporal</summary><div class="tbl"><table><thead><tr><th>Peso corporal</th><th class="num">Wilks</th><th class="num">DOTS</th><th class="num">IPF GL</th><th class="num">Total para igualar</th></tr></thead><tbody id="p-dots"></tbody></table></div></details>
-      <div class="chbox" id="ch-dots"></div>
+<button class="ghost adv" type="button" id="dl-go">Empezar una semana de descarga</button>
+<details class="card adv">
+      <summary>Fuerza relativa<span class="kd kd-est">Estimación</span></summary>
       <div class="row3">
         <div class="field"><label for="pr-sq">Sentadilla</label><input type="number" id="pr-sq" inputmode="numeric"></div>
         <div class="field"><label for="pr-bp">Banca</label><input type="number" id="pr-bp" inputmode="numeric"></div>
         <div class="field"><label for="pr-dl">Peso muerto</label><input type="number" id="pr-dl" inputmode="numeric"></div>
       </div>
       <div class="field"><label for="gl-cat">Categoría para IPF GL</label><select id="gl-cat"><option value="cl">Powerlifting clásico (sin equipo)</option><option value="eq">Powerlifting equipado</option><option value="bcl">Solo press banca, clásico</option><option value="beq">Solo press banca, equipado</option></select></div>
+      <p class="shop-n" id="p-total" aria-live="polite"></p>
+      <details class="more"><summary>Ver puntajes según el peso corporal</summary><p class="note">«Total para igualar» es lo que tendrías que sumar en cada peso para empatar el DOTS de la primera fila. En déficit la fuerza se conserva mejor que el músculo (Murphy y Koehler, 2022).</p><div class="tbl"><table><thead><tr><th>Peso corporal</th><th class="num">Wilks</th><th class="num">DOTS</th><th class="num">IPF GL</th><th class="num">Total para igualar</th></tr></thead><tbody id="p-dots"></tbody></table></div></details>
+      <div class="chbox" id="ch-dots"></div>
       <p class="note">Son ajustes estadísticos sobre datos de competencia, no medidas fisiológicas. GL usa los coeficientes de la IPF vigentes desde 2020 para la categoría elegida (en las de banca cuenta solo la banca); 100 GL equivale a nivel récord mundial. DOTS: coeficientes de la BVDK (2019).</p>
-    </div>
-<div class="card" id="pl-card">
-      <h2>Calculadora de discos</h2>
+    </details>
+<details class="card adv" id="att-card">
+      <summary>Intentos para competir<span class="kd kd-est">Estimación</span></summary>
+      <p class="sub">Sale de tus marcas de «Fuerza relativa». Abrí con un peso que levantarías en un mal día; el tercero se decide según cómo salió el segundo.</p>
+      <div class="chseg" role="group" aria-label="Estrategia" id="att-mode"></div>
+      <div class="tbl"><table><caption class="sr">Intentos sugeridos por movimiento</caption><thead><tr><th>Movimiento</th><th class="num">Mejor</th><th class="num">1.º</th><th class="num">2.º</th><th class="num">3.º</th></tr></thead><tbody id="att-tb"></tbody></table></div>
+      <p class="note" id="att-tot"></p>
+      <p class="note"><span id="att-pc"></span> Son porcentajes de práctica habitual entre entrenadores, redondeados a 2,5 kg. No salen de un estudio: ajustalos con tu entrenador y con cómo te sentís el día de la competencia.</p>
+    </details>
+<details class="card" id="pl-card">
+      <summary>Calculadora de discos</summary>
       <p class="sub">Cuánto poner de cada lado de la barra con los discos de tu gimnasio.</p>
       <div class="grid2">
         <div class="field"><label for="pl-kg">Peso total, kg</label><input type="number" id="pl-kg" inputmode="decimal" step="0.5" min="0" max="600"></div>
@@ -1945,16 +1992,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <div class="field"><label for="ld-mq">Máquinas de placas, de a</label><select id="ld-mq"><option value="2.5">2,5 kg</option><option value="4.5">4,5 kg (10 lb)</option><option value="5">5 kg</option><option value="7">7 kg</option><option value="10">10 kg</option></select></div>
         <div class="field"><label for="ld-pl">Poleas, de a</label><select id="ld-pl"><option value="1.25">1,25 kg</option><option value="2.5">2,5 kg</option><option value="4.5">4,5 kg (10 lb)</option><option value="5">5 kg</option></select></div>
       </div>
-    </div>
-<div class="card adv" id="att-card">
-      <h2>Intentos para competir<span class="kd kd-est">Estimación</span></h2>
-      <p class="sub">Sale de tus marcas de «Fuerza relativa». Abrí con un peso que levantarías en un mal día; el tercero se decide según cómo salió el segundo.</p>
-      <div class="chseg" role="group" aria-label="Estrategia" id="att-mode"></div>
-      <div class="tbl"><table><caption class="sr">Intentos sugeridos por movimiento</caption><thead><tr><th>Movimiento</th><th class="num">Mejor</th><th class="num">1.º</th><th class="num">2.º</th><th class="num">3.º</th></tr></thead><tbody id="att-tb"></tbody></table></div>
-      <p class="note" id="att-tot"></p>
-      <p class="note">Porcentajes de práctica habitual entre entrenadores (abrir cerca del 90%, segundo cerca del 96%, tercero en tu mejor marca o un poco más), redondeados a 2,5 kg. No salen de un estudio: ajustalos con tu entrenador y con cómo te sentís el día de la competencia.</p>
-    </div>
-<button class="ghost adv" type="button" id="dl-go">Empezar una semana de descarga</button>
+    </details>
       </div>
     </details>
 <details class="grp" id="grp-ent-cardio">
@@ -3143,7 +3181,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
         <ul class="rules">
           <li><b>En este dispositivo:</b> tus registros se guardan sin cifrar en el almacenamiento del navegador, y las copias automáticas en su base local. Quien pueda usar este navegador con tu sesión puede leerlos.</li>
           <li><b>En tu cuenta:</b> si abrís la app desde Claude, se sincronizan en una zona privada de tu cuenta, que solo vos podés leer y escribir. La app no les agrega una contraseña propia.</li>
-          <li><b>Otros sitios:</b> la app solo los usa cuando vos lo pedís. Al buscar un código de barras, el código va a openfoodfacts.org; al tocar «Ver fotos» de un ejercicio, la foto se baja de GitHub. En ninguno de los dos casos se manda algo de tus registros.</li>
+          <li><b>Otros sitios:</b> la app solo los usa cuando vos lo pedís. Al buscar un código de barras, el código va a openfoodfacts.org; al tocar «Ver fotos» de un ejercicio, la foto se baja de GitHub. Si elegís una ciudad para ver los horarios según el clima, sus coordenadas van a open-meteo.com. En ningún caso se manda algo de tus registros.</li>
           <li><b>Modo discreto y tapar la pantalla:</b> son solo visuales; no cifran nada.</li>
           <li><b>Copia común:</b> cualquiera que tenga el archivo puede leerlo. La huella SHA-256 avisa si cambió, pero no oculta su contenido.</li>
           <li><b>Copia cifrada:</b> AES-GCM de 256 bits con una clave que sale de tu contraseña. La contraseña no se guarda en ningún lado y no se puede recuperar.</li>
@@ -3382,10 +3420,10 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
   </details>
 </div></div>
 <script>
-/* La app instalada solo puede conectarse con su propio sitio: nada de lo guardado puede salir hacia otro lado (31.97).
+/* La app instalada solo puede conectarse con su propio sitio y con el pronóstico del tiempo (32.19), que recibe una zona y nada de lo guardado (31.97).
    Dentro de claude.ai no se aplica, porque ahí la página trae sus propias reglas. */
 (function(){if(window.claude||window.top!==window||!/^https?:$/.test(location.protocol))return;var m=document.createElement("meta");m.httpEquiv="Content-Security-Policy";
-  m.content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.appendChild(m);})();
+  m.content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://api.open-meteo.com; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.appendChild(m);})();
 (function(){
   var LS="rendicion-dias-v2", LSC="rendicion-config-v2", LSS="rendicion-salud-v1", LSB="rendicion-compras-v1", LSPL="rendicion-planes-v1";
 var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol",884,0,"F","Otros",null,null,0,100],["Aceite de oliva",884,0,"F","Otros",null,null,0,100],["Aceituna verde pulpa encurtida",145,1,"F","Otros",null,null,4,15],["Acelga",19,1.8,"V","Verduras",null,null,3.7,0.2],["Almendra",579,21,"F","Otros",null,null,22,50],["Apio",16,0.7,"V","Verduras",null,null,3,0.2],["Arroz blanco",360,7,"O","Cereales y panes",null,null,80,0.6],["Arroz integral",362,7.5,"O","Cereales y panes",null,null,76,2.7],["Arveja fresca",81,5.4,"V","Verduras",null,null,14,0.4],["Arveja fresca enlatada",68,4.4,"V","Verduras",null,null,12,0.4],["Atún en agua",116,26,"P","Pescados",null,null,0,1],["Avena arrollada",375,13,"O","Cereales y panes",null,null,60,7],["Banana",89,1.1,"O","Frutas",null,null,23,0.3],["Barra de arroz (Yogu Bar Gallo)",400,5,"O","Cereales y panes",20,"barra",75,9],["Berenjena",25,1,"V","Verduras",null,null,6,0.2],["Brócoli",34,2.8,"V","Verduras",null,null,7,0.4],["Cebolla",40,1.1,"V","Verduras",null,null,9,0.1],["Champiñones",22,3.1,"V","Verduras",null,null,3.3,0.3],["Chaucha",31,1.8,"V","Verduras",null,null,7,0.2],["Choclo enlatado en grano",81,2.3,"O","Verduras",null,null,17,1],["Choclo fresco",86,3.3,"O","Verduras",null,null,19,1.2],["Choco enlatado cremoso",72,1.7,"O","Verduras",null,null,17,0.5],["Coco rallado",660,6.9,"F","Otros",null,null,24,65],["Durazno fresco",39,0.9,"O","Frutas",null,null,10,0.3],["Espinaca",23,2.9,"V","Verduras",null,null,3.6,0.4],["Fideos secos",371,13,"O","Cereales y panes",null,null,75,1.5],["Frutilla cruda",32,0.7,"O","Frutas",null,null,7.7,0.3],["Garbanzos",364,19,"O","Cereales y panes",null,null,61,6],["Granola",433,10,"O","Cereales y panes",null,null,64,15],["Hamburguesas industrializadas de pollo",200,14,"P","Carnes",null,null,8,12],["Harina de Trigo integral",340,13,"O","Cereales y panes",null,null,72,2.5],["Harina de arroz",366,6,"O","Cereales y panes",null,null,80,1.4],["Huevo de gallina clara",52,11,"P","Huevos",35,"clara",0.7,0.2],["Huevo de gallina entero",143,12.6,"O","Huevos",50,"huevo",0.7,9.5],["Hígado",135,20,"P","Carnes",null,null,4,3.6],["Jamón cocido",105,17,"O","Carnes",15,"feta",1.5,3.5],["Kiwi",61,1.1,"O","Frutas",null,null,15,0.5],["Leche de vaca parcialmente descremada",40,3,"O","Lácteos",null,null,4.8,1],["Leche en polvo deslactosada con vitaminas A y D",496,26,"O","Lácteos",null,null,38,26],["Leche parcialmente descremada Fluida deslactosada con vitaminas A y D",40,3,"O","Lácteos",null,null,4.8,1],["Lechuga",15,1.4,"V","Verduras",null,null,2.9,0.2],["Lentejas",352,24,"O","Cereales y panes",null,null,60,1],["Manteca",717,0.9,"F","Otros",null,null,0.1,81],["Mantequilla de maní sin azúcar",588,25,"F","Otros",null,null,20,50],["Manzana con piel",52,0.3,"O","Frutas",null,null,14,0.2],["Masa de empanadas",300,7,"O","Cereales y panes",null,null,50,8],["Masa para tacos comercial",300,8,"O","Cereales y panes",25,"tortilla",50,7.5],["Mayonesa",680,1,"F","Otros",null,null,0.6,75],["Mayonesa reducida en calorías",300,1,"F","Otros",null,null,6,30],["Merluza",80,17,"P","Pescados",null,null,0,1.3],["Mermelada de frutas",250,0.4,"O","Otros",null,null,62,0.1],["Miel",304,0.3,"O","Otros",null,null,82,0],["Morrón rojo",31,1,"V","Verduras",null,null,6,0.3],["Morrón verde ó amarillo",20,0.9,"V","Verduras",null,null,4.6,0.2],["Mostaza",66,4,"V","Otros",null,null,5,4],["Naranja",47,0.9,"O","Frutas",null,null,12,0.1],["Nuez Pelada",654,15,"F","Otros",null,null,14,65],["Palta",160,2,"F","Frutas",null,null,8.5,15],["Pan Lactal con salvado",230,10.8,"O","Cereales y panes",25,"rebanada",41,2.5],["Pan frances",270,9,"O","Cereales y panes",null,null,56,1],["Pan lactal",258,10,"O","Cereales y panes",25,"rebanada",46,3.8],["Pan rallado",395,13,"O","Cereales y panes",null,null,72,6],["Papa",77,2,"O","Verduras",null,null,17,0.1],["Pera",57,0.4,"O","Frutas",null,null,15,0.1],["Pollo sin piel",120,22,"P","Carnes",null,null,0,3.5],["Proteína de suero de leche",400,80,"P","Otros",30,"scoop",8,5.3],["Puerro",61,1.5,"V","Verduras",null,null,14,0.3],["Queso Cuartirolo",290,20,"O","Lácteos",null,null,2,22],["Queso Reggianito",390,32,"O","Lácteos",null,null,3,28],["Queso de máquina",340,25,"O","Lácteos",10,"feta",1,26],["Queso descremado untable",150,15,"O","Lácteos",null,null,4,8],["Quinoa (peso en crudo)",368,14,"O","Cereales y panes",null,null,64,6],["Ravioles frescos",260,10,"O","Cereales y panes",null,null,35,9],["Remolacha",43,1.6,"V","Verduras",null,null,10,0.1],["Ricota",150,11,"O","Lácteos",null,null,4,10],["Rúcula",25,2.6,"V","Verduras",null,null,3.7,0.7],["Semilla de Lino",534,18,"F","Otros",null,null,29,42],["Semilla de chía",486,17,"F","Otros",null,null,42,31],["Sorrentinos",250,10,"O","Cereales y panes",null,null,35,8],["Tomate conserva en lata",25,1.2,"V","Verduras",null,null,4.5,0.2],["Tomate fresco",18,0.9,"V","Verduras",null,null,3.9,0.2],["Trigo Burgol",342,12,"O","Cereales y panes",null,null,76,1.3],["Turron",392,8.8,"O","Otros",25,"turrón",60,13],["Uva fresca",69,0.7,"O","Frutas",null,null,18,0.2],["Vacuno, asado vacio",250,18,"P","Carnes",null,null,0,20],["Vacuno, bife angosto",190,21,"P","Carnes",null,null,0,12],["Vacuno, bola de lomo",125,21,"P","Carnes",null,null,0,4.5],["Vacuno, carne picada especial",200,19,"P","Carnes",null,null,0,14],["Vacuno, cuadril",140,21,"P","Carnes",null,null,0,6.2],["Vacuno, nalga",125,21,"P","Carnes",null,null,0,4.5],["Vacuno, paleta",150,20,"P","Carnes",null,null,0,7.8],["Yogur descremado",45,4,"O","Lácteos",null,null,6,0.5],["Yogur descremado bebible",40,3,"O","Lácteos",null,null,6,0.4],["Yogur entero natural",62,3.5,"O","Lácteos",null,null,4.7,3.2],["Yogur griego comercial",100,7,"O","Lácteos",100,"pote",9,4],["Zanahoria",41,0.9,"V","Verduras",null,null,9.6,0.2],["Zapallito",17,1.2,"V","Verduras",null,null,3.1,0.2],["Zapallo",26,1,"V","Verduras",null,null,6.5,0.1],
@@ -3981,6 +4019,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function lifts(){var out=[];Object.keys(RD()).sort().forEach(function(k){RD()[k].ex.forEach(function(x){if(x[2]&&out.indexOf(x[0])<0)out.push(x[0]);});});return out;}
   var RTS=[100,95.5,92.2,89.2,86.3,83.7,81.1,78.6,76.2,73.9,70.7,68];
   function e1rm(kg,r,rir){var t=r+(rir||0);if(!(r>0&&r<=10)||!(kg>0)||!isFinite(t))return null;if(t>12)return kg*(1+t/30)*(100/RTS[11])/(1+12/30);var lo=Math.floor(t),hi=Math.ceil(t),pc=RTS[lo-1]+(RTS[hi-1]-RTS[lo-1])*(t-lo);return kg/(pc/100);}
+  /* En dominadas y fondos los kilos anotados son el lastre: el esfuerzo es sobre tu peso más el lastre. El resultado vuelve a ser lastre */
+  var BWX=/dominada|fondos|muscle.?up|flexiones.*lastr/i;
+  function bwOf(n,k){if(!BWX.test(n)||/m[aá]quina|asistid|gravitron/i.test(n))return 0;var w=wavg(k,14);return w.n?w.v:cfg.prof.w0||0;}
+  function e1x(n,kg,r,rir,k){if(!(kg>0))return null;var b=bwOf(n,k),v=e1rm(kg+b,r,rir);return v===null?null:v-b;}
   function dlActive(k){return !!(cfg.deload&&k>=cfg.deload&&diff(cfg.deload,k)<7);}
   function repLow(s){var m=String(s||"").match(/[×x]\s*(\d+)/i);return m?+m[1]:null;}
   function rStep(v,st){return Math.round(v/st)*st;}
@@ -4011,6 +4053,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function weekLoad(end){var w=0,c=0,o=0;for(var i=0;i<7;i++){var d=days[shift(end,-i)];if(!d)continue;
       if(d.ses&&d.ses.min>0&&d.ses.rpe>0)w+=d.ses.min*d.ses.rpe;c+=z2min(d)*3;if(d.otro&&d.otro.min>0&&d.otro.rpe>0)o+=d.otro.min*d.otro.rpe;}
     return {w:w,c:c,o:o,t:w+c+o};}
+  /* Promedio de las semanas anteriores, sin contar las que son de antes de tu primera sesión anotada */
+  function cargaBase(k){var f=null,ks=Object.keys(days).sort();for(var i=0;i<ks.length&&!f;i++){var d=days[ks[i]];if(d&&(d.ses&&d.ses.min>0&&d.ses.rpe>0||z2min(d)>0||d.otro&&d.otro.min>0&&d.otro.rpe>0))f=ks[i];}
+    var a=f?[7,14,21].filter(function(x){return shift(k,-x-6)>=f;}).map(function(x){return weekLoad(shift(k,-x)).t;}):[];return {v:a.length>=2?avgOf(a):0,n:a.length};}
   function avgOf(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
   function fatigue(){var k=today(),out=[],drops=[];
     lifts().forEach(function(name){var nn=liftWeeks(name),L=nn.length;if(nn[L-1]===null)L--;
@@ -4026,7 +4071,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(sl.length>=3&&avgOf(sl)<6.5)out.push("dormís "+dec(avgOf(sl))+" h de promedio");
     var f7=[],f28=[];for(var q=0;q<28;q++){var dq=days[shift(k,-q)];if(dq&&typeof dq.fc==="number")(q<7?f7:f28).push(dq.fc);}
     if(f7.length>=3&&f28.length>=5&&avgOf(f7)-avgOf(f28)>=5)out.push("el pulso al despertar subió "+Math.round(avgOf(f7)-avgOf(f28))+" latidos");
-    var w0=weekLoad(k).t,ch=avgOf([7,14,21].map(function(x){return weekLoad(shift(k,-x)).t;}));
+    var w0=weekLoad(k).t,ch=cargaBase(k).v;
     if(ch>0&&w0>1.3*ch)out.push("la carga de los últimos 7 días es "+Math.round(w0/ch*100-100)+"% más alta que tu promedio");
     return {sig:out,drops:drops};}
   function muscleSets(k){var plan={},done={};MUSCLES.forEach(function(m){plan[m]=0;done[m]=0;});
@@ -4257,7 +4302,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(d&&d.g&&d.g.ex){var e=d.g.ex[name];if(e&&typeof e.kg==="number")return {kg:e.kg,r:e.r,rir:e.rir,k:k};}}return null;}
   function liftWeeks(name){var k=today(),out=[];for(var w=7;w>=0;w--){var end=shift(k,-7*w),best=null;
     for(var i=0;i<7;i++){var d=days[shift(end,-i)],e=d&&d.g&&d.g.ex&&d.g.ex[name];
-      if(e&&e.kg>0&&e.r>0){var v=e1rm(e.kg,e.r,e.rir);if(v&&(best===null||v>best))best=v;}}out.push(best);}return out;}
+      if(e&&e.kg>0&&e.r>0){var v=e1x(name,e.kg,e.r,e.rir,shift(end,-i));if(v&&(best===null||v>best))best=v;}}out.push(best);}return out;}
   function spark(vals){var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 120 36");svg.setAttribute("aria-hidden","true");
     var pts=[];vals.forEach(function(v,i){if(v!==null)pts.push([i,v]);});
     var base=document.createElementNS(NS,"line");base.setAttribute("x1","2");base.setAttribute("x2","118");base.setAttribute("y1","33");base.setAttribute("y2","33");base.setAttribute("class","spark-base");svg.appendChild(base);
@@ -4384,10 +4429,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(fz.sig.length>=2)gd.textContent="Señales de fatiga: "+fz.sig.join("; ")+". Hacé una semana de descarga: la mitad de las series con los mismos kilos, o las mismas series con RIR 3-4 (Bell et al., 2023).";
     var ct=$("carga-tbl");ct.textContent="";var L4=[0,1,2,3].map(function(w){return weekLoad(shift(k,-7*w));});
     L4.forEach(function(w,i){var tr=el("tr");tr.appendChild(el("td",i===0?"Últimos 7":fd(shift(k,-7*i-6))));[w.w,w.c,w.o,w.t].forEach(function(v){tr.appendChild(el("td",v?fmt(v):"–","num"));});ct.appendChild(tr);});
-    var chr=(L4[1].t+L4[2].t+L4[3].t)/3,ctp=$("carga-tip");
-    if(chr>0&&L4[0].t>1.3*chr){ctp.className="tip warn";ctp.textContent="Vas "+Math.round(L4[0].t/chr*100-100)+"% arriba del promedio de las tres semanas anteriores. Si además dormís poco o baja la fuerza, descargá.";}
-    else if(chr>0){ctp.className="tip ok";ctp.textContent="Carga en tu rango habitual: "+Math.round(L4[0].t/chr*100)+"% del promedio de las tres semanas anteriores.";}
-    else{ctp.className="tip";ctp.textContent="Anotá duración y esfuerzo de cada sesión. Con unas semanas de datos vas a ver si estás cargando de más.";}
+    var cb0=cargaBase(k),chr=cb0.v,ctp=$("carga-tip");
+    if(chr>0&&L4[0].t>1.3*chr){ctp.className="tip warn";ctp.textContent="Vas "+Math.round(L4[0].t/chr*100-100)+"% arriba del promedio de las "+cb0.n+" semanas anteriores. Si además dormís poco o baja la fuerza, descargá.";}
+    else if(chr>0){ctp.className="tip ok";ctp.textContent="Carga en tu rango habitual: "+Math.round(L4[0].t/chr*100)+"% del promedio de las "+cb0.n+" semanas anteriores.";}
+    else{ctp.className="tip";ctp.textContent="Anotá duración y esfuerzo de cada sesión. Con tres semanas de datos vas a ver si estás cargando de más.";}
     var dl7=[];for(var q2=0;q2<7;q2++){var dq2=days[shift(k,-q2)],v2=0;if(dq2){if(dq2.ses&&dq2.ses.min>0&&dq2.ses.rpe>0)v2+=dq2.ses.min*dq2.ses.rpe;v2+=z2min(dq2)*3;if(dq2.otro&&dq2.otro.min>0&&dq2.otro.rpe>0)v2+=dq2.otro.min*dq2.otro.rpe;}dl7.push(v2);}
     var mu=avgOf(dl7),sd=Math.sqrt(avgOf(dl7.map(function(x){return (x-mu)*(x-mu);}))),mono=sd>0?mu/sd:null;
     $("carga-mono").textContent=mu>0&&mono?"Monotonía "+dec(mono)+" y tensión "+fmt(L4[0].t*mono)+" (Foster, 1998). Una monotonía mayor a 2 indica días demasiado parecidos entre sí: alterná días pesados y livianos.":"Monotonía y tensión: aparecen cuando tengas sesiones anotadas esta semana.";
@@ -4399,20 +4444,20 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("gs-ec").textContent=zM?"En los últimos 7 días hiciste "+fmt(zM)+" minutos":"Zona 2, bolsa y salidas en bici";
     var ms0=muscleSets(k),plan=ms0.plan,done=ms0.done;
     var mt=$("mus-tbl");mt.textContent="";
-    MUSCLES.forEach(function(m){if(!plan[m]&&!done[m])return;var v=plan[m],lv=v<6?["bad","Bajo"]:v<10?["warn","Mantener"]:v<=20?["ok","Óptimo"]:v<=30?["warn","Alto"]:["bad","Más de lo útil"];
+    MUSCLES.forEach(function(m){if(!plan[m]&&!done[m])return;var v=plan[m],lv=v<6?["bad","Poco"]:v<10?["warn","Mantener"]:v<=20?["ok","Zona útil"]:v<=30?["warn","Alto"]:["bad","Más de lo útil"];
       var tr=el("tr",null,"muscle");tr.appendChild(el("td",m[0].toUpperCase()+m.slice(1)));tr.appendChild(el("td",dec0(v),"num"));tr.appendChild(el("td",dec0(done[m]),"num"));
       var td=el("td",null,"num");td.appendChild(el("span",lv[1],"pill "+lv[0]));tr.appendChild(td);mt.appendChild(tr);});
 
     var fl=$("f-lifts");fl.textContent="";var drops=[],LF=lifts();
     if(!LF.length)fl.appendChild(el("p","Marcá ejercicios como «básico» en Más → Tu rutina para seguir su progreso.","empty"));
-    LF.forEach(function(name){var w=liftWeeks(name),nn=w.filter(function(v){return v!==null;});
-      var row=el("div",null,"lift"),a=el("div");a.appendChild(el("b",name));
-      a.appendChild(el("small",nn.length?"Máximo estimado: "+fmt(nn[nn.length-1])+" kg":"Sin datos todavía"));
+    drops=fz.drops;var con=LF.filter(function(n){return liftWeeks(n).some(function(v){return v!==null;});}),sel=con.indexOf(FZL)>=0?FZL:con[0];
+    LF.forEach(function(name){var w=liftWeeks(name),nn=w.filter(function(v){return v!==null;}),hace=0;for(var u=w.length-1;u>=0&&w[u]===null;u--)hace++;
+      var row=el("button",null,"lift"),a=el("span",null,"lf-n");row.type="button";row.dataset.n=name;row.disabled=!nn.length;row.setAttribute("aria-pressed",name===sel&&nn.length?"true":"false");a.appendChild(el("b",name));
+      a.appendChild(el("small",nn.length?fmt(nn[nn.length-1])+" kg"+(hace?", hace "+hace+(hace===1?" semana":" semanas"):""):"Sin datos en 8 semanas"));
       row.appendChild(a);row.appendChild(spark(w));
-      var pill;if(nn.length>=2){var ch=(nn[nn.length-1]-nn[nn.length-2])/nn[nn.length-2]*100;
-        pill=el("span",(ch>=0?"+":"")+dec(ch)+"%","pill "+(ch>=-1?"ok":ch>=-3?"warn":"bad"));
-        if(nn.length>=3&&nn[nn.length-1]<nn[nn.length-2]&&nn[nn.length-2]<nn[nn.length-3]&&(nn[nn.length-3]-nn[nn.length-1])/nn[nn.length-3]>0.02)drops.push(name);}
+      var pill;if(nn.length>=2){var ch=(nn[nn.length-1]-nn[0])/nn[0]*100;pill=el("span",(ch>=0.05?"+":ch<=-0.05?"−":"")+dec(Math.abs(ch))+"%","pill "+(ch>=-1?"ok":ch>=-3?"warn":"bad"));}
       else pill=el("span","–","pill neu");
+      row.addEventListener("click",function(){FZL=name;fl.querySelectorAll(".lift").forEach(function(q){q.setAttribute("aria-pressed",q===row?"true":"false");});renderCharts();});
       row.appendChild(pill);fl.appendChild(row);});
     var ft=$("f-tip");
     if(drops.length){ft.className="tip bad";ft.textContent="Bajó dos semanas seguidas: "+drops.join(", ")+". Adelantá la semana de pausa o descargá.";}
@@ -4597,7 +4642,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       tr.appendChild(el("td",x.prot+" g","num"));tr.appendChild(el("td",x.pause||x.maint?"=":dec(x.w1),"num"));fb.appendChild(tr);});
     $("p-especiales").textContent=cfg.special.length?"Días a mantenimiento: "+cfg.special.map(function(s){return fd(s.d)+" ("+s.note+")";}).join("; ")+".":"";
     var tot=(cfg.sq||0)+(cfg.bp||0)+(cfg.dl||0);
-    $("p-total").textContent=tot?"Total "+fmt(tot)+" kg. Con las mismas marcas, tu puntaje sube solo por bajar de peso. La última columna dice qué total necesitás en cada peso para empatar tu DOTS de la primera fila: en déficit la fuerza se conserva mejor que el músculo (Murphy y Koehler, 2022).":"Cargá tus marcas para calcular tus coeficientes.";
+    $("p-total").textContent=tot?(function(){var a=wavg(k,14),w=a.n?a.v:cfg.prof.w0||0,sx=cfg.prof.sex==="f"?"f":"m";return "Sumás "+fmt(tot)+" kg entre los tres"+(w>0?": "+dec(dots(tot,w,sx))+" puntos DOTS con "+dec(w)+" kg de peso corporal.":". Falta tu peso para sacar el puntaje.");})():"Cargá tus marcas para calcular tus coeficientes.";
     setIf("pr-sq",cfg.sq||"");setIf("pr-bp",cfg.bp||"");setIf("pr-dl",cfg.dl||"");
     var db=$("p-dots");db.textContent="";var glTot=/^b/.test(cfg.glCat||"")?(cfg.bp||0):tot;setIf("gl-cat",cfg.glCat||"cl");
     if(tot){var rows=[];if(w.n)rows.push(["Hoy, "+dec(w.v)+" kg",w.v,1]);
@@ -5086,7 +5131,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     tb.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===FX.ty?"true":"false");});$("fx-ok").textContent=FX.ty==="w"?"Calentamiento hecho":FX.ty==="d"?"Descendente hecha":FX.ty==="f"?"Serie al fallo hecha":"Serie hecha";
     var I=fxInfo();$("fx-prev").disabled=FX.i===0;$("fx-next").disabled=FX.i>=I.info.ex.length-1;}
   function fxDone(){var I=fxInfo(),x=I.info.ex[FX.i];if(!x)return;var gg=gRec(I.sp),prev=JSON.parse(JSON.stringify(gg.ex[x[0]]||exOf(gg,FX.i,x[0])||{})),e=Object.assign({},prev);
-    var ty=FX.ty||"n";if(ty==="f")FX.rir=0;tyAdd(e,ty);var cur=e1rm(FX.kg,FX.r,FX.rir)||0,old=typeof e.kg==="number"?e1rm(e.kg,e.r||1,e.rir||0)||0:-1;
+    var ty=FX.ty||"n";if(ty==="f")FX.rir=0;tyAdd(e,ty);var cur=e1x(x[0],FX.kg,FX.r,FX.rir,I.k)||0,old=typeof e.kg==="number"?e1x(x[0],e.kg,e.r||1,e.rir||0,I.k)||0:-1;
     if(ty!=="w"&&FX.kg>0&&(cur>=old||e.kg===undefined)){e.kg=FX.kg;e.r=FX.r;e.rir=FX.rir;}if(e.sets>=setsOf(x[1]))e.done=true;gg.ex[x[0]]=e;if(gg.ex[FX.i])delete gg.ex[FX.i];
     FX.undo={name:x[0],prev:prev,sp:I.sp};save();var ssx=ssPair(I.sp,x[0],I.info.ex),go=-1;
     if(ssx&&(ty==="n"||ty==="f")){var oi=I.info.ex.findIndex(function(z){return z[0]===ssx.o;}),oe=exOf(gg,oi,ssx.o);var left=oi>=0&&(oe.sets||0)<setsOf(I.info.ex[oi][1]);if(ssx.first){if(left)go=oi;else{RT.ex=x;rtStart(restFor(x));}}else{RT.ex=x;rtStart(restFor(x));if(left)go=oi;}}
@@ -5124,7 +5169,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderFatIdx(){var fz=fatigue(),n=fz.sig.length,p=$("fat-idx"),lv=n>=3?["bad","⛔","Alta"]:n===2?["warn","⚠️","Media"]:["ok","✅","Baja"];p.className="tip fatix adv "+lv[0];p.textContent="";
     p.appendChild(el("span",lv[1]));var sp=el("span");sp.appendChild(el("b","Fatiga neuromuscular: "+lv[2]));sp.appendChild(document.createTextNode(" · estimación beta. "+(n?"Señales: "+fz.sig.join("; ")+".":"Sin señales de fatiga en tus datos.")));p.appendChild(sp);p.hidden=false;}
   function rirGap(){var k=today(),gap=null;lifts().forEach(function(name){var p1=prevSet(name,shift(k,1));if(!p1||!(p1.kg>0)||typeof p1.rir!=="number"||!p1.r)return;var w=liftWeeks(name).filter(function(v){return v!==null;}).slice(-4,-1);if(w.length<2)return;
-    var e=w.reduce(function(s0,v){return s0+v;},0)/w.length,pct=p1.kg/e*100,N=1;for(var i=0;i<RTS.length;i++)if(RTS[i]>=pct)N=i+1;var pred=N-p1.r;if(pred-p1.rir>=2&&diff(p1.k,k)<=7)gap=name;});return gap;}
+    var e=w.reduce(function(s0,v){return s0+v;},0)/w.length,bw=bwOf(name,p1.k),pct=(p1.kg+bw)/(e+bw)*100,N=1;for(var i=0;i<RTS.length;i++)if(RTS[i]>=pct)N=i+1;var pred=N-p1.r;if(pred-p1.rir>=2&&diff(p1.k,k)<=7)gap=name;});return gap;}
 
   /* ---------- Reparto de proteína ---------- */
   function renderPDist(){var d=days[today()],W=WREF||cfg.prof.w0||80,th=Math.round(W*0.4),g={},el0=$("l-pdist");(d&&d.e||[]).forEach(function(x){var key=x.m||x.id;g[key]=(g[key]||0)+(+x.p||0);});
@@ -5371,7 +5416,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var tk=ticks(0,mx,3),tf=tkf(tk);tk.forEach(function(t){sv("line",{x1:X(t),x2:X(t),y1:T-4,y2:T+rows.length*rh,"class":"gr"},svg);stx(svg,X(t),H-2,tf(t),null,"middle");});
     rows.forEach(function(r,i){var yc=T+i*rh+rh/2;stx(svg,L-6,yc+3,r.l,null,"end");
       if(r.v>0){var x0=X(0),x1=X(r.v),hh=10,rr=Math.min(4,(x1-x0)/2);var d="M"+x0+","+(yc-hh/2)+"H"+(x1-rr)+"Q"+x1+","+(yc-hh/2)+" "+x1+","+(yc-hh/2+rr)+"V"+(yc+hh/2-rr)+"Q"+x1+","+(yc+hh/2)+" "+(x1-rr)+","+(yc+hh/2)+"H"+x0+"Z";
-        var p=sv("path",{d:d,"class":"br "+(r.cls||"")},svg);ttl(p,r.l+": "+ffmt(r.v)+(o.unit||""));stx(svg,x1+4,yc+3,ffmt(r.v),"lb");}
+        var p=sv("path",{d:d,"class":"br "+(r.cls||"")},svg);ttl(p,r.l+": "+ffmt(r.v)+(o.unit||""));var xm=r.m>0?X(r.m):-1,lx=x1+4;if(xm>x1&&xm<lx+ffmt(r.v).length*5.5+2)lx=xm+4;stx(svg,lx,yc+3,ffmt(r.v),"lb");}
       if(r.m>0){var mm=sv("line",{x1:X(r.m),x2:X(r.m),y1:yc-8,y2:yc+8,"class":"mk"},svg);ttl(mm,r.l+", "+(o.markName||"plan")+": "+ffmt(r.m));}});
     svg.__tbl={h:["",o.unit?o.unit.trim():"Valor"].concat(rows.some(function(r){return r.m>0;})?[o.markName||"Plan"]:[]),r:rows.map(function(r){var a=[r.l,ffmt(r.v||0)];if(rows.some(function(x){return x.m>0;}))a.push(ffmt(r.m||0));return a;})};
     return svg;}
@@ -5442,7 +5487,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* Mejor máximo estimado de cada semana, N semanas (misma cuenta que liftWeeks) */
   function liftSeries(name,N){var k=today(),out=[];for(var w=N-1;w>=0;w--){var end=shift(k,-7*w),best=null;
     for(var i=0;i<7;i++){var d=days[shift(end,-i)],e=d&&d.g&&d.g.ex&&d.g.ex[name];
-      if(e&&e.kg>0&&e.r>0){var v=e1rm(e.kg,e.r,e.rir);if(v&&(best===null||v>best))best=v;}}out.push({k:end,v:best});}return out;}
+      if(e&&e.kg>0&&e.r>0){var v=e1x(name,e.kg,e.r,e.rir,shift(end,-i));if(v&&(best===null||v>best))best=v;}}out.push({k:end,v:best});}return out;}
   /* Barras apiladas: o.s=[{name,cls,v:[],lab:fn(i)}] */
   function stackChart(o){var W=320,H=o.h||150,L=34,R=o.r||34,T=16,B=20,n=o.x.length,u=o.unit||"";
     var tot=o.x.map(function(_,i){return o.s.reduce(function(a,s0){return a+(s0.v[i]>0?s0.v[i]:0);},0);});
@@ -5846,15 +5891,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- v31.30: récords, comida para la salida y aviso en Mi día ---------- */
   function prScan(before){var o={};Object.keys(days).sort().forEach(function(k){if(before&&k>=before)return;var d=days[k];if(!d||!d.g||!d.g.ex)return;
-    Object.keys(d.g.ex).forEach(function(n){if(/^\d+$/.test(n))return;var e=d.g.ex[n];if(!(e&&e.kg>0&&e.r>0))return;var v=e1rm(e.kg,e.r,e.rir),R=o[n]||(o[n]={n:n,e:0,top:0});
+    Object.keys(d.g.ex).forEach(function(n){if(/^\d+$/.test(n))return;var e=d.g.ex[n];if(!(e&&e.kg>0&&e.r>0))return;var v=e1x(n,e.kg,e.r,e.rir,k),R=o[n]||(o[n]={n:n,e:0,top:0});
       if(v&&v>R.e+1e-9){R.e=v;R.s={kg:e.kg,r:e.r,rir:e.rir};R.d=k;}if(e.kg>R.top){R.top=e.kg;R.td=k;}});});return o;}
   var PRMK=[["sq","sentadilla",/^sentadilla( trasera| con barra| libre)?$/i],["bp","press banca",/^press (de )?banca( plano)?$/i],["dl","peso muerto",/^peso muerto( convencional| sumo)?$/i]];
+  var RECN=6;
   function renderPRs(){var tb=$("rec-tb");if(!tb)return;var o=prScan(),L=Object.keys(o).map(function(k){return o[k];}).filter(function(R){return R.e>0;}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.e-a.e;});
     tb.textContent="";var mk=$("rec-mk");mk.textContent="";
-    if(!L.length){var tr0=el("tr"),td0=el("td","Todavía no hay series con kilos y repeticiones anotadas.","tv");td0.colSpan=3;tr0.appendChild(td0);tb.appendChild(tr0);$("rec-n").textContent="";return;}
-    L.slice(0,15).forEach(function(R){var tr=el("tr"),c0=el("td",R.n);if(R.top>R.s.kg)c0.appendChild(el("small","Más pesada: "+fk(R.top)+" kg ("+fd(R.td)+")"));tr.appendChild(c0);
-      tr.appendChild(el("td",fk(Math.round(R.e*2)/2),"num"));var cs=el("td",fk(R.s.kg)+" × "+R.s.r+(R.s.rir!=null?" · RIR "+R.s.rir:""));cs.appendChild(el("small",fd(R.d)));tr.appendChild(cs);tb.appendChild(tr);});
-    $("rec-n").textContent=L.length>15?"Se muestran los 15 más recientes de "+L.length+" ejercicios.":"";
+    if(!L.length){var tr0=el("tr"),td0=el("td","Todavía no hay series con kilos y repeticiones anotadas.","tv");td0.colSpan=3;tr0.appendChild(td0);tb.appendChild(tr0);$("rec-n").hidden=$("rec-mas").hidden=true;return;}
+    L.slice(0,RECN).forEach(function(R){var tr=el("tr"),c0=el("td",R.n);c0.appendChild(el("small",fd(R.d)+(R.top>R.s.kg?". Más pesada: "+fk(R.top)+" kg ("+fd(R.td)+")":"")));tr.appendChild(c0);
+      tr.appendChild(el("td",fk(Math.round(R.e*2)/2),"num"));var cs=el("td",fk(R.s.kg)+" × "+R.s.r);if(R.s.rir!=null)cs.appendChild(el("small","RIR "+R.s.rir));tr.appendChild(cs);tb.appendChild(tr);});
+    var rm=$("rec-mas"),q=L.length-RECN;rm.hidden=q<=0;rm.textContent="Mostrar "+q+" más";rm.onclick=function(){var n0=RECN;RECN=1e3;renderPRs();var c=tb.children[n0]&&tb.children[n0].firstChild;if(c){c.tabIndex=-1;c.focus();}};
+    $("rec-n").hidden=!L.some(function(R){return bwOf(R.n,today())>0;});
     var box=el("div",null,"rec-mk");PRMK.forEach(function(M){var R=null;L.forEach(function(x){if(M[2].test(x.n.trim())&&(!R||x.e>R.e))R=x;});if(!R)return;var v=Math.floor(R.e/2.5)*2.5,cur=cfg[M[0]]||0;
       if(v>cur){var p=el("p");p.textContent="Con tu serie de "+R.n.toLowerCase()+" del "+fd(R.d)+" ("+fk(R.s.kg)+" × "+R.s.r+") estimás "+fk(v)+" kg; tu marca cargada es "+(cur?fk(cur)+" kg":"ninguna")+". ";
         var b=el("button","Usar "+fk(v)+" kg como marca","ghost");b.type="button";b.addEventListener("click",function(){var old=cfg[M[0]]||0;cfg[M[0]]=v;saveCfg();opLog("perfil","Marca de "+M[1]+": "+fk(old)+" → "+fk(v)+" kg (estimada)");toast("Marca de "+M[1]+": "+fk(v)+" kg.");});p.appendChild(b);box.appendChild(p);}});
@@ -5867,7 +5914,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderRH(){var sel=$("rh-sel"),box=$("rh-box");if(!sel||!box)return;var o=rhScan(),N=Object.keys(o).sort(function(a,b){return a.localeCompare(b,"es");});
     if(RHN&&!o[RHN])RHN="";sel.textContent="";var o0=el("option",N.length?"Elegí un ejercicio":"Todavía no hay ejercicios anotados");o0.value="";sel.appendChild(o0);
     N.forEach(function(n){var op=el("option",n+" ("+o[n].length+")");op.value=n;sel.appendChild(op);});sel.value=RHN;sel.disabled=!N.length;box.textContent="";if(!RHN)return;
-    var H=o[RHN],best=0,bestK="",rows=H.map(function(h){var e=h.e,v=e.kg>0&&e.r>0?e1rm(e.kg,e.r,e.rir):null,pr=false;if(v&&v>best+1e-9){pr=best>0;best=v;bestK=h.k;}return {k:h.k,e:e,v:v,pr:pr};});
+    var H=o[RHN],best=0,bestK="",rows=H.map(function(h){var e=h.e,v=e.kg>0&&e.r>0?e1x(RHN,e.kg,e.r,e.rir,h.k):null,pr=false;if(v&&v>best+1e-9){pr=best>0;best=v;bestK=h.k;}return {k:h.k,e:e,v:v,pr:pr};});
     var kgN=rows.filter(function(r){return r.e.kg>0;}).length,lastV=null,firstV=null;rows.forEach(function(r){if(r.v){if(firstV===null)firstV=r;lastV=r;}});
     var txt=H.length+(H.length===1?" sesión":" sesiones")+" desde el "+fd(H[0].k)+" de "+H[0].k.slice(0,4)+".";
     if(best>0)txt+=" Mejor 1RM estimado: "+fk(Math.round(best*2)/2)+" kg, el "+fd(bestK)+".";
@@ -6466,6 +6513,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function attFor(best,mode){var pc=ATTM[mode]||ATTM.std;return best>0?[attR(best*pc[1][0]),attR(best*pc[1][1]),attR(best*pc[1][2],"near")]:null;}
   function renderATT(){var tb=$("att-tb");if(!tb)return;var mode=cfg.att.mode,box=$("att-mode");box.textContent="";
     Object.keys(ATTM).forEach(function(k){var b=el("button",ATTM[k][0]);b.type="button";b.setAttribute("aria-pressed",k===mode?"true":"false");b.addEventListener("click",function(){cfg.att.mode=k;saveCfg();});box.appendChild(b);});
+    var pz=(ATTM[mode]||ATTM.std)[1].map(function(v){return dec0(Math.round(v*1000)/10)+"%";});$("att-pc").textContent="Los tres intentos salen al "+pz[0]+", "+pz[1]+" y "+pz[2]+" de tu mejor marca.";
     tb.textContent="";var L=[["Sentadilla",cfg.sq],["Banca",cfg.bp],["Peso muerto",cfg.dl]],tot=[0,0,0],all=true;
     L.forEach(function(x){var a=attFor(x[1],mode),tr=el("tr");tr.appendChild(el("td",x[0]));tr.appendChild(el("td",x[1]>0?dec0(x[1]):"–","num"));
       [0,1,2].forEach(function(i){tr.appendChild(el("td",a?dec0(a[i]):"–","num"));if(a)tot[i]+=a[i];});if(!a)all=false;tb.appendChild(tr);});
@@ -6503,7 +6551,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         cap("Más series dan más músculo, cada vez menos por serie. 10 por semana es el umbral del ACSM 2026; por encima de unas 31 no se detecta ventaja (Pelland et al., 2026). "+(mt.length?"Los puntos son los músculos con más series por semana en tu rutina: "+mt.join(", ")+".":""))]);});
     safe(function(){var ms=muscleSets(k);put("ch-mus",[hbarChart({rows:MUSCLES.map(function(m){return {l:m.charAt(0).toUpperCase()+m.slice(1),v:ms.done[m],m:ms.plan[m]};}),band:[10,20],bandLabel:"10-20",max:22,aria:"Series por músculo hechas en 7 días contra lo planeado"}),
       legend([["bd","Zona útil para hipertrofia"]]),cap("Barra: series hechas en 7 días. Raya: lo que planea tu rutina.")]);});
-    safe(function(){var L4=[3,2,1,0].map(function(w){return weekLoad(shift(k,-7*w));}),chr=(L4[0].t+L4[1].t+L4[2].t)/3;
+    safe(function(){var L4=[3,2,1,0].map(function(w){return weekLoad(shift(k,-7*w));}),chr=cargaBase(k).v;
       put("ch-carga",barChart({v:L4.map(function(w){return w.t;}),x:[3,2,1,0].map(function(w){return w?"hace "+w+" sem":"últimos 7";}),ref:chr>0?[{y:chr*1.3,label:"+30%",cls:"warn"}]:[],cls:function(i,v){return i===3&&chr>0&&v>chr*1.3?"ov":"";},lab:function(i,v){return i===3?fmt(v):"";},aria:"Carga de entrenamiento de las últimas 4 semanas",empty:"Anotá duración y esfuerzo de las sesiones para ver la carga."}));});
     safe(function(){var p=phaseOf(k),goal=(parseInt(p&&p.z2,10)||3)*35,wk=[3,2,1,0].map(function(w){var m=0;for(var i=0;i<7;i++)m+=z2min(days[shift(k,-7*w-i)]);return m;});
       put("ch-z2",[barChart({v:wk,x:["hace 3 sem","hace 2","hace 1","últimos 7"],ref:[{y:goal,label:"meta"}],unit:" min",aria:"Minutos de cardio por semana",empty:"Sin cardio anotado en las últimas 4 semanas."}),cap("Minutos de cardio suave por semana; la línea es tu meta de la fase.")]);});
@@ -6551,7 +6599,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(!LF.length){put("ch-fza",null);return;}if(LF.indexOf(FZL)<0)FZL=LF[0];
       var N=cfg.chF||26,S0=liftSeries(FZL,N),v=S0.map(function(x){return x.v;}),nn=v.filter(okv),mx=nn.length?Math.max.apply(null,nn):null,mi=nn.length?v.indexOf(mx):-1,dl=nn.length>=2?nn[nn.length-1]-nn[0]:null;
       var kg=function(y){return fmt(y)+" kg";};
-      put("ch-fza",[el("span","Máximo estimado por semana","label"),LF.length>1?chSeg("Ejercicio",LF.map(function(nm){return [nm,nm];}),FZL,function(x){FZL=x;}):null,
+      put("ch-fza",[el("span",FZL+", semana por semana","label"),
         chSeg("Período del gráfico de fuerza",[[8,"8 semanas"],[26,"6 meses"],[52,"1 año"]],N,function(x){cfg.chF=x;lsSet(LSC,cfg);remoteSet("config");}),
         lineChart({x:S0.map(function(x){return dShort(x.k);}),s:[{v:v,dots:nn.length<=12?1:0,name:FZL,fmt:kg}],marks:nn.length>=3?[{i:mi,v:mx,label:"récord"}]:[],h:160,aria:"Máximo estimado de "+FZL+" por semana",empty:"No hay series de "+FZL+" con kilos y repeticiones en este período."}),
         cap(dl!==null?(dl>=0?"+":"−")+fmt(Math.abs(dl))+" kg entre la primera y la última semana con datos ("+nn.length+" semanas con datos). Cada punto es la mejor serie de esa semana, no un máximo real.":"Cada punto es la mejor serie de esa semana. Con dos semanas anotadas ya se ve la tendencia.")]);});
@@ -6591,7 +6639,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     safe(function chTon(){if(!$("ch-ton"))return;var v=[],xs=[];for(var w=11;w>=0;w--){var r0=weekTon(shift(k,-7*w));v.push(r0.t>0?Math.round(r0.t/1000*10)/10:0);xs.push(w?"−"+w:"esta");}
       if(!v.some(function(x){return x>0;})){put("ch-ton",null);return;}var nz=v.slice(0,11).filter(function(x){return x>0;}),av=nz.length?nz.reduce(function(a,b){return a+b;},0)/nz.length:0;
       put("ch-ton",[el("span","Tonelaje por semana, toneladas","label"),barChart({v:v,x:xs,name:"Tonelaje",unit:" t",fmt:function(x){return dec(x)+"";},ref:av>0?[{y:Math.round(av*10)/10,label:"prom."}]:[],lab:function(i,x){return i===v.length-1&&x>0?dec(x):"";},cls:function(i){return i===v.length-1?"":"lt";},aria:"Tonelaje de entrenamiento de las últimas 12 semanas"}),
-        cap("Kilos × repeticiones × series de cada ejercicio anotado, sumados por semana. Sirve para ver si el volumen sube, se mantiene o baja; no mide la intensidad. La línea es el promedio de las 11 semanas anteriores.")]);});
+        cap("Kilos × repeticiones × series de cada ejercicio anotado, sumados por semana. Sirve para ver si el volumen sube, se mantiene o baja; no mide la intensidad. La línea es el promedio de las semanas anteriores en que entrenaste.")]);});
     safe(function chComp(){if(!$("ch-comp"))return;var pr=cfg.prof,pts=[];
       if(pr.start&&pr.w0>0&&pr.bf0>0)pts.push({d:pr.start,w:pr.w0,g:pr.bf0,ini:1});
       (S.isak||[]).filter(function(x){return typeof x.g==="number";}).forEach(function(x){var w=typeof x.peso==="number"&&x.peso>0?x.peso:(days[x.d]&&typeof days[x.d].peso==="number"?days[x.d].peso:wavg(x.d,7).v);if(w>0)pts.push({d:x.d,w:w,g:x.g});});
@@ -7391,7 +7439,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(renderSemana);safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!$("cb-card").contains(document.activeElement))renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["trav-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCl);safe(clAuto);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -7774,7 +7822,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(row.slice(1).some(function(v){return v!=="";}))rows.push(row);});return rows;}
   function csvEnt(){var rows=[["Fecha","Rutina","Ejercicio","Series hechas","Calentamientos","Mejor serie (kg)","Repeticiones","RIR","1RM estimado (kg)","Completo"]];
     csvKeys().forEach(function(k){var d=days[k];if(!isObj(d)||!d.g||!isObj(d.g.ex))return;var rn=dayInfo(d.g.s).n;
-      Object.keys(d.g.ex).forEach(function(n){var e=d.g.ex[n];if(!csvExOk(n,e))return;var w=typeof e.ty==="string"?(e.ty.match(/w/g)||[]).length:0,kg=e.kg>0?e.kg:null,v=kg&&e.r>0?e1rm(kg,e.r,e.rir):null;
+      Object.keys(d.g.ex).forEach(function(n){var e=d.g.ex[n];if(!csvExOk(n,e))return;var w=typeof e.ty==="string"?(e.ty.match(/w/g)||[]).length:0,kg=e.kg>0?e.kg:null,v=kg&&e.r>0?e1x(n,kg,e.r,e.rir,k):null;
         rows.push([k,rn,n,e.sets>0?e.sets:"",w||"",kg===null?"":kg,kg&&e.r>0?e.r:"",kg&&typeof e.rir==="number"?e.rir:"",v?Math.round(v*2)/2:"",e.done?"Sí":"No"]);});});return rows;}
   function csvGo(kind){var er=$("csv-err"),rows=kind==="dias"?csvDias():csvEnt();$("csv-msg").hidden=true;$("csv-txt").hidden=true;
     if(rows.length<2){er.hidden=false;er.textContent=kind==="dias"?"No hay días con datos en ese período.":"No hay entrenos anotados en ese período.";return;}er.hidden=true;
@@ -7893,7 +7941,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.17";
+  var APPV="32.19";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8330,7 +8378,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     box.querySelectorAll(".bm-z").forEach(function(e){var r=R[e.dataset.mu];e.setAttribute("class","bm-z "+(rec?r.r[0]:r.l[0]));});
     $("bm-sub").textContent=!any?"Todavía no hay ejercicios marcados como hechos en los últimos 7 días. Cuando los marques, el dibujo se pinta músculo por músculo.":rec?"Cuánto descanso lleva cada músculo desde la última vez que lo entrenaste, en los últimos 7 días.":"Series hechas por músculo en los últimos 7 días. Para hipertrofia sirven 10 a 20 (Pelland et al., 2026).";
     var lg=$("bm-leg");lg.textContent="";(rec?[["r1","Recuperándose"],["r2","Casi"],["r3","Listo"],["r0","Sin entrenar"]]:[["l1","Menos de 6"],["l2","6 a 9"],["l3","10 a 20"],["l4","21 a 30"],["l5","Más de 30"]]).forEach(function(x){var s0=el("span");s0.appendChild(el("i",null,x[0]));s0.appendChild(document.createTextNode(x[1]));lg.appendChild(s0);});
-    var ul=$("bm-list"),nada=[];ul.textContent="";ul.hidden=lg.hidden=!any;
+    var ul=$("bm-list"),nada=[];ul.textContent="";ul.hidden=lg.hidden=$("bm-det").hidden=!any;
     MUSCLES.slice().sort(function(a,b){return rec?((R[a].j===null?99:R[a].j)-(R[b].j===null?99:R[b].j)):(R[b].wk-R[a].wk);}).forEach(function(m){var r=R[m],li=el("li");if(rec?r.j===null:!r.wk){nada.push((MUSN[m]||m).toLowerCase());return;}li.appendChild(el("b",MUSN[m]||m));
       li.appendChild(el("span",rec?(r.j===null?"Sin entrenar en 7 días":r.r[1]+" · "+bmWhen(r.j)+", "+bmSets(r.last)):(r.wk?bmSets(r.wk)+" · "+r.l[1].toLowerCase():"Nada esta semana")));ul.appendChild(li);});
     if(any&&nada.length){var ln=el("li",null,"bm-0");ln.appendChild(el("b","Sin entrenar en 7 días"));ln.appendChild(el("span",nada.join(", ")));ul.appendChild(ln);}
@@ -9445,6 +9493,89 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var ul=el("ul");h[1].forEach(function(t){ul.appendChild(el("li",t));});d.appendChild(ul);
     var p=el("p",null,"hw-why");p.appendChild(el("b","Por qué. "));p.appendChild(document.createTextNode(h[2]+" "));p.appendChild(el("span","Nivel "+h[3]+": "+LVL[h[3]]+".","ac"));d.appendChild(p);c.appendChild(d);});}
 
+  /* ---------- 32.19: a qué hora conviene entrenar según el pronóstico (Open-Meteo) ----------
+     Apagado hasta que se elige una ciudad. La zona y el pronóstico quedan en este teléfono: no van a la copia ni a la cuenta. */
+  var CLK="rinde-clima-v1",CLU=["San Miguel de Tucumán",-26.82,-65.22,"Yerba Buena",-26.82,-65.32,"Tafí Viejo",-26.73,-65.26,"Banda del Río Salí",-26.85,-65.17,"Lules",-26.92,-65.34,"Famaillá",-27.05,-65.4,"Monteros",-27.17,-65.5,"Concepción",-27.34,-65.59,"Aguilares",-27.43,-65.61,"Juan Bautista Alberdi",-27.58,-65.62,"Tafí del Valle",-26.85,-65.71],
+    CLR=["Bahía Blanca",-38.72,-62.27,"Bariloche",-41.13,-71.31,"Buenos Aires",-34.61,-58.38,"Catamarca",-28.47,-65.78,"Comodoro Rivadavia",-45.86,-67.48,"Córdoba",-31.42,-64.18,"Corrientes",-27.47,-58.83,"Formosa",-26.18,-58.18,"Jujuy",-24.19,-65.3,"La Plata",-34.92,-57.95,"La Rioja",-29.41,-66.86,"Mar del Plata",-38,-57.56,"Mendoza",-32.89,-68.84,"Neuquén",-38.95,-68.06,"Paraná",-31.73,-60.53,"Posadas",-27.37,-55.9,"Rawson",-43.3,-65.1,"Resistencia",-27.45,-58.99,"Río Gallegos",-51.62,-69.22,"Rosario",-32.95,-60.64,"Salta",-24.79,-65.41,"San Juan",-31.54,-68.52,"San Luis",-33.3,-66.34,"Santa Fe",-31.63,-60.7,"Santa Rosa",-36.62,-64.29,"Santiago del Estero",-27.79,-64.26,"Ushuaia",-54.8,-68.3,"Viedma",-40.81,-63];
+  var CL={o:null,dia:null,bus:false,try:0,err:""},CLN=["Bien","Con cuidado","Mejor no","Evitar"];
+  function clNum(v){return typeof v==="number"&&isFinite(v);}
+  function clLoad(){if(CL.o)return CL.o;var o=null;try{o=JSON.parse(localStorage.getItem(CLK)||"null");}catch(e){}
+    if(!isObj(o))o={};if(!isObj(o.loc)||!clNum(o.loc.la)||!clNum(o.loc.lo)||typeof o.loc.n!=="string")delete o.loc;if(!Array.isArray(o.h)||!clNum(o.at))o.h=null;
+    o.lug=o.lug==="in"?"in":"out";o.dur=[30,60,90,120].indexOf(o.dur)>=0?o.dur:60;return CL.o=o;}
+  function clStore(){try{localStorage.setItem(CLK,JSON.stringify(CL.o));}catch(e){}}
+  /* Respuesta de Open-Meteo a una lista de horas. La lluvia viene sumada de la hora anterior: la de las 8 cae entre las 7 y las 8 */
+  function clParse(j){var H=j&&j.hourly;if(!H||!Array.isArray(H.time)||!Array.isArray(H.temperature_2m)||!clNum(j.utc_offset_seconds))return null;var g=function(n,i){var a=H[n],v=Array.isArray(a)?a[i]:null;return clNum(v)?v:null;},out=[];
+    H.time.forEach(function(t,i){if(!/^\d{4}-\d\d-\d\dT\d\d:00$/.test(t)||g("temperature_2m",i)===null)return;
+      out.push({k:t.slice(0,10),h:+t.slice(11,13),t:g("temperature_2m",i),rh:g("relative_humidity_2m",i),a:g("apparent_temperature",i),pp:g("precipitation_probability",i+1),mm:g("precipitation",i+1),wc:g("weather_code",i),g:g("wind_gusts_10m",i),uv:g("uv_index",i),d:g("is_day",i)});});
+    return out.length?{h:out,off:j.utc_offset_seconds}:null;}
+  /* Una hora: s sensación, L nivel (0 bien … 3 evitar), p puntos en contra, w motivos */
+  function clHour(x,lug){var inn=lug==="in",s=inn?(x.rh===null?x.t:x.t+0.33*(x.rh/100*6.105*Math.exp(17.27*x.t/(237.7+x.t)))-4):(x.a===null?x.t:x.a),L=0,p=0,w=[],up=function(l,t){if(l>L)L=l;if(l&&w.indexOf(t)<0)w.push(t);};
+    up(s>=39?3:s>=32?2:s>=27?1:0,"calor");p+=s>18?(s-18)*2:0;if(inn)return {s:s,L:L,p:p,w:w};
+    up(s<-25?3:s<-10?2:s<0?1:0,"frío");p+=s<10?(10-s)*1.2:0;
+    var pp=x.pp||0,mm=x.mm||0,g=x.g||0,uv=x.uv||0;
+    if(x.wc!==null&&x.wc>=95){up(3,"tormenta");p+=80;}
+    up(mm>=4||pp>=80&&mm>=1?2:pp>=40||mm>=0.5?1:0,"lluvia");p+=pp*0.3+Math.min(mm,5)*6;
+    up(g>=60?3:g>=45?2:g>=35?1:0,"ráfagas");p+=Math.max(0,g-25)*0.8;
+    up(uv>=8?2:uv>=6?1:0,"sol fuerte");p+=Math.max(0,uv-2)*3;
+    if(x.wc===45||x.wc===48){up(1,"niebla");p+=8;}
+    if(x.d===0)p+=5;return {s:s,L:L,p:p,w:w};}
+  function clAwake(){var sc=cfg.sched||{},a=tmin(sc.wake),b=tmin(cfg.prof.bed||"23:00");if(a===null)a=420;if(b===null)b=1380;if(b<=a)b=1440;return {a:a,b:b};}
+  /* Todos los horarios posibles de un día, del mejor al peor. ya: hora actual del lugar en minutos, si es hoy */
+  function clWins(H,k,lug,dur,ya){var A=clAwake(),D={};H.forEach(function(x){if(x.k===k)D[x.h]=x;});var out=[];
+    for(var h=Math.ceil(A.a/60);h*60+dur<=A.b;h++){if(clNum(ya)&&h*60<ya)continue;var n=Math.ceil(dur/60),R=[];for(var i=0;i<n;i++)if(D[h+i])R.push([D[h+i],clHour(D[h+i],lug)]);if(R.length<n)continue;
+      var mx=function(f){return Math.max.apply(null,R.map(f));},w=[];R.forEach(function(q){q[1].w.forEach(function(t){if(w.indexOf(t)<0)w.push(t);});});var tc=lug==="out"&&w.indexOf("tormenta")<0&&[D[h-1],D[h+n]].some(function(q){return q&&q.wc!==null&&q.wc>=95;});if(tc)w.unshift("tormenta cerca");
+      out.push({h:h,m:h*60,L:Math.max(tc?2:0,mx(function(q){return q[1].L;})),p:avgOf(R.map(function(q){return q[1].p;}))+mx(function(q){return q[1].p;})*0.5,s:mx(function(q){return q[1].s;}),s0:-mx(function(q){return -q[1].s;}),pp:mx(function(q){return q[0].pp||0;}),uv:mx(function(q){return q[0].uv||0;}),g:mx(function(q){return q[0].g||0;}),noc:R.some(function(q){return q[0].d===0;}),w:w});}
+    return out.sort(function(a,b){return a.L-b.L||a.p-b.p||a.h-b.h;});}
+  /* El peor tramo seguido de horas en nivel 2 o más */
+  function clPeor(H,k,lug,ya){var A=clAwake(),best=null,cur=null;H.forEach(function(x){if(x.k!==k||x.h*60<A.a-59||x.h*60>=A.b||(clNum(ya)&&x.h*60+59<ya)){cur=null;return;}var c=clHour(x,lug);if(c.L<2){cur=null;return;}
+      if(!cur)cur={a:x.h,b:x.h,s:c.s,w:[]};cur.b=x.h+1;cur.s=Math.max(cur.s,c.s);c.w.forEach(function(t){if(cur.w.indexOf(t)<0)cur.w.push(t);});if(!best||cur.b-cur.a>best.b-best.a)best=cur;});return best;}
+  function clNow(off){var d=new Date(Date.now()+off*1000);return {k:d.toISOString().slice(0,10),m:d.getUTCHours()*60+d.getUTCMinutes()};}
+  function clDe(w,dur){return "de "+hhmm(w.m)+" a "+(w.m+dur===1440?"24:00":hhmm(w.m+dur));}
+  function clG(v){var n=Math.round(v);return (n<0?"−":"")+Math.abs(n)+"\u00a0°C";}
+  function clDet(w,lug,otro){var a=Math.round(w.s0),b=Math.round(w.s),t=["sensación de "+(a===b?clG(b):(a<0?"−":"")+Math.abs(a)+" a "+clG(b))];if(lug==="out"){if(w.pp>=10)t.push("lluvia "+Math.round(w.pp)+"%");else if(!otro)t.push("sin lluvia a la vista");if(w.uv>=3)t.push("UV "+Math.round(w.uv));if(w.g>=30)t.push("ráfagas de "+Math.round(w.g)+" km/h");if(w.noc)t.push("con poca luz: llevá luces o ropa clara");}return t.join(", ");}
+  function clJ(a){if(a.indexOf("tormenta")>0)a=["tormenta"].concat(a.filter(function(t){return t!=="tormenta";}));return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
+  function clTip(w,lug){var t=[];if(w.w.indexOf("calor")>=0)t.push("Bajá el ritmo, llevá agua y descansá a la sombra. Si te mareás, te duele la cabeza o te confundís, cortá, refrescate y pedí ayuda.");if(w.w.indexOf("lluvia")>=0)t.push("Tené un plan bajo techo por si llueve.");if(w.w.indexOf("ráfagas")>=0)t.push("En bici, las ráfagas de costado pueden desviarte.");if(w.w.indexOf("frío")>=0)t.push("Abrigate en capas y alargá la entrada en calor.");if(w.w.indexOf("niebla")>=0)t.push("Hay niebla: usá luces y evitá la ruta.");if(lug==="out"&&w.uv>=3)t.push("Usá protector solar y gorra.");return t.join(" ");}
+  function renderCl(){var card=$("cl-card");if(!card)return;var o=clLoad(),sel=$("cl-ciu");
+    if(!sel.options.length){var o0=el("option","Elegí una ciudad");o0.value="";sel.appendChild(o0);[["Tucumán",CLU],["Otras ciudades",CLR]].forEach(function(g){var og=el("optgroup");og.label=g[0];for(var i=0;i<g[1].length;i+=3){var op=el("option",g[1][i]);op.value=g[1][i];og.appendChild(op);}sel.appendChild(og);});var ou=el("option","Mi ubicación");ou.value="*";ou.hidden=true;sel.appendChild(ou);}
+    sel.options[sel.options.length-1].hidden=!(o.loc&&o.loc.n==="*");sel.value=o.loc?o.loc.n:"";
+    $("cl-act").hidden=$("cl-off").hidden=!o.loc;$("cl-act").disabled=CL.bus;
+    var st="";if(CL.bus)st="Buscando el pronóstico…";else if(CL.err)st=CL.err;
+    var F=o.loc&&o.h?o.h:null,N=F?clNow(o.off):null,ds=[];if(F){for(var i=0;i<3;i++)ds.push(shift(N.k,i));if(!F.some(function(x){return x.k===N.k;})){F=null;if(!CL.bus&&!CL.err)st="El pronóstico guardado venció. Con internet se actualiza solo.";}}
+    if(F&&!CL.bus){var viejo=Date.now()-o.at>6*36e5,hd=new Date(o.at);st=(CL.err?CL.err+" ":"")+"Pronóstico de "+(viejo?"hace "+Math.round((Date.now()-o.at)/36e5)+" horas: puede haber cambiado.":"las "+hhmm(hd.getHours()*60+hd.getMinutes())+".");}
+    $("cl-st").textContent=st;$("cl-res").hidden=!F;
+    if(!F){$("gs-cl").textContent=o.loc?"Sin pronóstico por ahora":"Elegí tu ciudad y te digo a qué hora conviene entrenar";return;}
+    var W=ds.map(function(k,i){return clWins(F,k,o.lug,o.dur,i?null:N.m);}),d=CL.dia===null?(W[0].length?0:1):CL.dia,nm=["Hoy","Mañana","Pasado mañana"];
+    [["cl-dia",String(d)],["cl-lug",o.lug],["cl-dur",String(o.dur)]].forEach(function(g){$(g[0]).querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===g[1]?"true":"false");});});
+    var g0=W[0].length?0:1,b0=W[g0][0];$("gs-cl").textContent=!b0?"Sin horarios para mostrar":b0.L>=2?nm[g0]+" no hay un buen horario"+(o.lug==="out"?" afuera":""):nm[g0]+", "+clDe(b0,o.dur)+" ("+clG(b0.s)+" de sensación)";
+    var L=W[d],b=L[0],ul=$("cl-alt"),tip=$("cl-tip"),pe=clPeor(F,ds[d],o.lug,d?null:N.m);ul.textContent="";tip.hidden=true;$("cl-det").textContent="";
+    if(!b){$("cl-best").textContent=d?"No hay pronóstico para ese día":"Hoy ya no queda un horario de "+(o.dur<60?o.dur+" minutos":o.dur===60?"1 hora":o.dur===90?"1 hora y media":"2 horas");if(!d)$("cl-det").textContent="Mirá «Mañana» para organizarte.";}
+    else if(b.L>=2){$("cl-best").textContent=nm[d]+" no hay un buen horario"+(o.lug==="out"?" afuera":"");$("cl-det").textContent=b.L===3?"Hay riesgo por "+clJ(b.w)+" en todas las horas. "+(o.lug==="out"?"Entrená adentro o dejalo para otro día.":"Dejalo para otro día o buscá un lugar con aire."):"Lo menos exigente es "+clDe(b,o.dur)+": "+clDet(b,o.lug)+". Si podés, entrená "+(o.lug==="out"?"adentro.":"en un lugar con aire.");}
+    else{$("cl-best").textContent=nm[d]+", "+clDe(b,o.dur);var dt=clDet(b,o.lug);$("cl-det").textContent=dt[0].toUpperCase()+dt.slice(1)+"."+(b.L?" Con cuidado por "+clJ(b.w)+".":"");
+      var alt=[];L.forEach(function(x){if(alt.length<2&&x.L<2&&(o.lug==="in"||x.pp<70)&&x!==b&&[b].concat(alt).every(function(y){return Math.abs(y.h-x.h)>=3;}))alt.push(x);});
+      alt.forEach(function(x){ul.appendChild(el("li","También sirve "+clDe(x,o.dur)+": "+clDet(x,o.lug,1)+(x.L?". Con cuidado por "+clJ(x.w):"")+"."));});}
+    if(b&&b.L<3){var tt=clTip(b,o.lug);tip.hidden=!tt;tip.className="tip"+(b.L?" warn":"");tip.textContent=tt;}
+    var tr=tmin((cfg.sched||{}).train||""),mio=tr===null?null:L.filter(function(x){return x.h===Math.floor(tr/60);})[0];if(mio&&mio!==b)ul.appendChild(el("li","A las "+hhmm(tr)+", la hora que tenés cargada para entrenar: "+clDet(mio,o.lug,1)+". "+CLN[mio.L]+(mio.L?" por "+clJ(mio.w):"")+"."));
+    if(pe)ul.appendChild(el("li","Evitá de "+hhmm(pe.a*60)+" a "+(pe.b===24?"24:00":hhmm(pe.b*60))+": "+clJ(pe.w)+(pe.w.indexOf("calor")>=0?", con sensación de hasta "+clG(pe.s):"")+"."));
+    var A=clAwake(),T=$("cl-tira"),tb=$("cl-tb");T.textContent=tb.textContent="";F.forEach(function(x){if(x.k!==ds[d]||x.h<Math.floor(A.a/60)||x.h*60>=A.b)return;var c=clHour(x,o.lug),q=el("span",null,"l"+c.L+(b&&b.L<3&&x.h>=b.h&&x.h<b.h+Math.ceil(o.dur/60)?" el":""));q.appendChild(el("i"));q.appendChild(el("b"));q.appendChild(el("em",x.h%3===0?String(x.h):""));T.appendChild(q);
+      if(!d&&x.h*60+59<N.m){q.style.opacity=".35";}
+      var r0=el("tr");r0.appendChild(el("td",hhmm(x.h*60)));r0.appendChild(el("td",clG(c.s),"num"));r0.appendChild(el("td",x.pp===null?"–":Math.round(x.pp)+"%","num"));r0.appendChild(el("td",x.uv===null?"–":String(Math.round(x.uv)),"num"));var cz=el("td");cz.appendChild(el("b",CLN[c.L],"n"+c.L));if(c.w.length)cz.appendChild(el("small",c.w.join(", ")));r0.appendChild(cz);tb.appendChild(r0);});
+  }
+  function clFetch(man){var o=clLoad();if(!o.loc||CL.bus)return;if(!man&&(Date.now()-CL.try<3e5||!navigator.onLine))return;
+    if(!navigator.onLine){CL.err="Sin internet no puedo pedir el pronóstico.";renderCl();return;}
+    CL.try=Date.now();CL.bus=true;CL.err="";renderCl();var loc=o.loc,ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort();},12000);
+    fetch("https://api.open-meteo.com/v1/forecast?latitude="+loc.la+"&longitude="+loc.lo+"&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,wind_gusts_10m,uv_index,is_day&timezone=auto&forecast_days=4",{signal:ctl?ctl.signal:undefined,credentials:"omit",referrerPolicy:"no-referrer"})
+      .then(function(q){if(!q.ok)throw new Error("http "+q.status);return q.json();}).then(function(j){var P=clParse(j);if(!P)throw new Error("formato");if(CL.o.loc!==loc)return;CL.o.h=P.h;CL.o.off=P.off;CL.o.at=Date.now();clStore();})
+      .catch(function(){CL.err=window.claude?"Dentro de Claude no se puede pedir el pronóstico. Abrí la app instalada.":"No pude traer el pronóstico. Probá de nuevo en un rato.";})
+      .then(function(){clearTimeout(tm);CL.bus=false;renderCl();if(CL.o.loc&&CL.o.loc!==loc)clFetch(1);});}
+  function clAuto(){var o=clLoad();if(o.loc&&(!o.h||Date.now()-o.at>36e5)&&!$("v-entreno").hidden)clFetch();}
+  function clLoc(n,la,lo){var o=clLoad();o.loc={n:n,la:la,lo:lo};o.h=null;CL.dia=null;CL.err="";clStore();renderCl();clFetch(1);}
+  $("cl-ciu").addEventListener("change",function(){var v=this.value,A=CLU.concat(CLR),i=A.indexOf(v);if(v==="*")return;if(!v){renderCl();return;}clLoc(v,A[i+1],A[i+2]);});
+  $("cl-gps").addEventListener("click",function(){var b=this,mal=function(e){b.disabled=false;$("cl-st").textContent=e&&e.code===1?"No diste permiso para usar la ubicación. Elegí la ciudad de la lista.":"No pude obtener la ubicación. Elegí la ciudad de la lista.";};
+    if(!navigator.geolocation){mal();return;}b.disabled=true;$("cl-st").textContent="Buscando tu ubicación…";navigator.geolocation.getCurrentPosition(function(g){b.disabled=false;clLoc("*",Math.round(g.coords.latitude*10)/10,Math.round(g.coords.longitude*10)/10);},mal,{enableHighAccuracy:false,timeout:15000,maximumAge:36e5});});
+  $("cl-act").addEventListener("click",function(){clFetch(1);});
+  $("cl-off").addEventListener("click",function(){try{localStorage.removeItem(CLK);}catch(e){}CL.o=null;CL.dia=null;CL.err="";renderCl();$("cl-ciu").focus();toast("Borré la ciudad y el pronóstico de este teléfono.");});
+  ["cl-dia","cl-lug","cl-dur"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-v]");if(!b)return;var v=b.dataset.v;if(id==="cl-dia")CL.dia=+v;else{var o=clLoad();if(id==="cl-lug")o.lug=v;else o.dur=+v;clStore();}renderCl();});});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){safe(renderCl);safe(clAuto);}});window.addEventListener("online",function(){safe(clAuto);});
   /* ---------- Buscador de funciones ---------- */
   var VNAME={hoy:"Mi día",entreno:"Entreno",nutricion:"Nutrición",salud:"Salud y progreso",mas:"Más"};
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","qa-txt","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla Hoy: ejercicios y tildes rápidos","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir pulso"],
@@ -9453,7 +9584,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-sub","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
-    ["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
+    ["A qué hora conviene entrenar según el clima","cl-card","entreno","clima tiempo temperatura calor frio lluvia tormenta viento uv horario hora pronostico salir correr bici"],["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrado recuperar eliminar papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
@@ -10218,7 +10349,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   }
   window.addEventListener("online",function(){SYNC.fail=0;flush(0);});
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Object.keys(SYNC.pend).length)flush(0);});
-  if(window.__RD_TEST__)window.RD={days:function(){return days;},suggest:suggest,ldNear:ldNear,ldNext:ldNext,ldPrev:ldPrev,eqOf:eqOf,photoPrep:photoPrep,ocrRead:ocrRead,lxLabel:lxLabel,cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,lxFases:lxFases,upPhases:upPhases,upParts:upParts,XBX:XBX,bxWeek:bxWeek,bxPunch:bxPunch,bxCurW:bxCurW,bxBlocks:bxBlocks,bxTot:bxTot,xbOpen:xbOpen,XB:XB,lxParse:lxParse,upParts:upParts,upAdd:upAdd,UP:UP,upApply:upApply,pdfRead:pdfRead,renderUP:renderUP,PL:function(){return PL;},prScan:prScan,bsSpeed:bsSpeed,bsKitTot:bsKitTot,bsKitList:bsKitList,xSetLoad:xSetLoad,xGrind:xGrind,xvBreath:xvBreath,xvHeavy:xvHeavy,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
+  if(window.__RD_TEST__)window.RD={clParse:clParse,clHour:clHour,clWins:clWins,clPeor:clPeor,CL:CL,renderCl:renderCl,e1x:e1x,cargaBase:cargaBase,fatigue:fatigue,days:function(){return days;},suggest:suggest,ldNear:ldNear,ldNext:ldNext,ldPrev:ldPrev,eqOf:eqOf,photoPrep:photoPrep,ocrRead:ocrRead,lxLabel:lxLabel,cfg:function(){return cfg;},S:function(){return S;},SYNC:SYNC,remoteSet:remoteSet,vDay:vDay,vDays:vDays,sanit:sanit,save:save,rec:rec,today:today,exportData:exportData,importData:importData,encryptText:encryptText,decryptText:decryptText,e1rm:e1rm,dots:dots,wilks:wilks,gl:gl,tdeeReal:tdeeReal,tgt:tgt,labFlags:labFlags,sum:sum,D:D,age:age,frState:frState,FRASES:FRASES,CITAS:CITAS,renderFrase:renderFrase,qaParse:qaParse,qaMac:qaMac,qaFromAI:qaFromAI,greetText:greetText,rcBook:rcBook,fitRec:fitRec,ingCls:ingCls,RECETAS:RECETAS,daySlots:daySlots,scaleRec:scaleRec,slotTarget:slotTarget,RCX:RCX,FEAT:FEAT,lvStats:lvStats,lvLevel:lvLevel,applyLevels:applyLevels,HOWTO:HOWTO,cardOf:cardOf,cmdIndex:cmdIndex,render:render,restPlan:restPlan,linreg:linreg,pearson:pearson,wTrend:wTrend,cookFactor:cookFactor,exportObj:exportObj,signObj:signObj,verifyBk:verifyBk,trashAll:trashAll,trashPut:trashPut,trashRestore:trashRestore,opLog:opLog,insights:insights,dashData:dashData,FORMULAS:FORMULAS,snapTake:snapTake,S:function(){return S;},itemTxt:itemTxt,foodKey:foodKey,showImport:showImport,foFill:foFill,injPlan:injPlan,injHit:injHit,injAlt:injAlt,INJZ:INJZ,wuPlan:wuPlan,wuRamp:wuRamp,INJMAP:INJMAP,QK:QK,e1rm:e1rm,pxKind:pxKind,mealOf:mealOf,renderRec:renderRec,mergeSalud:mergeSalud,grpSync:grpSync,renderQuick:renderQuick,TIPICAS:TIPICAS,PUBS:PUBS,salvaPlan:salvaPlan,trInfo:trInfo,lxFases:lxFases,upPhases:upPhases,upParts:upParts,XBX:XBX,bxWeek:bxWeek,bxPunch:bxPunch,bxCurW:bxCurW,bxBlocks:bxBlocks,bxTot:bxTot,xbOpen:xbOpen,XB:XB,lxParse:lxParse,upParts:upParts,upAdd:upAdd,UP:UP,upApply:upApply,pdfRead:pdfRead,renderUP:renderUP,PL:function(){return PL;},prScan:prScan,bsSpeed:bsSpeed,bsKitTot:bsKitTot,bsKitList:bsKitList,xSetLoad:xSetLoad,xGrind:xGrind,xvBreath:xvBreath,xvHeavy:xvHeavy,bwSec:bwSec,bwHms:bwHms,bwAll:bwAll,bwFill:bwFill,bwEf:bwEf,BW:BW,bwTx:bwTx,renderBW:renderBW,bwSetPhoto:bwSetPhoto,XBS:XBS,bsBlocks:bsBlocks,bsTotal:bsTotal,bsFc:bsFc,bpOpen:bpOpen,BP:BP,bsKind:bsKind,xLookApply:xLookApply,xBW:function(){return XBW;},xvOpen:xvOpen,xvClose:xvClose,XV:XV,platesFor:platesFor,attFor:attFor,exCues:exCues,exKind:exKind,exAnim:exAnim,XK:XK,xPose:xPose,xAt:xAt,renderLabGrid:renderLabGrid,weekTon:weekTon,labState:labState,liftSeries:liftSeries,liftWeeks:liftWeeks,stackChart:stackChart,divChart:divChart,heatChart:heatChart,hmPick:hmPick,status:status,lifts:lifts,hbStats:hbStats,hbOptions:hbOptions,hbSlotNow:hbSlotNow,renderHB:renderHB,cbBuild:cbBuild,cbWarn:cbWarn,cbRoutine:cbRoutine,CB:CB,PROGS:PROGS,labParse:labParse,labKey:labKey,labNorm:labNorm,LABDEF:LABDEF,trIcs:trIcs,trGcal:trGcal,trNotifyCheck:trNotifyCheck,trDue:trDue,renderSalva:renderSalva,SV:SV,tipMatch:tipMatch,tipMac:tipMac,bSmooth:bSmooth,setSample:function(x){SAMPLE=x;SAMPLEIMG=false;}};
   connect();
 })();
 </script>
