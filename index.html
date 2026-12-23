@@ -1628,6 +1628,12 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 #lib-msg:empty,#lib-cmp:empty{display:none}#lib-cmp:focus,#lib-msg:focus{outline:none}#lib-cmp{scroll-margin-top:90px}#lib-cmp h3{margin:12px 0 4px}.lib-card .why{margin:0}.lib-card .lib-mia{color:var(--accent);font-weight:600}.lib-act .chip{min-height:44px}.lib-card .lib-btns{margin-top:4px}.lib-ficha .more{margin-top:4px}.cb-box>summary{font-weight:600}.fx-ph:focus{outline:none}#fx-det:not([hidden]){margin-bottom:16px}
 /* Hoy (32.22) */
 .now[hidden]{display:none}.now p{font-size:22px;line-height:1.25}#hb-sub:empty{display:none}#sv-det[hidden]{display:none}
+/* Más (32.23) */
+#perfil-card .field .err{margin:4px 0 0}#perfil-card [aria-invalid="true"]{border-color:var(--bad)}
+.ficha:not([open]){gap:0}.ficha{padding:4px 0}.ficha[open]{padding-bottom:14px}.ficha>summary{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;font-size:16px;list-style:none}.ficha>summary::-webkit-details-marker{display:none}.ficha>summary .th-t{flex:1;min-width:0}
+.ficha>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 0;flex:none}.ficha[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.guide .gu-l{list-style:none;padding:0;gap:0}.guide .gu-l a{display:flex;align-items:center;min-height:44px}
+.dt-h{font-family:var(--display);font-size:20px;margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2284,7 +2290,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 <div class="card" id="reg-card">
       <h2 id="reg-t" tabindex="-1">Hoy anotaste</h2>
       <ul class="log" id="registro"></ul>
-      <p class="note">Si borrás algo, queda 30 días en Más → Papelera.</p>
+      <p class="note">Si borrás algo, queda 30 días en Más → Datos y copias de seguridad → Papelera.</p>
     </div>
 <div class="card" id="rc-card">
       <h2>Qué comer ahora</h2>
@@ -2332,7 +2338,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <p class="sub">Ocultaste el plan del nutricionista. La app te sugiere cómo completar el día con lo que solés comer, en Mi día. Tus planes siguen guardados.</p>
         <button class="ghost" type="button" id="plan-show">Mostrar el plan</button>
       </div>
-      <p class="empty" id="plan-off">Todavía no tenés un plan de comidas cargado. Armalo o importalo en <a href="#mas" data-go="pb-card">Más → Tus planes de comida</a>. Mientras tanto, anotá lo que comés con «¿Vale la pena?», las medidas a mano o los alimentos de marca.</p>
+      <p class="empty" id="plan-off">Todavía no tenés un plan de comidas cargado. Armalo o importalo en <a href="#mas" data-go="pb-card">Más → Rutina, planes y controles → Tus planes de comida</a>. Mientras tanto, anotá lo que comés con «¿Vale la pena?», las medidas a mano o los alimentos de marca.</p>
     </div>
       </div>
     </details>
@@ -2988,7 +2994,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
     </div>
 <div class="grp-list">
 <details class="grp" id="grp-mas-perfil">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="gt"><b>Perfil y objetivos</b><small>Tus datos, tus metas y el nivel de detalle</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="gt"><b>Perfil y objetivos</b><small id="gs-mper">Tus datos, tus metas y el nivel de detalle</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="perfil-card">
       <h2>Tu perfil y tus metas</h2>
@@ -2998,8 +3004,8 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <div class="field"><label for="pf-sex">Sexo</label><select id="pf-sex"><option value="m">Hombre</option><option value="f">Mujer</option></select></div>
         <div class="field"><label for="pf-birth">Fecha de nacimiento</label><input type="date" id="pf-birth"></div>
         <div class="field"><label for="pf-height">Altura, cm</label><input type="number" id="pf-height" inputmode="decimal" step="0.1"></div>
-        <div class="field"><label for="pf-w0">Peso actual, kg</label><input type="number" id="pf-w0" inputmode="decimal" step="0.1"></div>
-        <div class="field"><label for="pf-bf0">% de grasa actual</label><input type="number" id="pf-bf0" inputmode="decimal" step="0.1"></div>
+        <div class="field"><label for="pf-w0">Peso al empezar, kg</label><input type="number" id="pf-w0" inputmode="decimal" step="0.1"></div>
+        <div class="field"><label for="pf-bf0">% de grasa al empezar</label><input type="number" id="pf-bf0" inputmode="decimal" step="0.1"></div>
       <details id="bfe"><summary>No sé mi % de grasa</summary>
         <p class="note">Completá arriba sexo, altura, peso y fecha de nacimiento. Con la cintura la estimación es mejor: medila parado, sin apretar la cinta, justo por encima de los huesos de la cadera.</p>
         <div class="edrow"><div class="field"><label for="bfe-w">Cintura, cm (opcional)</label><input type="number" id="bfe-w" inputmode="decimal" step="0.5" min="40" max="200"></div></div>
@@ -3007,31 +3013,41 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <p class="note" id="bfe-r" role="status" hidden></p>
       </details>
         <div class="field"><label for="pf-goal">Objetivo</label><select id="pf-goal"><option value="perder">Bajar grasa</option><option value="mantener">Mantener</option><option value="ganar">Ganar músculo</option></select></div>
-        <div class="field"><label for="pf-start">Empiezo el</label><input type="date" id="pf-start"></div>
-        <div class="field"><label for="pf-bfMid">Meta intermedia, % grasa</label><input type="number" id="pf-bfMid" inputmode="decimal" step="0.5"></div>
+        <div class="field"><label for="pf-start">Fecha en que empezás</label><input type="date" id="pf-start"></div>
         <div class="field"><label for="pf-bfGoal">Meta final, % grasa</label><input type="number" id="pf-bfGoal" inputmode="decimal" step="0.5"></div>
         <div class="field"><label for="pf-rate">Ritmo, % del peso</label><select id="pf-rate"><option value="0.5">0,5% semanal</option><option value="0.6">0,6% semanal</option><option value="0.75">0,75% semanal</option><option value="1">1% semanal</option></select></div>
-        <div class="field"><label for="pf-protFFM">Proteína, g por kg de masa magra</label><input type="number" id="pf-protFFM" inputmode="decimal" step="0.1"></div>
+      </div>
+      <p class="note">El peso y el % de grasa son los del día en que empezás: de ahí salen las fases. Tus pesajes de ahora van en <a href="#hoy" data-go="peso">Mi día</a>.</p>
+      <details class="more" id="pf-mas"><summary>Ajustes finos</summary>
+      <div class="edrow">
         <div class="field"><label for="pf-mant">Mantenimiento real, kcal (opcional)</label><input type="number" id="pf-mant" inputmode="numeric" placeholder="se estima"></div>
         <div class="field"><label for="pf-floor">Piso de calorías (opcional)</label><input type="number" id="pf-floor" inputmode="numeric" placeholder="se estima"></div>
+        <div class="field"><label for="pf-protFFM">Proteína, g por kg de masa magra</label><input type="number" id="pf-protFFM" inputmode="decimal" step="0.1"></div>
+        <div class="field"><label for="pf-bfMid">Meta intermedia, % grasa</label><input type="number" id="pf-bfMid" inputmode="decimal" step="0.5"></div>
         <div class="field"><label for="pf-steps1">Pasos por día al empezar</label><input type="number" id="pf-steps1" inputmode="numeric"></div>
         <div class="field"><label for="pf-steps2">Pasos por día después</label><input type="number" id="pf-steps2" inputmode="numeric"></div>
-        <div class="field"><label for="pf-bed">Hora de dormir</label><input type="time" id="pf-bed"></div>
-        <div class="field"><label for="pf-agua">Agua por día, litros</label><input type="number" id="pf-agua" inputmode="decimal" step="0.25" min="0.5" max="8"></div>
-        <div class="field"><label for="pf-anim">Animaciones de ejercicios</label><select id="pf-anim"><option value="on">Siempre en movimiento</option><option value="auto">Según el ajuste del teléfono</option><option value="off">Quietas</option></select></div>
-        <div class="field"><label for="pf-athlete">Nivel de detalle</label><select id="pf-athlete"><option value="atleta">Completo: RIR, macros, cargas y coeficientes</option><option value="basico">Básico: calorías, proteína y pasos</option></select></div>
       </div>
-      <p class="err" id="pf-err" hidden></p>
+      <p class="note">Si tu peso no se mueve comiendo una cantidad fija durante 2 o 3 semanas, esa es tu mantenimiento real: cargala y el cálculo mejora. Proteína: 1,6 g por kg de peso alcanza para ganar masa magra; en déficit conviene 2,3 a 3,1 g por kg de masa magra (Morton, 2018; Helms, 2014).</p>
+      </details>
+      <p class="err" id="pf-err" role="alert" hidden></p>
       <p class="note" id="pf-dirty" role="status" hidden>Tenés cambios sin guardar. Tocá «Guardar y calcular» para que cuenten.</p>
       <button class="primary" type="button" id="pf-save">Guardar y calcular</button>
       <p class="okmsg" id="pf-ok" hidden></p>
       <div class="kvs" id="pf-calc"></div>
       <p class="tip warn" id="pf-custom" hidden></p>
       <button class="ghost" type="button" id="pf-recalc" hidden>Recalcular las fases con mi perfil</button>
-      <p class="note">Si tu peso no se mueve comiendo una cantidad fija durante 2-3 semanas, esa es tu mantenimiento real: cargala y el cálculo mejora. Proteína: 1,6 g por kg de peso alcanza para ganar masa magra; en déficit conviene 2,3-3,1 g por kg de masa magra (Morton 2018; Helms 2014).</p>
+    </div>
+<div class="card" id="pd-card">
+      <h2>Sueño y agua</h2>
+      <p class="sub">Se guardan al cambiarlos.</p>
+      <div class="edrow">
+        <div class="field"><label for="pf-bed">Hora de dormir</label><input type="time" id="pf-bed"></div>
+        <div class="field"><label for="pf-agua">Agua por día, litros</label><input type="number" id="pf-agua" inputmode="decimal" step="0.25" min="0.5" max="8"></div>
+      </div>
     </div>
 <div class="card" id="lv-card">
       <h2>Tu nivel</h2>
+      <div class="field"><label for="pf-athlete">Nivel de detalle</label><select id="pf-athlete"><option value="atleta">Completo: RIR, macros, cargas y coeficientes</option><option value="basico">Básico: calorías, proteína y pasos</option></select></div>
       <p class="sub">Las herramientas aparecen de a poco, a medida que cargás datos. Así ves solo lo que ya te sirve y no todo de golpe.</p>
       <div class="lv-steps" id="lv-steps" role="img"></div>
       <p id="lv-now"></p>
@@ -3043,7 +3059,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       </div>
     </details>
 <details class="grp" id="grp-mas-pers">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="gt"><b>Inicio y personalización</b><small>Accesos rápidos, indicadores, nombre y frases</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="gt"><b>Inicio y personalización</b><small>Accesos rápidos, nombre, saludo y frases</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="qk-card">
       <h2>Tu inicio</h2>
@@ -3074,7 +3090,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       </div>
     </details>
 <details class="grp" id="grp-mas-acc">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="gt"><b>Accesibilidad y privacidad</b><small>Letra grande, contraste, lectura fácil y modo discreto</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="gt"><b>Accesibilidad y privacidad</b><small id="gs-macc">Letra grande, contraste, lectura fácil y modo discreto</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="a11y-card">
       <h2>Accesibilidad</h2>
@@ -3085,7 +3101,8 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <label class="toggle" for="ax-easy">Lectura fácil: teoría en capas, primero una frase<input type="checkbox" id="ax-easy"></label>
       <label class="toggle" for="ax-son">Escuchar los gráficos (sonificación)<input type="checkbox" id="ax-son"></label>
       <label class="toggle" for="ax-voice">Hablarte al registrar series en el modo foco<input type="checkbox" id="ax-voice"></label>
-      <p class="note">Cada gráfico tiene «Ver como tabla». Las animaciones de ejercicios se ajustan en Tu perfil y tus metas.</p>
+      <div class="field"><label for="pf-anim">Animaciones de ejercicios</label><select id="pf-anim"><option value="on">Siempre en movimiento</option><option value="auto">Según el ajuste del teléfono</option><option value="off">Quietas</option></select></div>
+      <p class="note">Cada gráfico tiene «Ver como tabla».</p>
     </div>
 <div class="card" id="priv-card">
       <h2>Privacidad en pantalla</h2>
@@ -3096,7 +3113,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       </div>
     </details>
 <details class="grp" id="grp-mas-rut">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="gt"><b>Rutina, planes y controles</b><small>Tu rutina, tus planes de comida y los controles de salud</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="gt"><b>Rutina, planes y controles</b><small id="gs-mrut">Tu rutina, tus planes de comida y los controles de salud</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <details class="card" id="rut-card">
       <summary>Tu rutina</summary>
@@ -3175,11 +3192,13 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       </div>
     </details>
 <details class="grp" id="grp-mas-datos">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><span class="gt"><b>Datos y copias de seguridad</b><small>Exportar, importar, copias, papelera y registro de cambios</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><span class="gt"><b>Datos y copias de seguridad</b><small id="gs-mdat">Exportar, importar, copias, papelera y registro de cambios</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <details class="card" id="dt-card">
       <summary>Tus datos</summary>
-      <p class="sub">Guardá una copia de todo (perfil, rutina, planes, registros, salud y compras) o cargá un archivo de datos. Antes de importar vas a ver qué contiene y podés cancelar.</p>
+      <p class="sub">Un archivo con todo: perfil, rutina, planes, registros, salud y compras. Sirve para pasarte a otro teléfono o recuperar lo que se perdió.</p>
+      <p class="note" id="dt-last"></p>
+      <details class="more" id="dt-que"><summary id="dt-que-t">Qué incluye: todo</summary>
       <fieldset class="dt-parts" id="dt-parts"><legend>Qué incluir en la copia</legend>
         <label class="toggle" for="dx-dias">Registros diarios: comidas, peso, hábitos y entrenos<input type="checkbox" id="dx-dias" checked></label>
         <label class="toggle" for="dx-cfg">Perfil, rutina, ajustes, alimentos y recetas propias<input type="checkbox" id="dx-cfg" checked></label>
@@ -3187,24 +3206,27 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <label class="toggle" for="dx-planes">Planes de comida<input type="checkbox" id="dx-planes" checked></label>
         <label class="toggle" for="dx-compras">Lista de compras<input type="checkbox" id="dx-compras" checked></label>
       </fieldset>
-      <p class="note" id="dt-store" hidden></p>
-      <p class="note" id="dt-last"></p>
+      </details>
       <button class="ghost" type="button" id="dt-exp">Descargar copia de mis datos</button>
-      <p class="note">La copia común lleva una huella SHA-256: al importarla, la app avisa si el archivo cambió después de exportarlo. La huella detecta daños y ediciones, pero no prueba quién hizo el archivo; para eso está la copia cifrada, que además lo protege con contraseña.</p>
-      <div class="field"><label for="dt-pass">Contraseña para una copia cifrada (opcional, 8 caracteres o más)</label><input type="password" id="dt-pass" autocomplete="new-password" minlength="8"></div>
+      <details class="more" id="dt-cif"><summary>Protegerla con contraseña</summary>
+      <div class="field"><label for="dt-pass">Contraseña (8 caracteres o más)</label><input type="password" id="dt-pass" autocomplete="new-password" minlength="8"></div>
       <button class="ghost" type="button" id="dt-exp-enc">Descargar copia cifrada</button>
-      <p class="note">La copia cifrada usa AES-GCM de 256 bits con una clave derivada de tu contraseña (PBKDF2-SHA256, 600.000 iteraciones; las copias hechas antes con 310.000 se siguen abriendo). La contraseña no se guarda en ningún lado: si la olvidás, la copia no se puede abrir.</p>
+      <p class="note">La contraseña no se guarda en ningún lado: si la olvidás, esa copia no se puede abrir.</p>
+      </details>
       <details class="more" id="dt-prot"><summary>Qué está protegido y qué no</summary>
         <ul class="rules">
           <li><b>En este dispositivo:</b> tus registros se guardan sin cifrar en el almacenamiento del navegador, y las copias automáticas en su base local. Quien pueda usar este navegador con tu sesión puede leerlos.</li>
           <li><b>En tu cuenta:</b> si abrís la app desde Claude, se sincronizan en una zona privada de tu cuenta, que solo vos podés leer y escribir. La app no les agrega una contraseña propia.</li>
           <li><b>Otros sitios:</b> la app solo los usa cuando vos lo pedís. Al buscar un código de barras, el código va a openfoodfacts.org; al tocar «Ver fotos» de un ejercicio, la foto se baja de GitHub. Si elegís una ciudad para ver los horarios según el clima, sus coordenadas van a open-meteo.com. En ningún caso se manda algo de tus registros.</li>
           <li><b>Modo discreto y tapar la pantalla:</b> son solo visuales; no cifran nada.</li>
-          <li><b>Copia común:</b> cualquiera que tenga el archivo puede leerlo. La huella SHA-256 avisa si cambió, pero no oculta su contenido.</li>
-          <li><b>Copia cifrada:</b> AES-GCM de 256 bits con una clave que sale de tu contraseña. La contraseña no se guarda en ningún lado y no se puede recuperar.</li>
+          <li><b>Copia común:</b> cualquiera que tenga el archivo puede leerlo. Lleva una huella SHA-256: al importarla, la app avisa si el archivo cambió. No oculta el contenido ni prueba quién lo hizo.</li>
+          <li><b>Copia cifrada:</b> AES-GCM de 256 bits con una clave derivada de tu contraseña (PBKDF2-SHA256, 600.000 iteraciones; las copias viejas, con 310.000, se siguen abriendo).</li>
         </ul>
       </details>
-      <div class="field"><label for="dt-imp">Importar un archivo de datos (.json)</label><input type="file" id="dt-imp"></div>
+      <p class="note" id="dt-store" hidden></p>
+      <h3 class="dt-h">Cargar una copia</h3>
+      <p class="sub">Antes de importar ves qué contiene y podés cancelar.</p>
+      <div class="field"><label for="dt-imp">Archivo de datos (.json)</label><input type="file" id="dt-imp"></div>
       <div id="dt-prev" class="imp-prev" hidden></div>
       <details id="dt-paste-d">
         <summary>¿No te deja elegir el archivo? Pegá su contenido</summary>
@@ -3252,8 +3274,8 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 <details class="grp" id="grp-mas-cien">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 4 8v8l8 4.5 8-4.5V8z"/><path d="M12 12 4 8M12 12l8-4M12 12v8.5"/></svg></span><span class="gt"><b>Ciencia y método</b><small>Cómo leer los números, fórmulas, base teórica y autores</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
-<div class="card" id="kd-card">
-      <h2>Cómo leer los números</h2>
+<details class="card" id="kd-card">
+      <summary>Cómo leer los números</summary>
       <p class="sub">Cada número de la app es de uno de estos siete tipos. Las etiquetas aparecen en las tarjetas donde la diferencia importa.</p>
       <ul class="kdl">
         <li><span class="kd kd-med">Medición</span><span>Un número que salió de un instrumento: balanza, tensiómetro, análisis de laboratorio.</span></li>
@@ -3265,7 +3287,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
         <li><span class="kd kd-int">Interpretación</span><span>Lectura de los números para conversar con tu médico. No es un diagnóstico.</span></li>
       </ul>
       <p class="note">Las fórmulas, sus fuentes y sus límites están en Fórmulas que usa la app y en Base teórica. Si una fórmula no tiene validación independiente para tu caso (por ejemplo, atletas muy musculosos en el filtrado renal por creatinina), la app lo dice al lado del resultado.</p>
-    </div>
+    </details>
 <details class="card" id="fm-card">
       <summary>Fórmulas que usa la app</summary>
       <p class="sub">Cada cálculo con su fórmula, unidades, fuente, para qué casos sirve y qué hace en los bordes.</p>
@@ -3291,25 +3313,23 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       </div>
     </details>
 <details class="grp" id="grp-mas-info">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span class="gt"><b>Ayuda y acerca de</b><small>Dónde está cada cosa, versión y espacio usado</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></svg></span><span class="gt"><b>Ayuda y acerca de</b><small id="gs-minf">Dónde está cada cosa, versión y espacio usado</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
-<details class="card guide" id="guia" open>
+<details class="card guide" id="guia">
       <summary>Dónde está cada cosa</summary>
       <h3><a href="#hoy">Mi día</a></h3>
       <ul><li>Lo que te queda de calorías y proteína, los macros, la indicación del momento, tus accesos rápidos, tu resumen con los indicadores que elijas, el entreno de hoy y los hábitos (pasos, agua, suplementos, sueño, peso y pulso).</li></ul>
       <h3><a href="#entreno">Entreno</a></h3>
       <ul><li>Arriba: la rutina de hoy con el calentamiento y el modo foco (se abre con «Empezar a entrenar»), el descanso, el resumen de la sesión y la adaptación por tirones.</li>
-        <li>Apartados: Progreso y estadísticas (series por músculo, fuerza, carga, DOTS, Wilks e IPF GL, semana de descarga), Cardio y bici, Biblioteca y teoría.</li></ul>
+        </ul><ul class="gu-l" data-gv="entreno"></ul>
       <h3><a href="#nutricion">Nutrición</a></h3>
       <ul><li>Arriba: fase y objetivo del día, anotar alimentos (escribiendo, dictando, con foto o por gramos), lo que anotaste hoy, el plan alimentario y qué comer ahora.</li>
-        <li>Apartados: Recetas y comidas, Objetivos y fases, Análisis nutricional (tu semana, constancia y hábitos), Compras y cocina.</li></ul>
+        </ul><ul class="gu-l" data-gv="nutricion"></ul>
       <h3><a href="#salud">Salud y progreso</a></h3>
-      <ul><li>Evolución corporal: el peso y el apartado Medidas y composición corporal.</li>
-        <li>Controles de salud: medicación, controles de testosterona, presión, y los apartados Laboratorio y observaciones y Suplementación.</li>
-        <li>Tendencias y análisis: un índice que lleva al análisis de entrenamiento, al nutricional y a la evolución corporal, más el apartado Tendencias generales (lecturas de tus datos, sueño y dieta, resumen y entrenador semanal).</li></ul>
+<ul><li>Tu peso, la medicación, la presión y un índice con todos los análisis.</li></ul><ul class="gu-l" data-gv="salud"></ul>
       <h3>Más (esta pestaña)</h3>
-      <ul><li>Perfil y objetivos, Inicio y personalización, Accesibilidad y privacidad, Rutina, planes y controles, Datos y copias de seguridad, Ciencia y método, y Ayuda.</li></ul>
-      <p class="note">El buscador de arriba (Ctrl K) encuentra cualquier herramienta aunque esté dentro de un apartado cerrado. Si algo no aparece, revisá el nivel de detalle en Perfil y objetivos y que el control correspondiente esté activado.</p>
+<ul class="gu-l" data-gv="mas"></ul>
+      <p class="note">El buscador de arriba (Ctrl K) encuentra cualquier herramienta aunque esté dentro de un apartado cerrado. Si algo no aparece, revisá «Tu nivel» en Perfil y objetivos y que el control correspondiente esté activado.</p>
     </details>
 <div class="card" id="off-card">
       <h2>Para usar sin conexión</h2>
@@ -3534,7 +3554,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Hipertrofia","Frecuencia","A","Con el mismo volumen semanal, entrenar un músculo más veces casi no cambia la hipertrofia. Para la fuerza sí ayuda practicar el levantamiento más seguido, con rendimientos decrecientes.","Entrenar cada músculo 2 veces por semana alcanza para crecer. Para fuerza, practicá cada básico 2-3 veces por semana.","Pelland et al., Sports Medicine (2026)."],
     ["Hipertrofia","Rangos de repeticiones","A","Cerca del fallo, se gana un músculo similar entre unas 5 y 30 repeticiones. Las cargas altas son más eficientes para la fuerza.","6-12 repeticiones como zona cómoda para hipertrofia; 1-5 en los básicos cuando el objetivo es fuerza.","Schoenfeld; Pelland et al. (2026)."],
     ["Hipertrofia","Rango de movimiento y posición estirada","B","El rango completo supera algo al parcial. Los parciales en la posición estirada muestran una posible ventaja pequeña (efecto de 0,28 con un intervalo que incluye el cero); un ensayo en entrenados encontró resultados similares al rango completo.","Elegí ejercicios que carguen el músculo estirado: curl inclinado, peso muerto rumano, extensión de tríceps por encima de la cabeza. Los parciales estirados son una opción, no un reemplazo.","Wolf, Androulakis-Korakakis, Fisher, Schoenfeld y Steele, Int J Strength Cond 3(1) (2023)."],
-    ["Hipertrofia","Descansos entre series","A","Descansar más de 60 s da una ventaja pequeña para hipertrofia, sin diferencias apreciables por encima de unos 90 s. Gran parte del efecto viene de poder sostener la carga y las repeticiones.","El temporizador usa 3 min en básicos y 2 min en el resto. Cambialo en Más → Tu rutina.","Singer et al., Frontiers in Sports and Active Living 6:1429789 (2024)."],
+    ["Hipertrofia","Descansos entre series","A","Descansar más de 60 s da una ventaja pequeña para hipertrofia, sin diferencias apreciables por encima de unos 90 s. Gran parte del efecto viene de poder sostener la carga y las repeticiones.","El temporizador usa 3 min en básicos y 2 min en el resto. Cambialo en Más → Rutina, planes y controles → Tu rutina.","Singer et al., Frontiers in Sports and Active Living 6:1429789 (2024)."],
     ["Hipertrofia","Orden de los ejercicios","C","Lo que va primero rinde más. No hay evidencia fuerte de que el orden cambie la hipertrofia total si el volumen alcanza.","Poné primero el ejercicio que más te importa progresar.","Helms, The Muscle and Strength Pyramid: Entrenamiento. Opinión de experto con apoyo indirecto."],
     ["Fuerza","Especificidad e intensidad","B","La fuerza es en parte una habilidad: para subir el máximo hay que practicar cargas pesadas en el mismo patrón de movimiento.","Una dosis mínima propuesta para powerlifters: 3-6 series semanales de 1-5 repeticiones por levantamiento, con más del 80% del máximo a RPE 7,5-9,5, en 1-3 sesiones.","Zatsiorsky y Kraemer, Ciencia y práctica del entrenamiento de fuerza; Androulakis-Korakakis et al., Front Sports Act Living (2021)."],
     ["Fuerza","RPE y repeticiones en reserva","B","En la escala basada en repeticiones en reserva, 10 es el fallo, 9 deja 1 repetición y 8 deja 2. En levantadores experimentados se relaciona fuerte con la velocidad de la barra (r = −0,88).","Anotá el RIR de tu serie más pesada en Entreno: la app lo usa para estimar tu máximo y ajustar la carga del día.","Zourdos et al., JSCR 30:267-275 (2016); Helms et al., Strength Cond J 38(4) (2016)."],
@@ -3558,7 +3578,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Coeficientes y técnica","Biomecánica de los básicos","B","El momento en cada articulación es M = F × d, con d la distancia horizontal entre la barra y la articulación. En sentadilla, la barra baja y más inclinación cargan la cadera; la barra alta y el torso vertical cargan la rodilla. En peso muerto, la barra pegada al cuerpo reduce d en cadera y zona lumbar. En banca, bajar hacia el esternón y abrir más los codos cambia el brazo de momento del hombro.","Tus palancas explican tus ejercicios fuertes y débiles: ajustá barra, agarre y postura para repartir los momentos.","Zatsiorsky y Kraemer; artículos de biomecánica de Nuckols en Stronger by Science; Cappa, Fisiología y entrenamiento neuromuscular."],
     ["Fuerza","Tabla RPE y máximo estimado","C","La tabla de Tuchscherer convierte repeticiones hechas más repeticiones en reserva en un porcentaje del máximo: 5 en total son el 86,3%, 8 son el 78,6% y 10 el 73,9%. Es práctica de entrenadores, no un estudio, y conviene calibrarla con tus datos.","La app estima tu máximo con esa tabla hasta 12 repeticiones totales y con Epley más arriba. Las series de 6 o menos dan la estimación más fiel.","Tuchscherer, The Reactive Training Manual (2008); Zourdos et al., JSCR 30:267 (2016)."],
     ["Fuerza","Progresión por RPE","C","Si la serie salió al menos 1 RPE por debajo de lo previsto, subí 5% en piernas o 2,5% en tren superior; si salió justo, sumá una repetición; si salió 1 por encima, repetí la carga; si salió 2 por encima o fallaste, bajá 5%.","Debajo de cada ejercicio, en Entreno, la app te sugiere la carga con esta regla. En déficit, primero repeticiones y después kilos.","Helms et al., Strength Cond J 38:42 (2016); Tuchscherer, RTS."],
-    ["Fuerza","Taper de competencia","B","Bajar el volumen 30-70%, mantener la intensidad en 85% o más durante 1 a 2 semanas y cerrar con 2 a 7 días sin entrenar. En 364 powerlifters, lo más usado fue un taper escalonado de 7-10 días con 41-50% menos volumen. Con 3 días sin entrenar no se perdió fuerza; con 5, el tren superior empezó a caer.","Usá el programa «Puesta a punto de 5 semanas» de la biblioteca en Más → Tu rutina.","Travis et al., Sports 8:125 (2020); Travis et al., JSCR (2021)."],
+    ["Fuerza","Taper de competencia","B","Bajar el volumen 30-70%, mantener la intensidad en 85% o más durante 1 a 2 semanas y cerrar con 2 a 7 días sin entrenar. En 364 powerlifters, lo más usado fue un taper escalonado de 7-10 días con 41-50% menos volumen. Con 3 días sin entrenar no se perdió fuerza; con 5, el tren superior empezó a caer.","Usá el programa «Puesta a punto de 5 semanas» de la biblioteca en Más → Rutina, planes y controles → Tu rutina.","Travis et al., Sports 8:125 (2020); Travis et al., JSCR (2021)."],
     ["Recuperación","Descarga: cuándo y cómo","C","Un consenso de entrenadores expertos la define como bajar el estrés de entrenamiento para reducir la fatiga y volver mejor. En la práctica: cada 4 a 8 semanas, una semana con 30-50% menos series, la misma carga o 10% menos y RIR 3 o más.","Cuando la app detecta 2 señales de fatiga te la propone; también la podés empezar con un botón en Entreno.","Bell et al., Sports Med Open 9:87 (2023)."],
     ["Recuperación","Carga de sesión y relación aguda:crónica","C","Carga = esfuerzo de la sesión de 1 a 10 × minutos (Foster). La relación entre la carga de 7 días y la de 28 tiene problemas matemáticos y predice mal las lesiones: sirve de referencia, no de semáforo.","Mirá la tabla de carga en Entreno para comparar semanas. Un pico aislado no es motivo de alarma.","Foster et al., JSCR 15:109 (2001); críticas de Impellizzeri et al. (2020)."],
     ["Déficit","Déficit máximo","A","En un metaanálisis, con déficits de unas 500 kcal por día ya no se ganaba masa magra entrenando, pero la fuerza seguía subiendo igual.","Para conservar músculo, no pases de 500 kcal de déficit. En déficit, mantené los kilos de los básicos y recortá accesorios antes que carga.","Murphy y Koehler, Scand J Med Sci Sports 32:125 (2022)."],
@@ -3884,7 +3904,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     el0.dataset.s=st;if(tx.textContent!==t)tx.textContent=t;el0.title=SYNC.last?"Última sincronización: "+new Date(SYNC.last).toLocaleTimeString("es-AR"):"Estado de guardado";
     storeNote=st==="local"?"Los registros se guardan solo en este dispositivo.":st==="err"?"Hay cambios sin subir a tu cuenta; se reintenta solo.":"";safe(renderCua);}
   function saveConflict(id,body,rt,rdev){var c=lsGet("rendicion-conflictos");if(!Array.isArray(c))c=[];c.push({id:id,t:Date.now(),rt:rt,rdev:rdev,body:clone(body)});lsSet("rendicion-conflictos",c.slice(-15));
-    toast("Otro dispositivo cambió «"+(DKEY.test(id)?fd(id):id)+"» después que este. Quedó su versión y guardé la tuya en Más → Tus datos.",{ms:10000});renderRec();}
+    toast("Otro dispositivo cambió «"+(DKEY.test(id)?fd(id):id)+"» después que este. Quedó su versión y guardé la tuya en Más → Datos y copias de seguridad.",{ms:10000});renderRec();}
   function renderRec(){var box=$("dt-rec");if(!box)return;box.textContent="";var c=lsGet("rendicion-conflictos"),dam=[];
     try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^rendicion-danado-/.test(k))dam.push(k);}}catch(e){}
     var bk=importBackup();if(bk&&!(typeof bk.fecha==="string"&&DKEY.test(bk.fecha)&&diff(bk.fecha,today())<=7)){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e){}MEMBK=null;bk=null;opLog("copia","Venció la copia de antes de importar (se guarda 7 días)");}
@@ -4100,7 +4120,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trainObj(info){var o=progObj();if(o==="competir"||o==="potencia")o="fuerza";if(o)return o;var r=info?dayRole(info):null;return r==="potencia"?"fuerza":r||"hipertrofia";}
   function restPlan(x,info){info=info||curInfo();var basic=!!x[2],iso=!basic&&ISO.test(x[0]),lo=repLow(x[1]),o=trainObj(info),heavy=o==="fuerza"||(basic&&lo&&lo<=5),
       sup=/superserie|biserie|bi-serie|alternad/i.test((info.note||"")+" "+(info.n||"")),ssp=ssToday(x[0]),cat=basic?"b":iso?"i":"c",s,why;
-    if(cfg.restAuto===false){s=basic?(cfg.restB||180):(cfg.restA||120);return {s:s,auto:false,short:mmss(s)+": el descanso fijo que elegiste en Más.",why:"Usás descansos fijos ("+mmss(cfg.restB||180)+" en básicos y "+mmss(cfg.restA||120)+" en el resto). Activá el descanso automático en Más → Tu rutina para que se ajuste a cada ejercicio."};}
+    if(cfg.restAuto===false){s=basic?(cfg.restB||180):(cfg.restA||120);return {s:s,auto:false,short:mmss(s)+": el descanso fijo que elegiste en Más.",why:"Usás descansos fijos ("+mmss(cfg.restB||180)+" en básicos y "+mmss(cfg.restA||120)+" en el resto). Activá el descanso automático en Más → Rutina, planes y controles → Tu rutina para que se ajuste a cada ejercicio."};}
     if(heavy){s={b:240,c:150,i:120}[cat];why={b:"Básico pesado"+(lo&&lo<=5?" (series de "+lo+" o menos)":" en un programa de fuerza")+": con cargas altas los fosfágenos tardan de 3 a 5 minutos en recargarse casi del todo. En levantadores entrenados, descansar 3 minutos o más dio más fuerza que 1 minuto (Schoenfeld et al., 2016; Grgic et al., 2018).",
       c:"Multiarticular accesorio en un programa de fuerza: 2:30 conserva las repeticiones sin alargar de más la sesión, que ya tiene descansos largos en los básicos.",
       i:"Ejercicio de un solo músculo: mueve poca masa y genera poca fatiga general, así que se recupera antes. 2 minutos alcanzan aun en un programa de fuerza."}[cat];}
@@ -4469,7 +4489,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var td=el("td",null,"num");td.appendChild(el("span",lv[1],"pill "+lv[0]));tr.appendChild(td);mt.appendChild(tr);});
 
     var fl=$("f-lifts");fl.textContent="";var drops=[],LF=lifts();
-    if(!LF.length)fl.appendChild(el("p","Marcá ejercicios como «básico» en Más → Tu rutina para seguir su progreso.","empty"));
+    if(!LF.length)fl.appendChild(el("p","Marcá ejercicios como «básico» en Más → Rutina, planes y controles → Tu rutina para seguir su progreso.","empty"));
     drops=fz.drops;var con=LF.filter(function(n){return liftWeeks(n).some(function(v){return v!==null;});}),sel=con.indexOf(FZL)>=0?FZL:con[0];
     LF.forEach(function(name){var w=liftWeeks(name),nn=w.filter(function(v){return v!==null;}),hace=0;for(var u=w.length-1;u>=0&&w[u]===null;u--)hace++;
       var row=el("button",null,"lift"),a=el("span",null,"lf-n");row.type="button";row.dataset.n=name;row.disabled=!nn.length;row.setAttribute("aria-pressed",name===sel&&nn.length?"true":"false");a.appendChild(el("b",name));
@@ -7095,7 +7115,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       li.appendChild(delBtn("Borrar la aplicación del "+fd(d),function(){S.trt=S.trt.filter(function(y){return y!==d;});var tid=trashPut("trt",d,{d:d},"del "+fd(d));saveSalud();try{trSync();}catch(e){}
         toast("Borraste la aplicación del "+fd(d)+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}));ul.appendChild(li);});}
   function renderTRT(){var on=trtOn();$("trt-card").hidden=!on;if(!on)return;safe(renderTrtApps);var k=today(),ts=trtStart(),st=ts&&ts.d,F=labFlags(),M=F.M;
-    $("trt-c-sub").textContent=st?(ts.est?"Contando desde tu primera aplicación anotada, el "+fd(st)+". Si empezaste antes, cargá la fecha real en Más → Controles de salud.":"Empezaste el "+fd(st)+" ("+Math.max(0,Math.round(diff(st,k)/30.4))+" meses)."):"Cargá en Más → Controles de salud cuándo empezaste para calcular los controles.";
+    $("trt-c-sub").textContent=st?(ts.est?"Contando desde tu primera aplicación anotada, el "+fd(st)+". Si empezaste antes, cargá la fecha real en Más → Rutina, planes y controles → Controles de salud.":"Empezaste el "+fd(st)+" ("+Math.max(0,Math.round(diff(st,k)/30.4))+" meses)."):"Cargá en Más → Rutina, planes y controles → Controles de salud cuándo empezaste para calcular los controles.";
     var last=M.hto?M.hto.d:null,nx=null,lbl="";
     if(st){var pts=[[3,"control de los 3 meses"],[6,"control de los 6 meses"],[12,"control del año"]];for(var y=2;y<=10;y++)pts.push([12*y,"control anual"]);
       for(var i=0;i<pts.length;i++){var dk=addMonths(st,pts[i][0]);if(!last||dk>shift(last,30)){nx=dk;lbl=pts[i][1];break;}}}
@@ -7292,7 +7312,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       safe(function renderIsakPlS(){renderIsakPl();});safe(function renderSomaS(){renderSoma();});}
     if(M.labs){var lb=$("labs"),L=cfg.labsList,sig=L.join("|");
       if(lb.dataset.sig!==sig){lb.textContent="";lb.dataset.sig=sig;
-        if(!L.length)lb.appendChild(el("p","Agregá estudios a tu lista en Más → Controles de salud.","empty"));
+        if(!L.length)lb.appendChild(el("p","Agregá estudios a tu lista en Más → Rutina, planes y controles → Controles de salud.","empty"));
         L.forEach(function(n,i){var row=el("div",null,"lab"),cb=el("input");cb.type="checkbox";cb.id="lab-"+i;
           var lab=el("label",n);lab.htmlFor=cb.id;lab.id="lab-l-"+i;var tx=el("input");tx.type="text";tx.id="lab-r-"+i;tx.placeholder="Resultado";tx.maxLength=60;tx.setAttribute("aria-label","Resultado de "+n);
           cb.addEventListener("change",function(){var o=S.lab[n]||{};o.done=cb.checked;o.d=cb.checked?today():null;S.lab[n]=o;saveSalud();});
@@ -7315,8 +7335,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var d=D(),c=$("pf-calc");c.textContent="";
     if(d){var a=age(),rows=[["Edad",a!==null?a+" años":"–"],["Masa magra",dec(d.ffm)+" kg"],["Mantenimiento",fmt(d.mant)+" kcal"+(cfg.prof.mant>0?" (el tuyo)":" (estimado)")],
         ["Proteína",d.prot+" g por día ("+dec(d.prot/cfg.prof.w0)+" g/kg)"],["Piso de calorías",fmt(d.floor)+" kcal"]];
-      var bf=cfg.prof.bf0,fem=cfg.prof.sex==="f",rs=bf>(fem?30:20)?"1%":bf<(fem?23:15)?"0,5%":"0,7%";
-      if(cfg.prof.goal==="perder")rows.push(["Ritmo sugerido",rs+" del peso por semana, por tu % de grasa (Helms et al., 2014)"]);
+      var bf=cfg.prof.bf0,fem=cfg.prof.sex==="f",rs=bf>(fem?30:20)?"1%":bf<(fem?23:15)?"0,5%":"0,75%";
+      if(cfg.prof.goal==="perder"){rows.push(["Ritmo máximo sugerido",rs+" del peso por semana, por tu % de grasa (Helms et al., 2014)"]);
+        var f1=genPhases()[0];if(f1&&!f1.maint){var df=Math.max(0,Math.round(d.mant-f1.max)),pd=cfg.prof.w0*(cfg.prof.rate||0.6)/100*7700/7;rows.push(["Ritmo de tu plan","unos "+fmt(Math.round(df*7/7.7/10)*10)+" g por semana, con "+fmt(df)+" kcal menos por día"+(f1.max<=d.floor&&pd-df>40?" (lo limita tu piso de calorías)":pd>540?" (500 es el máximo que usa la app)":"")]);}}
       if(cfg.prof.goal==="perder")rows.push(["Meta intermedia",dec(d.wMid)+" kg ("+dec0(cfg.prof.bfMid)+"% de grasa)"],["Meta final",dec(d.wGoal)+" kg ("+dec0(cfg.prof.bfGoal)+"% de grasa)"],["Grasa a perder",dec(cfg.prof.w0-d.wGoal)+" kg"]);
       rows.forEach(function(r){c.appendChild(el("span",r[0]));c.appendChild(el("span",r[1]));});}
     setIf("pf-athlete",cfg.athlete===false?"basico":"atleta");setIf("pf-bed",cfg.prof.bed||"23:00");setIf("pf-agua",String(aguaL()));setIf("pf-anim",cfg.anim||"on");
@@ -7325,12 +7346,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function savePerfil(){var p=Object.assign({},cfg.prof),e=$("pf-err");
     p.name=$("pf-name").value.trim();p.sex=$("pf-sex").value;p.birth=$("pf-birth").value;p.goal=$("pf-goal").value;p.start=$("pf-start").value||today();
     p.rate=+$("pf-rate").value;["height","w0","bf0","bfMid","bfGoal","protFFM","mant","kcalFloor","steps1","steps2"].forEach(function(f){var v=num(pfId(f));p[f]=isFinite(v)&&v>0?v:null;});
-    var bad=!(p.height>=120&&p.height<=230)?"Revisá la altura, en centímetros.":!(p.w0>=35&&p.w0<=300)?"Revisá el peso, en kilos.":!(p.bf0>=3&&p.bf0<=60)?"Revisá el % de grasa: entre 3 y 60.":
-      p.goal==="perder"&&!(p.bfGoal>0&&p.bfGoal<p.bf0)?"La meta de grasa tiene que ser menor que tu % actual.":null;
-    if(bad){e.textContent=bad;e.hidden=false;return;}
+    var ed=p.birth?(Date.now()-parse(p.birth))/31557600000:null,en=function(v,x,y){return v===null||v>=x&&v<=y;};
+    /* [campo, está bien, qué revisar]: se muestra el primero que falle, al lado de su campo */
+    var bad=[["birth",ed===null||ed>=10&&ed<=100,"Revisá la fecha de nacimiento."],["height",p.height>=120&&p.height<=230,"Revisá la altura: va en centímetros, de 120 a 230."],["w0",p.w0>=35&&p.w0<=300,"Revisá el peso: va en kilos, de 35 a 300."],["bf0",p.bf0>=3&&p.bf0<=60,"Revisá el % de grasa: entre 3 y 60."],
+      ["bfGoal",p.goal!=="perder"||p.bfGoal>0&&p.bfGoal<p.bf0,"La meta de grasa tiene que ser menor que el % con el que empezás."],["mant",en(p.mant,1000,7000),"El mantenimiento va de 1.000 a 7.000 kcal. Si no lo sabés, dejalo vacío."],["kcalFloor",en(p.kcalFloor,800,5000),"El piso va de 800 a 5.000 kcal. Si no lo sabés, dejalo vacío."],
+      ["protFFM",en(p.protFFM,1,4),"La proteína va de 1 a 4 g por kg de masa magra."],["bfMid",p.goal!=="perder"||!p.bfMid||p.bfMid<p.bf0,"La meta intermedia tiene que ser menor que el % con el que empezás."],["steps1",en(p.steps1,500,50000),"Los pasos van de 500 a 50.000."],["steps2",en(p.steps2,500,50000),"Los pasos van de 500 a 50.000."]].filter(function(x){return !x[1];})[0];
+    PF.forEach(function(f){var i=$(pfId(f));i.removeAttribute("aria-invalid");i.removeAttribute("aria-describedby");});
+    if(bad){var bi=$(pfId(bad[0]));$("pf-ok").hidden=true;bi.closest(".field").appendChild(e);e.textContent=bad[2];e.hidden=false;if($("pf-mas").contains(bi))$("pf-mas").open=true;bi.setAttribute("aria-invalid","true");bi.setAttribute("aria-describedby","pf-err");bi.focus();return;}
+    var o0=cfg.prof,mv=cfg.setup&&p.goal!=="mantener"&&(p.w0!==o0.w0||p.bf0!==o0.bf0)&&p.start===o0.start&&diff(p.start,today())>7;
     e.hidden=true;if(!(p.bfMid>0))p.bfMid=p.bfGoal;if(p.goal==="perder"&&p.bfMid<p.bfGoal)p.bfMid=p.bfGoal;
     p.protFFM=p.protFFM||2.4;p.steps1=p.steps1||8000;p.steps2=p.steps2||10000;
-    cfg.prof=p;cfg.setup=true;PFD={};saveCfg();$("pf-ok").hidden=false;var low=p.goal==="perder"&&p.bfGoal<(p.sex==="f"?16:7);$("pf-ok").textContent="Guardado. Tus objetivos y fases ya se actualizaron."+(low?" Ojo: "+dec0(p.bfGoal)+"% de grasa es una meta muy baja para "+(p.sex==="f"?"una mujer":"un hombre")+" y puede afectar las hormonas. Conviene hablarla con un profesional.":"");setTimeout(function(){$("pf-ok").hidden=true;},low?15000:4000);}
+    cfg.prof=p;cfg.setup=true;PFD={};saveCfg();$("pf-ok").hidden=false;var low=p.goal==="perder"&&p.bfGoal<(p.sex==="f"?16:7);$("pf-ok").textContent="Guardado. Tus objetivos y fases ya se actualizaron."+(low?" Ojo: "+dec0(p.bfGoal)+"% de grasa es una meta muy baja para "+(p.sex==="f"?"una mujer":"un hombre")+" y puede afectar las hormonas. Conviene hablarla con un profesional.":"")+(mv?" Las fases se cuentan desde el "+fd(p.start)+" con ese peso. Si querés empezar de nuevo con tu peso de hoy, cambiá también la fecha.":"");setTimeout(function(){$("pf-ok").hidden=true;},low||mv?15000:4000);}
 
   /* ---------- MÁS: rutina ---------- */
   function restOpts(sel){[60,90,120,150,180,240,300].forEach(function(s){opt(sel,String(s),mmss(s));});}
@@ -7415,10 +7441,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(!cfg.special.length)ul2.appendChild(el("li","Sin días especiales."));sp.appendChild(ul2);}}
 
   /* ---------- MÁS: teoría ---------- */
-  function renderTeoria(){var sel=$("th-cat");if(!sel.options.length){opt(sel,"all","Todos los temas");THEORY.map(function(t){return t[0];}).filter(function(c,i,a){return a.indexOf(c)===i;}).forEach(function(c){opt(sel,c,c);});}
-    var d=D(),c=sel.value||"all",box=$("th-list");box.textContent="";
+  function renderTeoria(){var sel=$("th-cat");if(!sel.options.length){opt(sel,"all","Todos los temas");THEORY.map(function(t){return t[0];}).filter(function(c,i,a){return a.indexOf(c)===i;}).forEach(function(c){opt(sel,c,c);});sel.selectedIndex=1;}
+    var d=D(),c=sel.value||"all",box=$("th-list"),ab={};Array.prototype.forEach.call(box.children,function(x){if(x.open)ab[x.dataset.t]=1;});box.textContent="";
     var easy=!!AX().easy;
-    THEORY.filter(function(t){return c==="all"||t[0]===c;}).forEach(function(t){var f=el("div",null,"ficha"),h=el("h3");h.appendChild(el("b",t[2],"lvl "+t[2]));h.appendChild(document.createTextNode(t[1]));if(t[6])h.appendChild(el("span",t[6],"ac"));f.appendChild(h);
+    THEORY.filter(function(t){return c==="all"||t[0]===c;}).forEach(function(t){var f=el("details",null,"ficha"),h=el("summary"),lv=el("b",t[2],"lvl "+t[2]);f.dataset.t=t[1];f.open=!!ab[t[1]];lv.setAttribute("aria-label","Evidencia "+t[2]);h.appendChild(lv);h.appendChild(el("span",t[1],"th-t"));if(t[6])h.appendChild(el("span",t[6],"ac"));f.appendChild(h);
       var one=(t[3].match(/^.*?[.:](\s|$)/)||[t[3]])[0].trim();var pr=t[4];
       if(pr==="@PROT")pr=d?"Con tu masa magra de "+dec(d.ffm)+" kg: entre "+fmt(d.ffm*2.3)+" y "+fmt(d.ffm*3.1)+" g por día en déficit (tu objetivo actual: "+d.prot+" g), en 4-5 tomas de 0,4-0,5 g por kg.":"Cargá tu perfil y acá vas a ver tu rango en gramos. En déficit, 2,3-3,1 g por kg de masa magra, en 4-5 tomas.";
       if(pr==="@RATE")pr=cfg.prof.w0?"Para tu peso: entre "+dec(cfg.prof.w0*0.005)+" y "+dec(cfg.prof.w0*0.01)+" kg por semana. Cerca de tu meta, quedate en el extremo bajo. Nutrición te avisa si bajás más rápido.":"Cerca de la meta, quedate en el extremo bajo. Nutrición te avisa si bajás más rápido.";
@@ -7837,6 +7863,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function exportObj(parts){var all=!parts,o={app:"rendicion-diaria",v:3,schema:SCHEMA,fecha:today(),appv:APPV};parts=parts||XPARTS;
     if(parts.indexOf("cfg")>=0)o.cfg=clone(cfg);if(parts.indexOf("salud")>=0)o.salud=clone(S);if(parts.indexOf("planes")>=0)o.planes={list:clone(PL)};if(parts.indexOf("compras")>=0)o.compras=clone(B);if(parts.indexOf("dias")>=0)o.dias=clone(days);
     if(!all&&parts.length<XPARTS.length)o.parcial=parts.slice();return o;}
+  function dtQue(){var n=xParts().length;$("dt-que-t").textContent="Qué incluye: "+(n===XPARTS.length?"todo":n?n+" de "+XPARTS.length+" partes":"nada");}
+  $("dt-parts").addEventListener("change",dtQue);
   function xParts(){var p=XPARTS.filter(function(k){var c=$("dx-"+k);return !c||c.checked;});return p;}
   function hexb(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");}
   function sha256(txt){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt)).then(hexb);}
@@ -7946,7 +7974,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* v31.38: fecha de la última copia completa descargada y un aviso suave si pasó más de un mes (como máximo una vez por semana) */
   var LSXP="rendicion-ultima-copia",LSXN="rendicion-aviso-copia";
   function lastExp(){try{var v=localStorage.getItem(LSXP)||"";return DKEY.test(v)?v:null;}catch(e){return null;}}
-  function markExp(){try{localStorage.setItem(LSXP,today());}catch(e){}safe(renderLastExp);safe(renderCua);}
+  function markExp(){try{localStorage.setItem(LSXP,today());}catch(e){}safe(renderLastExp);safe(renderCua);safe(renderMasGs);}
   /* El cuaderno de Más: una hoja por día de las últimas cuatro semanas. Alta si hay algo anotado; hueca si todavía no tiene copia fuera del teléfono. */
   function dayHas(d){return !!d&&(Array.isArray(d.e)&&d.e.length>0||typeof d.peso==="number"||typeof d.sueno==="number"||!!d.steps||!!d.agua||d.aml>0||trainedOn(d));}
   function renderCua(){var box=$("cu-g");if(!box)return;var k=today(),L=Object.keys(days).filter(function(q){return DKEY.test(q)&&q<=k&&dayHas(days[q]);}).sort(),n=L.length,l=lastExp(),acc=!!col&&!SYNC.fail&&!Object.keys(SYNC.pend).length,sin=L.filter(function(q){return !l||q>l;}).length;
@@ -7959,9 +7987,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderLastExp(){var p=$("dt-last");if(!p)return;var l=lastExp();p.textContent=l?"Última copia completa descargada desde este teléfono: "+fd(l)+(diff(l,today())>=30?". Conviene hacer otra y guardarla fuera del teléfono (Drive, mail o una computadora).":"."):"Todavía no descargaste una copia completa desde este teléfono. Guardala fuera del teléfono: si lo perdés, tus datos no se pierden con él.";}
   safe(renderLastExp);
   $("cu-go").addEventListener("click",function(){signObj(exportObj()).then(function(t){saveFile("rinde-diario-"+today()+".json",t,{pf:"cu",ok:"Copia descargada. Guardala fuera del teléfono.",done:markExp});opLog("exportar","Copia completa con huella SHA-256");});});
-  $("cu-op").addEventListener("click",function(e){e.preventDefault();reveal($("dt-exp"),"mas");});
+  $("cu-op").addEventListener("click",function(e){e.preventDefault();$("dt-que").open=$("dt-cif").open=true;reveal($("dt-exp"),"mas");});
   setTimeout(function(){try{var l=lastExp(),n=localStorage.getItem(LSXN)||"",k=today();if(Object.keys(days).length<14)return;if(l&&diff(l,k)<30)return;if(DKEY.test(n)&&diff(n,k)<7)return;
-    localStorage.setItem(LSXN,k);toast(l?"Tu última copia completa es del "+fd(l)+". Hacé otra en Más → Tus datos y guardala fuera del teléfono.":"Todavía no guardaste una copia de tus datos fuera del teléfono. Está en Más → Tus datos.",{ms:9000});}catch(e){}},6000);
+    localStorage.setItem(LSXN,k);toast(l?"Tu última copia completa es del "+fd(l)+". Hacé otra en Más → Datos y copias de seguridad y guardala fuera del teléfono.":"Todavía no guardaste una copia de tus datos fuera del teléfono. Está en Más → Datos y copias de seguridad.",{ms:9000});}catch(e){}},6000);
   try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(function(ok){if(!ok)return navigator.storage.persist();}).catch(function(){});}catch(e){}
   function signBackup(o){if(!(window.crypto&&crypto.subtle))return;signObj(o).then(function(t){if(MEMBK===o)try{localStorage.setItem("rendicion-respaldo-import",t);}catch(e){}});}
   function importData(o,opt){if(!o||o.app!=="rendicion-diaria")throw new Error("formato");opt=Object.assign({cfg:true,sal:true,salRep:false,dup:false,plRep:false,shop:true},opt||{});
@@ -7996,7 +8024,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.22";
+  var APPV="32.23";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8121,7 +8149,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else out.push({wait:true,t:"Calorías contra el objetivo",kd:"dec",v:"Faltan datos",n:an+" de 14 días anotados",why:"Hacen falta 3 días anotados."});
     var td=tdeeReal();
     if(td.ok)out.push({t:"Mantenimiento medido",kd:"est",v:fmt(td.tdee)+" kcal por día",data:"Lo que anotaste y cómo cambió el peso (balance energético)",per:"Los 21 días anteriores a hoy",n:td.kn+" días con comidas y "+td.wn+" pesajes",
-      conf:"media: depende de que anotes todo",conf2:"Si anotás menos de lo que comés, el mantenimiento sale más bajo que el real. El agua también mueve el peso.",why:"Consumo promedio "+fmt(td.intake)+" kcal; el peso cambió "+sgn(td.slope,2)+" kg por semana. Fórmula en Más → Fórmulas."});
+      conf:"media: depende de que anotes todo",conf2:"Si anotás menos de lo que comés, el mantenimiento sale más bajo que el real. El agua también mueve el peso.",why:"Consumo promedio "+fmt(td.intake)+" kcal; el peso cambió "+sgn(td.slope,2)+" kg por semana. Fórmula en Más → Ciencia y método → Fórmulas."});
     else out.push({wait:true,t:"Mantenimiento medido",kd:"est",v:"Faltan datos",n:td.kn+" de 10 días con comidas y "+td.wn+" de 8 pesajes, en 21 días"});
     var lf=lifts(),shown=0;lf.forEach(function(name){if(shown>=3)return;var w=liftWeeks(name),xs=[],ys=[];w.forEach(function(v,i){if(v!==null){xs.push(i);ys.push(v);}});if(xs.length<3)return;var r=linreg(xs,ys);if(!r)return;shown++;
       out.push({t:"Fuerza: "+name,kd:"est",v:sgn(r.m,1)+" kg de 1RM estimado por semana",data:"Mejor serie de cada semana (kilos, repeticiones y RIR) pasada a 1RM estimado",per:"Últimas 8 semanas",n:xs.length+" semanas con datos",
@@ -8218,7 +8246,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var PERSIST=null;
   function persistAsk(){try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(function(p){if(p)return true;return navigator.storage.persist?navigator.storage.persist():false;}).then(function(p){PERSIST=!!p;if(LAZYN||$("dt-store"))lazy("dt-exp",renderStore);}).catch(function(){});}catch(e){}}
   function renderStore(){var b=$("dt-store");if(!b)return;var n=0;try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^rendicion/.test(kk))n+=kk.length+(localStorage.getItem(kk)||"").length;}}catch(e){return;}
-    var pc=n/5e6*100,t="Tus datos ocupan "+(n<1e6?fmt(n/1e3)+" mil":dec(n/1e6,1)+" millones de")+" caracteres, "+(pc<1?"menos del 1%":fmt(pc)+"%")+" de lo que deja guardar el navegador.";
+    var pc=n/5e6*100,t="Tus datos ocupan "+(pc<1?"menos del 1%":"el "+fmt(pc)+"%")+" de lo que deja guardar el navegador.";
     if(PERSIST===true)t+=" El navegador los conserva aunque el teléfono se quede sin espacio.";else if(PERSIST===false)t+=" Si el teléfono se queda sin espacio, el navegador podría borrarlos: instalá la app y descargá una copia cada tanto.";
     if(pc>=70)t+=" Queda poco lugar: descargá una copia y borrá registros viejos que no uses.";
     b.textContent=t;b.hidden=false;b.classList.toggle("err",pc>=70);}
@@ -8261,9 +8289,18 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       .then(function(){OFFB=false;st.textContent=err?"No pude guardar "+err+" de "+urls.length+" archivos. Revisá la conexión y probá de nuevo.":"Listo: los lectores de PDF y de fotos quedaron guardados en este teléfono.";if(!err)opLog("sin conexión","Lectores de PDF y fotos guardados para usar sin conexión");renderOffline();},
         function(){OFFB=false;st.textContent="El navegador no dejó guardar los archivos. Puede faltar espacio en el teléfono.";renderOffline();});}
   if($("off-go")){$("off-go").addEventListener("click",offSave);$("off-re").addEventListener("click",renderOffline);setTimeout(function(){safe(renderOffline);},4000);var og=$("grp-mas-info");if(og)og.addEventListener("toggle",function(){if(og.open)safe(renderOffline);});}
-  function renderAbout(){var ul=$("ab-list");if(!ul)return;var tot=0,parts=[];try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^(rendicion|rd-)/.test(kk)){var n=(localStorage.getItem(kk)||"").length*2;tot+=n;}}}catch(e){}
-    var rows=[["Versión",APPV+" · diciembre de 2026"],["Esquema de datos",String(SCHEMA)],["Guardado en este navegador",tot?fmt(tot/1024)+" KB":"no disponible"],["Días con registros",fmt(Object.keys(days).length)],
-      ["Papelera",trashAll().length+" elementos"],["Sincronización",SYNC&&SYNC.state==="online"?"activa con tu cuenta":SYNC&&SYNC.state==="local"?"solo este dispositivo":"ver Tus datos"],["Unidades","métricas (kg, g, cm, kcal); sin conversión a libras"]];
+  document.querySelectorAll("#guia .gu-l").forEach(function(u){var v=u.dataset.gv;document.querySelectorAll("#v-"+v+" details.grp").forEach(function(q){var b=q.querySelector("summary .gt b");if(!b||!q.id)return;var li=el("li"),a=el("a",b.textContent);a.href="#"+v;a.dataset.go=q.id;li.appendChild(a);u.appendChild(li);});});
+  /* Las filas de Más dicen cómo está cada cosa, no solo qué hay adentro */
+  function renderMasGs(){var d=D(),p=cfg.prof,x=AX(),pv=cfg.priv||{},l=lastExp(),on=[];
+    $("gs-mper").textContent=!cfg.setup||!d?"Completá tus datos para calcular tus objetivos":(p.goal==="perder"?"Bajar grasa hasta "+dec0(p.bfGoal)+"%":p.goal==="ganar"?"Ganar músculo":"Mantener")+", con "+fmt(d.prot)+" g de proteína por día";
+    if(+x.size>1)on.push(+x.size>1.2?"texto muy grande":"texto grande");if(x.hc)on.push("alto contraste");if(x.big)on.push("botones grandes");if(x.easy)on.push("lectura fácil");if(x.son)on.push("gráficos con sonido");if(x.voice)on.push("voz en el modo foco");if(pv.blur)on.push("modo discreto");if(pv.idle)on.push("pantalla que se tapa sola");
+    $("gs-macc").textContent=on.length?"Activado: "+on.join(", "):"Letra grande, contraste, animaciones y modo discreto";
+    var n=[0,1,2,3,4,5,6].filter(function(w){var q=RD()[cfg.routine.week[w]];return q&&q.ex.length;}).length;$("gs-mrut").textContent=(n?n+(n===1?" día":" días")+" de entreno por semana. ":"")+"Tu rutina, tus planes de comida y los controles de salud";
+    $("gs-mdat").textContent=(l?"Última copia: "+fd(l):"Todavía sin copia en archivo")+". Exportar, importar y papelera";
+    $("gs-minf").textContent="Versión "+APPV+". Dónde está cada cosa y uso sin conexión";}
+  function renderAbout(){safe(renderMasGs);var ul=$("ab-list");if(!ul)return;var tot=0,parts=[];try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^(rendicion|rd-)/.test(kk)){var n=(localStorage.getItem(kk)||"").length*2;tot+=n;}}}catch(e){}
+    var rows=[["Versión",APPV+", diciembre de 2026"],["Guardado en este navegador",tot?fmt(tot/1024)+" KB":"no disponible"],["Días con registros",fmt(Object.keys(days).length)],
+      ["Papelera",trashAll().length+(trashAll().length===1?" elemento":" elementos")],["Sincronización",SYNC&&SYNC.state==="online"?"activa con tu cuenta":SYNC&&SYNC.state==="local"?"solo este dispositivo":"ver Tus datos"],["Unidades","métricas (kg, g, cm, kcal); sin conversión a libras"]];
     ul.textContent="";rows.forEach(function(r){var li=el("li");li.appendChild(el("span",r[0]));li.appendChild(el("span",r[1],"n w"));ul.appendChild(li);});}
 
   /* Registro de fórmulas: una sola fuente de verdad, visible en Ajustes */
@@ -9372,7 +9409,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function rcPick(r,sc,tg,recent){var e=Math.abs(sc.k-tg.k)/Math.max(150,tg.k)+0.6*Math.max(0,tg.p-sc.p)/Math.max(15,tg.p)+(recent[nrm(r.t)]?0.8:0)-Math.min(0.15,Math.log(r.times+1)*0.04);return e;}
   function renderRc(){var card=$("rc-card");if(!card)return;var book=rcBook(),k=today();
     $("rc-book-s").textContent=book.length?"Recetario":"Recetario";
-    if(!book.length){renderBook();$("rc-target").textContent="Cuando cargues tus planes de comida (Más → Tus planes de comida o importando tus datos), acá aparecen sus recetas sugeridas según la hora.";$("rc-slots").textContent="";$("rc-opts").textContent="";$("rc-more").hidden=true;return;}
+    if(!book.length){renderBook();$("rc-target").textContent="Cuando cargues tus planes de comida (Más → Rutina, planes y controles → Tus planes de comida o importando tus datos), acá aparecen sus recetas sugeridas según la hora.";$("rc-slots").textContent="";$("rc-opts").textContent="";$("rc-more").hidden=true;return;}
     $("rc-more").hidden=false;
     var sl=daySlots(k),now=new Date(),nm=horaDia()*60+now.getMinutes(),nx=0;for(var i=0;i<sl.length;i++){if(sl[i].m>=nm-45){nx=i;break;}nx=sl.length-1;}
     if(RCX.slot===null||RCX.slot>=sl.length||RCX.day!==k){RCX.slot=nx;RCX.day=k;RCX.off=0;}
@@ -9491,7 +9528,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       host.appendChild(ul);});
     var stp=$("lv-steps");stp.textContent="";stp.setAttribute("aria-label","Nivel "+L+" de 4: "+LVN[L]);for(var i=1;i<=4;i++){var dv=el("div",i+". "+LVN[i],(i<=L?"on":"")+(i===L?" cur":""));stp.appendChild(dv);}
     var open=FEAT.filter(function(f){return all||cfg.unlocked.indexOf(f[0])>=0;}).length;
-    $("lv-now").textContent="Nivel "+L+" de 4: "+LVN[L]+". Tenés "+open+" de "+FEAT.length+" herramientas avanzadas a la vista"+(all?" (mostrando todo)":"")+". Llevás "+st.food+" días con comidas, "+st.wt+" pesajes y "+st.wk+" entrenamientos"+(cfg.lvFrom?" desde el "+fd(cfg.lvFrom):"")+".";
+    $("lv-now").textContent="Nivel "+L+" de 4: "+LVN[L]+". Tenés "+open+" de "+FEAT.length+" herramientas avanzadas a la vista"+(all?" (mostrando todo)":"")+". Llevás "+st.food+(st.food===1?" día":" días")+" con comidas, "+st.wt+(st.wt===1?" pesaje":" pesajes")+" y "+st.wk+(st.wk===1?" entrenamiento":" entrenamientos")+(cfg.lvFrom?" desde el "+fd(cfg.lvFrom):"")+".";
     $("lv-next").textContent=lvNeed(st,L);$("lv-all").checked=all;}
   $("lv-all").addEventListener("change",function(){cfg.levels=$("lv-all").checked?"todo":"auto";saveCfg();toast($("lv-all").checked?"Se muestran todas las herramientas.":"Volviste al modo por niveles.");});
   $("lv-reset").addEventListener("click",function(){var b=$("lv-reset");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Empezar el recorrido de nuevo";},4000);return;}
@@ -10382,7 +10419,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(Object.keys(snap0).length){try{localStorage.setItem("rendicion-respaldo-v"+v,JSON.stringify(snap0));}catch(e){}}
       try{localStorage.setItem("rendicion-schema",String(SCHEMA));}catch(e){}if(v>0)opLog("migrar","Datos del esquema "+v+" al "+SCHEMA+"; copia previa guardada");}})();
   days=vDays(lsGet(LS));loadCfg(lsGet(LSC)||lsGet("rendicion-config-v1"));loadSalud(lsGet(LSS));loadShop(lsGet(LSB));loadPlanes(lsGet(LSPL));
-  if(CORRUPT.length)setTimeout(function(){toast("Encontré datos dañados en este dispositivo ("+CORRUPT.join(", ")+"). Los aparté sin borrarlos; mirá Más → Tus datos.",{err:1,ms:12000});renderRec();},300);
+  if(CORRUPT.length)setTimeout(function(){toast("Encontré datos dañados en este dispositivo ("+CORRUPT.join(", ")+"). Los aparté sin borrarlos; mirá Más → Datos y copias de seguridad.",{err:1,ms:12000});renderRec();},300);
   if(DEDUP)opLog("deduplicar","Quité "+DEDUP+(DEDUP===1?" comida repetida":" comidas repetidas")+" (mismo id y mismo contenido)");
   route();render();renderRutina();renderPB();renderCatalog();rtRender();renderRec();syncUI();safe(buildHowto);safe(markSens);safe(renderTrash);safe(renderLog);safe(renderFormulas);
   setTimeout(function(){snapTake(false);},1500);
