@@ -3416,7 +3416,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
   <div class="cmd-in">
     <h2 id="cmd-t" class="sr">Buscar en la app</h2>
     <div class="cmd-h"><label for="cmd-q" class="sr">Qué querés encontrar</label>
-      <input type="search" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-autocomplete="list" autocomplete="off" enterkeyhint="go" placeholder="Queso, sentadilla, copia…"><button type="button" class="ghost" id="cmd-x">Cerrar</button></div>
+      <input type="search" id="cmd-q" role="combobox" aria-expanded="true" aria-controls="cmd-l" aria-autocomplete="list" autocomplete="off" enterkeyhint="go" placeholder="Queso, sentadilla, dormí 7…"><button type="button" class="ghost" id="cmd-x">Cerrar</button></div>
     <p class="sr" id="cmd-st" role="status"></p>
     <p class="cmd-no" id="cmd-no" hidden></p>
     <div id="cmd-l" role="listbox" aria-label="Resultados"></div>
@@ -8137,7 +8137,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.27";
+  var APPV="32.28";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9823,23 +9823,48 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var S=L.filter(function(x){return cerca?fdNear(nrm(x.n),ws)>=0:fdHas(nrm(x.n),ws);}).map(function(x){return {x:x,rk:cerca?2:nrm(x.n).indexOf(ws[0])===0?0:1};}).sort(function(a,b){return a.rk-b.rk||a.x.n.length-b.x.n.length;});
     if(!S.length||/\d/.test(txt)){var rq=qaParse(txt);if(rq.items.length&&!rq.miss.length&&!rq.items.some(function(i){return i.duda;}))out.push({t:"Calcular «"+txt+"»",s:rq.items.map(qaNm).join(" + ")+": "+fmt(rq.items.reduce(function(a,i){return a+qaMac(i).k;},0))+" kcal",rk:0,go:function(){cmdAnotar(txt,true);}});}
     S.slice(0,4).forEach(function(o){out.push({t:o.x.n,s:fmt(o.x.k)+" kcal por 100 g",rk:o.rk,go:function(){cmdAnotar(o.x.n);setTimeout(function(){fdPick(o.x);},140);}});});return out;}
-  function cmdBusca(txt){var ws=cmdWords(txt),G=[];if(!ws.length){var ini=[["Anotar una comida","qa-txt"],["Anotar peso y sueño","peso"],["Entrenar paso a paso","fx-go"],["Qué comer ahora","rc-card"],["Descargar una copia de mis datos","dt-exp"],["Cambiar mis datos y objetivos","grp-mas-perfil"]].map(function(x){var e=$(x[1]);if(e&&e.classList.contains("grp"))e=e.querySelector("summary");return e?{t:x[0],el:e,v:viewOf(e)}:null;}).filter(function(o){return o&&shown(o.el,$("v-"+o.v));});return [{n:"Atajos",L:ini}];}
+  /* v32.28: «dormí 7», «80 kg», «pulso 58», «2 vasos de agua». Solo si se entiende la frase entera: con una palabra de más («ayer», «peso muerto») no ofrece nada.
+     Devuelve {t,s,go} o {err}. No guarda: guarda al elegir la fila, y se puede deshacer */
+  var CMDN={un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12};
+  function cmdDato(txt){var t=" "+nrm(txt).replace(/[¿?¡!]/g," ").replace(/[.,](?=\s|$)/g," ").replace(/(\d)([a-z])/g,"$1 $2").replace(/\s+/g," ").trim()+" ";
+    t=t.replace(/ medio (?=litro)/g," 0.5 ").replace(/ [a-z]+(?= )/g,function(w){var n=CMDN[w.slice(1)];return n?" "+n:w;});
+    function saca(rx){var hay=false;t=t.replace(/ /g,"  ").replace(rx,function(){hay=true;return " ";}).replace(/\s+/g," ");return hay;}
+    function lee(rx){return rx.exec(t.trim());}
+    function nu(x){return parseFloat(String(x).replace(",","."));}
+    if(!/\d/.test(t))return null;var m,d=days[today()]||{};
+    function campo(f,v,uni,nom,avisa){var ant=typeof d[f]==="number"?d[f]:null,tx=dec0(v)+uni;if(ant===v)return {t:"Hoy ya anotaste "+tx+nom,s:"Tocá para verlo",go:function(){reveal($(f),"hoy");}};
+      return {t:"Anotar "+tx+nom,s:[ant!==null?"Reemplaza lo de hoy: "+dec0(ant)+uni:"Queda en el día de hoy",avisa].filter(Boolean).join(". "),go:function(){var R=rec(),pv=typeof R[f]==="number"?R[f]:null;R[f]=v;save();$("cmd-open").focus();
+        toast("Anoté "+tx+nom+".",{undo:function(){rec()[f]=pv;save();}});}};}
+    var t0=t;
+    if(saca(/ (dormi|sueno) /g)){saca(/ (anoche|hoy|de|unas|como|casi) /g);m=lee(/^(\d{1,2}(?:[.,]\d+)?)(?: ?(?:h|hs|hora|horas))?(?:(?: y)? (media|cuarto)|(?: y| ?:)? ?(\d{2})(?: (?:m|min|minutos))?)?$/);
+      if(!m||m[3]&&(+m[3]>59||/[.,]/.test(m[1])))return null;var h=nu(m[1])+(m[2]==="media"?.5:m[2]==="cuarto"?.25:m[3]?+m[3]/60:0);if(h>16)return {err:"Las horas de sueño van de 0 a 16."};
+      var hr=Math.round(h*2)/2;return campo("sueno",hr," h"," de sueño",Math.abs(hr-h)>.01?"El sueño se guarda de a media hora":"");}
+    if(/ agua /.test(t)){saca(/ (agua|de|tome|hoy|con|mas) /g);m=lee(/^(\d{1,5}(?:[.,]\d+)?) (vaso|vasos|litro|litros|l|lt|lts|ml|cc)( y (?:medio|media))?$/);if(!m)return null;var ml=(nu(m[1])+(m[3]?.5:0))*(/^v/.test(m[2])?250:/^l/.test(m[2])?1000:1);ml=Math.round(ml);
+      if(!(ml>=10&&ml<=5000))return {err:"Podés sumar entre 10 ml y 5 litros de agua por vez."};var va=typeof d.aml==="number"?d.aml:0;if(va+ml>15000)return null;
+      return {t:"Sumar "+mlTxt(ml)+" de agua",s:"Hoy vas "+(va?mlTxt(va):"0 ml")+" de "+aguaTxt()+(/^v/.test(m[2])?". Cada vaso, 250 ml":""),go:function(){aguaAdd(ml);$("cmd-open").focus();}};}
+    if(saca(/ (pulso|latidos|lpm|fc|frecuencia cardiaca|frecuencia  cardiaca) /g)){if(getComputedStyle($("fc").closest(".field")).display==="none")return null;saca(/ (al|despertar|en|reposo|de|por|minuto|hoy|tuve|tengo|cardiaca) /g);m=lee(/^(\d{2,3})$/);if(!m)return null;
+      if(!(+m[1]>=30&&+m[1]<=130))return {err:"El pulso al despertar va de 30 a 130 latidos por minuto."};return campo("fc",+m[1],""," latidos por minuto al despertar");}
+    t=t0;var cue=saca(/ (pese|peso) /g);saca(/ (hoy|estoy|en|ayunas|me|mi|es) /g);m=lee(/^(\d{2,3}(?:[.,]\d+)?)( (?:kg|kgs|k|kilo|kilos))?( y (?:medio|media))?$/);if(!m||!cue&&!m[2])return null;
+    var kg=Math.round((nu(m[1])+(m[3]?.5:0))*10)/10;if(!(kg>=30&&kg<=300))return cue?{err:"El peso tiene que estar entre 30 y 300 kg."}:null;
+    var a=wavg(shift(today(),-1),7),df=kg-a.v;return campo("peso",kg," kg"," de peso",a.n>=3&&Math.abs(df)>=4?"Es "+dec0(Math.abs(df))+" kg "+(df>0?"más":"menos")+" que tu promedio de la semana, fijate si está bien":"");}
+  function cmdBusca(txt,dato){var ws=cmdWords(txt),G=[];if(!ws.length){var ini=[["Anotar una comida","qa-txt"],["Anotar peso y sueño","peso"],["Entrenar paso a paso","fx-go"],["Qué comer ahora","rc-card"],["Descargar una copia de mis datos","dt-exp"],["Cambiar mis datos y objetivos","grp-mas-perfil"]].map(function(x){var e=$(x[1]);if(e&&e.classList.contains("grp"))e=e.querySelector("summary");return e?{t:x[0],el:e,v:viewOf(e)}:null;}).filter(function(o){return o&&shown(o.el,$("v-"+o.v));});return [{n:"Atajos",L:ini}];}
     var corta=nrm(txt).trim().length<3,mios=corta?[]:cmdMios(ws),en={};mios.forEach(function(o){en[nrm(o.t)]=1;});
-    G.push({n:"En tu rutina",L:mios},{n:"En la app",L:cmdTop(CMD.all.map(function(o){return Object.assign({},o,{rk:cmdRank(o.t,o.kw,ws)});}),7)},{n:"Anotar en tus comidas",L:corta?[]:cmdComida(txt.trim())});
+    if(dato&&dato.t){dato.rk=-1;G.push({n:"Anotar en tu día",L:[dato]});}
+    G.push({n:"En tu rutina",L:mios},{n:"En la app",L:cmdTop(CMD.all.map(function(o){return Object.assign({},o,{rk:cmdRank(o.t,o.kw,ws)});}),7)},{n:"Anotar en tus comidas",L:corta||dato?[]:cmdComida(txt.trim())});
     if(!corta){if(EXB.d){var wx=exbQuery(txt);G.push({n:"Biblioteca de ejercicios",L:cmdTop(EXB.d.filter(function(x){return !en[nrm(exbName(x))]&&exbMatch(x,wx,"","");}).map(function(x){return {t:exbName(x),s:"",rk:(cmdRank(exbName(x),"",ws)+3)%3,ex:x};}),5).map(function(o){o.rk=Math.max(1,o.rk);return o;})});}
       else exbData().then(function(){if(!$("cmd").hidden)cmdRender();},function(){});}
     G=G.filter(function(g){return g.L.length;});
     /* Primero el grupo que mejor coincide con lo escrito; si empatan, el orden de arriba */
     G.forEach(function(g,i){g.ix=i;g.rk=Math.min.apply(null,g.L.map(function(o){return o.rk;}));});G.sort(function(a,b){return a.rk-b.rk||a.ix-b.ix;});
-    if(!G.length&&!corta){var c=cmdComida(txt.trim(),true).slice(0,3);if(c.length)G.push({n:"Alimentos parecidos",L:c});}
+    if(!G.length&&!corta&&!dato){var c=cmdComida(txt.trim(),true).slice(0,3);if(c.length)G.push({n:"Alimentos parecidos",L:c});}
     return G;}
-  function cmdRender(){var txt=$("cmd-q").value,ul=$("cmd-l"),G=cmdBusca(txt),no=$("cmd-no"),nada=!G.length;ul.textContent="";
+  function cmdRender(){var txt=$("cmd-q").value,ul=$("cmd-l"),dato=cmdDato(txt),G=cmdBusca(txt,dato),no=$("cmd-no"),nada=!G.length&&!dato;ul.textContent="";
     if(nada&&txt.trim().length>=3)G=[{n:"Podés",L:[{t:"Crear «"+txt.trim()+"» como alimento propio",s:"Con los datos de la etiqueta",go:function(){var f=$("fo-n");f.value=txt.trim().slice(0,60);reveal(f,"nutricion");}}]}];
-    no.hidden=!nada;no.textContent=nada?"No encontré «"+txt.trim()+"» en la app, en tu rutina ni en los alimentos.":"";
+    no.hidden=!nada&&!(dato&&dato.err);no.textContent=nada?"No encontré «"+txt.trim()+"» en la app, en tu rutina ni en los alimentos.":dato&&dato.err||"";
     CMD.items=[];G.forEach(function(g){g.L.forEach(function(o){CMD.items.push(o);});});if(CMD.sel>=CMD.items.length)CMD.sel=0;
     var i=0;G.forEach(function(g,k){var li=el("div"),h=el("span",g.n,"cmd-g"),u2=el("ul");li.setAttribute("role","group");li.setAttribute("aria-label",g.n);h.setAttribute("aria-hidden","true");u2.setAttribute("role","none");li.appendChild(h);
       g.L.forEach(function(it){var o=el("li",null,"cmd-o"),n=i++;o.id="cmd-o-"+n;o.setAttribute("role","option");o.setAttribute("aria-selected",n===CMD.sel?"true":"false");o.appendChild(el("b",it.t));var sm=it.s!==undefined?it.s:cmdLugar(it);if(sm){o.appendChild(document.createTextNode(" "));o.appendChild(el("small",sm));}o.addEventListener("click",function(){cmdGo(it);});u2.appendChild(o);});li.appendChild(u2);ul.appendChild(li);});
-    $("cmd-st").textContent=nada?no.textContent:CMD.items.length+(CMD.items.length===1?" resultado":" resultados");
+    $("cmd-st").textContent=nada?no.textContent:(dato&&dato.err?dato.err+" ":"")+CMD.items.length+(CMD.items.length===1?" resultado":" resultados");
     $("cmd-q").setAttribute("aria-activedescendant",CMD.items.length?"cmd-o-"+CMD.sel:"");
     var cur=$("cmd-o-"+CMD.sel);if(CMD.sel&&cur)try{cur.scrollIntoView({block:"nearest"});}catch(e){}else ul.scrollTop=0;}
   function cmdOpen(){CMD.ret=document.activeElement;CMD.all=cmdIndex();CMD.sel=0;$("cmd").hidden=false;$("cmd-q").value="";cmdRender();$("cmd-q").focus();}
