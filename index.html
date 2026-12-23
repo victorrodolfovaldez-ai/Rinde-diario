@@ -581,7 +581,7 @@ input[type=file]{font:inherit;width:100%;min-height:48px;padding:10px;border:2px
 .dt .dv{font-size:20px;font-weight:700;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .dt small{color:var(--muted);font-size:13px;line-height:1.35}
 .dt .kd{margin:4px 0 0}
-.dt:focus-visible,.ins:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .log .n.w{white-space:normal;text-align:right;max-width:60%}
 #na-card td small,#na-card th small{display:block;font-size:12px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
 #inj-out{display:flex;flex-direction:column;gap:10px}
@@ -648,15 +648,6 @@ input[type=file]{font:inherit;width:100%;min-height:48px;padding:10px;border:2px
 #inj-out ol,#inj-out ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
 .dash-cfg{display:flex;flex-direction:column;gap:8px}
 .kd-cal{color:var(--ok)}
-.ins-list{display:flex;flex-direction:column;gap:12px}
-.ins{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--surface-2);min-width:0}
-.ins h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
-.ins .iv{margin:0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.ins dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:13.5px}
-.ins dt{color:var(--muted);font-weight:600}
-.ins dd{margin:0;overflow-wrap:anywhere}
-.ins .why{margin:0;font-size:14px}
-.ins.wait{opacity:1;border-style:dashed}
 .obs-l li{flex-wrap:wrap}
 .obs-l li .ot{flex:1 1 100%;order:3;font-size:14px;overflow-wrap:anywhere}
 .fd-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1763,6 +1754,14 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 .abriendo #main{visibility:hidden}.abriendo #ini:not([hidden]){display:block;height:0;overflow:visible;margin-bottom:-16px;animation:ini-ap .01s .6s both}
 #ini-mal button{margin-top:10px}
 @keyframes ini-ap{from{opacity:0}to{opacity:1}}
+/* v32.38: lo que muestran tus datos, ordenado por firmeza */
+.ins-list h3{margin:24px 0 0;font-size:16px;font-weight:600;color:var(--muted)}.ins-list h3:first-child{margin-top:8px}
+.ins-g{list-style:none;margin:0;padding:0}.ins-g>li{padding:14px 0;border-top:1px solid var(--line)}.ins-g>li:first-child{border-top:0;padding-top:6px}
+.ins h4{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18;max-width:30ch;text-wrap:balance}
+.ins p{margin:6px 0 0;font-size:15px;max-width:62ch}
+.ins-d{margin-top:2px}.ins-d>summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}.ins-d>summary::-webkit-details-marker{display:none}
+.ins-d dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:2px 0 6px;font-size:14px;max-width:70ch}.ins-d dt{color:var(--muted)}.ins-d dd{margin:0;overflow-wrap:anywhere}
+.ins-f b{display:block;font-size:16px;font-weight:600}.ins-f span{font-size:15px;color:var(--muted)}.ins-g>.ins-f{padding:10px 0}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3111,7 +3110,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <div class="grp-b">
 <div class="card" id="ins-card">
       <h2>Lo que muestran tus datos</h2>
-      <p class="sub">Cada lectura dice con qué datos se calculó, en qué período, cuántos registros (n) hay y qué tan firme es. Son asociaciones: que dos cosas se muevan juntas no prueba que una cause la otra.</p>
+      <p class="sub" id="ins-sub"></p>
       <div class="ins-list" id="ins-list"></div>
     </div>
 <div class="card">
@@ -8347,7 +8346,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.37";
+  var APPV="32.38";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8454,37 +8453,52 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(!top.length)fl.appendChild(el("li","Todavía no hay comidas anotadas en los últimos 30 días."));
     top.forEach(function(n){var li=el("li");li.appendChild(el("span",n));li.appendChild(el("span",cnt[n]+(cnt[n]===1?" vez":" veces"),"n"));fl.appendChild(li);});}
 
-  /* Lecturas de tus datos: cada una con datos, período, n, confianza y lo que puede influir */
-  function insCard(o){var a=el("article",null,"ins"+(o.wait?" wait":""));var h=el("h3",o.t);h.appendChild(el("span",KDN[o.kd],"kd kd-"+o.kd));a.appendChild(h);
-    a.appendChild(el("p",o.v,"iv"));var dl=el("dl");[["Datos",o.data],["Período",o.per],["n",o.n],["Confianza",o.conf],["Puede influir",o.conf2]].forEach(function(r){if(r[1]==null||r[1]==="")return;dl.appendChild(el("dt",r[0]));dl.appendChild(el("dd",String(r[1])));});a.appendChild(dl);
-    if(o.why)a.appendChild(el("p",o.why,"why"));return a;}
+  /* v32.38. Lecturas de tus datos: la conclusión en una frase; de dónde sale (datos, período, cantidad, confianza y lo que puede influir), en «Cómo lo calculé».
+     c: 2 firme, 1 con cuidado. f: lo que falta anotar para poder decir algo */
+  var INSA={};
+  function insCard(o){var li=el("li",null,"ins");li.appendChild(el("h4",o.v));if(o.why)li.appendChild(el("p",o.why));
+    var dt=el("details",null,"ins-d"),sm=el("summary","Cómo lo calculé");sm.appendChild(el("span",": "+o.t,"sr"));dt.appendChild(sm);dt.open=!!INSA[o.t];dt.addEventListener("toggle",function(){INSA[o.t]=dt.open;});
+    var dl=el("dl");[["Datos",o.data],["Período",o.per],["Cantidad",o.n],["Resultado",o.res],["Confianza",o.conf],["Puede influir",o.conf2],["Tipo de dato",KDN[o.kd]]].forEach(function(r){if(!r[1])return;dl.appendChild(el("dt",r[0]));dl.appendChild(el("dd",String(r[1])));});dt.appendChild(dl);li.appendChild(dt);return li;}
   function lvConf(n,good,ok){return n>=good?"alta":n>=ok?"media":"baja";}
-  function insights(){var k=today(),out=[];
-    var t=wTrend(28);
-    if(t&&t.n>=7&&t.span>=10){var c=t.n>=14&&t.r2>=0.5?"alta":t.n>=10&&t.r2>=0.3?"media":"baja",pct=WREF?t.wk/WREF*100:null;
-      out.push({t:"Tendencia del peso",kd:"cal",v:sgn(t.wk,2)+" kg por semana",data:"Pesajes en ayunas; recta de mínimos cuadrados",per:fd(t.from)+" al "+fd(t.to),n:t.n+" pesajes",
-        conf:c+" (R² "+dec(t.r2,2)+"; error de la pendiente ±"+dec(t.se*7,2)+" kg/sem)",conf2:"Agua por sal, carbohidratos o entrenamiento fuerte, hora del pesaje y cambios de medicación.",
-        why:(pct!==null?"Equivale a "+sgn(pct,2)+" % de tu peso por semana. ":"")+"Una tendencia de 3 o 4 semanas pesa más que cualquier pesaje suelto."});}
-    else out.push({wait:true,t:"Tendencia del peso",kd:"cal",v:"Faltan datos",n:(t?t.n:0)+" pesajes en 28 días",why:"Hacen falta 7 pesajes repartidos en al menos 10 días."});
-    var an=0,ok=0,sk=0,tk=0;for(var i=1;i<=14;i++){var kk=shift(k,-i),d=days[kk];if(d&&Array.isArray(d.e)&&d.e.length){var tt=tgt(kk);an++;sk+=sum(d).k;tk+=(tt.min+tt.max)/2;if(dayOk(d,kk))ok++;}}
-    if(an>=3)out.push({t:"Calorías contra el objetivo",kd:"dec",v:fmt(sk/an)+" kcal de promedio ("+sgn((sk-tk)/tk*100,0)+"\u00a0% contra el objetivo)",data:"Comidas anotadas; objetivo de tu fase para cada día",per:"Los 14 días anteriores a hoy",n:an+" de 14 días anotados",
-      conf:lvConf(an,10,6),conf2:"Comidas sin anotar, porciones a ojo y aceite sin medir: casi siempre hacen que lo anotado quede por debajo de lo comido.",why:"Cumpliste "+ok+" de "+an+" días anotados. Los días sin anotar no cuentan, ni a favor ni en contra."});
-    else out.push({wait:true,t:"Calorías contra el objetivo",kd:"dec",v:"Faltan datos",n:an+" de 14 días anotados",why:"Hacen falta 3 días anotados."});
+  function insights(){var k=today(),out=[],np=0;
+    /* Peso. La confianza sale del margen de la pendiente y no de R²: con el peso estable R² da cerca de 0 aunque los datos sean buenos */
+    var t=wTrend(28);for(var i0=0;i0<28;i0++){var d0=days[shift(k,-i0)];if(d0&&typeof d0.peso==="number")np++;}
+    if(t&&t.n>=7&&t.span>=10){var mg=2*t.se*7,ab0=Math.abs(t.wk),cp=t.n>=14&&mg<=0.25?"alta":t.n>=10&&mg<=0.5?"media":"baja",est=ab0+mg<0.25||ab0<0.05,cl=ab0>mg;
+      out.push({t:"tendencia del peso",kd:"cal",c:cp==="alta"?2:1,v:est?"Tu peso se mantiene.":!cl?"Tu peso no muestra un cambio claro.":"Estás "+(t.wk<0?"bajando":"subiendo")+" unos "+dec0(Math.round(ab0*10)/10||0.1)+" kg por semana.",
+        why:est||!cl?"Mirá la tendencia de 3 o 4 semanas, no el pesaje de un día.":WREF?"Es un "+dec(ab0/WREF*100,1)+" % de tu peso por semana.":"",
+        data:"Pesajes en ayunas, con una recta de mínimos cuadrados",per:fd(t.from)+" al "+fd(t.to),n:t.n+" pesajes",res:sgn(t.wk,2)+" kg por semana, con un margen de ±"+dec(mg,2)+" kg (R² "+dec(t.r2,2)+")",
+        conf:cp,conf2:"Agua por sal, carbohidratos o entrenamiento fuerte, hora del pesaje y cambios de medicación."});}
+    else out.push({t:"Si tu peso sube o baja",f:np<7?"Pesate en ayunas al menos 7 veces en 28 días. Llevás "+np+".":"Tenés "+np+" pesajes, pero muy juntos. Entre el primero y el último tiene que haber al menos 10 días."});
+    var an=0,ok=0,sk=0,ta=0,tb=0;for(var i=1;i<=14;i++){var kk=shift(k,-i),d=days[kk];if(d&&Array.isArray(d.e)&&d.e.length){var tt=tgt(kk);an++;sk+=sum(d).k;ta+=tt.min;tb+=tt.max;if(dayOk(d,kk))ok++;}}
+    if(an>=3){var m0=Math.round(sk/an),lo=Math.round(ta/an),hi=Math.round(tb/an),cc=lvConf(an,10,6);
+      out.push({t:"calorías contra el objetivo",kd:"dec",c:cc==="alta"?2:1,v:"Anotaste "+fmt(m0)+" kcal por día en promedio, "+(m0>hi?fmt(m0-hi)+" más que tu tope.":m0<lo?fmt(lo-m0)+" menos que tu mínimo.":"dentro de tu objetivo."),
+        why:"Cumpliste "+ok+" de "+an+" días anotados. Los días sin anotar no cuentan, ni a favor ni en contra.",data:"Comidas anotadas y el objetivo que tenías cada día",per:"Los 14 días anteriores a hoy",n:an+" de 14 días anotados",res:fmt(m0)+" kcal contra un objetivo promedio de "+fmt(lo)+" a "+fmt(hi)+" kcal",
+        conf:cc,conf2:"Comidas sin anotar, porciones a ojo y aceite sin medir: casi siempre hacen que lo anotado quede por debajo de lo comido."});}
+    else out.push({t:"Cómo venís con las calorías",f:"Anotá las comidas de 3 días. En las últimas dos semanas hay "+an+"."});
     var td=tdeeReal();
-    if(td.ok)out.push({t:"Mantenimiento medido",kd:"est",v:fmt(td.tdee)+" kcal por día",data:"Lo que anotaste y cómo cambió el peso (balance energético)",per:"Los 21 días anteriores a hoy",n:td.kn+" días con comidas y "+td.wn+" pesajes",
-      conf:"media: depende de que anotes todo",conf2:"Si anotás menos de lo que comés, el mantenimiento sale más bajo que el real. El agua también mueve el peso.",why:"Consumo promedio "+fmt(td.intake)+" kcal; el peso cambió "+sgn(td.slope,2)+" kg por semana. Fórmula en Más → Ciencia y método → Fórmulas."});
-    else out.push({wait:true,t:"Mantenimiento medido",kd:"est",v:"Faltan datos",n:td.kn+" de 10 días con comidas y "+td.wn+" de 8 pesajes, en 21 días"});
+    if(td.ok)out.push({t:"mantenimiento medido",kd:"est",c:1,v:"Con unas "+fmt(r50(td.tdee))+" kcal por día mantendrías tu peso.",why:"Sale de lo que anotaste y de cómo cambió tu peso. Si te olvidás de anotar comidas, el número da más bajo que el real.",
+      data:"Comidas y pesajes (balance energético)",per:"Los 21 días anteriores a hoy",n:td.kn+" días con comidas y "+td.wn+" pesajes",res:fmt(td.intake)+" kcal por día anotadas y "+sgn(td.slope,2)+" kg por semana",conf:"media: depende de que anotes todo",conf2:"El agua también mueve el peso. La fórmula está en Más, en «Ciencia y método»."});
+    else out.push({t:"Cuántas calorías gastás",f:"Hacen falta 10 días con las comidas completas y 8 pesajes, en 21 días. Llevás "+td.kn+(td.kn===1?" día":" días")+" y "+td.wn+(td.wn===1?" pesaje.":" pesajes.")});
     var lf=lifts(),shown=0;lf.forEach(function(name){if(shown>=3)return;var w=liftWeeks(name),xs=[],ys=[];w.forEach(function(v,i){if(v!==null){xs.push(i);ys.push(v);}});if(xs.length<3)return;var r=linreg(xs,ys);if(!r)return;shown++;
-      out.push({t:"Fuerza: "+name,kd:"est",v:sgn(r.m,1)+" kg de 1RM estimado por semana",data:"Mejor serie de cada semana (kilos, repeticiones y RIR) pasada a 1RM estimado",per:"Últimas 8 semanas",n:xs.length+" semanas con datos",
-        conf:lvConf(xs.length,6,4),conf2:"Fatiga, sueño, técnica, cambio de rango de repeticiones y RIR mal calibrado. El 1RM estimado no es una prueba de máximo.",why:"Último dato: "+dec0(ys[ys.length-1])+" kg. "+(r.m>0?"Va subiendo.":r.m<0?"Viene bajando: mirá sueño, calorías y carga antes de cambiar el programa.":"Está estable.")});});
-    if(!shown)out.push({wait:true,t:"Fuerza",kd:"est",v:"Faltan datos",why:"Hacen falta 3 semanas con kilos, repeticiones y RIR en los básicos."});
+      var ul=ys[ys.length-1],am=Math.abs(r.m),ch=am<Math.max(0.1,Math.abs(ul)*0.002),se=isFinite(r.se)?r.se:0,cl=xs.length>3&&am>2*se,cf=lvConf(xs.length,6,4);
+      out.push({t:"fuerza en "+name.toLowerCase(),kd:"est",c:cf==="alta"&&(cl||ch)?2:1,v:name+": "+(ch?"tu fuerza se mantiene.":!cl?"todavía no se ve un cambio claro.":(r.m>0?"subís":"bajás")+" cerca de "+dec0(Math.round(am*10)/10)+" kg por semana."),
+        why:"Tu máximo estimado anda en "+dec0(ul)+" kg."+(cl&&!ch&&r.m<0?" Mirá sueño, calorías y carga antes de cambiar el programa.":""),
+        data:"Mejor serie de cada semana (kilos, repeticiones y RIR), pasada a máximo estimado",per:"Últimas 8 semanas",n:xs.length+" semanas con datos",res:sgn(r.m,1)+" kg por semana, con un margen de ±"+dec(2*se,1)+" kg",
+        conf:cf,conf2:"Fatiga, sueño, técnica, cambio de rango de repeticiones y RIR mal calibrado. El máximo estimado no es una prueba de máximo."});});
+    if(!shown)out.push({t:"Si ganás fuerza",f:"Anotá kilos, repeticiones y RIR en los ejercicios básicos durante 3 semanas."});
     var xs2=[],ys2=[];for(var j=1;j<=28;j++){var kj=shift(k,-j),dj=days[kj],dn=days[shift(kj,1)];if(dn&&typeof dn.sueno==="number"&&dj&&Array.isArray(dj.e)&&dj.e.length){xs2.push(dn.sueno);ys2.push(sum(dj).k);}}
-    if(xs2.length>=10){var rr=pearson(xs2,ys2);if(rr!==null){var ab=Math.abs(rr),fz=ab<0.1?"sin relación apreciable":ab<0.3?"relación débil":ab<0.5?"relación moderada":"relación fuerte";
-      out.push({t:"Sueño y calorías",kd:"cal",v:fz+" (r\u00a0=\u00a0"+dec(rr,2)+")",data:"Horas dormidas la noche siguiente y calorías anotadas ese día",per:"Últimos 28 días",n:xs2.length+" pares de días",conf:xs2.length>=20?"media":"baja",
-        conf2:"Días de entreno, fines de semana, estrés y salidas mueven las dos cosas a la vez.",why:"Es una asociación, no prueba causa. "+(rr<=-0.3?"Los días que comiste más, dormiste menos (o al revés): vale mirar qué pasó esos días.":"No alcanza para sacar conclusiones sobre tu sueño.")});}}
-    else out.push({wait:true,t:"Sueño y calorías",kd:"cal",v:"Faltan datos",n:xs2.length+" pares de días",why:"Hacen falta 10 días con comidas anotadas y las horas de sueño de esa noche."});
+    if(xs2.length>=10){var rr=pearson(xs2,ys2);if(rr!==null){
+      /* Con pocas noches una coincidencia parece relación: se pide más cuantas menos hay */
+      var hay=Math.abs(rr)>=Math.max(0.3,2/Math.sqrt(xs2.length));
+      out.push({t:"sueño y calorías",kd:"cal",c:1,v:hay?"Cuando comés más, esa noche dormís "+(rr<0?"menos.":"más."):"No se ve relación entre cuánto comés y cuánto dormís.",why:hay?"Que pasen juntas no prueba que una cause la otra.":"Con más noches anotadas puede aparecer algo.",
+        data:"Calorías de cada día y horas dormidas esa noche",per:"Últimos 28 días",n:xs2.length+" días con las dos cosas",res:"correlación r = "+dec(rr,2)+" (va de −1 a 1; cerca de 0 es que no hay relación)",conf:xs2.length>=20?"media":"baja",conf2:"Días de entreno, fines de semana, estrés y salidas mueven las dos cosas a la vez."});}}
+    else out.push({t:"Si comer distinto cambia tu sueño",f:"Hacen falta 10 días con las comidas y el sueño de esa noche. Llevás "+xs2.length+"."});
     return out;}
-  function renderIns(){var box=$("ins-list");if(!box)return;box.textContent="";insights().forEach(function(o){box.appendChild(insCard(o));});}
+  function renderIns(){var box=$("ins-list");if(!box)return;var L=insights(),sg=JSON.stringify(L);if(box._s===sg)return;box._s=sg;$("ins-sub").textContent=L.some(function(o){return !o.f;})?"Lo más seguro va primero.":"Todavía no hay datos suficientes para sacar conclusiones.";
+    var ac=document.activeElement,fo=box.contains(ac)&&ac.tagName==="SUMMARY"?ac.textContent:null;box.textContent="";
+    [["Con datos firmes",function(o){return o.c===2;}],["Tomalo con cuidado",function(o){return o.c===1;}],["Para saber más, falta anotar",function(o){return !!o.f;}]].forEach(function(g){var G=L.filter(g[1]);if(!G.length)return;
+      box.appendChild(el("h3",g[0]));var ul=el("ul",null,"ins-g");G.forEach(function(o){if(!o.f){ul.appendChild(insCard(o));return;}var li=el("li",null,"ins-f");li.appendChild(el("b",o.t));li.appendChild(el("span",o.f));ul.appendChild(li);});box.appendChild(ul);});
+    if(fo!==null)[].some.call(box.querySelectorAll("summary"),function(x){if(x.textContent!==fo)return false;x.focus();return true;});}
 
   /* Observaciones de salud */
   function renderObs(){var ul=$("obs-list");if(!ul)return;if(!$("obs-d").value)$("obs-d").value=today();ul.textContent="";var L=(S.obs||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;});
