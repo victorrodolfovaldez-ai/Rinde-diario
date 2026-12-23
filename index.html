@@ -1674,6 +1674,30 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 .ses-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
 .ses-l span{font-family:var(--display);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
 .ses-l small{grid-column:1/3;color:var(--muted);font-size:14px}.ses-l .mas small{color:var(--accent);font-weight:600}
+/* v32.29: ficha de técnica. Los tramos de la barra son la repetición; los consejos van antes que los ajustes */
+#xv{padding-top:0}#xv .in{padding-block:0 28px;gap:16px}
+#xv .hd{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 0 10px}#xv .hd h2{min-width:0;overflow-wrap:anywhere}#xv .hd .ghost{flex:none}
+.xv-a,.xv-b{display:flex;flex-direction:column;gap:12px;min-width:0}.xv-b{gap:16px}
+.xv-a label[for="xv-t"]{font-size:14px;color:var(--muted);margin-bottom:-6px}
+.xv-rec{position:relative;height:48px}
+.xv-seg{position:absolute;inset:0;display:flex;gap:2px;border-radius:8px;overflow:hidden}
+.xv-seg span{flex:0 1 0;min-width:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;background:var(--line);color:var(--fg)}
+.xv-seg [data-p="e"]{background:var(--accent-soft)}.xv-seg [data-p="k"]{background:var(--accent);color:var(--on-solid)}.xv-seg [data-p="c"]{background:var(--accent-soft)}
+#xv-t{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:48px;margin:0;padding:0;background:none;border:0;border-radius:8px;cursor:pointer}
+#xv-t::-webkit-slider-runnable-track{height:48px;background:none}#xv-t::-moz-range-track{height:48px;background:none}
+#xv-t::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:48px;border-radius:4px;background:var(--fg);border:2px solid var(--bg)}
+#xv-t::-moz-range-thumb{box-sizing:border-box;width:8px;height:48px;border-radius:4px;background:var(--fg);border:2px solid var(--bg)}
+.xv-now{min-height:74px}.xv-now p{margin:0;text-align:left;display:block;min-height:0}.xv-now p::before{content:none!important}
+.xv-now .xv-ph{font-family:var(--display);font-size:22px;font-weight:700;line-height:1.25}.xv-now .xv-br{font-size:16px;line-height:1.4}
+.xv-ctl{justify-content:flex-start}.xv-ctl .primary{min-width:92px;padding-inline:12px}.xv-ctl .chseg{gap:5px}.xv-ctl .chseg button{min-height:44px;font-size:14px;padding:0 9px}#xv .note{font-size:14px;line-height:1.45}
+#xv h3{font-family:var(--display);font-size:20px;margin:0 0 6px}#xv .fx-cues{font-size:16px;line-height:1.45;gap:6px}
+#xv .xv-b p{margin:0}#xv .xv-v a{display:inline-flex;align-items:center;min-height:44px}#xv .xv-dib{margin:0}
+#xv details{border-top:1px solid var(--line)}#xv details+details{margin-top:-16px}#xv details>summary{padding:13px 0;font-weight:600;font-size:16px;cursor:pointer}
+#xv details[open]{padding-bottom:16px}#xv details>*+*+*{margin-top:12px}.xv-look .label{font-size:14px;letter-spacing:0;text-transform:none}
+#xv .xv-b .xv-ang{text-align:left;font-size:15px;margin-top:6px;min-height:2.8em}
+@media (max-height:600px) and (max-width:899px){#xv-an svg.exa{max-height:200px}}
+@media (min-width:900px){#xv .in{max-width:940px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start}#xv .hd{grid-column:1/3}}
+@media (forced-colors:active){.xv-seg span{border:1px solid CanvasText}#xv-t::-webkit-slider-thumb{background:Highlight}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3467,23 +3491,29 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
   </div>
 </div></div>
 <div id="xv" role="dialog" aria-modal="true" aria-labelledby="xv-n" hidden><div class="in">
-  <div class="hd"><span class="label">Técnica del ejercicio</span><button class="ghost" type="button" id="xv-x">Cerrar</button></div>
-  <h2 id="xv-n"></h2><p class="meta" id="xv-mu"></p>
-  <div id="xv-an"></div>
-  <p class="xv-ph" id="xv-ph" aria-live="off"></p>
-  <p class="xv-ang" id="xv-ang" aria-live="off"></p>
-  <p class="xv-br" id="xv-br" aria-live="off"></p>
-  <div class="xv-ctl"><button class="primary" type="button" id="xv-play">Pausa</button><div class="chseg" role="group" aria-label="Velocidad" id="xv-sp"></div></div>
-  <label for="xv-t" class="label">Recorrer el movimiento</label><input type="range" id="xv-t" min="0" max="1000" value="0">
-  <div class="xv-dib" id="xv-dib" hidden><button class="ghost" type="button" id="xv-dib-b" aria-expanded="false" aria-controls="xv-dib-f">Ver dibujo del ejercicio</button>
+  <div class="hd"><h2 id="xv-n"></h2><button class="ghost" type="button" id="xv-x">Cerrar</button></div>
+  <div class="xv-a">
+    <p class="meta" id="xv-mu"></p>
+    <div id="xv-an"></div>
+    <label for="xv-t">Deslizá para recorrer el movimiento</label>
+    <div class="xv-rec"><div class="xv-seg" id="xv-seg" aria-hidden="true"></div><input type="range" id="xv-t" min="0" max="1000" value="0"></div>
+    <div class="xv-now"><p class="xv-ph" id="xv-ph" aria-live="off"></p><p class="xv-br" id="xv-br" aria-live="off"></p></div>
+    <div class="xv-ctl"><button class="primary" type="button" id="xv-play">Pausa</button><div class="chseg" role="group" aria-label="Velocidad" id="xv-sp"></div></div>
+  </div>
+  <div class="xv-b">
+    <div id="xv-como"><h3 id="xv-cues-t">Cómo hacerlo</h3><ul class="fx-cues" id="xv-cues" aria-labelledby="xv-cues-t"></ul></div>
+    <p class="note" id="xv-bnote" hidden>Aguantar el aire en series pesadas sube mucho la presión. Si tenés presión alta o algún problema del corazón, consultalo con tu médico antes.</p>
+    <p class="xv-v"><a id="xv-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p>
+    <div class="xv-dib" id="xv-dib" hidden><button class="ghost" type="button" id="xv-dib-b" aria-expanded="false" aria-controls="xv-dib-f">Ver el dibujo de las dos posiciones</button>
     <figure id="xv-dib-f" hidden><div class="dib" id="xv-dib-i"></div><figcaption class="meta">Las dos posiciones del movimiento. Es una referencia general: el equipo puede no ser el mismo que usás vos. Dibujo de <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, adaptado, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</figcaption></figure></div>
-  <div class="xv-opt"><label class="toggle" for="xv-mus">Resaltar los músculos que trabajan<input type="checkbox" id="xv-mus" checked></label><label class="toggle" for="xv-gh">Mostrar la posición final de fondo<input type="checkbox" id="xv-gh" checked></label><label class="toggle" for="xv-tr">Mostrar la trayectoria de la carga<input type="checkbox" id="xv-tr" checked></label><label class="toggle" for="xv-hv">Repetición pesada (se frena en el punto difícil)<input type="checkbox" id="xv-hv"></label></div>
-  <div class="xv-kgf" id="xv-kgf" hidden><div class="field"><label for="xv-kg">Ver la barra cargada con (kg)</label><input type="number" id="xv-kg" inputmode="decimal" step="2.5" min="0" max="500"></div><p class="meta" id="xv-kgt" aria-live="polite"></p></div>
-  <div class="xv-look"><span class="label">Cómo se ve el cuerpo</span><div class="chseg" role="group" aria-label="Contextura" id="xv-body"></div>
+    <details id="xv-aj"><summary>Ajustar la animación: músculos, discos y cuerpo</summary>
+      <div class="xv-opt"><label class="toggle" for="xv-mus">Resaltar los músculos que trabajan<input type="checkbox" id="xv-mus" checked></label><label class="toggle" for="xv-gh">Mostrar la posición final de fondo<input type="checkbox" id="xv-gh" checked></label><label class="toggle" for="xv-tr">Mostrar la trayectoria de la carga<input type="checkbox" id="xv-tr" checked></label><label class="toggle" for="xv-hv">Repetición pesada (se frena en el punto difícil)<input type="checkbox" id="xv-hv"></label></div>
+      <div class="xv-kgf" id="xv-kgf" hidden><div class="field"><label for="xv-kg">Ver la barra cargada con (kg)</label><input type="number" id="xv-kg" inputmode="decimal" step="2.5" min="0" max="500"></div><p class="meta" id="xv-kgt" aria-live="polite"></p></div>
+      <div class="xv-look"><span class="label">Cómo se ve el cuerpo</span><div class="chseg" role="group" aria-label="Contextura" id="xv-body"></div>
     <div class="xv-sk" role="group" aria-label="Tono de piel" id="xv-sk"></div></div>
-  <ul class="fx-cues" id="xv-cues" aria-label="Claves de técnica"></ul>
-  <p class="note" id="xv-bnote" hidden>Aguantar el aire en series pesadas sube mucho la presión. Si tenés presión alta o algún problema del corazón, consultalo con tu médico antes.</p>
-  <p class="meta"><a id="xv-vid" target="_blank" rel="noopener">Ver la técnica en video (YouTube)</a></p>
+    </details>
+    <details id="xv-det"><summary>Ángulos y fases, en detalle</summary><p id="xv-fa" aria-live="off"></p><p class="xv-ang" id="xv-ang" aria-live="off"></p></details>
+  </div>
 </div></div>
 <div id="fx" role="dialog" aria-modal="true" aria-labelledby="fx-n" hidden><div class="in">
   <div class="hd"><div class="fx-t"><span class="label" id="fx-pos"></span><h2 id="fx-n" tabindex="-1"></h2></div><button class="ghost" type="button" id="fx-x">Salir</button></div>
@@ -6602,7 +6632,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var h=cfg.prof.height,w7=wavg(today(),7),w=w7.n?w7.v:cfg.prof.w0;bx.title=h&&w?"Con "+dec(w)+" kg y "+h+" cm":"Cargá tu peso y tu altura en Perfil";}
   /* ---------- v31.22: visor de técnica a pantalla completa ---------- */
   var XV={on:false,t:0,sp:1,play:true,last:0,F:null,svg:null,rep:0,prevPh:0,T:3400};
-  function xvPhase(ph){var F=XV.F;if(F.fn||F.m==="lp")return ["c","Movimiento continuo"];var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ecc1=tp[0]>=tp[1],E=["e","Excéntrica: el músculo se alarga bajo carga, controlá"],C=["k","Concéntrica: el músculo se acorta, con fuerza"];
+  function xvPhase(ph){var F=XV.F;if(F.fn||F.m==="lp")return ["c","Movimiento continuo"];var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ecc1=tp[0]>=tp[1],E=["e","Controlá el movimiento","Fase excéntrica: el músculo se alarga mientras sostiene la carga."],C=["k","Hacé fuerza","Fase concéntrica: el músculo se acorta mientras vence la carga."];
     if(ph<h)return ["h","Pausa en la posición inicial"];if(ph<h+tp[0])return ecc1?E:C;if(ph<2*h+tp[0])return ["h","Pausa"];if(ph<2*h+tp[0]+tp[1])return ecc1?C:E;return ["h","Pausa en la posición inicial"];}
   function xvAng(a,b,c){var v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]],d=(v1[0]*v2[0]+v1[1]*v2[1])/((Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1]))||1);return Math.round(Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI);}
 
@@ -6613,7 +6643,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ec=tp[0]>=tp[1],br=xvHasBar(F)||/^(legpress|hipthrust|dip|pullup)$/.test(XV.kind||""),seg,u=0;
     if(ph<h)seg=0;else if(ph<h+tp[0]){seg=1;u=(ph-h)/tp[0];}else if(ph<2*h+tp[0])seg=2;else if(ph<2*h+tp[0]+tp[1]){seg=3;u=(ph-2*h-tp[0])/tp[1];}else seg=4;
     var con=ec?seg===3:seg===1,ecc=ec?seg===1:seg===3;
-    if(!br){if(con)return ["out","Soltá el aire mientras hacés fuerza"];if(ecc)return ["in","Tomá aire mientras volvés"];return ["n","Respirá tranquilo"];}
+    if(!br){if(con)return ["out","Soltá el aire de a poco"];if(ecc)return ["in","Tomá aire mientras volvés"];return ["n","Respirá tranquilo"];}
     if(ec){if(seg===0)return ["in","Tomá aire hondo y apretá el abdomen, como para recibir un golpe"];if(seg===1)return ["hold","Bajá con el aire adentro y el tronco firme"];if(seg===2)return ["hold","Abajo, seguí con el aire adentro"];
       if(seg===3)return u<0.62?["hold","Empujá sin soltar el aire"]:["out","Pasado lo más duro, soltá el aire"];return ["out","Arriba: soltá, respirá y volvé a tomar aire"];}
     if(seg===0)return ["in","Antes de tirar: aire hondo y abdomen firme"];if(seg===1)return u<0.62?["hold","Tirá sin soltar el aire"]:["out","Pasado lo más duro, soltá el aire"];
@@ -6621,35 +6651,38 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function xvKg(){var box=$("xv-kgf");if(!XV.svg||box.hidden)return;var kg=num("xv-kg"),C=plCfg(),t=$("xv-kgt");
     if(kg>C.bar+(C.col?5:0)){var R=platesFor(kg,C.bar,C.col,C.set);xSetLoad(XV.svg,R.list,C.col);t.textContent="Por lado: "+plTxt(R)+(R.ok?"":" (llega a "+fk(R.got)+" kg)");}
     else{xSetLoad(XV.svg,null);t.textContent=kg>0?"Con "+fk(kg)+" kg va la barra sola.":"Poné un peso para ver los discos con sus colores.";}}
-  function xvShow(ph){xDraw(XV.svg,ph);var p=xvPhase(ph),e=$("xv-ph");e.textContent=p[1]+(p[0]==="c"?"":" · repetición "+(XV.rep+1));e.setAttribute("data-p",p[0]);
-    var j=xPose(xAt(XV.F,ph));$("xv-ang").textContent="Ángulos (180° = estirado): rodilla "+xvAng(j.h1,j.kn,j.an)+"° · cadera "+xvAng(j.sh,j.hp,j.kn)+"° · codo "+xvAng(j.s1,j.el,j.wr)+"°";
-    var b=xvBreath(ph),be=$("xv-br");if(be.getAttribute("data-b")!==b[0]||be.textContent!=="Respiración: "+b[1]){be.textContent="Respiración: "+b[1];be.setAttribute("data-b",b[0]);}}
+  /* v32.29: la barra para recorrer muestra los tramos de la repetición con su duración real */
+  function xvSeg(){var F=XV.F,bx=$("xv-seg"),L;bx.textContent="";if(F.fn||F.m==="lp")L=[["c",1,"Movimiento continuo"]];else{var tp=F.tp||[0.36,0.24],h=(1-tp[0]-tp[1])/3,ec=tp[0]>=tp[1],E=["e",0,"Controlá"],C=["k",0,"Fuerza"],a=(ec?E:C).slice(),b=(ec?C:E).slice();a[1]=tp[0];b[1]=tp[1];L=[["h",h,""],a,["h",h,""],b,["h",h,""]];}
+    L.forEach(function(x){var e=el("span",x[2]);e.dataset.p=x[0];e.style.flexGrow=x[1]*100;bx.appendChild(e);});}
+  function xvPon(id,t){var e=$(id);if(e.textContent!==t)e.textContent=t;}
+  function xvShow(ph){xDraw(XV.svg,ph);var p=xvPhase(ph);xvPon("xv-ph",p[1]);xvPon("xv-br",xvBreath(ph)[1]);if(!XV.play)$("xv-t").setAttribute("aria-valuetext",p[1]);
+    if($("xv-det").open){xvPon("xv-fa",p[2]||p[1]+".");var j=xPose(xAt(XV.F,ph));xvPon("xv-ang","Rodilla "+xvAng(j.h1,j.kn,j.an)+"°, cadera "+xvAng(j.sh,j.hp,j.kn)+"°, codo "+xvAng(j.s1,j.el,j.wr)+"°. Con 180° la articulación está estirada.");}}
   function xvTrace(F,s){var L=(F.ld||[]).filter(function(l){return l[0]==="bar"||l[0]==="db"||l[0]==="ball";})[0];if(!L||F.fn)return;var pts=[],i;
     for(i=0;i<=60;i++){var j=xPose(xAt(F,i/60)),q=j[L[1]];if(L[3])q=xA(q,L[3]);pts.push(q);}
     var tr=sv("path",{d:xPath(pts),"class":"xtr"});var fig=s.querySelector(".xv");if(fig)s.insertBefore(tr,fig);else s.appendChild(tr);}
   function xvTick(ts){if(!XV.on)return;var dt=XV.last?Math.min(100,ts-XV.last):0;XV.last=ts;
     if(XV.play&&!document.hidden){XV.t+=dt*XV.sp;var ph=(XV.t%XV.T)/XV.T;if(ph<XV.prevPh)XV.rep++;XV.prevPh=ph;xvShow(ph);$("xv-t").value=Math.round(ph*1000);}
     requestAnimationFrame(xvTick);}
-  function xvPlay(on){XV.play=on;var di=$("xv-dib-i");if(di)di.classList.toggle("pausa",!on);var b=$("xv-play");b.textContent=on?"Pausa":"Reproducir";b.setAttribute("aria-pressed",on?"false":"true");}
-  function xvOpen(ex){var kd=exKind(ex.name);if(!kd||!XK[kd])return;var F=XK[kd];XV.kind=kd;XV.F0=F;if($("xv-hv").checked)F=xvHeavy(F);XV.F=F;XV.T=(XV.F0.T||3400)*(F._g?1.35:1);XV.t=0;XV.rep=0;XV.prevPh=0;XV.last=0;
+  function xvPlay(on){XV.play=on;var di=$("xv-dib-i");if(di)di.classList.toggle("pausa",!on);var b=$("xv-play");b.textContent=on?"Pausa":"Seguir";if(!on&&XV.F)$("xv-t").setAttribute("aria-valuetext",xvPhase(+$("xv-t").value/1000)[1]);}
+  function xvOpen(ex){var kd=exKind(ex.name);if(!kd||!XK[kd])return;var F=XK[kd];XV.kind=kd;XV.F0=F;if($("xv-hv").checked)F=xvHeavy(F);XV.F=F;XV.T=(XV.F0.T||3400)*(F._g?1.35:1);XV.t=0;XV.rep=0;XV.prevPh=0;XV.last=0;xvSeg();$("xv-aj").open=$("xv-det").open=false;
     var box=$("xv-an");box.textContent="";var s=xBuild(F,ex.name,ex.mus,ex.sec);s.setAttribute("data-kind",kd);box.appendChild(s);XV.svg=s;xvTrace(F,s);var hb=xvHasBar(F);$("xv-kgf").hidden=!hb;$("xv-bnote").hidden=!(hb||/^(legpress|hipthrust|dip|pullup)$/.test(kd));if(hb){$("xv-kg").value=ex.kg>0?ex.kg:"";xvKg();}
-    $("xv-n").textContent=ex.name;dibReset(kd);$("xv-mu").textContent=ex.mus?"Trabaja: "+ex.mus+(ex.sec&&ex.sec.length?" · también "+ex.sec.join(", "):""):"";
-    var cu=$("xv-cues");cu.textContent="";exCues(ex.name).forEach(function(c){cu.appendChild(el("li",c));});$("xv-vid").href=xVid(ex.name);
-    var spb=$("xv-sp");spb.textContent="";[[0.25,"×0,25"],[0.5,"×0,5"],[1,"×1"]].forEach(function(o){var b=el("button",o[1]);b.type="button";b.setAttribute("aria-label","Velocidad "+o[1]);b.setAttribute("aria-pressed",o[0]===XV.sp?"true":"false");
+    $("xv-n").textContent=ex.name;dibReset(kd);$("xv-mu").textContent=ex.mus?"Trabaja "+ex.mus+(ex.sec&&ex.sec.length?", y también "+(ex.sec.length>1?ex.sec.slice(0,-1).join(", ")+" y ":"")+ex.sec[ex.sec.length-1]:"")+".":"";
+    var cu=$("xv-cues");cu.textContent="";exCues(ex.name).forEach(function(c){cu.appendChild(el("li",c));});$("xv-como").hidden=!cu.childNodes.length;$("xv-vid").href=xVid(ex.name);
+    var spb=$("xv-sp");spb.textContent="";[[0.25,"Muy lenta"],[0.5,"Lenta"],[1,"Normal"]].forEach(function(o){var b=el("button",o[1]);b.type="button";b.setAttribute("aria-pressed",o[0]===XV.sp?"true":"false");
       b.addEventListener("click",function(){XV.sp=o[0];[].forEach.call(spb.children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false");});});spb.appendChild(b);});
     $("xv").classList.toggle("xv-nomus",!$("xv-mus").checked);$("xv").classList.toggle("xv-nogh",!$("xv-gh").checked);$("xv").classList.toggle("xv-notr",!$("xv-tr").checked);
     xvPlay(animOn());xvShow(animOn()?0:xStill(F));$("xv-t").value=animOn()?0:Math.round(xStill(F)*1000);
-    xvLook();XV.ret=document.activeElement;$("xv").hidden=false;XV.on=true;document.body.style.overflow="hidden";$("xv-x").focus();requestAnimationFrame(xvTick);}
+    xvLook();XV.ret=document.activeElement;$("xv").hidden=false;$("xv").scrollTop=0;XV.on=true;document.body.style.overflow="hidden";$("xv-x").focus();requestAnimationFrame(xvTick);}
   /* Dibujos de Everkinetic (CC BY-SA 4.0): un archivo por tipo de ejercicio en dibujos/, con las dos posiciones (.f0 estirado, .f1 contraído) */
   var DIBK={};"abd,bench,benchdb,boxsquat,bridge,cablerow,calf,calfseat,chestpress,crunch,curl,curlband,curlbar,deadlift,deadliftdb,dip,fly,frontsquat,goblet,goodmorning,incline,inclinedb,invrow,lateral,legcurl,legcurls,legext,legpress,lunge,lungebar,ohpseat,pulldown,pullover,pullup,pushdown,pushup,rdl,rowdb,skull,squat,stepup,tri".split(",").forEach(function(k){DIBK[k]=1;});var DIBC={};
   function dibLoad(kd){if(DIBC[kd])return DIBC[kd];var pr=fetch("dibujos/"+kd+".svg").then(function(r){if(!r.ok)throw new Error("sin dibujo");return r.text();}).then(function(t){
       var d=new DOMParser().parseFromString(t,"image/svg+xml"),sv0=d.documentElement;if(!sv0||sv0.nodeName!=="svg"||!sv0.querySelector(".f0")||!sv0.querySelector(".f1"))throw new Error("dibujo inválido");return sv0;});
     pr.catch(function(){delete DIBC[kd];});return DIBC[kd]=pr;}
   function dibFrame(sv0,keep,lbl){var s=document.importNode(sv0,true);s.removeChild(s.querySelector(keep==="f0"?".f1":".f0"));s.setAttribute("aria-hidden","true");s.setAttribute("focusable","false");s.setAttribute("class","dib-"+keep);var f=el("div",null,"dib-c");f.appendChild(s);f.appendChild(el("small",lbl));return f;}
-  function dibReset(kd){var w=$("xv-dib"),f=$("xv-dib-f"),b=$("xv-dib-b");w.hidden=true;f.hidden=true;b.setAttribute("aria-expanded","false");b.textContent="Ver dibujo del ejercicio";$("xv-dib-i").textContent="";
+  function dibReset(kd){var w=$("xv-dib"),f=$("xv-dib-f"),b=$("xv-dib-b");w.hidden=true;f.hidden=true;b.setAttribute("aria-expanded","false");b.textContent="Ver el dibujo de las dos posiciones";$("xv-dib-i").textContent="";
     if(!DIBK[kd])return;dibLoad(kd).then(function(){if(XV.on&&XV.kind===kd)w.hidden=false;},function(){});}
   $("xv-dib-b").addEventListener("click",function(){var f=$("xv-dib-f"),b=$("xv-dib-b"),box=$("xv-dib-i"),kd=XV.kind,open=f.hidden;
-    f.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Ocultar el dibujo":"Ver dibujo del ejercicio";if(!open||box.childNodes.length)return;
+    f.hidden=!open;b.setAttribute("aria-expanded",open?"true":"false");b.textContent=open?"Ocultar el dibujo":"Ver el dibujo de las dos posiciones";if(!open||box.childNodes.length)return;
     dibLoad(kd).then(function(sv0){if(XV.kind!==kd)return;box.textContent="";box.appendChild(dibFrame(sv0,"f0","Estirado"));box.appendChild(dibFrame(sv0,"f1","Contraído"));box.classList.toggle("on",animOn()&&!RMO);box.classList.toggle("pausa",!XV.play);
       box.setAttribute("role","img");box.setAttribute("aria-label","Dibujo de "+$("xv-n").textContent+": posición estirada y contraída");},function(){f.hidden=true;$("xv-dib").hidden=true;toast("No se pudo cargar el dibujo. Probá con conexión.",{err:1});});});
   function xvClose(){if(!XV.on)return;XV.on=false;$("xv").hidden=true;$("xv-an").textContent="";document.body.style.overflow="";if(XV.ret&&XV.ret.focus)try{XV.ret.focus();}catch(e){}}
@@ -8137,7 +8170,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.28";
+  var APPV="32.29";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10514,7 +10547,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("up-apply").addEventListener("click",upApply);$("up-clear").addEventListener("click",function(){UP.files=[];$("up-ok").hidden=true;renderUP();});
   $("bev-hoy-b").addEventListener("click",function(){var bx=$("bs-ev-box");bx.open=true;reveal(bx,"entreno");});
   $("xv-kg").addEventListener("input",function(){safe(xvKg);});
-  $("xv-hv").addEventListener("change",function(){if(!XV.on||!XV.F0)return;var ph=(XV.t%XV.T)/XV.T;XV.F=$("xv-hv").checked?xvHeavy(XV.F0):XV.F0;XV.T=(XV.F0.T||3400)*(XV.F._g?1.35:1);XV.t=ph*XV.T;XV.svg.__F=XV.F;
+  $("xv-hv").addEventListener("change",function(){if(!XV.on||!XV.F0)return;var ph=(XV.t%XV.T)/XV.T;XV.F=$("xv-hv").checked?xvHeavy(XV.F0):XV.F0;XV.T=(XV.F0.T||3400)*(XV.F._g?1.35:1);XV.t=ph*XV.T;XV.svg.__F=XV.F;xvSeg();
     var o=XV.svg.querySelector(".xtr");if(o)o.parentNode.removeChild(o);xvTrace(XV.F,XV.svg);xvShow(ph);});
   ["bw-cam","bw-gal"].forEach(function(id){$(id).addEventListener("change",function(){var f=$(id).files&&$(id).files[0];$(id).value="";if(f)bwPhoto(f);});});
   $("bw-gpx").addEventListener("change",function(){var f=$("bw-gpx").files&&$("bw-gpx").files[0];$("bw-gpx").value="";if(f)bwGpx(f);});
@@ -10522,6 +10555,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   ["bw-time","bw-km","bw-v"].forEach(function(id){$(id).addEventListener("input",bwHints);});$("bw-d").addEventListener("change",function(){if(!BW.edit)bwAddDefault();});
   $("bw-save").addEventListener("click",bwSave);$("bw-clear").addEventListener("click",function(){bwClear();bwSt("");});
   $("bw-vx").addEventListener("click",function(){var f=$("bw-view"),im=$("bw-vimg");f.hidden=true;if(im.__u)try{URL.revokeObjectURL(im.__u);}catch(e){}im.__u=null;im.removeAttribute("src");});$("bp-nosave").addEventListener("click",bpClose);
+  $("xv-det").addEventListener("toggle",function(){if(XV.on&&!XV.play)xvShow(+$("xv-t").value/1000);});
+  /* v32.29: con una ventana abierta, Tab da la vuelta adentro y no se va a la app tapada */
+  document.addEventListener("keydown",function(e){if(e.key!=="Tab"||e.defaultPrevented||!$("cmd").hidden)return;var w=["xv","fx","bp","xb"].map($).filter(function(x){return x&&!x.hidden;})[0];if(!w)return;
+    var L=[].filter.call(w.querySelectorAll("button,input,select,textarea,summary,a[href],[tabindex]"),function(x){return !x.disabled&&x.tabIndex>=0&&x.getClientRects().length&&(x.tagName==="SUMMARY"||!x.closest("details:not([open])"));});if(!L.length)return;
+    var a=document.activeElement,u=L[L.length-1],den=w.contains(a);if(e.shiftKey?(a===L[0]||!den):(a===u||!den)){e.preventDefault();(e.shiftKey?u:L[0]).focus();}});
   $("xv-x").addEventListener("click",xvClose);$("xv-play").addEventListener("click",function(){xvPlay(!XV.play);XV.last=0;});
   $("xv-t").addEventListener("input",function(){xvPlay(false);var ph=(+$("xv-t").value)/1000;XV.t=XV.rep*XV.T+ph*XV.T;XV.prevPh=ph;xvShow(ph);});
   $("xv-mus").addEventListener("change",function(){$("xv").classList.toggle("xv-nomus",!$("xv-mus").checked);});
