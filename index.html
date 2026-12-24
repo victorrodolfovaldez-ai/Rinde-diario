@@ -965,6 +965,7 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
   .rep .num{white-space:nowrap}
   .rep-s,.rep tr{break-inside:avoid}
   .rep thead{display:table-header-group}
+  .rep-ft{break-before:avoid;break-inside:avoid}
 }
 .nh-leg li{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:10px;row-gap:0}
 .nh-leg b{font-weight:600;display:inline-flex;align-items:center;gap:6px}
@@ -7925,6 +7926,13 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       lr.push([L[1],{t:fv(c.v)+" "+L[2]+(fl?" ("+fl.toLowerCase()+")":""),fl:!!fl},rt,fdl(c.d),pv?fv(pv.v)+" ("+fdl(pv.d)+")":"–"]);});
     if(va("labs")&&lr.length){tbl(sec("Análisis de sangre"),["Análisis","Último valor","Referencia","Fecha","Anterior"],lr,1);if(fu.length)fu.forEach(function(t){PR.push(t+".");});else PR.push("Análisis: ninguno fuera de la referencia general.");}else if(repOn("labs"))FL.push("análisis de sangre");
 
+    /* v32.54: hematocrito con los cambios de esquema. Va solo si la persona eligió análisis y medicación: sin una de las dos, diría lo que decidió sacar */
+    if(va("labs")&&va("med")&&trtOn()){var hz=(S.labv||[]).filter(function(x){return x.k==="hto";}).sort(byD),hu=hz.slice(-8),HC=trCambios(hu.map(function(x){return x.d;}));
+      if(hu.length>1||HC.v.length){var sh=sec("Hematocrito y cambios de esquema",true),hv=hu.map(function(x){return x.v;}),hf=function(v){return fv(v)+" %";};if(HC.abre){hv.push(null);HC.x[HC.x.length-1]=dShort(k);}
+        tbl(sh,["Fecha","Valor","Esquema de ese momento"],hu.slice().reverse().map(function(x){return [fdl(x.d),hf(x.v),trTxt(trEn(shift(x.d,-1)))];}),9);
+        chart(sh,lineChart({x:HC.x,vref:HC.v,s:[{v:hv,dots:1,name:"Hematocrito",fmt:hf}],ref:[{y:50,label:"50",cls:"warn"},{y:54,label:"54",cls:"bad"}],r:40,h:125,area:false,aria:"Hematocrito y cambios de esquema"}));
+        sh.appendChild(el("p",(hz.length>8?"Van los 8 más recientes. ":"")+(HC.v.length?"Línea vertical: cambio de esquema, el "+HC.v.map(function(v){return fdl(v.d);}).join(", ").replace(/, ([^,]*)$/," y el $1")+". ":"")+(HC.abre?"No hay un análisis posterior al último cambio. ":"")+"Horizontales: 50 y 54 %, los avisos de la app.","rep-none"));}}
+
     /* Medicación y suplementos */
     if(va("med")){var s4=sec("Medicación y suplementos");
     if(cfg.mods&&cfg.mods.med){var LE=trEsq(),qa=LE[LE.length-1],ap=(S.trt||[]).filter(inP).sort(),md=cfg.med.start,des=md&&md>k0?md:k0,es=md&&md>k?0:trEsper(des,k),mn=cfg.med.name||"Medicación";
@@ -8780,7 +8788,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.53";
+  var APPV="32.54";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
