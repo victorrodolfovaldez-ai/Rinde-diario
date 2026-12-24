@@ -6147,7 +6147,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         var v=el("span",null,"lv-v"),w=el("b",fv(m.v));w.appendChild(el("small"," "+L[2]));v.appendChild(w);v.appendChild(el("small",(st[0]==="ok"?"":st[1]+", ")+"ref. "+refTxt(L[sx]),st[0]==="ok"?"":"f-"+st[0]));
         b.appendChild(t);b.appendChild(labSpark(a.slice(-8),L[sx]));b.appendChild(v);b.addEventListener("click",function(){LVK=LVK===k?"":k;renderLabGrid();});it.appendChild(b);
         if(ab){var c=el("div",null,"lv-c");c.id="ch-lab";it.appendChild(c);}li.appendChild(it);});box.appendChild(li);});
-    if(LVK&&$("ch-lab")){var L=labDef(LVK),r=L[sx],a=labSer(LVK);put("ch-lab",[a.length>1?lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:fv}],band:r?[r[0]||0,r[1]===null?Math.max.apply(null,a.map(function(x){return x.v;}))*1.2:r[1]]:null,h:130,area:false,aria:L[1]+" en el tiempo"}):null,cap(a.length>1?"Franja verde: rango de referencia.":"Con un segundo análisis vas a ver la curva."),labHist(a,L)]);}
+    if(LVK&&$("ch-lab")){var L=labDef(LVK),r=L[sx],a=labSer(LVK);var CL=LVK==="hto"&&trtOn()&&a.length?trCambios(a.map(function(x){return x.d;})):null;if(CL&&!CL.v.length)CL=null;put("ch-lab",[a.length>1||CL?lineChart({x:CL?CL.x:a.map(function(x){return dShort(x.d);}),vref:CL?CL.v:null,s:[{v:a.map(function(x){return x.v;}).concat(CL&&CL.abre?[null]:[]),dots:1,fmt:fv}],band:r?[r[0]||0,r[1]===null?Math.max.apply(null,a.map(function(x){return x.v;}))*1.2:r[1]]:null,h:130,area:false,aria:L[1]+" en el tiempo"}):null,cap((a.length>1?"Franja verde: rango de referencia.":"Con un segundo análisis vas a ver la curva.")+(CL?" Línea vertical: cambio de esquema de testosterona, el "+CL.v.map(function(v){return fdy(v.d);}).join(", ").replace(/, ([^,]*)$/," y el $1")+".":"")),labHist(a,L)]);}
     if(fk){var fb=box.querySelector('[data-k="'+fk+'"]');if(fb)fb.focus({preventScroll:true});}}
   function labHist(a,L){var dt=el("details",null,"more"),ul=el("ul",null,"log");dt.appendChild(el("summary","Valores cargados ("+a.length+")"));
     a.slice().reverse().slice(0,40).forEach(function(x){var li=el("li");li.appendChild(el("span",fdy(x.d)));li.appendChild(el("span",fv(x.v)+" "+L[2],"n"));li.appendChild(delBtn("Borrar "+L[1]+" "+fv(x.v)+" del "+fd(x.d),function(){delLab(x);}));ul.appendChild(li);});
@@ -7175,7 +7175,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     safe(function(){var tr=S.trt.slice().sort().slice(-9),iv=[],xs=[],pr=[];for(var i=1;i<tr.length;i++){var pp=trPar(tr[i-1],tr[i]);pr.push(pp);iv.push(pp.n);xs.push(dShort(tr[i]));}var ev=pr.length&&pr.every(function(x){return x.e===pr[0].e;})?pr[0].e:0;
       put("ch-med",iv.length?[barChart({v:iv,x:xs,ref:ev?[{y:ev,label:"cada "+ev}]:[],cls:function(i,v){return v!==pr[i].e?"lt":"";},unit:" días",h:110,aria:"Días entre aplicaciones"}),cap("Días entre aplicaciones. Las barras claras se corrieron de lo que tocaba en ese momento.")]:null);});
     safe(function(){var F=labFlags(),a=(S.labv||[]).filter(function(x){return x.k==="hto";}).sort(function(x,y){return x.d<y.d?-1:1;});
-      put("ch-hto",a.length?[el("span","Hematocrito","label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:function(v){return fv(v)+"%";}}],ref:[{y:50,label:"50",cls:"warn"},{y:54,label:"54",cls:"bad"}],h:130,aria:"Hematocrito en el tiempo"})]:null);});
+      if(!a.length){put("ch-hto",null);return;}
+      var C=trCambios(a.map(function(x){return x.d;})),sv0=a.map(function(x){return x.v;});if(C.abre)sv0.push(null);
+      var g=lineChart({x:C.x,vref:C.v,s:[{v:sv0,dots:1,fmt:function(v){return fv(v)+"%";}}],ref:[{y:50,label:"50",cls:"warn"},{y:54,label:"54",cls:"bad"}],h:130,aria:"Hematocrito en el tiempo"});
+      if(C.v.length&&g.__tbl){g.__tbl.h.push("Esquema de ese momento");g.__tbl.r.forEach(function(f,i){f.push(trTxt(trEn(shift(a[i].d,-1))));});}
+      put("ch-hto",[el("span","Hematocrito","label"),g].concat(C.v.map(function(v){return cap("El "+fdy(v.d)+" pasaste de "+trFr(v.a)+" a "+trFr(v.q)+".");}),C.v.length?[cap((C.v.length===1?"La línea vertical marca el cambio":"Las líneas verticales marcan los cambios")+" de esquema."+(C.abre?" Todavía no hay un análisis posterior"+(C.v.length>1?" al último":"")+".":""))]:[]));});
     safe(function(){var b=bpDias().slice(-12);
       put("ch-bp",b.length>1?[lineChart({x:b.map(function(x){return dShort(x.d);}),s:[{v:b.map(function(x){return Math.round(x.s);}),dots:1,end:"máx.",name:"Máxima"},{v:b.map(function(x){return Math.round(x.di);}),cls:"d2",dots:1,end:"mín.",name:"Mínima"}],ref:[{y:130},{y:80}],r:40,area:false,aria:"Presión arterial por día"}),legend([["","Máxima"],["d2","Mínima"],["mu","Límite 130/80"]])]:null);});
     safe(function(){var H=cfg.prof.height,w=S.waist.slice(-12);
@@ -7660,7 +7664,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var LE=trEsq(),cbE=LE[LE.length-1].d;
     var ms=st?Math.floor(diff(st,k)/30.44):0,aud=(st?(ts.est?"Cuento desde la primera que anotaste, el "+fdy(st)+". Si empezaste antes, cargá la fecha en Más, en Controles de salud y extras.":"Empezaste el "+fdy(st)+(ms>0?", hace "+ms+(ms===1?" mes.":" meses."):".")):"");
     $("trt-c-next").textContent=nx?(diff(k,nx)<0?"Tenés atrasado el "+lbl+".":diff(k,nx)===0?"Hoy te toca el "+lbl+".":"El "+lbl+" te toca el "+fdy(nx)+"."):"Cargá cuándo empezaste para calcular tus controles.";
-    $("trt-c-next-sub").textContent=[nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"Tu último hematocrito es del "+fdy(last)+".":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
+    $("trt-c-next-sub").textContent=[nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<=cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"Tu último hematocrito es del "+fdy(last)+".":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
     /* Punto medio entre aplicaciones: solo orienta la fecha de la muestra, y solo si el intervalo lo permite */
     var im=trInfo(),pm=$("trt-medio"),mk=im.last&&im.ev>=4&&(im.hoy||im.dd>0)?shift(im.last,Math.round(im.ev/2)):"";if(mk&&mk<k)mk="";pm.hidden=!mk;if(mk)pm.textContent="Si te vas a sacar sangre: con enantato o cipionato, el punto medio entre aplicaciones cae "+(mk===k?"hoy":"el "+diaF(mk))+". Confirmalo con tu médico.";
     var ul=$("trt-sem");ul.textContent="";
@@ -7926,7 +7930,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(cfg.mods&&cfg.mods.med){var LE=trEsq(),qa=LE[LE.length-1],ap=(S.trt||[]).filter(inP).sort(),md=cfg.med.start,des=md&&md>k0?md:k0,es=md&&md>k?0:trEsper(des,k),mn=cfg.med.name||"Medicación";
       s4.appendChild(el("p",mn+": "+trTxt(qa)+(qa.d||md?", desde el "+fdl(qa.d||md):"")+". "+(ap.length?"Aplicaciones anotadas: "+ap.length+(es>=1?", de unas "+es+" esperadas":"")+" en el período.":"Sin aplicaciones anotadas en el período.")));
       for(var ie=LE.length-2;ie>=0;ie--){var fe=shift(LE[ie+1].d,-1);if(fe<k0)break;s4.appendChild(el("p","Antes, "+(LE[ie].d?"del "+fdl(LE[ie].d)+" al ":"hasta el ")+fdl(fe)+": "+trTxt(LE[ie])+"."));}
-      if(LE.length>1&&qa.d>=k0)PR.push(mn+": cambió el "+fdl(qa.d)+", de "+trTxt(LE[LE.length-2])+" a "+trTxt(qa)+".");
+      if(LE.length>1&&qa.d>=k0)PR.push(mn+": cambió el "+fdl(qa.d)+", de "+trFr(LE[LE.length-2])+" a "+trFr(qa)+".");
       if(ap.length)s4.appendChild(el("p","Fechas: "+ap.map(fdl).join(", ")+"."));PR.push(mn+": "+(ap.length?ap.length+(ap.length===1?" aplicación anotada":" aplicaciones anotadas")+(es>=1?", de unas "+es+" esperadas":"")+".":"sin aplicaciones anotadas en el período."));}
     var sp=spActive();if(sp.length)tbl(s4,["Suplemento","Días tomado"],sp.map(function(x){var n=0;for(var i=0;i<N;i++){var dd=days[shift(k,-i)];if(dd&&dd.sp&&dd.sp[x.k])n++;}return [x.n,n+" de "+N];}),1);}
     else if(repOn("med"))FL.push("medicación y suplementos");
@@ -8776,7 +8780,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.52";
+  var APPV="32.53";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -11021,6 +11025,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trEn(k){var L=trEsq(),q=L[0];L.forEach(function(x){if(x.d<=k)q=x;});return q;}
   function trCada(q){if(!q.w)return "cada "+(q.n===1?"día":q.n+" días");if(q.w.length===7)return "todos los días";
     return "los "+q.w.map(function(v){return DIA[v]+(v===0||v===6?"s":"");}).join(", ").replace(/, ([^,]*)$/," y $1");}
+  function trFr(q){return (q.q?q.q+" ":"")+trCada(q);}
   function trTxt(q){return (q.q?q.q+", ":"")+trCada(q);}
   /* Cuándo toca la siguiente a la del día a. Un esquema que empezó después no reclama fechas de antes de empezar.
      Con días fijos, si la última fue la víspera de uno de ellos, esa ya cuenta: no se piden dos días seguidos */
@@ -11031,6 +11036,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trPar(a,b){var e=diff(a,trDebe(a,trEn(b))),n=diff(a,b);return {n:n,e:e,ok:Math.abs(n-e)<=(e>=5?1:0)};}
   /* Cuántas correspondían de un día a otro, sumando lo de cada esquema */
   function trEsper(a,b){var c=0;for(var L=trEsq(),i=0;i<L.length;i++){var x=L[i],de=x.d>a?x.d:a,ha=L[i+1]&&shift(L[i+1].d,-1)<b?shift(L[i+1].d,-1):b,t=diff(de,ha)+1;if(t<=0)continue;if(!x.w){c+=t/x.n;continue;}for(var j=0;j<t;j++)if(x.w.indexOf(parse(shift(de,j)).getDay())>=0)c++;}return Math.floor(c+1e-9);}
+  /* v32.53: dónde va cada cambio de esquema en un gráfico de análisis. Las fechas están a distancias iguales, así que cae entre dos, según los días.
+     Un análisis del mismo día del cambio todavía es del esquema anterior. Si el último cambio no tiene análisis después, el gráfico suma un lugar vacío para hoy */
+  function trCambios(F){var L=trEsq().slice(1),n=F.length,X=F.map(dShort),u=L[L.length-1],abre=!!(n&&u&&u.d>=F[n-1]);if(abre)X.push("hoy");var P=abre?F.concat(today()):F,o=[];
+    L.forEach(function(c,i){for(var j=1;j<P.length;j++)if(c.d>=P[j-1]&&(c.d<P[j]||abre&&j===n)){var t=diff(P[j-1],P[j]);o.push({i:j-1+Math.min(.85,Math.max(.15,t>0?diff(P[j-1],c.d)/t:.5)),d:c.d,a:trEsq()[i],q:c});break;}});
+    var ant=-9;o.forEach(function(v){v.label="";if((v.i-ant)*252/Math.max(1,P.length-1)>=34){v.label=dShort(v.d);ant=v.i;}});return {x:X,v:o,abre:abre};}
   function trInfo(k){k=k||today();var last=trLast(),q=trEn(k);if(!last)return {last:null,next:null,dd:null,ev:q.n||0,hoy:false,q:q};var nx=trDebe(last,q);
     return {last:last,next:nx,dd:diff(k,nx),ev:diff(last,nx),hoy:last===k,q:q,fuera:!!q.w&&last>=q.d&&q.w.indexOf(parse(last).getDay())<0};}
   function trSet(k){if(!DKEY.test(k)||k>today())return false;if(S.trt.indexOf(k)<0){S.trt.push(k);S.trt.sort();}saveSalud();opLog("trt","Aplicación anotada: "+fd(k));trSync();return true;}
