@@ -814,9 +814,11 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .quick button span{text-align:center;line-height:1.15}
 .qk-f{border:0;margin:0;padding:0;min-width:0}
 .qk-f legend{padding:0;margin-bottom:4px}
-.saved{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ok)}
-.saved.on{animation:svd 2.2s ease-out forwards}
-@keyframes svd{0%,70%{opacity:1}100%{opacity:0}}
+/* v32.57: la confirmación sale dentro del indicador, sin ocupar lugar. Solo sin cuenta: con cuenta el propio texto ya dice «Guardando…» y «Guardado en tu cuenta», y un error no se tapa */
+.sync{position:relative}.saved{position:absolute;inset:0;padding:0 10px;border-radius:inherit;background:var(--surface);font-weight:600;color:var(--ok);display:flex;align-items:center}
+.saved[hidden],.sync:not([data-s="local"]) .saved{display:none}
+.saved.on{animation:svd .18s ease-out}
+@keyframes svd{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){.saved.on{animation:none}}
 .tabs a{position:relative}
 @media (max-width:959px){.tabs a span{font-size:12px}}
@@ -1847,7 +1849,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 
 <div class="wrap">
   <header class="top">
-    <div class="tl"><h1 class="brand">Rinde diario</h1><div class="meta"><span class="date" id="fecha"></span><span class="sync" id="sync" data-s="local" title="Estado de guardado" role="status"><i aria-hidden="true"></i><span id="sync-t">Solo en este dispositivo</span></span><span class="saved" id="saved" aria-hidden="true" hidden>✓ Guardado</span></div></div>
+    <div class="tl"><h1 class="brand">Rinde diario</h1><div class="meta"><span class="date" id="fecha"></span><span class="sync" id="sync" data-s="local" title="Estado de guardado" role="status"><i aria-hidden="true"></i><span id="sync-t">Solo en este dispositivo</span><span class="saved" id="saved" aria-hidden="true" hidden>✓ Guardado</span></span></div></div>
     <div class="acts"><button type="button" class="ibtn" id="cmd-open" aria-label="Buscar en la app, Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd></button></div>
   </header>
   <nav class="tabs" aria-label="Secciones">
@@ -4105,9 +4107,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function lsGet(k){var raw=null;try{raw=localStorage.getItem(k);}catch(e){return null;}if(raw===null||raw==="")return null;
     try{return JSON.parse(raw);}catch(e){try{localStorage.setItem("rendicion-danado-"+k,raw.slice(0,2000000));localStorage.removeItem(k);}catch(e2){}CORRUPT.push(k);return null;}}
   function lsFull(e){return !!e&&(e.name==="QuotaExceededError"||e.name==="NS_ERROR_DOM_QUOTA_REACHED"||e.code===22||e.code===1014);}
-  var SAVEDT=null;var SAVEON=false;setTimeout(function(){SAVEON=true;},1500);function savedPing(){var e=$("saved");if(!e||!SAVEON)return;e.hidden=false;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(SAVEDT);SAVEDT=setTimeout(function(){e.hidden=true;},2200);}
+  var SAVEDT=null;var SAVEON=false;setTimeout(function(){SAVEON=true;},1500);function savedPing(){var e=$("saved");if(!e||!SAVEON)return;if(Object.keys(SAVEBAD).length){e.hidden=true;return;}e.hidden=false;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(SAVEDT);SAVEDT=setTimeout(function(){e.hidden=true;},1600);}
   var SAVEBAD={};
-  function saveFailUI(full){var b=$("save-fail");if(!b)return;var bad=Object.keys(SAVEBAD).length>0;b.hidden=!bad;if(!bad)return;
+  function saveFailUI(full){var b=$("save-fail");if(!b)return;var bad=Object.keys(SAVEBAD).length>0;b.hidden=!bad;if(!bad)return;if($("saved"))$("saved").hidden=true;
     b.textContent=(full?"No se está guardando: el espacio de este dispositivo está lleno.":"No se está guardando: este navegador no deja guardar datos.")+" Lo que cargues ahora se pierde al cerrar la app. Descargá una copia en Más → Datos y copias de seguridad.";}
   function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SAVEBAD[k]){delete SAVEBAD[k];saveFailUI(false);if(!Object.keys(SAVEBAD).length)LSFULL=false;}if(k===LS||k===LSC||k===LSS||k===LSB||k===LSPL)savedPing();if(k==="rendicion-conflictos"&&Array.isArray(v)&&v.length)opLog("conflicto",v.length+(v.length===1?" versión guardada":" versiones guardadas")+" por conflicto de sincronización");return true;}catch(e){var full=lsFull(e);SAVEBAD[k]=1;saveFailUI(full);if(!LSFULL){LSFULL=true;
       setTimeout(function(){toast(full?"No se pudo guardar en este dispositivo: el espacio está lleno. Descargá una copia en Más → Datos y copias de seguridad.":"Este navegador no deja guardar datos en el dispositivo"+(col?"; se guardan en tu cuenta.":". Descargá una copia en Más → Datos y copias de seguridad para no perder lo que cargues."),{err:1,ms:12000});},0);}return false;}}
@@ -8825,7 +8827,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.56";
+  var APPV="32.57";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
