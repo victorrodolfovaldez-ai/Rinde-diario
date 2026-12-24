@@ -1800,6 +1800,12 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 .lv-b[aria-expanded="true"] b{color:var(--accent)}.lv-c{padding:4px 0 14px;max-width:640px}#lv-lec{margin-top:22px}#lv-lec[hidden]{display:none}
 @media(max-width:350px){.lv-b{grid-template-columns:minmax(0,1fr) auto}.lv-b svg{display:none}}
 @media(min-width:900px){.lv-r{grid-template-columns:minmax(0,1fr) 100px 100px}.lv-gr{grid-template-columns:1fr 1fr}.lv-b{grid-template-columns:minmax(0,1fr) 120px 12em}.lv-b svg{width:120px}}
+/* v32.46: presión y cintura */
+#bp-card .lv-con{margin-top:0}.sm-que{margin:0;max-width:62ch;line-height:1.5}.sm-que:empty,.sm-ok:empty{display:none}.sm-ok{margin:0;font-weight:600}
+.sm-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}.sm-f .primary{min-height:46px}
+#bp-card .row3 input,#w-v{font-size:20px;font-variant-numeric:tabular-nums}#bp-card input[aria-invalid="true"],#w-v[aria-invalid="true"]{border-color:var(--bad)}
+details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 9px;font-size:13px;line-height:1.5}#ch-bp:empty,#ch-w:empty{display:none}
+@media(min-width:900px){#bp-card>.row3,#bp-card>#bp-add,#bp-otro,.sm-f,#w-otro,#ch-bp,#ch-w,#bp-mas,#w-mas{max-width:640px;width:100%}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2913,13 +2919,17 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <div class="grp-b">
 <div class="card" id="w-card">
       <h2>Cintura</h2>
-      <p class="sub" id="w-sub"></p>
-      <div class="grid2">
-        <div class="field"><label for="w-v">Cintura hoy, cm</label><input type="number" id="w-v" inputmode="decimal" step="0.5"></div>
-        <button class="ghost" type="button" id="w-add" style="align-self:end">Guardar</button>
+      <p class="lv-con" id="w-con"></p>
+      <p class="sm-que" id="w-que"></p>
+      <div class="sm-f">
+        <div class="field"><label for="w-v">Cintura, cm</label><input type="text" id="w-v" inputmode="decimal" autocomplete="off" maxlength="6" enterkeyhint="done"></div>
+        <button class="primary" type="button" id="w-add">Guardar</button>
       </div>
+      <p class="err" id="w-err" role="alert" hidden></p>
+      <details class="more sm-o" id="w-otro"><summary>Es de otro día</summary><div class="field"><label for="w-d">Fecha de la medición</label><input type="date" id="w-d"></div></details>
+      <p class="note" id="w-sub"></p>
       <div class="chbox" id="ch-w"></div>
-      <ul class="log" id="w-list"></ul>
+      <details class="more" id="w-mas"><summary id="w-mas-t">Mediciones</summary><ul class="log" id="w-list"></ul></details>
     </div>
 <div class="card" id="isak-card">
       <h2>Evaluaciones de composición corporal</h2>
@@ -3012,16 +3022,22 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <div class="grp-b">
 <div class="card" id="bp-card">
       <h2 class="solo">Presión arterial</h2>
-      <p class="sub" id="bp-sub"></p>
+      <p class="lv-con" id="bp-con"></p>
+      <p class="sm-que" id="bp-que"></p>
       <div class="row3">
-        <div class="field"><label for="bp-s">Máxima</label><input type="number" id="bp-s" inputmode="numeric" placeholder="120"></div>
-        <div class="field"><label for="bp-d">Mínima</label><input type="number" id="bp-d" inputmode="numeric" placeholder="80"></div>
-        <div class="field"><label for="bp-p">Pulso</label><input type="number" id="bp-p" inputmode="numeric" placeholder="65"></div>
+        <div class="field"><label for="bp-s">Máxima</label><input type="text" id="bp-s" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="next" aria-describedby="bp-ay"></div>
+        <div class="field"><label for="bp-d">Mínima</label><input type="text" id="bp-d" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="next" aria-describedby="bp-ay"></div>
+        <div class="field"><label for="bp-p">Pulso</label><input type="text" id="bp-p" inputmode="numeric" autocomplete="off" maxlength="3" enterkeyhint="done" aria-describedby="bp-ay"></div>
       </div>
-      <p class="err" id="bp-err" hidden></p>
-      <button class="ghost" type="button" id="bp-add">Guardar medición</button>
+      <p class="note" id="bp-ay">El pulso es opcional. Al completar un número se pasa solo al siguiente.</p>
+      <p class="err" id="bp-err" role="alert" hidden></p>
+      <button class="primary" type="button" id="bp-add">Guardar presión</button>
+      <p class="sm-ok" id="bp-ok" role="status"></p>
+      <details class="more sm-o" id="bp-otro"><summary>Es de otro día</summary><div class="field"><label for="bp-f">Fecha de la medición</label><input type="date" id="bp-f"></div></details>
+      <p class="note" id="bp-sub"></p>
       <div class="chbox" id="ch-bp"></div>
-      <ul class="log" id="bp-list"></ul>
+      <details class="more" id="bp-mas"><summary id="bp-mas-t">Mediciones</summary><ul class="log" id="bp-list"></ul></details>
+      <p class="note">Rangos de la guía AHA/ACC para adultos. Si tu médico te dio otro objetivo, manda ese.</p>
     </div>
       </div>
     </details>
@@ -4012,7 +4028,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(t&&typeof t==="object"){if(v&&typeof v==="object"&&!Array.isArray(v))cfg[k]=v;return;}
       if(t===null||typeof v===typeof t)cfg[k]=v;});
     if(!cfg.routine||!cfg.routine.days||!Array.isArray(cfg.routine.week))cfg.routine=clone(DEF_ROUTINE);}
-  function loadSalud(s){s=vSalud(s);if(!s)return;if(s.coachLast&&typeof s.coachLast==="object")S.coachLast=s.coachLast;if(s.rep)S.rep=s.rep;["trt","bp","waist","isak","labv","coach","obs"].forEach(function(f){if(Array.isArray(s[f]))S[f]=s[f];});if(s.lab&&typeof s.lab==="object")S.lab=s.lab;}
+  function loadSalud(s){s=vSalud(s);if(!s)return;if(s.coachLast&&typeof s.coachLast==="object")S.coachLast=s.coachLast;if(s.rep)S.rep=s.rep;["trt","bp","waist","isak","labv","coach","obs"].forEach(function(f){if(Array.isArray(s[f]))S[f]=f==="bp"||f==="waist"?s[f].slice().sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0;}):s[f];});if(s.lab&&typeof s.lab==="object")S.lab=s.lab;}
   function loadShop(b){b=vShop(b);if(b)B=b;}
   function loadPlanes(p){p=vPlanes(p);if(p)PL=p.list;}
 
@@ -6645,7 +6661,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("up-note").textContent=SAMPLE?"":"Acá la lectura se hace en el teléfono, sin IA: funciona mejor con PDF y fotos nítidas de texto impreso. Abierta desde claude.ai, la lee Claude y entiende más formatos.";}
   function upApply(){var done=[],stamp=today();UP.files.forEach(function(F){F.parts.forEach(function(p){if(!p.on)return;
     if(p.tipo==="medidas"){var k=p.fecha||stamp;if(p.peso!==null||p.g!==null||p.s6!==null){S.isak=(S.isak||[]).concat([{d:k,peso:p.peso,g:p.g,s6:p.s6}]);}
-      if(p.cin!==null)S.waist=(S.waist||[]).concat([{d:k,v:p.cin}]);
+      if(p.cin!==null)S.waist=(S.waist||[]).filter(function(x){return x.d!==k;}).concat([{d:k,v:p.cin}]).sort(porFecha);
       if(p.otras.length)S.obs=(S.obs||[]).concat([{id:"o"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:k,k:"ref",t:("Medidas: "+p.otras.map(function(o){return o.n+" "+fk(o.v)+(o.u?" "+o.u:"");}).join("; ")).slice(0,300)}]);
       if(p.peso!==null){var D0=days[k];if(!D0||!Array.isArray(D0.e)){days[k]={v:3,e:[],res:0,steps:false,peso:null};D0=days[k];}if(!(D0.peso>0)||p.rp)D0.peso=p.peso;if(k!==today())remoteSet(k);}
       done.push("medidas del "+fd(k));p.on=false;p.done=1;}
@@ -7071,10 +7087,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       put("ch-med",iv.length?[barChart({v:iv,x:xs,ref:[{y:ev,label:"cada "+ev}],cls:function(i,v){return v!==ev?"lt":"";},unit:" días",h:110,aria:"Días entre aplicaciones"}),cap("Días entre aplicaciones. Las barras claras se corrieron del intervalo.")]:null);});
     safe(function(){var F=labFlags(),a=(S.labv||[]).filter(function(x){return x.k==="hto";}).sort(function(x,y){return x.d<y.d?-1:1;});
       put("ch-hto",a.length?[el("span","Hematocrito","label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:function(v){return fv(v)+"%";}}],ref:[{y:50,label:"50",cls:"warn"},{y:54,label:"54",cls:"bad"}],h:130,aria:"Hematocrito en el tiempo"})]:null);});
-    safe(function(){var b=S.bp.slice().sort(function(x,y){return x.d<y.d?-1:1;}).slice(-12);
-      put("ch-bp",b.length?[lineChart({x:b.map(function(x){return dShort(x.d);}),s:[{v:b.map(function(x){return x.s;}),dots:1,end:"sist.",name:"Sistólica"},{v:b.map(function(x){return x.di;}),cls:"d2",dots:1,end:"diast.",name:"Diastólica"}],ref:[{y:130},{y:80}],r:40,aria:"Presión arterial"}),legend([["","Sistólica"],["d2","Diastólica"],["mu","130/80"]])]:null);});
-    safe(function(){var H=cfg.prof.height,w=S.waist.slice().sort(function(x,y){return x.d<y.d?-1:1;}).slice(-12);
-      put("ch-w",w.length?lineChart({x:w.map(function(x){return dShort(x.d);}),s:[{v:w.map(function(x){return x.v;}),dots:1,fmt:function(v){return dec0(v)+" cm";}}],ref:H?[{y:H/2,label:"½ talla"}]:[],r:44,h:130,aria:"Cintura en el tiempo"}):null);});
+    safe(function(){var b=bpDias().slice(-12);
+      put("ch-bp",b.length>1?[lineChart({x:b.map(function(x){return dShort(x.d);}),s:[{v:b.map(function(x){return Math.round(x.s);}),dots:1,end:"máx.",name:"Máxima"},{v:b.map(function(x){return Math.round(x.di);}),cls:"d2",dots:1,end:"mín.",name:"Mínima"}],ref:[{y:130},{y:80}],r:40,area:false,aria:"Presión arterial por día"}),legend([["","Máxima"],["d2","Mínima"],["mu","Límite 130/80"]])]:null);});
+    safe(function(){var H=cfg.prof.height,w=S.waist.slice(-12);
+      put("ch-w",w.length>1?[lineChart({x:w.map(function(x){return dShort(x.d);}),s:[{v:w.map(function(x){return x.v;}),dots:1,name:"Cintura",fmt:function(v){return dec0(v)+" cm";}}],ref:H?[{y:H/2,label:dec0(H/2)}]:[],r:44,h:130,area:false,aria:"Cintura en el tiempo"}),H?legend([["","Cintura"],["mu","La mitad de tu altura"]]):null]:null);});
     safe(function(){var a=S.isak.filter(function(x){return typeof x.g==="number";}).sort(function(x,y){return x.d<y.d?-1:1;});
       put("ch-isak",a.length?lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.g;}),dots:1,fmt:function(v){return dec(v)+"%";}}],ref:cfg.prof.bfGoal?[{y:cfg.prof.bfGoal,label:"meta"}]:[],h:130,aria:"Porcentaje de grasa en el tiempo"}):null);});
     safe(function(){var vol={};MUSCLES.forEach(function(m){vol[m]=0;});cfg.routine.week.forEach(function(kx){var r=RD()[kx];if(!r)return;r.ex.forEach(function(x){var n=setsOf(x[1]);if(vol[x[3]]!==undefined)vol[x[3]]+=n;(x[4]||[]).forEach(function(s2){if(vol[s2]!==undefined)vol[s2]+=n/2;});});});
@@ -7782,7 +7798,30 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- SALUD ---------- */
   function bpCrisis(s,d){return s>=180||d>=120;}
-  function bpClass(s,d){if(bpCrisis(s,d))return ["bad","Muy alta. Volvé a medir y mirá el aviso."];if(s>=140||d>=90)return ["bad","Alta, estadio 2. Mostrásela a tu médico."];if(s>=130||d>=80)return ["warn","Alta, estadio 1"];if(s>=120)return ["warn","Elevada"];return ["ok","Normal"];}
+  function bpClass(s,d){if(bpCrisis(s,d))return ["bad","Muy alta. Volvé a medir y mirá el aviso."];if(s>=140||d>=90)return ["bad","Alta, estadio 2. Mostrásela a tu médico."];if(s>=130||d>=80)return ["warn","Alta, estadio 1"];if(s>=120)return ["warn","Elevada"];if(s<90||d<60)return ["ok","Baja"];return ["ok","Normal"];}
+  /* v32.46: la presión se lee por promedio de días, no por la última toma. Varias tomas del mismo día cuentan como una */
+  function bpDias(){var m=Object.create(null),L=[];S.bp.forEach(function(x){if(!m[x.d]){m[x.d]={d:x.d,a:[]};L.push(m[x.d]);}m[x.d].a.push(x);});
+    return L.sort(function(x,y){return x.d<y.d?-1:1;}).map(function(o){var q=function(f){return o.a.reduce(function(t,x){return t+x[f];},0)/o.a.length;};return {d:o.d,s:q("s"),di:q("di"),n:o.a.length};});}
+  function bpProm(D,a,b){var L=D.filter(function(x){return x.d>=a&&x.d<=b;});if(!L.length)return null;return {s:Math.round(avgOf(L.map(function(x){return x.s;}))),di:Math.round(avgOf(L.map(function(x){return x.di;}))),n:L.length};}
+  function bpLee(){var k=today(),u=S.bp[S.bp.length-1],D=bpDias(),a=shift(k,-29),P=bpProm(D,a,k),A=bpProm(D,shift(k,-59),shift(k,-30)),v=function(x){return x.s+"/"+x.di;};
+    if(!u)return {con:"Cargá tu primera medición.",que:"Con tres días medidos ya vas a ver tu promedio y qué conviene hacer."};
+    if(bpCrisis(u.s,u.di)&&diff(u.d,k)<=1)return {con:"Tu última medición fue muy alta: "+v(u)+".",que:"Descansá 5 minutos, volvé a medir y seguí el aviso de arriba."};
+    var cr=S.bp.filter(function(x){return x.d>=a&&bpCrisis(x.s,x.di);}).pop(),ex=cr?" El "+fd(cr.d)+" tuviste "+v(cr)+", que es muy alta: contáselo a tu médico aunque ahora haya bajado.":"";
+    if(!P)return {con:"Tu última medición fue "+v(u)+", el "+fdy(u.d)+".",que:"Pasó más de un mes. Volvé a medirte para saber cómo estás ahora."};
+    var c=bpClass(P.s,P.di)[1],st2=P.s>=140||P.di>=90;
+    if(P.n<3)return {con:P.n===1&&D[D.length-1].n===1?"Mediste "+v(P)+".":"Tu promedio va en "+v(P)+".",que:(st2?"Es alta. Medite otros dos días a la misma hora y, si se repite, pedí turno con tu médico.":c==="Baja"?"Es baja. Si te mareás o te desmayás, consultá a un médico. Medite otros dos días a la misma hora para tener un promedio.":(c==="Normal"?"Está en el rango normal, pero":c==="Elevada"?"Está un poco por encima de lo normal, pero":"Está en 130/80 o más, pero")+(P.n===1?" un solo día no alcanza":" dos días no alcanzan")+" para conocer tu presión habitual. Medite otro día a la misma hora.")+ex};
+    var ds=A?P.s-A.s:0,dd=A?P.di-A.di:0,baja=ds<=-5||dd<=-3,sube=ds>=5||dd>=3,
+      tr=!A||A.n<2?"":baja&&!sube?"Bajó: en los 30 días anteriores era "+v(A)+". ":sube&&!baja?"Subió: en los 30 días anteriores era "+v(A)+". ":"Está parecida a los 30 días anteriores, que dieron "+v(A)+". ";
+    return {con:"Tu promedio del último mes es "+v(P)+".",que:tr+(st2?"Es alta, en estadio 2. Pedí turno con tu médico y llevale estas mediciones. No empieces ni cambies una medicación por tu cuenta.":
+      c==="Alta, estadio 1"?"Es alta, en estadio 1. Mostrale estas mediciones a tu médico. Mientras tanto ayudan menos sal, menos alcohol, el cardio y dormir bien.":
+      c==="Elevada"?"Está un poco por encima de lo normal, que es menos de 120/80. Ayudan menos sal, menos alcohol, el cardio y dormir bien.":
+      c==="Baja"?"Es baja. Si te sentís bien, suele ser normal en quien entrena. Si te mareás o te desmayás, consultá a un médico.":"Está en el rango normal. Seguí midiéndote una vez por semana.")+ex};}
+  /* Cintura: se compara con la medición más vieja de los últimos 90 días, si pasaron al menos 14. Menos de 1 cm entra en el error de medir */
+  function waLee(){var L=S.waist,u=L[L.length-1],H=cfg.prof.height;if(!u)return {con:"Cargá tu primera medición.",que:H?"La referencia de salud es menos de la mitad de tu altura: "+dec0(H/2)+" cm.":""};
+    var b=L.filter(function(x){var n=diff(x.d,u.d);return n>=14&&n<=90;})[0],df=b?u.v-b.v:0,con="Tu cintura mide "+dec0(u.v)+"\u00a0cm"+(!b?".":Math.abs(df)<1?", casi igual que el "+fdy(b.d)+".":", "+dec0(Math.abs(df))+"\u00a0cm "+(df<0?"menos":"más")+" que el "+fdy(b.d)+".");
+    if(!H)return {con:con,que:"Cargá tu altura en Más para compararla con la referencia de salud."};
+    var f=Math.round((u.v-H/2)*10)/10,ra=u.v/H,m="la mitad de tu altura, "+dec0(H/2)+" cm";
+    return {con:con,que:(f<0?"Está por debajo de "+m+", que es la referencia de salud. Mantenela ahí.":f===0?"Está justo en "+m+". La referencia de salud es menos que eso.":"La referencia de salud es menos de "+m+": te "+(f<2?"falta ":"faltan ")+dec0(f)+" cm. "+(ra>=.6?"En tu medida conviene que lo converses con un médico. ":"")+"Baja con un déficit moderado, pasos y fuerza; los abdominales solos no la achican.")+(df>=2?" Si no estás subiendo de peso a propósito, revisá tus calorías.":"")};}
   function renderSalud(){
     var k=today(),M=cfg.mods;
     $("med-card").hidden=!M.med;$("bp-card").hidden=!M.bp;$("w-card").hidden=!M.waist;$("isak-card").hidden=!M.isak;$("labs-card").hidden=!M.labs;
@@ -7796,17 +7835,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       $("trt-hoy").disabled=last===k;$("trt-undo").hidden=last!==k;
       $("trt-hist").textContent=trt.length?"Anotadas: "+trt.slice(-5).reverse().map(fd).join(", "):"";}
     if(!M.bp)$("bp-alert").hidden=true;
-    if(M.bp){var bl=$("bp-list");bl.textContent="";var bp=S.bp.slice().reverse();
-      bp.slice(0,6).forEach(function(x){var c=bpClass(x.s,x.di),li=el("li");li.appendChild(el("span",fd(x.d)+": "+x.s+"/"+x.di+(x.p?" · pulso "+x.p:"")));
-        li.appendChild(el("span",c[1],"pill "+c[0]));li.appendChild(delBtn("Borrar la presión del "+fd(x.d),function(){delSal("bp",x,"presión "+x.s+"/"+x.di+" del "+fd(x.d));}));bl.appendChild(li);});
+    if(M.bp){var bl=$("bp-list");bl.textContent="";var bp=S.bp.slice().reverse(),BL=bpLee();$("bp-con").textContent=BL.con;$("bp-que").textContent=BL.que;$("bp-mas").hidden=!bp.length;$("bp-mas-t").textContent="Mediciones ("+bp.length+")";
+      bp.slice(0,60).forEach(function(x){var c=bpClass(x.s,x.di),li=el("li");li.appendChild(el("span",fdy(x.d)+": "+x.s+"/"+x.di+(x.p?", pulso "+x.p:"")));
+        li.appendChild(el("span",c[1].split(".")[0],"pill "+c[0]));li.appendChild(delBtn("Borrar la presión del "+fd(x.d),function(){delSal("bp",x,"presión "+x.s+"/"+x.di+" del "+fd(x.d));}));bl.appendChild(li);});
       var lastBp=bp[0],alr=$("bp-alert"),hot=!!(lastBp&&bpCrisis(lastBp.s,lastBp.di)&&diff(lastBp.d,k)<=1);alr.hidden=!hot;
       if(hot)alr.textContent="Tu última presión es muy alta: "+lastBp.s+"/"+lastBp.di+" ("+fd(lastBp.d)+"). Sentate, descansá 5 minutos y volvé a medir. Si sigue en 180/120 o más, consultá con urgencia a un médico. Si además tenés dolor de pecho, falta de aire, dolor de cabeza fuerte, visión borrosa, debilidad o dificultad para hablar, andá a una guardia o llamá al 107. Esta app no reemplaza la atención médica.";
       var toca=!!lastBp&&diff(lastBp.d,k)>7;$("gs-bp").textContent=!lastBp?"Sin mediciones todavía":toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días":"Última: "+lastBp.s+"/"+lastBp.di+", "+fd(lastBp.d);$("gs-bp").classList.toggle("ojo",toca);
-      $("bp-sub").textContent=!lastBp?"Una vez por semana, sentado y en reposo. Todavía no hay mediciones.":diff(lastBp.d,k)>7?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días.":"Una vez por semana, sentado y en reposo.";}
-    if(M.waist){var H=cfg.prof.height,wl=$("w-list");wl.textContent="";var ws=S.waist.slice().reverse();
-      ws.slice(0,6).forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d)));
-        li.appendChild(el("span",dec0(x.v)+" cm"+(H?" · cintura/talla "+dec(x.v/H,2):""),"n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
-      var lw=ws[0];$("w-sub").textContent=(lw&&H?"Cintura/talla "+dec(lw.v/H,2)+". La referencia de salud es menos de 0,5, o sea menos de "+Math.round(H/2)+" cm. ":H?"La referencia de salud es menos de la mitad de tu altura: "+Math.round(H/2)+" cm. ":"")+(lw&&diff(lw.d,k)>14?"Te toca medir.":"Medí cada dos semanas, a la altura del ombligo.");}
+      $("bp-sub").textContent=(toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días. ":"")+"Medite una vez por semana, después de 5 minutos de reposo, con la espalda apoyada.";}
+    if(M.waist){var wl=$("w-list"),ws=S.waist.slice().reverse(),WL=waLee(),lw=ws[0];wl.textContent="";$("w-con").textContent=WL.con;$("w-que").textContent=WL.que;$("w-mas").hidden=!lw;$("w-mas-t").textContent="Mediciones ("+ws.length+")";
+      ws.slice(0,60).forEach(function(x){var li=el("li");li.appendChild(el("span",fdy(x.d)));
+        li.appendChild(el("span",dec0(x.v)+" cm","n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
+      $("w-sub").textContent=(lw&&diff(lw.d,k)>14?"Te toca medir: la última fue hace "+diff(lw.d,k)+" días. ":"")+"Medite cada dos semanas, en el punto medio entre la última costilla y el hueso de la cadera, después de soltar el aire.";}
     if(M.isak){var il=$("isak-list");il.textContent="";
       if(!S.isak.length){var tr0=el("tr"),tv0=el("td","Todavía no hay evaluaciones.","tv");tv0.colSpan=4;tr0.appendChild(tv0);il.appendChild(tr0);}
       S.isak.slice().sort(function(a,b){return a.d<b.d?1:-1;}).forEach(function(x){var tr=el("tr");tr.appendChild(el("td",fd(x.d)));
@@ -8259,12 +8298,32 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Eventos: Salud ---------- */
   $("trt-hoy").addEventListener("click",function(){var k=today();if(S.trt.indexOf(k)<0){S.trt.push(k);S.trt.sort();saveSalud();}});
   $("trt-undo").addEventListener("click",function(){var k=today();S.trt=S.trt.filter(function(x){return x!==k;});saveSalud();toast("Quité la aplicación de hoy.",{undo:function(){if(S.trt.indexOf(k)<0){S.trt.push(k);S.trt.sort();saveSalud();}}});});
-  $("bp-add").addEventListener("click",function(){var s=+$("bp-s").value,d=+$("bp-d").value,p=+$("bp-p").value;
-    if(!(s>=70&&s<=260&&d>=40&&d<=160&&s>d)){$("bp-err").textContent="Revisá los valores: máxima entre 70 y 260, mínima entre 40 y 160.";$("bp-err").hidden=false;return;}
-    $("bp-err").hidden=true;S.bp.push({d:today(),s:s,di:d,p:p>20&&p<250?p:null});$("bp-s").value="";$("bp-d").value="";$("bp-p").value="";saveSalud();
-    if(bpCrisis(s,d)){var a=$("bp-alert");if(a&&!a.hidden){a.scrollIntoView({block:"center"});try{a.focus();}catch(e){}}}});
-  $("w-add").addEventListener("click",function(){var v=num("w-v");if(!(v>=40&&v<=200))return;
-    var k=today();S.waist=S.waist.filter(function(x){return x.d!==k;});S.waist.push({d:k,v:v});$("w-v").value="";saveSalud();});
+  function porFecha(x,y){return x.d<y.d?-1:x.d>y.d?1:0;}
+  function salQuita(f,o){var L=S[f],i=L.indexOf(o);if(i<0){var j=JSON.stringify(o);L.forEach(function(x,q){if(JSON.stringify(x)===j)i=q;});}if(i>=0)L.splice(i,1);}
+  function bpPon(o){S.bp.push(o);S.bp.sort(porFecha);saveSalud();toast("Guardé la presión "+o.s+"/"+o.di+(o.d===today()?"":" del "+fdy(o.d))+".",{undo:function(){salQuita("bp",o);$("bp-ok").textContent="";saveSalud();}});}
+  function waPon(o){var an=S.waist.filter(function(x){return x.d===o.d;});S.waist=S.waist.filter(function(x){return x.d!==o.d;}).concat([o]).sort(porFecha);saveSalud();
+    toast("Guardé "+dec0(o.v)+" cm de cintura"+(o.d===today()?"":" del "+fdy(o.d))+(an.length?", en lugar de "+dec0(an[an.length-1].v):"")+".",{undo:function(){salQuita("waist",o);S.waist=S.waist.concat(an).sort(porFecha);saveSalud();}});}
+  function bpMira(){var a=$("bp-alert");if(a&&!a.hidden){a.scrollIntoView({block:"center"});try{a.focus();}catch(e){}return true;}return false;}
+  function smFoco(id){var c=$(id);c.tabIndex=-1;c.focus({preventScroll:true});var y=c.getBoundingClientRect().top;if(y<70||y>innerHeight-160)c.scrollIntoView({block:"center"});}
+  /* Fecha elegida en «Es de otro día»; plegado, siempre es hoy. Devuelve "" si no sirve */
+  function smFecha(det,inp){if(!$(det).open||!$(inp).value)return today();var d=$(inp).value;return DKEY.test(d)&&d<=today()?d:"";}
+  function bpNum(id){var t=$(id).value.trim();return /^\d{1,3}$/.test(t)?+t:t?NaN:null;}
+  function bpErr(id,t){var e=$("bp-err");e.textContent=t;e.hidden=false;["bp-s","bp-d","bp-p"].forEach(function(x){$(x).setAttribute("aria-invalid",x===id?"true":"false");});$(id).focus();}
+  $("bp-add").addEventListener("click",function(){var s=bpNum("bp-s"),d=bpNum("bp-d"),p=bpNum("bp-p"),f=smFecha("bp-otro","bp-f");
+    if(!(s>=70&&s<=260)){bpErr("bp-s",s>=7&&s<=26?"Escribila completa: "+s+" es "+s*10+".":"La máxima va de 70 a 260.");return;}
+    if(!(d>=40&&d<=160)){bpErr("bp-d",d>=4&&d<=16?"Escribila completa: "+d+" es "+d*10+".":"La mínima va de 40 a 160.");return;}
+    if(s<=d){bpErr("bp-s","La máxima tiene que ser mayor que la mínima. Fijate si están al revés.");return;}
+    if(p!==null&&!(p>20&&p<250)){bpErr("bp-p","El pulso va de 21 a 249, o dejalo vacío.");return;}
+    if(!f){bpErr("bp-f","La fecha no puede ser futura.");return;}
+    $("bp-err").hidden=true;["bp-s","bp-d","bp-p"].forEach(function(x){$(x).value="";$(x).setAttribute("aria-invalid","false");});$("bp-otro").open=false;$("bp-f").value="";
+    var n=S.bp.filter(function(x){return x.d===f;}).length;$("bp-ok").textContent=n===0&&f===today()&&!bpCrisis(s,d)?"Si podés, esperá un minuto y cargá una segunda toma: la app promedia las del mismo día.":"";
+    bpPon({d:f,s:s,di:d,p:p});if(!(bpCrisis(s,d)&&bpMira()))smFoco("bp-con");});
+  /* Al escribir la última cifra se pasa a la casilla siguiente, solo si está vacía. La máxima termina con 3 cifras o con 70 a 99; la mínima, con 3 o con 40 a 99 */
+  [["bp-s","bp-d",70],["bp-d","bp-p",40]].forEach(function(q){$(q[0]).addEventListener("input",function(e){var v=$(q[0]).value;if(/^insert(Composition)?Text$/.test(e.inputType)&&/^\d+$/.test(v)&&(v.length===3||+v>=q[2])&&!$(q[1]).value)$(q[1]).focus();});});
+  [["bp-s","bp-d"],["bp-d","bp-p"],["bp-p",""],["w-v",""]].forEach(function(q){$(q[0]).addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();if(q[1])$(q[1]).focus();else $(q[0]==="w-v"?"w-add":"bp-add").click();});});
+  $("w-add").addEventListener("click",function(){var t=$("w-v").value.trim().replace(",","."),v=/^\d+(\.\d+)?$/.test(t)?Math.round(+t*10)/10:NaN,f=smFecha("w-otro","w-d"),e=$("w-err"),m=!(v>=40&&v<=200)?"Escribí la cintura en centímetros, entre 40 y 200.":!f?"La fecha no puede ser futura.":"";
+    e.textContent=m;e.hidden=!m;$("w-v").setAttribute("aria-invalid",m&&f?"true":"false");if(m){$(f?"w-v":"w-d").focus();return;}
+    $("w-v").value="";$("w-otro").open=false;$("w-d").value="";waPon({d:f,v:v});smFoco("w-con");});
   $("i-add").addEventListener("click",function(){var pe=num("i-peso"),g=num("i-g"),s6=num("i-s6"),mm=num("i-mm"),dk=$("i-d").value||today(),pl={},npl=0,bad=null;
     if(!(pe>=30&&pe<=300)){$("i-err").textContent="Poné al menos el peso.";$("i-err").hidden=false;return;}
     if(!DKEY.test(dk)||dk>today()){$("i-err").textContent="Revisá la fecha: no puede ser posterior a hoy.";$("i-err").hidden=false;return;}
@@ -8534,7 +8593,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.45";
+  var APPV="32.46";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8763,7 +8822,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","trt-prox","trt-sub","trt-hist","ch-med","bp-list","ch-bp","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","trt-prox","trt-sub","trt-hist","ch-med","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
@@ -10097,7 +10156,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#med-card",["Marcá la aplicación el mismo día que la hacés; la app avisa la próxima.","Las fechas sirven para que tu médico relacione análisis y aplicaciones."],"La app registra; no indica ni ajusta dosis.","C"],
     ["#trt-card",["Hacete los análisis siempre en el mismo momento del ciclo, como te indique tu médico.","Llegá bien hidratado: el hematocrito sube con la deshidratación."],"La guía de la Endocrine Society pide controlar hematocrito y testosterona a los 3-6 meses de empezar y después una vez por año (Bhasin et al., 2018).","A"],
     ["#bp-card",["Medí sentado tras 5 minutos de reposo, con el brazo a la altura del corazón; hacé 2 tomas separadas por 1 minuto.","Medí a la misma hora y no justo después de entrenar ni de tomar café."],"Es el método de la guía de presión arterial AHA/ACC (Whelton et al., 2018).","A"],
-    ["#w-card",["Medí en el punto medio entre la última costilla y la cresta ilíaca, al final de una espiración normal.","Medí una vez por semana, a la misma hora."],"Es el protocolo de la OMS (2008). Una cintura menor a la mitad de la altura se asocia a menor riesgo cardiometabólico (Ashwell et al., 2012).","A"],
+    ["#w-card",["Medí en el punto medio entre la última costilla y la cresta ilíaca, al final de una espiración normal.","Medí cada dos semanas, a la misma hora."],"Es el protocolo de la OMS (2008). Una cintura menor a la mitad de la altura se asocia a menor riesgo cardiometabólico (Ashwell et al., 2012).","A"],
     ["#isak-card",["Pedí las mediciones al mismo evaluador y a la misma hora del día.","Seguí la suma de pliegues: cambia aunque el % de grasa estimado no lo haga."],"El protocolo ISAK estandariza los sitios y las repeticiones; el error baja mucho cuando mide siempre la misma persona.","B"],
     ["#bc-card",["Tomá cada pliegue 2 o 3 veces y usá el valor del medio.","Usalo para seguir tu cambio más que por el número exacto."],"Los pliegues estiman el % de grasa con un error de 3 a 5 puntos; el cambio en la suma de pliegues es más confiable que el porcentaje (Jackson y Pollock, 1978).","B"],
     ["#labs-card",["Hacé los análisis en ayunas, bien hidratado y sin entrenar pesado 48 a 72 horas antes.","Cargá todos los valores en la misma planilla: la app compara cada uno con tu análisis anterior."],"CK, GOT y creatinina suben después del ejercicio intenso y pueden tardar días en bajar (Baird et al., 2012).","B"],
@@ -10273,6 +10332,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       return {t:(ya?"Sumar ":"Anotar ")+bt(bm,bk)+" de bici"+(hoy?"":ya?" a "+CU:" "+CU),s:[ya?(hoy?"Hoy":"El "+FK)+" ya tenés "+bt(b0.min,b0.km)+", quedaría en "+bt(TM,TK):hoy?"Queda en el día de hoy":"Va al "+FK,vel>50?"Son "+Math.round(vel)+" km por hora de promedio, fijate si está bien":""].filter(Boolean).join(". "),
         go:function(){var R=recOf(K),pv=isObj(R.bike)?clone(R.bike):null,nv={km:TK,min:TM||null};if(pv&&pv.t)nv.t=pv.t;R.bike=nv;saveDay(K);$("cmd-open").focus();
           toast("Anoté "+bt(bm,bk)+" de bici"+(hoy?"":" para el "+FK)+(ya?". En total, "+bt(TM,TK):"")+".",{undo:function(){var R2=recOf(K);if(pv)R2.bike=pv;else delete R2.bike;saveDay(K);}});}};}
+    /* v32.46: «presión 128/82 pulso 64», «presión 12/8», «cintura 89» */
+    var pr=saca(/ (presion|presion  arterial|tension) /g);if(pr||/^ \d{2,3} ?\/ ?\d{2,3} /.test(t)&&/ \d{3} ?\/ ?\d{2,3} /.test(t)){saca(/ (arterial|la|hoy|de|tuve|tengo|me|dio|con|y|mi|en|maxima|minima) /g);
+      m=lee(/^(\d{1,3}(?:[.,]\d)?) ?(?:\/|sobre| ) ?(\d{1,3}(?:[.,]\d)?)(?: (?:pulso|latidos|lpm) (\d{2,3}))?$/);if(!m)return null;
+      var px=nu(m[1]),pn=nu(m[2]);if(px<=26&&pn<=16){px*=10;pn*=10;}px=Math.round(px);pn=Math.round(pn);
+      if(!cfg.mods.bp)return {t:"Activar el control de presión",s:"Para poder anotarla. Se guarda cuando lo actives y la escribas de nuevo",go:function(){reveal($("md-bp"),"mas");}};
+      if(!(px>=70&&px<=260&&pn>=40&&pn<=160&&px>pn)||m[3]&&!(+m[3]>20&&+m[3]<250))return {err:"La máxima va de 70 a 260 y la mínima de 40 a 160. Por ejemplo, «presión 120/80»."};
+      return {t:"Anotar presión "+px+"/"+pn+(hoy?"":" "+CU),s:[m[3]?"Con pulso "+ +m[3]:"",hoy?"Queda en el día de hoy":"Va al "+FK].filter(Boolean).join(". "),go:function(){bpPon({d:K,s:px,di:pn,p:m[3]?+m[3]:null});if(bpCrisis(px,pn)&&!$("bp-alert").hidden)reveal($("bp-alert"),"salud");else $("cmd-open").focus();}};}
+    if(saca(/ cintura /g)){saca(/ (hoy|de|tengo|mide|mi|cm|centimetros) /g);m=lee(/^(\d{2,3}(?:[.,]\d+)?)( y (?:medio|media))?$/);if(!m)return null;
+      if(!cfg.mods.waist)return {t:"Activar el control de cintura",s:"Para poder anotarla. Se guarda cuando lo actives y la escribas de nuevo",go:function(){reveal($("md-waist"),"mas");}};
+      var ci=Math.round((nu(m[1])+(m[2]?.5:0))*10)/10,ca=S.waist.filter(function(x){return x.d===K;})[0];if(!(ci>=40&&ci<=200))return {err:"La cintura tiene que estar entre 40 y 200 cm."};
+      return {t:"Anotar "+dec0(ci)+" cm de cintura"+(hoy?"":" "+CU),s:ca?"Reemplaza lo "+(hoy?"de hoy":"del "+FK)+": "+dec0(ca.v)+" cm":hoy?"Queda en el día de hoy":"Va al "+FK,go:function(){waPon({d:K,v:ci});$("cmd-open").focus();}};}
     /* Bolsa y otros deportes, con minutos y esfuerzo. Cada uno queda como una sesión aparte. También entiende los nombres propios que ya usaste */
     var dep=null;for(var di=0;di<CMDD.length&&!dep;di++)if(saca(CMDD[di][0]))dep=CMDD[di][1];
     if(!dep)depUsados().some(function(n){var x=" "+nrm(n)+" ";if(x.trim()&&t.indexOf(x)>=0){t=t.replace(x," ");dep=n.charAt(0).toLowerCase()+n.slice(1);return true;}});
@@ -10609,7 +10679,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var I=[{l:"Cintura",v:wl?dec0(wl.v)+" cm":"–",s:wl?"el "+fd(wl.d):cfg.mods.waist?"medila cada dos semanas":"control apagado",d:wl&&wp?dl({v:wl.v},{v:wp.v},1," cm","la medición anterior"):null,sens:1,go:"w-card",hide:!cfg.mods.waist},
       {l:"Sueño",v:s1?dec0(s1.v)+" h":"–",s:s1?"promedio de "+s1.n+(s1.n===1?" noche":" noches"):"anotá las horas en Mi día",d:dl(s1,s0,1," h"),go:"grp-sal-tend"},
       {l:"Actividad",v:p1+" de 7",s:"días con los pasos hechos",d:p1===p0?{t:"igual que antes",c:""}:{t:Math.abs(p1-p0)+(p1>p0?" más":" menos")+" que la semana anterior",c:p1>p0?"up":"dn"},go:"pasos",wk:1},
-      {l:"Presión",v:bp?bp.s+"/"+bp.di:"–",s:bp?"el "+fd(bp.d)+" · mmHg":cfg.mods.bp?"todavía sin mediciones":"control apagado",d:null,sens:1,go:"bp-card",hide:!cfg.mods.bp}];
+      {l:"Presión",v:bp?bp.s+"/"+bp.di:"–",s:bp?"mmHg, el "+fd(bp.d):cfg.mods.bp?"todavía sin mediciones":"control apagado",d:null,sens:1,go:"bp-card",hide:!cfg.mods.bp}];
     I.filter(function(x){return !x.hide;}).forEach(function(x){var b=el("button",null,"ind-i");b.type="button";b.appendChild(el("span",x.l,"label"));var v=el("b",x.v,x.sens?"sens":"");b.appendChild(v);if(x.wk){var wp7=el("span",null,"pips");wp7.setAttribute("aria-hidden","true");for(var q=6;q>=0;q--){var dq=days[shift(k,-q)];wp7.appendChild(el("i",null,dq&&dq.steps?"on":""));}b.appendChild(wp7);}b.appendChild(el("small",x.s));
       if(x.d){var dd=el("span",x.d.t,"dl "+x.d.c);b.appendChild(dd);}b.addEventListener("click",function(){var tg=$(x.go);if(tg){var f=tg.querySelector&&tg.querySelector(":scope > summary, :scope > h2");reveal(f||tg,viewOf(tg)||"salud");}});box.appendChild(b);});}
 
