@@ -1805,7 +1805,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 #med-card>.primary,#med-card>.ghost{width:100%;min-height:48px}#med-esq .lib-btns{margin-top:4px}
 #trt-apps li>span:first-child{overflow-wrap:normal}#med-esq .toggle{min-height:44px;margin:4px 0}
 #trt-sem .pill{min-height:0;padding:1px 9px;font-size:13px;line-height:1.5}
-@media(min-width:900px){#med-card>.primary,#med-card>.ghost,#trt-otro,#trt-apps-d,#med-esq{max-width:640px;width:100%}}
+@media(min-width:900px){#med-card>.primary,#med-card>.ghost,#trt-otro,#trt-apps-d,#med-esq,#med-do{max-width:640px;width:100%}}
 @media (forced-colors:active){.med-tira i.on{background:Highlight}}
 /* v32.48: qué cambió entre dos evaluaciones. Una barra a cada lado del centro: a la izquierda baja, a la derecha sube */
 .is-dif{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;max-width:640px;margin:4px 0}.is-dif[hidden]{display:none}.is-dif b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
@@ -1824,6 +1824,13 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 /* v32.51: lo que muestran tus datos, primero lo que más sirve */
 #ins-lead h3{margin-bottom:0}#ins-lead .sm-que{margin:8px 0 0}#ins-lead>button{margin-top:14px;display:block}#ins-lead .ins-d{margin-top:6px}
 .ins h4{margin:0;font-size:17px;font-weight:600;line-height:1.35;max-width:62ch}.ins p{margin-top:2px}.ins-g>.ins{padding:12px 0 4px}#ins-list>h3{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--display);font-size:20px;color:var(--fg)}.ins-de{margin:10px 0 4px;font-size:15px;font-weight:600}.ins-fa{margin-top:10px}
+/* v32.52: dosis y frecuencia, con su historia */
+.te-list{list-style:none;margin:4px 0 12px;padding:0}.te-list li{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}.te-list li:first-child{border-top:0}.te-list div{flex:1;min-width:0}.te-list b{display:block;font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.te-list span{font-size:14px;color:var(--muted)}
+.te-co{min-height:44px;padding:0 8px;border:0;background:none;color:var(--accent);font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#te-form{display:grid;gap:14px;margin:4px 0 10px;padding-top:14px;border-top:1px solid var(--line)}#te-form[hidden],#te-form [hidden]{display:none}#te-form h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600}#te-form .field,#te-form .err{margin:0}#te-form :is(input[type=text],input[type=date],select){min-height:48px}
+.te-w{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0 12px}.te-w legend{padding:0;font-size:14px;color:var(--muted)}.te-w label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.te-w input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
+.te-list li>button:not(.te-co){width:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);font:400 22px var(--body);cursor:pointer}
+.te-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.te-b button{min-height:48px;margin:0}#te-av:empty{display:none}#md-medesq{align-self:end;min-height:48px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3022,12 +3029,23 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <div class="chbox" id="ch-med"></div>
         <ul class="log" id="trt-apps"></ul>
       </details>
-      <details class="more" id="med-esq"><summary>Cada cuánto y avisos</summary>
-        <div class="edrow">
-          <div class="field"><label for="tr-name">Qué es</label><input type="text" id="tr-name" maxlength="40" placeholder="El nombre de la medicación"></div>
-          <div class="field"><label for="tr-every">Cada cuántos días</label><input type="number" id="tr-every" inputmode="numeric" min="1" max="60"></div>
+      <details class="more" id="med-do"><summary>Dosis y frecuencia</summary>
+        <ul class="te-list" id="te-list"></ul>
+        <button class="ghost" type="button" id="te-cam">Anotar un cambio</button>
+        <div id="te-form" role="group" aria-labelledby="te-tit" hidden>
+          <h3 id="te-tit">Anotar un cambio</h3>
+          <div class="field"><label for="te-q">Dosis cada vez, si querés anotarla</label><input type="text" id="te-q" maxlength="30" autocomplete="off" placeholder="Como figura en tu receta"></div>
+          <div class="field"><label for="te-m">Frecuencia</label><select id="te-m"><option value="n">Cada tantos días</option><option value="w">Días fijos de la semana</option></select></div>
+          <div class="field" id="te-nf"><label for="te-n">Cada cuántos días</label><input type="text" id="te-n" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+          <fieldset class="te-w" id="te-w" hidden><legend>Qué días</legend></fieldset>
+          <div class="field" id="te-df"><label for="te-d">Desde qué día</label><input type="date" id="te-d"></div>
+          <p class="err" id="te-err" role="alert" hidden></p>
+          <div class="te-b"><button class="primary" type="button" id="te-ok">Guardar</button><button class="ghost" type="button" id="te-no">Cancelar</button></div>
         </div>
-        <p class="err" id="tr-err" role="alert" hidden></p>
+        <p class="note" id="te-av" role="status"></p>
+      </details>
+      <details class="more" id="med-esq"><summary>Nombre, avisos y calendario</summary>
+        <div class="field"><label for="tr-name">Qué es</label><input type="text" id="tr-name" maxlength="40" placeholder="El nombre de la medicación"></div>
         <label class="toggle" for="tr-on">Es terapia con testosterona<input type="checkbox" id="tr-on"></label>
         <div class="field"><label for="tr-hora">Hora del aviso</label><input type="time" id="tr-hora"></div>
         <label class="toggle" for="tr-notif">Notificación en el teléfono<input type="checkbox" id="tr-notif"></label>
@@ -3038,11 +3056,11 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
           <ul class="sv-tips">
             <li><b>En la app:</b> el día que te toca, Mi día te lo muestra arriba hasta que lo anotes.</li>
             <li><b>Notificación:</b> funciona con la app instalada desde la página publicada. Con la app abierta llega a la hora elegida. Con la app cerrada, Chrome en Android revisa en segundo plano unas pocas veces por día, así que puede llegar más tarde o no llegar. Dentro de Claude no se pueden mostrar notificaciones.</li>
-            <li><b>Calendario:</b> es el aviso más seguro. Crea un evento que se repite cada tantos días, a la hora elegida, con alarma. Si cambiás el intervalo o se corre una fecha, volvé a agregarlo y borrá el anterior.</li>
+            <li><b>Calendario:</b> es el aviso más seguro. Crea un evento que se repite según tu frecuencia, a la hora elegida, con alarma. Si cambiás la frecuencia o se corre una fecha, volvé a agregarlo y borrá el anterior.</li>
           </ul>
         </details>
       </details>
-      <p class="note">Poné los días que te indicó tu médico. La app te recuerda la fecha: no sugiere dosis ni cambios.</p>
+      <p class="note">Anotá la dosis y los días que te indicó tu médico. La app los guarda y te recuerda la fecha: no sugiere dosis ni cambios.</p>
     </div>
 <div class="card" id="med-off" hidden>
       <h2>Medicación</h2>
@@ -3449,7 +3467,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <label class="toggle" for="md-med">Recordatorio de medicación<input type="checkbox" id="md-med"></label>
       <div class="edrow" id="md-med-f">
         <div class="field"><label for="md-medname">Qué es</label><input type="text" id="md-medname" maxlength="40"></div>
-        <div class="field"><label for="md-medevery">Cada cuántos días</label><input type="number" id="md-medevery" inputmode="numeric" min="1" max="60"></div>
+        <button class="ghost" type="button" id="md-medesq">Cambiar dosis y frecuencia</button>
       </div>
       <label class="toggle" for="md-trt" id="md-trt-l">Es terapia con testosterona<input type="checkbox" id="md-trt"></label>
       <div class="field" id="md-trt-f"><label for="md-trtstart">Cuándo empezaste el tratamiento</label><input type="date" id="md-trtstart"></div>
@@ -7154,8 +7172,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var w7=wavg(k,7),cur=w7.n?w7.v:cfg.prof.w0,g=cfg.prof.goal==="perder"?dd0.wGoal:cur,a=Math.floor(Math.min(cur,g)-3),b=Math.ceil(Math.max(cur,cfg.prof.w0)+3),xs=[],v=[];
       for(var w=a;w<=b;w++){xs.push(w+" kg");v.push(dots(tot,w,sx));}
       put("ch-dots",[el("span","Tu DOTS según el peso, con el mismo total","label"),lineChart({x:xs,s:[{v:v,noEnd:1,name:"DOTS"}],marks:[{i:Math.round(cur)-a,v:dots(tot,Math.round(cur),sx),label:"hoy"},{i:Math.round(g)-a,v:dots(tot,Math.round(g),sx),label:"meta"}].filter(function(m){return m.label==="hoy"||Math.round(g)!==Math.round(cur);}),h:140,aria:"DOTS en función del peso corporal"}),cap("Con las mismas marcas, bajar de peso sube el puntaje.")]);});
-    safe(function(){var tr=S.trt.slice().sort().slice(-9),iv=[],xs=[];for(var i=1;i<tr.length;i++){iv.push(diff(tr[i-1],tr[i]));xs.push(dShort(tr[i]));}var ev=Math.max(1,cfg.med.every||7);
-      put("ch-med",iv.length?[barChart({v:iv,x:xs,ref:[{y:ev,label:"cada "+ev}],cls:function(i,v){return v!==ev?"lt":"";},unit:" días",h:110,aria:"Días entre aplicaciones"}),cap("Días entre aplicaciones. Las barras claras se corrieron del intervalo.")]:null);});
+    safe(function(){var tr=S.trt.slice().sort().slice(-9),iv=[],xs=[],pr=[];for(var i=1;i<tr.length;i++){var pp=trPar(tr[i-1],tr[i]);pr.push(pp);iv.push(pp.n);xs.push(dShort(tr[i]));}var ev=pr.length&&pr.every(function(x){return x.e===pr[0].e;})?pr[0].e:0;
+      put("ch-med",iv.length?[barChart({v:iv,x:xs,ref:ev?[{y:ev,label:"cada "+ev}]:[],cls:function(i,v){return v!==pr[i].e?"lt":"";},unit:" días",h:110,aria:"Días entre aplicaciones"}),cap("Días entre aplicaciones. Las barras claras se corrieron de lo que tocaba en ese momento.")]:null);});
     safe(function(){var F=labFlags(),a=(S.labv||[]).filter(function(x){return x.k==="hto";}).sort(function(x,y){return x.d<y.d?-1:1;});
       put("ch-hto",a.length?[el("span","Hematocrito","label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.v;}),dots:1,fmt:function(v){return fv(v)+"%";}}],ref:[{y:50,label:"50",cls:"warn"},{y:54,label:"54",cls:"bad"}],h:130,aria:"Hematocrito en el tiempo"})]:null);});
     safe(function(){var b=bpDias().slice(-12);
@@ -7611,23 +7629,38 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Testosterona: controles ---------- */
   function addMonths(k,m){var d=parse(k);d.setMonth(d.getMonth()+m);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
   function diaF(k){return DIA[parse(k).getDay()]+" "+fdy(k);}
+  /* Lista de esquemas, del actual al primero, y el formulario. TEI: -1 anota un cambio, 0 o más corrige ese */
+  var TEI=-1;
+  function renderTE(){var L=trEsq(),u=$("te-list"),fo=u.contains(document.activeElement);u.textContent="";
+    for(var i=L.length-1;i>=0;i--)(function(i){var x=L[i],ha=L[i+1]?shift(L[i+1].d,-1):"",li=el("li"),t=el("div");t.appendChild(el("b",cap1(trTxt(x))+(x.q?"":", sin dosis anotada")));
+      t.appendChild(el("span",ha?(x.d?"Del "+fdy(x.d)+" al ":"Hasta el ")+fdy(ha):x.d?"Ahora, desde el "+fdy(x.d):"Ahora"));li.appendChild(t);
+      var b=el("button","Corregir","te-co");b.type="button";b.setAttribute("aria-label","Corregir: "+trTxt(x));b.addEventListener("click",function(){teAbre(i);});li.appendChild(b);
+      if(L.length>1)li.appendChild(delBtn("Borrar el esquema: "+trTxt(x),function(){var M=trEsq();M.splice(i,1);M[0].d="";teGuarda(M,"Borré ese esquema.");smFoco("med-con");}));u.appendChild(li);})(i);
+    if(fo)$("te-cam").focus();}
+  function teModo(){var w=$("te-m").value==="w";$("te-nf").hidden=w;$("te-w").hidden=!w;}
+  function teAbre(i){var L=trEsq(),x=L[i<0?L.length-1:i];TEI=i;$("te-tit").textContent=i<0?"Anotar un cambio":"Corregir este esquema";$("te-q").value=i<0?"":x.q;$("te-m").value=x.w?"w":"n";$("te-n").value=x.n&&i>=0?String(x.n):"";
+    $("te-w").querySelectorAll("input").forEach(function(c){c.checked=i>=0&&!!x.w&&x.w.indexOf(+c.value)>=0;});$("te-df").hidden=i===0;$("te-d").value=i<0?today():x.d;$("te-d").max=today();$("te-err").hidden=true;$("te-av").textContent="";teModo();$("te-form").hidden=false;$("te-cam").hidden=true;$("te-q").focus();}
+  function teCierra(){$("te-form").hidden=true;$("te-cam").hidden=false;}
+  function teGuarda(L,txt){var an=cfg.med,u=L[L.length-1];cfg.med=Object.assign({},cfg.med,{esq:L,every:u.n||Math.max(1,Math.round(7/u.w.length))});saveCfg();trSync();
+    toast(txt,{undo:function(){cfg.med=Object.assign({},cfg.med,{esq:an.esq||[],every:an.every});saveCfg();trSync();}});}
   function renderTrtApps(){var ul=$("trt-apps");ul.textContent="";var t=(S.trt||[]).slice().sort().reverse();$("trt-apps-d").hidden=!t.length;$("trt-apps-s").textContent="Historial ("+t.length+")";
     t.slice(0,60).forEach(function(d,i){var li=el("li");li.appendChild(el("span",fdy(d)));var nx=t[i+1],n=nx?diff(nx,d):0;li.appendChild(el("span",nx?"a "+(n===1?"1 día":"los "+n+" días"):"la primera","n"));
       li.appendChild(delBtn("Borrar la del "+fd(d),function(){trBorra(d);}));ul.appendChild(li);});}
   /* v32.47: una sola tarjeta para anotar, ver cuándo toca y configurar los avisos */
-  function renderMed(){var i=trInfo(),k=today(),ca="cada "+(i.ev===1?"día":i.ev+" días"),T=(S.trt||[]).filter(function(x){return x<=k;}).sort().slice(-9),iv=[];for(var q=1;q<T.length;q++)iv.push(diff(T[q-1],T[q]));
-    var ok=iv.filter(function(n){return Math.abs(n-i.ev)<=(i.ev>=5?1:0);}).length,sg=i.last?shift(i.last,i.ev):"";$("med-titulo").textContent=trName();
+  function renderMed(){var i=trInfo(),k=today(),ca=trCada(i.q)+(i.q.q?", "+i.q.q:""),co=i.q.q?",":"",T=(S.trt||[]).filter(function(x){return x<=k;}).sort().slice(-9),iv=[];for(var q=1;q<T.length;q++)iv.push(trPar(T[q-1],T[q]));
+    var ok=iv.filter(function(x){return x.ok;}).length,mg=iv.some(function(x){return x.e>=5;}),sg=i.last?i.next:"";$("med-titulo").textContent=trName();
     $("med-con").textContent=!i.last?"Anotá la última para saber cuándo toca la próxima.":i.hoy?"La de hoy ya está. La próxima, el "+diaF(sg)+".":i.dd===0?"Te toca hoy.":i.dd<0?"Te tocaba el "+diaF(i.next)+", hace "+(-i.dd)+(i.dd===-1?" día.":" días."):i.dd===1?"Te toca mañana, "+diaF(i.next)+".":"Te toca el "+diaF(i.next)+", en "+i.dd+" días.";
-    $("med-que").textContent=(!i.last?"Va "+ca+".":i.dd<0?"Va "+ca+" y la última fue el "+fdy(i.last)+". Si ya la hiciste, anotala con su fecha. Si te la salteaste, preguntale a tu médico cómo seguir y no dupliques la dosis.":"Va "+ca+(i.hoy?".":" y la última fue el "+fdy(i.last)+"."))+(i.dd>=0&&iv.length>=3?" De las últimas "+iv.length+", "+(ok===iv.length?"todas":ok)+(ok===1?" salió":" salieron")+" en fecha"+(i.ev>=5?", con un día de margen.":"."):"");
+    $("med-que").textContent=(!i.last?"Va "+ca+".":i.dd<0?"Va "+ca+co+" y la última fue el "+fdy(i.last)+". Si ya la hiciste, anotala con su fecha. Si te la salteaste, preguntale a tu médico cómo seguir y no dupliques la dosis.":"Va "+ca+(i.hoy?".":co+" y la última fue el "+fdy(i.last)+"."))+(i.fuera?" La última no cayó en uno de tus días: si no sabés cuándo va la próxima, preguntale a tu médico.":"")+(i.dd>=0&&iv.length>=3?" De las últimas "+iv.length+", "+(ok===iv.length?"todas":ok)+(ok===1?" salió":" salieron")+" en fecha"+(mg?", con un día de margen.":"."):"");
     var ti=$("med-tira"),n=i.last?diff(i.last,k):0;ti.textContent="";ti.hidden=!i.last||i.ev<3||i.ev>31;ti.classList.toggle("tarde",i.dd<0);if(!ti.hidden)for(var z=0;z<i.ev;z++)ti.appendChild(el("i",null,z<n?"on":""));
-    var h=$("trt-hoy"),due=!i.last||i.dd<=0;h.hidden=i.hoy;h.textContent=trtOn()?"Me la apliqué hoy":"Anotar la de hoy";h.className=due?"primary":"ghost";$("trt-undo").hidden=!i.hoy;$("trt-f").max=k;safe(renderTrtApps);}
+    var h=$("trt-hoy"),due=!i.last||i.dd<=0;h.hidden=i.hoy;h.textContent=trtOn()?"Me la apliqué hoy":"Anotar la de hoy";h.className=due?"primary":"ghost";$("trt-undo").hidden=!i.hoy;$("trt-f").max=k;safe(renderTrtApps);safe(renderTE);}
   function renderTRT(){var on=trtOn();$("trt-card").hidden=!on;if(!on)return;var k=today(),ts=trtStart(),st=ts&&ts.d,F=labFlags(),M=F.M;
     var last=M.hto?M.hto.d:null,nx=null,lbl="";
     if(st){var pts=[[3,"control de los 3 meses"],[6,"control de los 6 meses"],[12,"control del año"]];for(var y=2;y<=10;y++)pts.push([12*y,"control anual"]);
       for(var i=0;i<pts.length;i++){var dk=addMonths(st,pts[i][0]);if(!last||dk>shift(last,30)){nx=dk;lbl=pts[i][1];break;}}}
+    var LE=trEsq(),cbE=LE[LE.length-1].d;
     var ms=st?Math.floor(diff(st,k)/30.44):0,aud=(st?(ts.est?"Cuento desde la primera que anotaste, el "+fdy(st)+". Si empezaste antes, cargá la fecha en Más, en Controles de salud y extras.":"Empezaste el "+fdy(st)+(ms>0?", hace "+ms+(ms===1?" mes.":" meses."):".")):"");
     $("trt-c-next").textContent=nx?(diff(k,nx)<0?"Tenés atrasado el "+lbl+".":diff(k,nx)===0?"Hoy te toca el "+lbl+".":"El "+lbl+" te toca el "+fdy(nx)+"."):"Cargá cuándo empezaste para calcular tus controles.";
-    $("trt-c-next-sub").textContent=[nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",last?"Tu último hematocrito es del "+fdy(last)+".":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
+    $("trt-c-next-sub").textContent=[nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"Tu último hematocrito es del "+fdy(last)+".":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
     /* Punto medio entre aplicaciones: solo orienta la fecha de la muestra, y solo si el intervalo lo permite */
     var im=trInfo(),pm=$("trt-medio"),mk=im.last&&im.ev>=4&&(im.hoy||im.dd>0)?shift(im.last,Math.round(im.ev/2)):"";if(mk&&mk<k)mk="";pm.hidden=!mk;if(mk)pm.textContent="Si te vas a sacar sangre: con enantato o cipionato, el punto medio entre aplicaciones cae "+(mk===k?"hoy":"el "+diaF(mk))+". Confirmalo con tu médico.";
     var ul=$("trt-sem");ul.textContent="";
@@ -7890,8 +7923,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
     /* Medicación y suplementos */
     if(va("med")){var s4=sec("Medicación y suplementos");
-    if(cfg.mods&&cfg.mods.med){var ev=Math.max(1,cfg.med.every||7),ap=(S.trt||[]).filter(inP).sort(),md=cfg.med.start,des=md&&md>k0?md:k0,es=md&&md>k?0:Math.floor((diff(des,k)+1)/ev),mn=cfg.med.name||"Medicación";
-      s4.appendChild(el("p",mn+": cada "+(ev===1?"día":ev+" días")+(md?", desde el "+fdl(md):"")+". "+(ap.length?"Aplicaciones anotadas: "+ap.length+(es>=1?", de unas "+es+" esperadas":"")+" en el período.":"Sin aplicaciones anotadas en el período.")));
+    if(cfg.mods&&cfg.mods.med){var LE=trEsq(),qa=LE[LE.length-1],ap=(S.trt||[]).filter(inP).sort(),md=cfg.med.start,des=md&&md>k0?md:k0,es=md&&md>k?0:trEsper(des,k),mn=cfg.med.name||"Medicación";
+      s4.appendChild(el("p",mn+": "+trTxt(qa)+(qa.d||md?", desde el "+fdl(qa.d||md):"")+". "+(ap.length?"Aplicaciones anotadas: "+ap.length+(es>=1?", de unas "+es+" esperadas":"")+" en el período.":"Sin aplicaciones anotadas en el período.")));
+      for(var ie=LE.length-2;ie>=0;ie--){var fe=shift(LE[ie+1].d,-1);if(fe<k0)break;s4.appendChild(el("p","Antes, "+(LE[ie].d?"del "+fdl(LE[ie].d)+" al ":"hasta el ")+fdl(fe)+": "+trTxt(LE[ie])+"."));}
+      if(LE.length>1&&qa.d>=k0)PR.push(mn+": cambió el "+fdl(qa.d)+", de "+trTxt(LE[LE.length-2])+" a "+trTxt(qa)+".");
       if(ap.length)s4.appendChild(el("p","Fechas: "+ap.map(fdl).join(", ")+"."));PR.push(mn+": "+(ap.length?ap.length+(ap.length===1?" aplicación anotada":" aplicaciones anotadas")+(es>=1?", de unas "+es+" esperadas":"")+".":"sin aplicaciones anotadas en el período."));}
     var sp=spActive();if(sp.length)tbl(s4,["Suplemento","Días tomado"],sp.map(function(x){var n=0;for(var i=0;i<N;i++){var dd=days[shift(k,-i)];if(dd&&dd.sp&&dd.sp[x.k])n++;}return [x.n,n+" de "+N];}),1);}
     else if(repOn("med"))FL.push("medicación y suplementos");
@@ -8098,7 +8133,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- MÁS: controles ---------- */
   function renderMods(){var M=cfg.mods;["med","bp","waist","isak","labs","bike"].forEach(function(f){$("md-"+f).checked=!!M[f];});
     $("md-med-f").hidden=!M.med;$("md-trt-l").hidden=!M.med;$("md-trt-f").hidden=!trtOn();$("md-trt").checked=trtOn();setIf("md-trtstart",cfg.med.start||"");$("md-labs-f").hidden=!M.labs;$("md-bike-f").hidden=!M.bike;
-    setIf("md-medname",cfg.med.name||"");setIf("md-medevery",cfg.med.every||7);setIf("md-bikegoal",cfg.bikeGoal||"");
+    setIf("md-medname",cfg.med.name||"");setIf("md-bikegoal",cfg.bikeGoal||"");
     var ll=$("md-labslist"),sig=cfg.labsList.join("|");if(ll.dataset.sig!==sig){ll.textContent="";ll.dataset.sig=sig;var ul=el("ul",null,"log");
       cfg.labsList.forEach(function(n,i){var li=el("li");li.appendChild(el("span",n));var b=el("button","×");b.type="button";b.setAttribute("aria-label","Quitar "+n);
         b.addEventListener("click",function(){cfg.labsList.splice(i,1);saveCfg();});li.appendChild(b);ul.appendChild(li);});ll.appendChild(ul);}
@@ -8276,7 +8311,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     [/^(g-|o-|re-|rd-o)min$/,1,600,"La duración va de 1 a 600 minutos"],[/^(g-|o-|re-|rd-o)rpe$/,1,10,"El esfuerzo va de 1 a 10"],
     [/^pr-(sq|bp|dl)$/,0,699,"El récord va de 0 a 699 kg"],[/^z2$/,0,600,"El cardio suave va de 0 a 600 minutos"],[/^bs-fc$/,120,230,"La frecuencia cardíaca máxima va de 120 a 230"],
     [/^bs-ev-km$/,10,600,"La distancia va de 10 a 600 km"],[/^cal-(palma|puno)$/,50,400,"Los gramos van de 50 a 400"],[/^pf-agua$/,0.5,8,"El agua va de 0,5 a 8 litros por día"],
-    [/^md-medevery$/,1,60,"Los días van de 1 a 60"],[/^md-bikegoal$/,10,1000,"La meta va de 10 a 1.000 km"],[/^pz-/,1,99999999,"El precio tiene que ser mayor que 0"],
+    [/^md-bikegoal$/,10,1000,"La meta va de 10 a 1.000 km"],[/^pz-/,1,99999999,"El precio tiene que ser mayor que 0"],
     [/^pb-\d+-g\d+$/,1,2999,"Los gramos van de 1 a 2.999"],[/^rd-peso$/,30,300,"El peso tiene que estar entre 30 y 300 kg"],[/^rd-sueno$/,0,16,"Las horas de sueño van de 0 a 16"],[/^spm-(per|ev)-/,0.01,99999,"Tiene que ser un número mayor que 0"]];
   function rngOf(e){return e&&e.type==="number"&&e.id?RNG.filter(function(r){return r[0].test(e.id);})[0]:null;}
   document.addEventListener("focusin",function(ev){if(rngOf(ev.target))ev.target._prev=ev.target.value;});
@@ -8428,7 +8463,18 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("trt-undo").addEventListener("click",function(){trBorra(today());smFoco("med-con");});
   $("trt-f-ok").addEventListener("click",function(){var d=$("trt-f").value,m=!DKEY.test(d)?"Elegí la fecha.":d>today()?"La fecha no puede ser futura.":S.trt.indexOf(d)>=0?"Esa fecha ya está anotada.":"";$("trt-err").textContent=m;$("trt-err").hidden=!m;if(m){$("trt-f").focus();return;}
     $("trt-f").value="";$("trt-otro").open=false;trPon(d);smFoco("med-con");});
-  $("med-act").addEventListener("click",function(){cfg.mods.med=true;saveCfg();trSync();$("med-esq").open=true;reveal($("tr-name"),"salud");});
+  [1,2,3,4,5,6,0].forEach(function(v){var l=el("label"),c=el("input");c.type="checkbox";c.value=String(v);c.id="te-w"+v;l.appendChild(c);l.appendChild(el("span",cap1(DIA[v])));$("te-w").appendChild(l);});
+  $("te-cam").addEventListener("click",function(){teAbre(-1);});$("te-m").addEventListener("change",teModo);
+  $("te-no").addEventListener("click",function(){teCierra();$("te-cam").focus();});
+  $("te-form").addEventListener("keydown",function(e){if(e.key==="Enter"&&/^te-[qn]$/.test(e.target.id)){e.preventDefault();$("te-ok").click();}});
+  $("te-ok").addEventListener("click",function(){var L=trEsq(),i=TEI,w=$("te-m").value==="w",o={d:"",q:$("te-q").value.trim()},d=$("te-d").value,k=today(),mal=function(t,id){$("te-err").textContent=t;$("te-err").hidden=false;$(id).focus();};
+    if(w){o.w=[].filter.call($("te-w").querySelectorAll("input"),function(c){return c.checked;}).map(function(c){return +c.value;});if(!o.w.length)return mal("Elegí al menos un día de la semana.","te-w1");}
+    else{var n=$("te-n").value.trim();if(!/^\d{1,2}$/.test(n)||+n<1||+n>60)return mal("Poné un número de días entero, de 1 a 60. Si no es parejo, elegí días fijos de la semana.","te-n");o.n=+n;}
+    if(i!==0){var a=L[i<0?L.length-1:i-1],z=i<0?null:L[i+1];if(!DKEY.test(d))return mal("Elegí desde qué día.","te-d");if(d>k)return mal("La fecha no puede ser futura. Anotalo el día que empieces.","te-d");
+      if(a.d&&d<=a.d)return mal("El esquema anterior empezó el "+fdy(a.d)+". Elegí una fecha posterior o corregí ese.","te-d");if(z&&d>=z.d)return mal("El siguiente empezó el "+fdy(z.d)+". Elegí una fecha anterior.","te-d");o.d=d;}
+    if(i<0){if(trTxt(L[L.length-1])===trTxt(o))return mal("Es igual al esquema que ya tenés.","te-q");L.push(o);}else L[i]=o;
+    teCierra();teGuarda(L,i<0?"Anoté el cambio desde el "+fdy(d)+".":"Corregí el esquema.");$("te-av").textContent="Si usás el calendario del teléfono, volvé a agregarlo y borrá el evento anterior.";smFoco("med-con");});
+  $("med-act").addEventListener("click",function(){cfg.mods.med=true;saveCfg();trSync();$("med-do").open=$("med-esq").open=true;reveal($("tr-name"),"salud");});
   function porFecha(x,y){return x.d<y.d?-1:x.d>y.d?1:0;}
   function salQuita(f,o){var L=S[f],i=L.indexOf(o);if(i<0){var j=JSON.stringify(o);L.forEach(function(x,q){if(JSON.stringify(x)===j)i=q;});}if(i>=0)L.splice(i,1);}
   function bpPon(o){S.bp.push(o);S.bp.sort(porFecha);saveSalud();toast("Guardé la presión "+o.s+"/"+o.di+(o.d===today()?"":" del "+fdy(o.d))+".",{undo:function(){salQuita("bp",o);$("bp-ok").textContent="";saveSalud();}});}
@@ -8558,7 +8604,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("bc-save").addEventListener("click",function(){if(!BCR)return;var ev=BCR;$("bc-in").querySelectorAll("input").forEach(function(x){x.value="";});$("bc-w").value="";$("bc-f").value="";$("bc-otro").open=false;isGuarda(ev);calcBC();if(cfg.mods.isak){smFoco("is-con");return;}smFoco("bc-con");
     var m=$("bc-ok");m.hidden=false;m.textContent="Guardada en tus evaluaciones. Activá «Evaluaciones de composición corporal» en Más para ver qué cambió.";setTimeout(function(){m.hidden=true;},5000);});
   $("md-medname").addEventListener("change",function(){cfg.med.name=$("md-medname").value.trim()||"Medicación";saveCfg();trSync();});
-  $("md-medevery").addEventListener("change",function(){var v=parseInt($("md-medevery").value,10);if(v>=1&&v<=60){cfg.med.every=v;saveCfg();trSync();}});
+  $("md-medesq").addEventListener("click",function(){reveal($("te-cam"),"salud");});
   $("md-bikegoal").addEventListener("change",function(){var v=parseInt($("md-bikegoal").value,10);if(v>=10&&v<=1000){cfg.bikeGoal=v;saveCfg();}});
   $("md-labadd").addEventListener("click",function(){var v=$("md-labnew").value.trim();if(!v||cfg.labsList.indexOf(v)>=0)return;cfg.labsList.push(v);$("md-labnew").value="";saveCfg();});
   $("md-spadd").addEventListener("click",function(){var d=$("md-spd").value,n=$("md-spn").value.trim();if(!d)return;cfg.special=cfg.special.filter(function(x){return x.d!==d;});cfg.special.push({d:d,note:n||"Día especial"});$("md-spd").value="";$("md-spn").value="";saveCfg();});
@@ -8730,7 +8776,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.51";
+  var APPV="32.52";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8784,7 +8830,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       return an?{v:ok+" de "+an,s:"días cumplidos, sin contar hoy",kd:"cal",go:"na-card"}:{v:"–",s:"Todavía no hay días anotados.",kd:"cal",go:"qa-txt"};}
     if(key==="semana"){var sk=0,n=0,tg=0;for(var j=1;j<=7;j++){var kj=shift(k,-j),dj=days[kj];if(dj&&Array.isArray(dj.e)&&dj.e.length){var tj=tgt(kj);sk+=sum(dj).k;tg+=(tj.min+tj.max)/2;n++;}}
       return n?{v:fmt(sk/n)+" kcal",s:"promedio de "+n+(n===1?" día":" días")+"; objetivo "+fmt(tg/n),kd:"dec",go:"na-card"}:{v:"–",s:"Sin comidas anotadas en los 7 días anteriores.",kd:"dec",go:"qa-txt"};}
-    if(key==="salud"){var parts=[];if(cfg.mods&&cfg.mods.med&&S.trt.length){var tr=S.trt.slice().sort(),last=tr[tr.length-1],nx=shift(last,Math.max(1,cfg.med.every||7)),dd=diff(k,nx);parts.push((cfg.med.name||"Medicación")+": "+(dd<0?"atrasada "+(-dd)+(dd===-1?" día":" días"):dd===0?"toca hoy":"en "+dd+(dd===1?" día":" días")));}
+    if(key==="salud"){var parts=[];if(cfg.mods&&cfg.mods.med&&S.trt.length){var dd=trInfo().dd;parts.push((cfg.med.name||"Medicación")+": "+(dd<0?"atrasada "+(-dd)+(dd===-1?" día":" días"):dd===0?"toca hoy":"en "+dd+(dd===1?" día":" días")));}
       var bp=S.bp.slice().sort(function(a,b){return a.d<b.d?-1:1;}).pop();if(bp)parts.push("presión "+bp.s+"/"+bp.di+" el "+fd(bp.d));
       return parts.length?{v:parts[0],s:parts.slice(1).join(" · ")||"Sin presión anotada.",kd:"med",go:parts.length>1||!bp?"med-card":"bp-card"}:{v:"–",s:"Sin medicación ni presión anotadas.",kd:"med",go:"bp-card"};}
     if(key==="entreno"){var d0=days[k],sp=splitOf(d0,k),inf=dayInfo(sp),g=d0&&d0.g&&d0.g.s===sp?d0.g:null,dn=inf.ex.filter(function(x,i){return exOf(g,i,x[0]).done;}).length;
@@ -8990,7 +9036,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
@@ -10429,7 +10475,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var CMDX=[["Proteína: tu objetivo en gramos por kilo de masa magra","pf-protFFM","mas","proteina gramos kilo masa magra objetivo meta cambiar"],["Frases: motivadoras, duras o sin frases","px-fr","mas","frase motivacion motivar duro tono sargento"],["Anotar rápido: escribir, dictar o sacar foto de lo que comí","qa-txt","hoy","foto camara dictar escribir anotar rapido comida plato"],["Recetario: todas las recetas de mis planes","rc-q","hoy","receta recetas recetario plan comida ingredientes"],["Personalización: tu nombre y el saludo","px-name","mas","nombre saludo hola personalizar llamar"],["Qué comer ahora: recetas de mis planes con porción","rc-card","hoy","receta recetario sugerencia comida horario porcion menu proteina falta"],["Anotar alimentos por gramos (calcula calorías y macros)","qa-txt","hoy","comer comida registrar kcal calorias macros proteina gramos alimento"],["Crear un alimento propio desde la etiqueta","fo-n","hoy","etiqueta nutricional marca producto"],["Pantalla simple: la serie que toca y los tildes","rq-t","rapido","hoy rapido tildar tildes ejercicios atajo widget icono"],["Leer la etiqueta con una foto, en el teléfono","fo-photo2","hoy","foto etiqueta tabla nutricional leer sin internet tesseract"],["Saltos de peso: mancuernas, máquinas y poleas","ld-db","entreno","salto peso redondear mancuernas maquina placas polea discos sugerencia carga"],["Tipos de serie y superseries","g-lista","entreno","serie calentamiento descendente drop set al fallo superserie biserie"],["Plan alimentario del día","comidas","hoy","plan comidas"],["Registrar peso, sueño y frecuencia cardíaca","peso","hoy","pesaje balanza dormir dormi pulso pese kg kilos hoy"],["Agua, pasos y suplementos de hoy","agua","hoy","agua vaso litros tome tomar hidratacion caminar camine creatina suplementos tildar"],
     ["Entrenar paso a paso (modo foco)","fx-go","entreno","concentracion rutina series foco voz"],["Temporizador de descanso","rt-card","entreno","pausa cronometro"],
     ["Descargar o importar una copia de mis datos","dt-exp","mas","respaldo backup exportar importar json cifrar contraseña"],["Dieta después de una cirugía de vesícula: etapas, grasa y planes","pq-card","nutricion","vesicula vesícula cirugia cirugía operacion operación colecistectomia postoperatorio grasa etapas dieta recuperacion"],["Historial de un ejercicio: cada sesión con su mejor serie","rh-sel","entreno","historial ejercicio sesiones anteriores progreso evolucion mejor serie record 1rm"],["Planilla para Excel o Google Sheets","csv-rng","mas","planilla excel sheets google csv exportar tabla hoja calculo graficos libreoffice"],["Letra grande, alto contraste y lectura fácil","a11y-card","mas","accesibilidad vista tamaño"],
-    ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
+    ["Medicación y testosterona","med-card","salud","trt inyeccion aplicacion hormona"],["Medicación: cambiar la dosis o la frecuencia","te-cam","salud","trt testosterona esquema dias semana intervalo mg bajar subir dosis frecuencia"],["Cargar un análisis de sangre","labs-card","salud","laboratorio hematocrito colesterol creatinina"],
     ["Elegir una rutina de la biblioteca","lib-card","entreno","programa entrenamiento 531 fullbody"],["Lista de compras de la semana","shop-sub","nutricion","supermercado"],
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
     ["Entrenador semanal: qué cambiar la semana que viene","coach-card","salud","entrenador semanal ajustes cambios consejos analizar semana mejorar propuesta"],["A qué hora conviene entrenar según el clima","cl-card","entreno","clima tiempo temperatura calor frio lluvia tormenta viento uv horario hora pronostico salir correr bici"],["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
@@ -10966,16 +11012,36 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trName(){var n=String(cfg.med&&cfg.med.name||"").trim();return n&&n!=="Medicación"?n:trtOn()?"Testosterona":"Medicación";}
   function trCosa(){return trtOn()?"la aplicación":"la medicación";}
   function trLast(){var t=(S.trt||[]).filter(function(x){return DKEY.test(x)&&x<=today();}).sort();return t.length?t[t.length-1]:null;}
-  function trInfo(k){k=k||today();var last=trLast(),ev=trEvery();if(!last)return {last:null,next:null,dd:null,ev:ev,hoy:false};var nx=shift(last,ev);return {last:last,next:nx,dd:diff(k,nx),ev:ev,hoy:last===k};}
+  /* v32.52: cada esquema con su dosis y desde cuándo, para no medir lo de antes con la frecuencia de ahora.
+     cfg.med.esq=[{d,n,w,q}]: d desde qué día ("" el primero), n cada cuántos días o w días de la semana (0 domingo), q la dosis tal como se escribió.
+     Sin esa lista vale cfg.med.every, que se mantiene al día por si otro dispositivo tiene una versión anterior */
+  function trEsq(){var L=(cfg.med&&Array.isArray(cfg.med.esq)?cfg.med.esq:[]).filter(function(x){return isObj(x)&&(!x.d||DKEY.test(x.d));}).map(function(x){var o={d:x.d||"",q:typeof x.q==="string"?x.q.trim().slice(0,30):""},w=Array.isArray(x.w)?x.w.filter(function(v,i,a){return v>=0&&v<=6&&v%1===0&&a.indexOf(v)===i;}):[];
+      if(w.length)o.w=w.sort(function(a,b){return (a+6)%7-(b+6)%7;});else if(x.n>=1&&x.n<=60&&x.n%1===0)o.n=x.n;else return null;return o;}).filter(Boolean).sort(porFecha);
+    if(!L.length)return [{d:"",q:"",n:trEvery()}];L[0].d="";return L;}
+  function trEn(k){var L=trEsq(),q=L[0];L.forEach(function(x){if(x.d<=k)q=x;});return q;}
+  function trCada(q){if(!q.w)return "cada "+(q.n===1?"día":q.n+" días");if(q.w.length===7)return "todos los días";
+    return "los "+q.w.map(function(v){return DIA[v]+(v===0||v===6?"s":"");}).join(", ").replace(/, ([^,]*)$/," y $1");}
+  function trTxt(q){return (q.q?q.q+", ":"")+trCada(q);}
+  /* Cuándo toca la siguiente a la del día a. Un esquema que empezó después no reclama fechas de antes de empezar.
+     Con días fijos, si la última fue la víspera de uno de ellos, esa ya cuenta: no se piden dos días seguidos */
+  function trDebe(a,q){if(!q.w){var nx=shift(a,q.n);return q.d&&nx<q.d?q.d:nx;}
+    var es=function(k){return q.w.indexOf(parse(k).getDay())>=0;},z=shift(a,1),n=0;if(q.d&&z<q.d)z=q.d;while(!es(z)&&n++<7)z=shift(z,1);
+    if(diff(a,z)===1&&!es(a)){var y=shift(z,1);n=0;while(!es(y)&&n++<7)y=shift(y,1);if(diff(z,y)>1)z=y;}return z;}
+  /* Entre dos anotadas: días que pasaron, los que correspondían y si salió en fecha */
+  function trPar(a,b){var e=diff(a,trDebe(a,trEn(b))),n=diff(a,b);return {n:n,e:e,ok:Math.abs(n-e)<=(e>=5?1:0)};}
+  /* Cuántas correspondían de un día a otro, sumando lo de cada esquema */
+  function trEsper(a,b){var c=0;for(var L=trEsq(),i=0;i<L.length;i++){var x=L[i],de=x.d>a?x.d:a,ha=L[i+1]&&shift(L[i+1].d,-1)<b?shift(L[i+1].d,-1):b,t=diff(de,ha)+1;if(t<=0)continue;if(!x.w){c+=t/x.n;continue;}for(var j=0;j<t;j++)if(x.w.indexOf(parse(shift(de,j)).getDay())>=0)c++;}return Math.floor(c+1e-9);}
+  function trInfo(k){k=k||today();var last=trLast(),q=trEn(k);if(!last)return {last:null,next:null,dd:null,ev:q.n||0,hoy:false,q:q};var nx=trDebe(last,q);
+    return {last:last,next:nx,dd:diff(k,nx),ev:diff(last,nx),hoy:last===k,q:q,fuera:!!q.w&&last>=q.d&&q.w.indexOf(parse(last).getDay())<0};}
   function trSet(k){if(!DKEY.test(k)||k>today())return false;if(S.trt.indexOf(k)<0){S.trt.push(k);S.trt.sort();}saveSalud();opLog("trt","Aplicación anotada: "+fd(k));trSync();return true;}
   function trDue(){if(!cfg.mods.med)return false;var i=trInfo();return !!i.next&&i.dd<=0&&!i.hoy;}
   function renderTR(){var on=trtOn();$("tr-on").checked=on;
     if(document.activeElement!==$("tr-name"))$("tr-name").value=cfg.med.name&&cfg.med.name!=="Medicación"?cfg.med.name:"";
-    if(document.activeElement!==$("tr-every"))$("tr-every").value=String(trEvery());if(document.activeElement!==$("tr-hora"))$("tr-hora").value=trHora();
+    if(document.activeElement!==$("tr-hora"))$("tr-hora").value=trHora();
     var i=trInfo(),st=trNotifState();$("tr-notif").checked=!!cfg.med.aviso&&st==="granted";$("tr-notif").disabled=st==="none";$("tr-notif-st").textContent=trNotifTxt(st);
     var g=$("tr-gcal");if(i.next){g.href=trGcal(i);g.removeAttribute("aria-disabled");}else{g.href="#";g.setAttribute("aria-disabled","true");}$("tr-ics").disabled=!i.next;}
   function renderTrHoy(){var t=$("tr-tip");if(!t)return;var due=trDue();t.hidden=!due;if(!due)return;var i=trInfo();
-    $("tr-tip-t").textContent=(i.dd===0?"Hoy te toca "+trCosa():trCosa().replace("l","L")+" está atrasada "+(-i.dd)+(i.dd===-1?" día":" días"))+" ("+trName()+", cada "+(i.ev===1?"día":i.ev+" días")+").";$("tr-tip-ok").textContent=trtOn()?"Ya me la apliqué":"Anotar la de hoy";}
+    $("tr-tip-t").textContent=(i.dd===0?"Hoy te toca "+trCosa():trCosa().replace("l","L")+" está atrasada "+(-i.dd)+(i.dd===-1?" día":" días"))+" ("+trName()+", "+trCada(i.q)+").";$("tr-tip-ok").textContent=trtOn()?"Ya me la apliqué":"Anotar la de hoy";}
   /* Notificaciones: solo si el navegador las permite (no dentro de Claude). */
   function trNotifState(){if(typeof Notification==="undefined")return "none";return Notification.permission==="granted"?"granted":Notification.permission==="denied"?"denied":"default";}
   function trNotifTxt(st){if(st==="none")return "Este navegador no muestra notificaciones. Usá el calendario.";if(st==="denied")return "Las notificaciones están bloqueadas para esta página. Activalas en los ajustes del navegador o usá el calendario.";
@@ -10993,19 +11059,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trCacheMark(key){try{if("caches" in window)caches.open("rd-aviso").then(function(c){return c.put("./avisado.json",new Response(JSON.stringify({key:key})));}).catch(function(){});}catch(e){}}
   /* Calendario: Google Calendar con repetición, o un .ics para cualquier otro */
   function trStamp(k,hm){return k.replace(/-/g,"")+"T"+hm.replace(":","")+"00";}
-  function trCalStart(i){return i.hoy?shift(i.last,i.ev):i.dd<0?today():i.next;}
+  function trCalStart(i){var st=i.hoy||i.dd>=0?i.next:today();if(i.q.w)for(var n=0;n<7&&i.q.w.indexOf(parse(st).getDay())<0;n++)st=shift(st,1);return st;}
+  function trRule(q){return "RRULE:FREQ="+(q.w?"WEEKLY;BYDAY="+q.w.map(function(v){return ["SU","MO","TU","WE","TH","FR","SA"][v];}).join(","):"DAILY;INTERVAL="+q.n);}
   function trGcal(i){var st=trCalStart(i),hh=trHora().split(":"),d=parse(st);d.setHours(+hh[0],+hh[1]+30,0,0);var pad=function(n){return String(n).padStart(2,"0");},
       a=trStamp(st,trHora()),end=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00";
-    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((trtOn()?"Aplicación: ":"Medicación: ")+trName())+"&dates="+a+"/"+end+"&recur="+encodeURIComponent("RRULE:FREQ=DAILY;INTERVAL="+i.ev)+"&details="+encodeURIComponent("Cada "+i.ev+(i.ev===1?" día":" días")+". Recordatorio de Rinde Diario: anotala en la app el día que lo hagas.");}
-  function trIcs(i){var st=trCalStart(i),a=trStamp(st,trHora()),uid="rd-trt-"+st+"-"+i.ev+"@rinde-diario",now=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
-    return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rinde Diario//TRT//ES","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+now,"DTSTART:"+a,"DURATION:PT30M","RRULE:FREQ=DAILY;INTERVAL="+i.ev,
-      "SUMMARY:"+(trtOn()?"Aplicación: ":"Medicación: ")+trName().replace(/[,;\\]/g," "),"DESCRIPTION:Cada "+i.ev+" días. Recordatorio de Rinde Diario.","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Te toca "+trCosa(),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")+"\r\n";}
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent((trtOn()?"Aplicación: ":"Medicación: ")+trName())+"&dates="+a+"/"+end+"&recur="+encodeURIComponent(trRule(i.q))+"&details="+encodeURIComponent(cap1(trCada(i.q))+". Recordatorio de Rinde Diario: anotala en la app el día que lo hagas.");}
+  function trIcs(i){var st=trCalStart(i),a=trStamp(st,trHora()),uid="rd-trt-"+st+"-"+(i.q.w?"s"+i.q.w.join(""):i.q.n)+"@rinde-diario",now=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+    return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rinde Diario//TRT//ES","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+now,"DTSTART:"+a,"DURATION:PT30M",trRule(i.q),
+      "SUMMARY:"+(trtOn()?"Aplicación: ":"Medicación: ")+trName().replace(/[,;\\]/g," "),"DESCRIPTION:"+cap1(trCada(i.q)).replace(/,/g,"\\,")+". Recordatorio de Rinde Diario.","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Te toca "+trCosa(),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")+"\r\n";}
   function trDownload(name,txt){var msg=$("tr-cal-st"),blob=function(){try{var u=URL.createObjectURL(new Blob([txt],{type:"text/calendar"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},1500);msg.textContent="Archivo descargado. Abrilo para agregarlo a tu calendario.";}catch(e){msg.textContent="No se pudo descargar acá. Usá «Agregar a Google Calendar».";}};
     var go=window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null);
     go.then(function(dl){if(!dl){blob();return;}return dl.save({filename:name,data:txt}).then(function(){msg.textContent="Archivo descargado. Abrilo para agregarlo a tu calendario.";},function(e){msg.textContent=e&&e.code==="declined"?"Descarga cancelada.":"No se pudo descargar acá. Usá «Agregar a Google Calendar».";});}).catch(blob);}
   $("tr-on").addEventListener("change",function(){var on=$("tr-on").checked;cfg.med=Object.assign({},cfg.med,{trt:on});if(on&&(!cfg.med.name||cfg.med.name==="Medicación"))cfg.med.name="Testosterona";saveCfg();trSync();});
   $("tr-name").addEventListener("change",function(){cfg.med=Object.assign({},cfg.med,{name:$("tr-name").value.trim()||(trtOn()?"Testosterona":"Medicación")});saveCfg();trSync();});
-  $("tr-every").addEventListener("change",function(){var v=parseInt($("tr-every").value,10),er=$("tr-err");if(!(v>=1&&v<=60)){er.hidden=false;er.textContent="Poné un número de días entre 1 y 60.";return;}er.hidden=true;cfg.med=Object.assign({},cfg.med,{every:v});saveCfg();trSync();});
   $("tr-hora").addEventListener("change",function(){var v=$("tr-hora").value;if(!TRH.test(v))return;cfg.med=Object.assign({},cfg.med,{hora:v});saveCfg();trSync();});
   $("tr-tip-ok").addEventListener("click",function(){trPon(today());});
   $("tr-notif").addEventListener("change",function(){var cb=$("tr-notif");if(!cb.checked){cfg.med=Object.assign({},cfg.med,{aviso:false});saveCfg();trSync();return;}
