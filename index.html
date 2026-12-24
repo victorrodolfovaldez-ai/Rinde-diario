@@ -1811,6 +1811,12 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 #trt-sem .pill{min-height:0;padding:1px 9px;font-size:13px;line-height:1.5}
 @media(min-width:900px){#med-card>.primary,#med-card>.ghost,#trt-otro,#trt-apps-d,#med-esq{max-width:640px;width:100%}}
 @media (forced-colors:active){.med-tira i.on{background:Highlight}}
+/* v32.48: qué cambió entre dos evaluaciones. Una barra a cada lado del centro: a la izquierda baja, a la derecha sube */
+.is-dif{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;max-width:640px;margin:4px 0}.is-dif[hidden]{display:none}.is-dif b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.is-t{position:relative;height:22px;border-radius:4px;background:var(--surface-2)}.is-t::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--muted)}.is-t i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--accent)}.is-t i.g{background:var(--warn)}
+#is-panel input[aria-invalid="true"]{border-color:var(--bad)}#is-panel .row3{align-items:end}#is-panel[open]{display:grid;gap:12px}#is-panel>*,#i-pl-w>*{min-width:0;margin-top:0;margin-bottom:0}#i-pl-w[open]>*+*{margin-top:12px}#is-panel[open]::details-content{display:contents}#i-add{width:100%;min-height:48px}#ch-isak:empty,#ch-comp:empty{display:none}
+@media(min-width:900px){#is-panel,#is-vs-w,#is-evo,#is-det,#is-mas{max-width:640px;width:100%}}
+@media (forced-colors:active){.is-t i{background:Highlight}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2938,37 +2944,44 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
     </div>
 <div class="card" id="isak-card">
       <h2>Evaluaciones de composición corporal</h2>
-      <div class="chbox" id="ch-isak"></div>
-      <div class="chbox" id="ch-comp"></div>
-      <div class="isak-pl" id="isak-pl" hidden></div>
-      <div class="soma-w" id="soma-w" hidden></div>
-      <details class="more"><summary>Ver evaluaciones anteriores</summary><div class="tbl"><table><thead><tr><th>Fecha</th><th class="num">Peso</th><th class="num">% grasa</th><th class="num">Σ 6 pliegues</th></tr></thead><tbody id="isak-list"></tbody></table></div></details>
-      <div class="row3">
-        <div class="field"><label for="i-peso">Peso, kg</label><input type="number" id="i-peso" inputmode="decimal" step="0.1"></div>
-        <div class="field"><label for="i-g">% grasa</label><input type="number" id="i-g" inputmode="decimal" step="0.01"></div>
-        <div class="field"><label for="i-s6">Σ 6, mm</label><input type="number" id="i-s6" inputmode="decimal" step="0.5"></div>
-      </div>
+      <p class="lv-con" id="is-con"></p>
+      <div class="is-dif" id="is-dif" hidden></div>
+      <p class="sm-que" id="is-que"></p>
+      <p class="note" id="is-nota" hidden>La masa magra es músculo, agua y huesos. Una diferencia de menos de 1 kg entra en el margen de la medición: la tomo como igual. Compará evaluaciones hechas con el mismo método.</p>
+      <div class="field" id="is-vs-w" hidden><label for="is-vs">Comparar con la evaluación del</label><select id="is-vs"></select></div>
+      <details class="lv-panel" id="is-panel"><summary>Cargar una evaluación</summary>
       <div class="field"><label for="i-d">Fecha de la evaluación</label><input type="date" id="i-d"></div>
+      <div class="row3">
+        <div class="field"><label for="i-peso">Peso, kg</label><input type="text" id="i-peso" inputmode="decimal" autocomplete="off" maxlength="6" aria-describedby="i-peso-n"></div>
+        <div class="field"><label for="i-g">% de grasa</label><input type="text" id="i-g" inputmode="decimal" autocomplete="off" maxlength="6"></div>
+        <div class="field"><label for="i-s6">6 pliegues, mm</label><input type="text" id="i-s6" inputmode="decimal" autocomplete="off" maxlength="6"></div>
+      </div>
+      <p class="note" id="i-peso-n"></p>
+      <div class="lib-btns"><button class="ghost" type="button" id="i-calc">Calcular el % con pliegues</button><button class="ghost" type="button" id="i-foto">Leer una foto o PDF del informe</button></div>
       <details class="more" id="i-pl-w"><summary>Pliegues, masa muscular y somatotipo (opcional)</summary>
         <p class="note">Copialos de tu informe. Si cargás los seis, la suma se calcula sola.</p>
         <div class="row3">
-          <div class="field"><label for="i-pl-tr">Tríceps, mm</label><input type="number" id="i-pl-tr" inputmode="decimal" step="0.5"></div>
-          <div class="field"><label for="i-pl-se">Subescapular, mm</label><input type="number" id="i-pl-se" inputmode="decimal" step="0.5"></div>
-          <div class="field"><label for="i-pl-si">Supraespinal, mm</label><input type="number" id="i-pl-si" inputmode="decimal" step="0.5"></div>
-          <div class="field"><label for="i-pl-ab">Abdominal, mm</label><input type="number" id="i-pl-ab" inputmode="decimal" step="0.5"></div>
-          <div class="field"><label for="i-pl-mu">Muslo, mm</label><input type="number" id="i-pl-mu" inputmode="decimal" step="0.5"></div>
-          <div class="field"><label for="i-pl-pa">Pantorrilla, mm</label><input type="number" id="i-pl-pa" inputmode="decimal" step="0.5"></div>
+          <div class="field"><label for="i-pl-tr">Tríceps, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-tr" inputmode="decimal"></div>
+          <div class="field"><label for="i-pl-se">Subescapular, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-se" inputmode="decimal"></div>
+          <div class="field"><label for="i-pl-si">Supraespinal, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-si" inputmode="decimal"></div>
+          <div class="field"><label for="i-pl-ab">Abdominal, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-ab" inputmode="decimal"></div>
+          <div class="field"><label for="i-pl-mu">Muslo, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-mu" inputmode="decimal"></div>
+          <div class="field"><label for="i-pl-pa">Pantorrilla, mm</label><input type="text" autocomplete="off" maxlength="6" id="i-pl-pa" inputmode="decimal"></div>
         </div>
-        <div class="field"><label for="i-mm">Masa muscular, kg</label><input type="number" id="i-mm" inputmode="decimal" step="0.1"></div>
+        <div class="field"><label for="i-mm">Masa muscular, kg</label><input type="text" autocomplete="off" maxlength="6" id="i-mm" inputmode="decimal"></div>
         <p class="note">Somatotipo, como figura en tu informe (por ejemplo 3,7 - 7,3 - 0,1).</p>
         <div class="row3">
-          <div class="field"><label for="i-so-e">Endomorfia</label><input type="number" id="i-so-e" inputmode="decimal" step="0.01"></div>
-          <div class="field"><label for="i-so-m">Mesomorfia</label><input type="number" id="i-so-m" inputmode="decimal" step="0.01"></div>
-          <div class="field"><label for="i-so-c">Ectomorfia</label><input type="number" id="i-so-c" inputmode="decimal" step="0.01"></div>
+          <div class="field"><label for="i-so-e">Endomorfia</label><input type="text" autocomplete="off" maxlength="6" id="i-so-e" inputmode="decimal"></div>
+          <div class="field"><label for="i-so-m">Mesomorfia</label><input type="text" autocomplete="off" maxlength="6" id="i-so-m" inputmode="decimal"></div>
+          <div class="field"><label for="i-so-c">Ectomorfia</label><input type="text" autocomplete="off" maxlength="6" id="i-so-c" inputmode="decimal"></div>
         </div>
       </details>
-      <p class="err" id="i-err" hidden></p>
-      <button class="ghost" type="button" id="i-add">Agregar evaluación</button>
+      <p class="err" id="i-err" role="alert" hidden></p>
+      <button class="primary" type="button" id="i-add">Guardar la evaluación</button>
+      </details>
+      <details class="more" id="is-evo"><summary>Evolución</summary><div class="chbox" id="ch-isak"></div><div class="chbox" id="ch-comp"></div></details>
+      <details class="more" id="is-det"><summary>Pliegues, músculo y somatotipo</summary><div class="isak-pl" id="isak-pl" hidden></div><div class="soma-w" id="soma-w" hidden></div></details>
+      <details class="more" id="is-mas"><summary id="is-mas-t">Evaluaciones</summary><ul class="log" id="isak-list"></ul></details>
     </div>
 <div class="card" id="bc-card">
       <h2>Calculadora de composición corporal<span class="kd kd-est">Estimación</span></h2>
@@ -4088,8 +4101,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     box.appendChild(el("p",t,"note"));
     box.appendChild(el("p","El primer número sube con la grasa, el segundo con el músculo y el hueso en relación con la altura, y el tercero cuanto más delgado y alargado es el cuerpo. El punto más grande es tu última evaluación; los más chicos, las anteriores.","note"));}
   function plDelta(a,b){var d=a-b,lim=Math.max(1,b*0.05);return Math.abs(d)<lim?0:d;}
-  function renderIsakPl(){var di=$("i-d");if(di){di.max=today();if(!di.value&&document.activeElement!==di)di.value=today();}
-    var box=$("isak-pl");if(!box)return;box.textContent="";
+  function renderIsakPl(){var box=$("isak-pl");if(!box)return;box.textContent="";
     var a=(S.isak||[]).filter(function(x){return x.pl||typeof x.mm==="number";}).sort(function(x,y){return x.d<y.d?-1:1;});
     if(!a.length){box.hidden=true;return;}box.hidden=false;
     var L=a[a.length-1],P=null;for(var i=a.length-2;i>=0;i--){if(a[i].pl||typeof a[i].mm==="number"){P=a[i];break;}}
@@ -6664,7 +6676,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var any=UP.files.some(function(F){return F.parts.some(function(p){return (p.tipo==="medidas"||p.tipo==="plan"||p.tipo==="fases")&&p.on;});});$("up-act").hidden=!UP.files.length;$("up-apply").disabled=!any;
     $("up-note").textContent=SAMPLE?"":"Acá la lectura se hace en el teléfono, sin IA: funciona mejor con PDF y fotos nítidas de texto impreso. Abierta desde claude.ai, la lee Claude y entiende más formatos.";}
   function upApply(){var done=[],stamp=today();UP.files.forEach(function(F){F.parts.forEach(function(p){if(!p.on)return;
-    if(p.tipo==="medidas"){var k=p.fecha||stamp;if(p.peso!==null||p.g!==null||p.s6!==null){S.isak=(S.isak||[]).concat([{d:k,peso:p.peso,g:p.g,s6:p.s6}]);}
+    if(p.tipo==="medidas"){var k=p.fecha||stamp;if(p.peso!==null||p.g!==null||p.s6!==null){isPon({d:k,peso:p.peso,g:p.g,s6:p.s6});}
       if(p.cin!==null)S.waist=(S.waist||[]).filter(function(x){return x.d!==k;}).concat([{d:k,v:p.cin}]).sort(porFecha);
       if(p.otras.length)S.obs=(S.obs||[]).concat([{id:"o"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d:k,k:"ref",t:("Medidas: "+p.otras.map(function(o){return o.n+" "+fk(o.v)+(o.u?" "+o.u:"");}).join("; ")).slice(0,300)}]);
       if(p.peso!==null){var D0=days[k];if(!D0||!Array.isArray(D0.e)){days[k]={v:3,e:[],res:0,steps:false,peso:null};D0=days[k];}if(!(D0.peso>0)||p.rp)D0.peso=p.peso;if(k!==today())remoteSet(k);}
@@ -7096,7 +7108,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     safe(function(){var H=cfg.prof.height,w=S.waist.slice(-12);
       put("ch-w",w.length>1?[lineChart({x:w.map(function(x){return dShort(x.d);}),s:[{v:w.map(function(x){return x.v;}),dots:1,name:"Cintura",fmt:function(v){return dec0(v)+" cm";}}],ref:H?[{y:H/2,label:dec0(H/2)}]:[],r:44,h:130,area:false,aria:"Cintura en el tiempo"}),H?legend([["","Cintura"],["mu","La mitad de tu altura"]]):null]:null);});
     safe(function(){var a=S.isak.filter(function(x){return typeof x.g==="number";}).sort(function(x,y){return x.d<y.d?-1:1;});
-      put("ch-isak",a.length?lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.g;}),dots:1,fmt:function(v){return dec(v)+"%";}}],ref:cfg.prof.bfGoal?[{y:cfg.prof.bfGoal,label:"meta"}]:[],h:130,aria:"Porcentaje de grasa en el tiempo"}):null);});
+      put("ch-isak",a.length?[el("span","Grasa, % del peso","label"),lineChart({x:a.map(function(x){return dShort(x.d);}),s:[{v:a.map(function(x){return x.g;}),dots:1,fmt:function(v){return dec(v)+"%";}}],ref:cfg.prof.bfGoal?[{y:cfg.prof.bfGoal,label:"meta"}]:[],h:130,area:false,aria:"Porcentaje de grasa en el tiempo"})]:null);});
     safe(function(){var vol={};MUSCLES.forEach(function(m){vol[m]=0;});cfg.routine.week.forEach(function(kx){var r=RD()[kx];if(!r)return;r.ex.forEach(function(x){var n=setsOf(x[1]);if(vol[x[3]]!==undefined)vol[x[3]]+=n;(x[4]||[]).forEach(function(s2){if(vol[s2]!==undefined)vol[s2]+=n/2;});});});
       put("ch-rut",[el("span","Series fraccionales por semana de tu rutina","label"),hbarChart({rows:MUSCLES.map(function(m){return {l:m.charAt(0).toUpperCase()+m.slice(1),v:vol[m]};}),band:[10,20],bandLabel:"10-20",max:22,aria:"Volumen semanal por músculo de tu rutina"})]);});
     /* v31.15 */
@@ -7152,8 +7164,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(pts.length<2){put("ch-comp",pts.length?cap("Con una evaluación más de % de grasa aparece la evolución de la masa magra y la grasa en kilos."):null);return;}
       var xs=pts.map(function(p){return dShort(p.d)+(p.ini?" (inicio)":"");}),lean=pts.map(function(p){return Math.round(p.w*(1-p.g/100)*10)/10;}),fat=pts.map(function(p){return Math.round(p.w*p.g/100*10)/10;}),L1=lean[lean.length-1],g0=pr.bfGoal||12,fGoal=Math.round(L1*g0/(100-g0)*10)/10;
       var sg=function(x){return (x>0?"+":x<0?"−":"")+dec(Math.abs(x))+" kg";},kg=function(x){return dec(x)+" kg";};
-      put("ch-comp",[el("span","Masa grasa, kilos","label"),lineChart({x:xs,s:[{v:fat,dots:1,name:"Masa grasa",fmt:kg}],ref:[{y:fGoal,label:"meta"}],h:120,r:40,aria:"Masa grasa en kilos según tus evaluaciones"}),
-        el("span","Masa magra, kilos","label"),lineChart({x:xs,s:[{v:lean,dots:1,name:"Masa magra",fmt:kg}],span:10,h:120,r:40,aria:"Masa magra en kilos según tus evaluaciones"}),
+      put("ch-comp",[el("span","Masa grasa, kilos","label"),lineChart({x:xs,s:[{v:fat,dots:1,name:"Masa grasa",fmt:kg}],ref:[{y:fGoal,label:"meta"}],h:120,r:40,area:false,aria:"Masa grasa en kilos según tus evaluaciones"}),
+        el("span","Masa magra, kilos","label"),lineChart({x:xs,s:[{v:lean,dots:1,name:"Masa magra",fmt:kg}],span:10,h:120,r:40,area:false,aria:"Masa magra en kilos según tus evaluaciones"}),
         cap("Desde "+(pts[0].ini?"el inicio":fd(pts[0].d))+": grasa "+sg(fat[fat.length-1]-fat[0])+" y masa magra "+sg(L1-lean[0])+". Sale de peso × % de grasa de cada evaluación. La meta es la grasa que tendrías con "+g0+"% manteniendo tu masa magra actual. Los métodos de % de grasa tienen error de 3 a 5 puntos: compará evaluaciones hechas con el mismo método.")]);});
     safe(function chHab(){if(!$("ch-hab"))return;var xs=[],P0=[],A0=[],Z0=[],has={p:0,a:0,z:0};
       for(var w=7;w>=0;w--){var end=shift(k,-7*w),n=0,na=0,p=0,a=0,z=0,zn=0;for(var i=0;i<7;i++){var kk=shift(end,-i);if(kk>k)continue;var dd=days[kk];if(!dd)continue;/* hoy no terminó: suma lo hecho, pero lo que falta no baja el porcentaje */if(kk<k||dd.steps)n++;if(kk<k||dd.agua)na++;if(dd.steps){p++;has.p=1;}if(dd.agua){a++;has.a=1;}if(typeof dd.sueno==="number"){zn++;has.z=1;if(dd.sueno>=7)z++;}}
@@ -7576,6 +7588,43 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(box.dataset.sig!==sig){box.dataset.sig=sig;box.textContent="";names.forEach(function(n,i){var f=el("div",null,"field"),l=el("label",n+", mm"),inp=el("input");inp.type="number";inp.id="bc-p"+i;inp.inputMode="decimal";inp.step="0.5";l.htmlFor=inp.id;
       inp.addEventListener("input",calcBC);f.appendChild(l);f.appendChild(inp);box.appendChild(f);});}
     if(!$("bc-w").value&&(WREF||cfg.prof.w0))$("bc-w").placeholder=dec(WREF||cfg.prof.w0);calcBC();}
+  /* v32.48: qué cambió entre dos evaluaciones. Grasa y masa magra salen de peso × % de grasa, redondeadas igual que en los gráficos.
+     Menos de 1 kg se toma como igual: cerca de un punto de % de grasa, dentro del margen de cualquier método */
+  var ISV="";
+  function isPeso(d){return days[d]&&typeof days[d].peso==="number"?days[d].peso:wavg(d,7).v;}
+  function isComp(){return (S.isak||[]).filter(function(x){return typeof x.g==="number";}).map(function(x){var w=x.peso>0?x.peso:isPeso(x.d);return w>0?{d:x.d,w:w,g:x.g,s6:x.s6,mm:x.mm,fa:Math.round(w*x.g/10)/10,le:Math.round(w*(1-x.g/100)*10)/10}:null;}).filter(Boolean).sort(porFecha);}
+  function isLee(P,L){var f=Math.round((L.fa-P.fa)*10)/10,m=Math.round((L.le-P.le)*10)/10,F=Math.abs(f)<1?0:f,M=Math.abs(m)<1?0:m,a=function(v){return dec(Math.abs(v))+" kg";},n=diff(P.d,L.d),pr=cfg.prof,q=[],con=!F&&!M?"Tu grasa y tu masa magra están casi igual.":F?(F<0?"Bajaste ":"Subiste ")+a(F)+" de grasa"+(!M?" y mantuviste la masa magra.":M>0?" y ganaste "+a(M)+" de masa magra.":" y perdiste "+a(M)+" de masa magra."):(M>0?"Ganaste ":"Perdiste ")+a(M)+" de masa magra y tu grasa está casi igual.";
+    q.push("Del "+fdy(P.d)+" al "+fdy(L.d)+" tu peso pasó de "+dec(P.w)+" a "+dec(L.w)+" kg y tu grasa, de "+dec(P.g)+"% a "+dec(L.g)+"%.");
+    if(P.s6>0&&L.s6>0){var z=plDelta(L.s6,P.s6),y=z===0?"quedó parecida":(z<0?"bajó ":"subió ")+dec0(Math.abs(z))+" mm";q.push("La suma de pliegues "+y+(F&&z*F<0?": va para el otro lado que la grasa estimada. Fiate más de los pliegues, que son la medida directa.":F&&z?", en el mismo sentido.":"."));}
+    if(n<21)q.push("Pasaron solo "+n+(n===1?" día":" días")+": el agua del cuerpo puede explicar buena parte de la diferencia.");
+    else if(M<0&&F<0&&M/(M+F)>.25)q.push(Math.round(M/(M+F)*100)+"% de esos kilos fue masa magra, más de lo buscado. Revisá que llegues a la proteína, no dejes las pesas y no bajes más rápido que tu plan.");
+    else if(M<0&&F>=0)q.push("Fijate si estás llegando a la proteína y entrenando fuerza. Si se repite en la próxima, consultalo.");
+    else if(F>0&&pr.goal==="ganar"&&F>Math.max(0,M))q.push("Subió más la grasa que la masa magra: si se repite, achicá un poco el excedente de calorías.");
+    else if(F>0&&pr.goal!=="ganar")q.push("Revisá las calorías de las últimas semanas.");
+    if(pr.goal==="perder"&&pr.bfGoal>0){var fal=Math.round((L.fa-L.le*pr.bfGoal/(100-pr.bfGoal))*10)/10;q.push(fal>0?"Para llegar a "+dec0(pr.bfGoal)+"% te faltan unos "+dec(fal)+" kg de grasa, si mantenés la masa magra.":"Ya llegaste a tu meta de "+dec0(pr.bfGoal)+"%.");}
+    return {con:con,que:q.join(" "),f:f,m:m};}
+  function isBarras(R,P,L){var b=$("is-dif"),rs=[["Grasa",R.f,"g"],["Masa magra",R.m,"m"]];if(P.mm>0&&L.mm>0)rs.push(["Músculo",Math.round((L.mm-P.mm)*10)/10,"m"]);
+    var mx=Math.max.apply(null,rs.map(function(x){return Math.abs(x[1]);}).concat([2]));b.textContent="";b.hidden=false;
+    rs.forEach(function(x){var t=el("span",null,"is-t"),i=el("i",null,x[2]),w=Math.abs(x[1])/mx*50;t.setAttribute("aria-hidden","true");i.style.width=w+"%";i.style[x[1]<0?"right":"left"]="50%";t.appendChild(i);b.appendChild(el("span",x[0]));b.appendChild(t);b.appendChild(el("b",(x[1]>0?"+":x[1]<0?"−":"")+dec(Math.abs(x[1]))+" kg"));});}
+  function isTexto(x){return [x.peso>0?dec(x.peso)+" kg":"",typeof x.g==="number"?dec(x.g)+"%":"",x.s6>0?dec0(x.s6)+" mm":""].filter(Boolean).join(", ");}
+  function isPista(){var d=$("i-d").value,w=DKEY.test(d)?isPeso(d):null;$("i-peso").placeholder=w>0?dec(w):"";$("i-peso-n").textContent=w>0?"Si dejás el peso vacío, uso "+dec(w)+" kg, según tus pesajes de esos días.":"";$("i-peso-n").hidden=!(w>0);}
+  function renderIsak(){var C=isComp(),T=(S.isak||[]).slice().sort(porFecha),L=C[C.length-1],ant=C.slice(0,-1).reverse(),P=ant.filter(function(x){return x.d===ISV;})[0]||ant[0],U=T[T.length-1],di=$("i-d"),con="",que="";$("is-dif").hidden=true;$("is-nota").hidden=!P;
+    di.max=today();if(!di.value&&document.activeElement!==di)di.value=today();isPista();
+    if(P){var R=isLee(P,L);con=R.con;que=R.que;isBarras(R,P,L);}
+    else if(L){con="El "+fdy(L.d)+" tenías "+dec(L.fa)+" kg de grasa y "+dec(L.le)+" de masa magra.";que="Con la próxima evaluación vas a ver qué cambió: si grasa o masa magra.";}
+    else if(U){con="Falta el % de grasa para separar grasa y masa magra.";que="Está en tu informe, o lo podés calcular con pliegues. Si lo cargás con la misma fecha, se suma a esa evaluación.";}
+    else{con="Cargá tu primera evaluación para seguir tu grasa y tu masa magra.";que="Con el % de grasa alcanza: si ya anotaste tu peso, lo tomo de ahí.";}
+    if(L&&U.d>L.d)que+=" La del "+fdy(U.d)+" no tiene % de grasa, así que no entra en la comparación.";
+    if(L&&diff(U.d,today())>120)que+=" La última fue hace "+diff(U.d,today())+" días: ya podés repetirla.";
+    $("is-con").textContent=con;$("is-que").textContent=que;
+    var v=$("is-vs"),sg=ant.map(function(x){return x.d;}).join();$("is-vs-w").hidden=ant.length<2;if(v.dataset.sig!==sg){v.dataset.sig=sg;v.textContent="";ant.forEach(function(x,i){var o=el("option",fdy(x.d)+(i===0?", la anterior":i===ant.length-1?", la primera":""));o.value=x.d;v.appendChild(o);});}if(P)v.value=P.d;
+    if(!T.length&&!$("is-panel").dataset.v){$("is-panel").dataset.v="1";$("is-panel").open=true;}
+    $("is-evo").hidden=!C.length;$("is-mas").hidden=!T.length;$("is-mas-t").textContent="Evaluaciones ("+T.length+")";
+    var ul=$("isak-list");ul.textContent="";T.reverse().slice(0,60).forEach(function(x){var li=el("li");li.appendChild(el("span",fdy(x.d)));li.appendChild(el("span",isTexto(x),"n"));li.appendChild(delBtn("Borrar la evaluación del "+fdy(x.d),function(){delSal("isak",x,"la evaluación del "+fd(x.d));}));ul.appendChild(li);});}
+  /* Guarda una evaluación. Si ya hay una de esa fecha, completa o corrige solo lo que viene cargado */
+  function isMez(a,b){var o=Object.assign({},a);Object.keys(b).forEach(function(k){if(b[k]!==null&&b[k]!==undefined)o[k]=k==="pl"&&isObj(a.pl)?Object.assign({},a.pl,b.pl):b[k];});return o;}
+  function isPon(o){var an=S.isak.filter(function(x){return x.d===o.d;});S.isak=S.isak.filter(function(x){return x.d!==o.d;}).concat([an.concat([o]).reduce(isMez,{d:o.d,peso:null,g:null,s6:null})]).sort(porFecha);return an;}
+  function isGuarda(o){var an=isPon(o);ISV="";saveSalud();toast((an.length?"Actualicé":"Guardé")+" la evaluación"+(o.d===today()?" de hoy.":" del "+fdy(o.d)+"."),{undo:function(){S.isak=S.isak.filter(function(x){return x.d!==o.d;}).concat(an).sort(porFecha);saveSalud();}});}
   var BCR=null;
   function calcBC(){var m=$("bc-m").value||"jp",fem=cfg.prof.sex==="f",n=m==="jp"?3:4,S2=0,ok=true,out=$("bc-out"),H=cfg.prof.height,a=age()||30;out.textContent="";BCR=null;
     for(var i=0;i<n;i++){var v=num("bc-p"+i);if(!(v>0))ok=false;else S2+=v;}
@@ -7587,7 +7636,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var r=T.filter(function(x){return a<=x[0];})[0];dc=r[1]-r[2]*Math.log10(S2);}
     var g=495/dc-450;g=Math.max(2,Math.min(60,g));var mlg=w*(1-g/100),rows=[["Suma de pliegues",fv(S2)+" mm"],["% de grasa (Siri)",dec(g)+"%"],["Masa magra",dec(mlg)+" kg"],["Masa grasa",dec(w-mlg)+" kg"]];
     if(H){var hm=H/100,ff=mlg/(hm*hm);rows.push(["FFMI",dec(ff)+" (normalizado "+dec(ff+6.1*(1.8-hm))+")"]);
-      var cc=num("bc-c");if(cc>0)rows.push(["Cintura/talla",dec(cc/H,2)+(cc/H>=0.5?" · riesgo aumentado":" · bien")]);
+      var cc=num("bc-c");if(cc>0)rows.push(["Cintura/talla",dec(cc/H,2)+(cc/H>=0.5?", riesgo aumentado":", bien")]);
       var gg=cfg.prof.bfGoal;if(gg>0)rows.push(["Peso a "+dec0(gg)+"% con esta masa magra",dec(mlg/(1-gg/100))+" kg"]);}
     rows.forEach(function(r){out.appendChild(el("span",r[0]));out.appendChild(el("span",r[1]));});BCR={peso:Math.round(w*10)/10,g:Math.round(g*100)/100};$("bc-save").hidden=false;}
 
@@ -7851,12 +7900,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       ws.slice(0,60).forEach(function(x){var li=el("li");li.appendChild(el("span",fdy(x.d)));
         li.appendChild(el("span",dec0(x.v)+" cm","n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
       $("w-sub").textContent=(lw&&diff(lw.d,k)>14?"Te toca medir: la última fue hace "+diff(lw.d,k)+" días. ":"")+"Medite cada dos semanas, en el punto medio entre la última costilla y el hueso de la cadera, después de soltar el aire.";}
-    if(M.isak){var il=$("isak-list");il.textContent="";
-      if(!S.isak.length){var tr0=el("tr"),tv0=el("td","Todavía no hay evaluaciones.","tv");tv0.colSpan=4;tr0.appendChild(tv0);il.appendChild(tr0);}
-      S.isak.slice().sort(function(a,b){return a.d<b.d?1:-1;}).forEach(function(x){var tr=el("tr");tr.appendChild(el("td",fd(x.d)));
-        tr.appendChild(el("td",typeof x.peso==="number"?dec(x.peso):"–","num"));tr.appendChild(el("td",typeof x.g==="number"?dec(x.g,2).replace(/0$/,""):"–","num"));
-        tr.appendChild(el("td",typeof x.s6==="number"?dec(x.s6):"–","num"));il.appendChild(tr);});
-      safe(function renderIsakPlS(){renderIsakPl();});safe(function renderSomaS(){renderSoma();});}
+    if(M.isak){safe(renderIsak);safe(renderIsakPl);safe(renderSoma);$("is-det").hidden=$("isak-pl").hidden&&$("soma-w").hidden;}
     if(M.labs){var lb=$("labs"),L=cfg.labsList,sig=L.join("|");
       if(lb.dataset.sig!==sig){lb.textContent="";lb.dataset.sig=sig;
         if(!L.length)lb.appendChild(el("p","Agregá estudios a tu lista en Más → Rutina, planes y controles → Controles de salud.","empty"));
@@ -8335,17 +8379,22 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("w-add").addEventListener("click",function(){var t=$("w-v").value.trim().replace(",","."),v=/^\d+(\.\d+)?$/.test(t)?Math.round(+t*10)/10:NaN,f=smFecha("w-otro","w-d"),e=$("w-err"),m=!(v>=40&&v<=200)?"Escribí la cintura en centímetros, entre 40 y 200.":!f?"La fecha no puede ser futura.":"";
     e.textContent=m;e.hidden=!m;$("w-v").setAttribute("aria-invalid",m&&f?"true":"false");if(m){$(f?"w-v":"w-d").focus();return;}
     $("w-v").value="";$("w-otro").open=false;$("w-d").value="";waPon({d:f,v:v});smFoco("w-con");});
-  $("i-add").addEventListener("click",function(){var pe=num("i-peso"),g=num("i-g"),s6=num("i-s6"),mm=num("i-mm"),dk=$("i-d").value||today(),pl={},npl=0,bad=null;
-    if(!(pe>=30&&pe<=300)){$("i-err").textContent="Poné al menos el peso.";$("i-err").hidden=false;return;}
-    if(!DKEY.test(dk)||dk>today()){$("i-err").textContent="Revisá la fecha: no puede ser posterior a hoy.";$("i-err").hidden=false;return;}
-    PLS.forEach(function(z){var v=num("i-pl-"+z[0]);if(v===null||isNaN(v))return;if(v>=1&&v<=90){pl[z[0]]=v;npl++;}else bad=bad||z[1];});
-    if(bad){$("i-err").textContent="Revisá el pliegue "+bad.toLowerCase()+": va de 1 a 90 mm.";$("i-err").hidden=false;return;}
-    var so=["e","m","c"].map(function(z){var v=num("i-so-"+z);return v>=0.1&&v<=15?v:null;}),nso=so.filter(function(v){return v!==null;}).length;
-    if(nso&&nso<3){$("i-err").textContent="Para el somatotipo cargá los tres números: endomorfia, mesomorfia y ectomorfia.";$("i-err").hidden=false;return;}
-    if(!(s6>10&&s6<400)&&npl===6)s6=Math.round(PLS.reduce(function(a,z){return a+pl[z[0]];},0)*10)/10;
-    $("i-err").hidden=true;S.isak=S.isak.filter(function(x){return x.d!==dk;});
-    var ev={d:dk,peso:pe,g:g>3&&g<60?g:null,s6:s6>10&&s6<400?s6:null};if(npl)ev.pl=pl;if(mm>=10&&mm<=150)ev.mm=mm;if(nso===3)ev.so=so;S.isak.push(ev);
-    ["i-peso","i-g","i-s6","i-mm","i-d","i-so-e","i-so-m","i-so-c"].concat(PLS.map(function(z){return "i-pl-"+z[0];})).forEach(function(i){$(i).value="";});$("i-pl-w").open=false;saveSalud();});
+  $("i-d").addEventListener("change",isPista);$("is-vs").addEventListener("change",function(){ISV=$("is-vs").value;renderIsak();});
+  $("i-calc").addEventListener("click",function(){reveal($("bc-m"),"salud");});$("i-foto").addEventListener("click",function(){reveal($("up-card"),"mas");});
+  var ISID=["i-peso","i-g","i-s6"].concat(PLS.map(function(z){return "i-pl-"+z[0];}),["i-mm","i-so-e","i-so-m","i-so-c"]);
+  $("i-add").addEventListener("click",function(){var v={},R={"i-peso":[30,300,"El peso va de 30 a 300 kg."],"i-g":[3,60,"El % de grasa va de 3 a 60."],"i-s6":[10,400,"La suma de los seis pliegues va de 10 a 400 mm."],"i-mm":[10,150,"La masa muscular va de 10 a 150 kg."]},mal=null,dk=$("i-d").value;
+    PLS.forEach(function(z){R["i-pl-"+z[0]]=[1,90,"El pliegue "+z[1].toLowerCase()+" va de 1 a 90 mm."];});["e","m","c"].forEach(function(z){R["i-so-"+z]=[0.1,15,"Cada número del somatotipo va de 0,1 a 15."];});
+    var falla=function(id,t){$("i-err").textContent=t;$("i-err").hidden=false;$(id).setAttribute("aria-invalid","true");for(var a=$(id).parentNode;a;a=a.parentNode)if(a.tagName==="DETAILS")a.open=true;$(id).focus();};
+    ISID.concat(["i-d"]).forEach(function(id){$(id).removeAttribute("aria-invalid");});
+    ISID.forEach(function(id){var t=$(id).value.trim();v[id]=t?labNum("",t):null;if(t&&!(v[id]>=R[id][0]&&v[id]<=R[id][1]))mal=mal||[id,R[id][2]];});
+    if(!DKEY.test(dk)||dk>today())mal=["i-d","Revisá la fecha: no puede ser posterior a hoy."];
+    if(mal){falla(mal[0],mal[1]);return;}
+    var so=["e","m","c"].map(function(z){return v["i-so-"+z];}),vac=so.indexOf(null);if(vac>=0&&so.some(function(x){return x!==null;})){falla("i-so-"+"emc"[vac],"Para el somatotipo cargá los tres números: endomorfia, mesomorfia y ectomorfia.");return;}
+    var ev={d:dk,peso:v["i-peso"],g:v["i-g"],s6:v["i-s6"]},pl={},np=0,sm=0;PLS.forEach(function(z){var x=v["i-pl-"+z[0]];if(x!==null){pl[z[0]]=x;np++;sm+=x;}});if(np)ev.pl=pl;if(np===6&&ev.s6===null)ev.s6=Math.round(sm*10)/10;if(v["i-mm"]!==null)ev.mm=v["i-mm"];if(vac<0)ev.so=so;
+    if(ev.g===null&&ev.s6===null&&!np&&!ev.mm&&!ev.so){falla("i-g","Poné el % de grasa o la suma de pliegues. El peso solo se anota en Mi día.");return;}
+    if(ev.peso===null&&!S.isak.some(function(x){return x.d===dk&&x.peso>0;})){var w=isPeso(dk);if(!(w>0)){falla("i-peso","Poné el peso: no tengo ninguno anotado para esa fecha.");return;}ev.peso=Math.round(w*10)/10;}
+    $("i-err").hidden=true;ISID.concat(["i-d"]).forEach(function(id){$(id).value="";});$("i-pl-w").open=false;$("is-panel").open=false;isGuarda(ev);smFoco("is-con");});
+  $("is-panel").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type==="text"){e.preventDefault();$("i-add").click();}});
 
   /* ---------- Eventos: Más ---------- */
   $("pf-save").addEventListener("click",savePerfil);
@@ -8429,7 +8478,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("dl-go").addEventListener("click",function(){cfg.deload=today();saveCfg();});
   $("dl-end").addEventListener("click",function(){cfg.deload="";saveCfg();});
   $("bc-m").addEventListener("change",renderBC);["bc-w","bc-c"].forEach(function(id){$(id).addEventListener("input",calcBC);});
-  $("bc-save").addEventListener("click",function(){if(!BCR)return;S.isak=S.isak.filter(function(x){return x.d!==today();});S.isak.push({d:today(),peso:BCR.peso,g:BCR.g,s6:null});saveSalud();
+  $("bc-save").addEventListener("click",function(){if(!BCR)return;isGuarda({d:today(),peso:BCR.peso,g:BCR.g});
     var m=$("bc-ok");m.hidden=false;m.textContent="Guardada en tus evaluaciones."+(cfg.mods.isak?"":" Activá «Evaluaciones de composición corporal» en Más para ver el historial.");setTimeout(function(){m.hidden=true;},5000);});
   $("md-medname").addEventListener("change",function(){cfg.med.name=$("md-medname").value.trim()||"Medicación";saveCfg();trSync();});
   $("md-medevery").addEventListener("change",function(){var v=parseInt($("md-medevery").value,10);if(v>=1&&v<=60){cfg.med.every=v;saveCfg();trSync();}});
@@ -8604,7 +8653,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.47";
+  var APPV="32.48";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8614,7 +8663,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     a.slice(-50).reverse().forEach(function(x){var li=el("li"),d=new Date(x.t),w=isNaN(d)?"":d.getDate()+" "+MES[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
       li.appendChild(el("span",(OPN[x.op]||x.op)+": "+x.d));li.appendChild(el("span",w,"n"));ul.appendChild(li);});}
   /* Papelera: borrado lógico con 30 días de retención */
-  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio",lab:"Análisis",trt:"Aplicación del tratamiento"};
+  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",isak:"Evaluación corporal",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio",lab:"Análisis",trt:"Aplicación del tratamiento"};
   function trashAll(){var a=null;try{a=JSON.parse(localStorage.getItem(LST)||"[]");}catch(e){}if(!Array.isArray(a))return [];var lim=Date.now()-30*864e5;return a.filter(function(x){return isObj(x)&&typeof x.t==="number"&&x.t>lim&&TRK[x.kind]&&typeof x.id==="string";});}
   function trashSave(a){try{localStorage.setItem(LST,JSON.stringify(a.slice(-500)));}catch(e){}}
   function trashPut(kind,day,item,label){var a=trashAll(),id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({id:id,t:Date.now(),kind:kind,day:day||"",item:clone(item),label:String(label||"").slice(0,120)});trashSave(a);
@@ -8624,6 +8673,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(x.kind==="comida"){if(!DKEY.test(x.day))return false;var d=days[x.day];if(!isObj(d))d=days[x.day]={v:3,e:[],res:0,steps:false,peso:null};if(!Array.isArray(d.e))d.e=[];
       var y=vDay({e:[it]});if(!y||!y.e.length)return false;if(!d.e.some(function(z){return z.id===y.e[0].id;}))d.e.push(y.e[0]);lsSet(LS,days);remoteSet(x.day);}
     else if(x.kind==="bp"||x.kind==="waist"||x.kind==="obs"){var tmp={};tmp[x.kind]=[it];var v=vSalud(tmp);if(!v||!v[x.kind]||!v[x.kind].length)return false;S[x.kind]=(S[x.kind]||[]).concat(v[x.kind]).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0;});lsSet(LSS,S);remoteSet("salud");}
+    else if(x.kind==="isak"){var vi=vSalud({isak:[it]});if(!vi||!vi.isak||!vi.isak.length)return false;var hy=S.isak.filter(function(z){return z.d===it.d;});S.isak=S.isak.filter(function(z){return z.d!==it.d;}).concat([vi.isak.concat(hy).reduce(isMez,{})]).sort(porFecha);lsSet(LSS,S);remoteSet("salud");}
     else if(x.kind==="receta"){cfg.myrec=(cfg.myrec||[]).filter(function(r){return r.id!==it.id;}).concat([it]);loadCfg({myrec:cfg.myrec});lsSet(LSC,cfg);remoteSet("config");}
     else if(x.kind==="alimento"){var f2=(cfg.foods||[]).filter(function(r){return r.id!==it.id;});f2.unshift(it);loadCfg({foods:f2});lsSet(LSC,cfg);remoteSet("config");}
     else if(x.kind==="lab"){var vl=vSalud({labv:[it]});if(!vl||!vl.labv||!vl.labv.length)return false;var y2=vl.labv[0];if(!(S.labv||[]).some(function(z){return z.k===y2.k&&z.d===y2.d&&z.v===y2.v;}))S.labv=(S.labv||[]).concat([y2]);lsSet(LSS,S);remoteSet("salud");}
@@ -8833,7 +8883,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","ch-med","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
@@ -10279,8 +10329,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
     ["Papelera: recuperar lo que borré","tr-card","mas","borrar borre borrado recuperar eliminar deshacer papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
-    ["Somatotipo: somatocarta y cambio entre evaluaciones","isak-card","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
-    ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","isak-card","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
+    ["Somatotipo: somatocarta y cambio entre evaluaciones","is-det","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
+    ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","is-det","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
     ["Corregir comidas, peso, sueño, pasos o agua de otro día","rd-card","nutricion","ayer dia anterior pasado olvide corregir editar completar fecha"],["Otros deportes: anotar y ver cuánto hiciste de cada uno","dp-card","entreno","deporte futbol bolsa boxeo correr natacion tenis padel yoga sesiones minutos esfuerzo total"],["Corregir la bici, la bolsa u otro deporte de otro día","rd-mv-t","nutricion","ayer dia anterior pasado olvide corregir editar minutos kilometros salida cardio esfuerzo"],["Corregir el entreno de otro día","re-card","entreno","ayer dia anterior pasado olvide corregir editar kilos repeticiones rir fecha"],["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT y medicación: cada cuántos días y aviso","med-esq","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y constancia de las últimas semanas","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
