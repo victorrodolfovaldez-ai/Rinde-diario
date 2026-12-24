@@ -1837,6 +1837,9 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 .tc{list-style:none;margin:14px 0 0;padding:0;max-width:640px}.tc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}.tc b{font-weight:600;font-size:16px}
 .tc-v{font:600 21px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.tc-e{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--muted)}.tc .bad :is(.tc-v,.tc-e){color:var(--bad)}.tc .warn .tc-v{color:var(--warn)}.tc .bad .tc-e{font-weight:600}
 #trt-carga{margin-top:12px;width:100%;max-width:640px}#trt-falta{margin:4px 0 14px;max-width:640px;font-size:14px}
+/* v32.56: qué pedir en el próximo control */
+.pide{list-style:none;margin:2px 0 12px;padding:0;max-width:640px}.pide li{padding:9px 0;border-top:1px solid var(--line)}.pide li:first-child{border-top:0}.pide b{display:block;font-size:16px;font-weight:600}.pide span{font-size:14px;line-height:1.4;color:var(--muted)}
+.pide-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;max-width:640px;margin:12px 0 8px}.pide-b button{min-height:48px;margin:0}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3085,7 +3088,11 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <p class="note" id="trt-falta" hidden></p>
       <div class="chbox" id="ch-hto"></div>
       <p class="note" id="trt-medio" hidden></p>
-      <details class="more"><summary>Qué pedir en cada control</summary><ul class="trt-list" id="trt-labs"></ul></details>
+      <details class="more" id="trt-pide"><summary id="trt-pide-t">Qué pedir en tu próximo control</summary>
+        <ul class="pide" id="trt-labs"></ul>
+        <p class="sm-que" id="trt-labs-m"></p>
+        <div class="pide-b"><button class="ghost" type="button" id="trt-pide-inf">Sumar la lista al informe</button><button class="ghost" type="button" id="trt-pide-cop">Copiar la lista</button></div>
+      </details>
       <details class="more"><summary>Lo que dice la guía</summary>
       <ul class="trt-list">
         <li>Hematocrito: a los 3-6 meses de empezar, a los 12 y después una vez por año. Si pasa de 54%, la guía indica que el médico suspenda el tratamiento hasta que baje y que se busque apnea del sueño (ronquidos, pausas al dormir, somnolencia de día). La flebotomía o el cambio de esquema los decide el médico.</li>
@@ -7691,7 +7698,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var pt="";if(!ps&&cfg.prof.sex!=="f"){if(ed>=55&&ed<=69)fa.unshift("PSA");else if(!ed||ed>=40&&ed<55)pt=" El PSA, la guía lo pide "+(ed?"a tu edad":"de 55 a 69 años, o desde los 40,")+" solo si hay riesgo: antecedentes familiares o ascendencia africana.".replace(ed?"":" solo","");}
     var ul=$("trt-sem"),OR=["bad","warn","ok","info"];ul.textContent="";F0.sort(function(a,b){return OR.indexOf(a[0])-OR.indexOf(b[0]);}).forEach(function(x){var li=el("li",null,x[0]);li.appendChild(el("b",x[1]));li.appendChild(el("span",x[2],"tc-v"));li.appendChild(el("span",x[3],"tc-e"));ul.appendChild(li);});
     var fp=$("trt-falta"),off=!cfg.mods.labs||!cfg.mods.bp;fp.textContent=(fa.length?"Te falta cargar: "+fa.join(", ").replace(/, ([^,]*)$/," y $1")+"."+(off?" Si no ves dónde, activalos en Más.":""):"")+pt;fp.hidden=!fp.textContent;$("trt-carga").hidden=!cfg.mods.labs;
-    var lb=$("trt-labs");if(!lb.childNodes.length)["Hemograma con hematocrito y hemoglobina","Testosterona total (y libre o SHBG si tu médico la pide)","PSA, de 55 a 69 años, o desde los 40 si hay riesgo","Perfil lipídico, mejor con ApoB","Hepatograma: GOT, GPT y GGT","Creatinina y cistatina C","Estradiol, si hay síntomas","Presión arterial en casa, una vez por semana"].forEach(function(t){lb.appendChild(el("li",t));});}
+    /* v32.56: la lista es la del próximo control, según la edad y lo ya cargado. Fuera de rango solo sugiere preguntar si se repite */
+    var ul2=$("trt-labs"),yy=function(a){return a.join(", ").replace(/, ([^,]*)$/," y $1");},ult=function(m){return m?"El último, "+fv(m.v)+(m.def[2]==="%"?"%":" "+m.def[2])+", es del "+fdy(m.d)+".":"Todavía no cargaste ninguno.";},pn=["hematocrito (hemograma)","testosterona total"],pp=function(n,t){var li=el("li");li.appendChild(el("b",n));li.appendChild(el("span",t));ul2.appendChild(li);};
+    ul2.textContent="";pp("Hemograma, con hematocrito",ult(M.hto).replace("El último,","Tu último hematocrito,"));pp("Testosterona total","Mejor a mitad de camino entre dos aplicaciones. "+ult(M.tt));
+    if(cfg.prof.sex!=="f"&&(ed>=55&&ed<=69||ps)){pn.push("PSA");pp("PSA",ult(ps));}
+    var fr=LABDEF.filter(function(L){var m=M[L[0]],z=L[cfg.prof.sex==="f"?4:3];return m&&z&&["hto","tt","psa"].indexOf(L[0])<0&&(z[0]!==null&&m.v<z[0]||z[1]!==null&&m.v>z[1]);}).map(function(L){return L[1]+" ("+fv(M[L[0]].v)+" "+L[2]+")";});
+    $("trt-pide-t").textContent="Qué pedir en "+(lbl&&nx?"el "+lbl:"tu próximo control");
+    $("trt-labs-m").textContent=(fr.length?"Fuera de la referencia la última vez: "+yy(fr)+". Preguntá si conviene repetir"+(fr.length>1?"los":"lo")+". ":"")+"Tu médico puede sumar otros, como perfil lipídico con ApoB, hepatograma, creatinina o estradiol si hay síntomas. Llevá también tu presión medida en casa.";
+    TRPIDE="Estudios para "+(lbl&&nx?"el "+lbl:"el próximo control")+": "+yy(pn)+"."+(fr.length?" ¿Conviene repetir "+yy(fr)+"?":"");}
+  var TRPIDE="";
+  /* Suma la lista a la pregunta del informe. Si ya había una, la reemplaza; lo demás que escribió la persona queda igual */
+  function trPideInf(){var an=repCfg().q||"",L=an.split("\n").filter(function(x){return !/^Estudios para el .*control/.test(x);});while(L.length&&!L[L.length-1].trim())L.pop();L.push(TRPIDE);var q=L.join("\n"),pon=function(v){repCfg().q=v;saveSalud();$("rep-q").value=v;renderRepOp();renderRep();};
+    if(q===an){toast("La lista ya está en el informe.");return;}if(q.length>400){toast("No entra: el informe admite 400 letras y ya tenés una pregunta escrita. Acortala o copiá la lista.",{err:true});return;}
+    pon(q);toast("Sumé la lista a «Para hablar en la consulta».",{undo:function(){pon(an);}});}
   /* v32.49: el resultado aparece mientras se carga y cada pliegue se guarda con su nombre */
   var BCS={jpm:["pe","ab","mu"],jpf:["tr","il","mu"],dw:["bi","tr","se","il"]},BCD={pe:"en diagonal, a mitad de camino entre la axila y la tetilla.",ab:"vertical, 2 cm a la derecha del ombligo.",mu:"vertical, adelante, a mitad de camino entre la ingle y la rodilla.",tr:"vertical, atrás del brazo, a mitad de camino entre el hombro y el codo.",bi:"vertical, adelante del brazo, a la misma altura que el del tríceps.",se:"en diagonal, justo debajo de la punta del omóplato.",il:"en diagonal, justo arriba del hueso de la cadera, al costado."};
   function bcNom(k){return PLX.filter(function(z){return z[0]===k;})[0][1];}
@@ -8502,6 +8521,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(a.d&&d<=a.d)return mal("El esquema anterior empezó el "+fdy(a.d)+". Elegí una fecha posterior o corregí ese.","te-d");if(z&&d>=z.d)return mal("El siguiente empezó el "+fdy(z.d)+". Elegí una fecha anterior.","te-d");o.d=d;}
     if(i<0){if(trTxt(L[L.length-1])===trTxt(o))return mal("Es igual al esquema que ya tenés.","te-q");L.push(o);}else L[i]=o;
     teCierra();teGuarda(L,i<0?"Anoté el cambio desde el "+fdy(d)+".":"Corregí el esquema.");$("te-av").textContent="Si usás el calendario del teléfono, volvé a agregarlo y borrá el evento anterior.";smFoco("med-con");});
+  $("trt-pide-inf").addEventListener("click",trPideInf);$("trt-pide-cop").addEventListener("click",function(){shopCopy(TRPIDE);});
   $("trt-carga").addEventListener("click",function(){$("lv-panel").open=true;reveal($("lv-panel").querySelector("summary"),"salud");});
   $("med-act").addEventListener("click",function(){cfg.mods.med=true;saveCfg();trSync();$("med-do").open=$("med-esq").open=true;reveal($("tr-name"),"salud");});
   function porFecha(x,y){return x.d<y.d?-1:x.d>y.d?1:0;}
@@ -8805,7 +8825,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.55";
+  var APPV="32.56";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9065,7 +9085,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","trt-falta","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","trt-falta","trt-labs","trt-labs-m","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
