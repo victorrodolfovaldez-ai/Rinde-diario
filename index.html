@@ -189,10 +189,6 @@ tr.past td{color:var(--muted)}
 .bar i{display:block;height:100%;width:0;background:var(--accent)}
 .bar i.over{background:var(--warn)}
 .ex label small.sug{color:var(--accent);font-weight:600}
-.coach-aj{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
-.coach-aj p{margin:0}
-.coach-aj small{color:var(--muted)}
-.coach-aj .prod-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lab-h{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:19px}
 .basic .adv{display:none!important}
 .sp-hoy{display:flex;flex-direction:column;gap:10px}
@@ -1775,6 +1771,17 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 .sd-m{display:flex;flex-wrap:wrap;gap:4px}.sd-m i{width:14px;height:26px;border-radius:4px;border:1.5px solid var(--accent)}.sd-m i.on{background:var(--accent)}
 #sd-l{margin-top:16px}
 @media(forced-colors:active){.sd-m i.on{background:Highlight;forced-color-adjust:none}}
+/* v32.41: entrenador semanal */
+#coach-in{margin:8px 0 14px;max-width:62ch}#coach-out p{margin:0;max-width:62ch;overflow-wrap:anywhere}#coach-out .coach-r{color:var(--muted)}
+.coach-aj{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}#coach-out .coach-aj:last-child{margin-bottom:24px}
+.coach-aj h3{margin:0;font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18;max-width:30ch;text-wrap:balance;overflow-wrap:anywhere}
+#coach-out .coach-ac{margin-top:6px}#coach-out .coach-pq{margin-top:6px;font-size:15px;color:var(--muted)}
+.coach-fi{display:block;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:600 15px var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.coach-op{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin-top:10px}.coach-op button{min-height:48px;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--fg);font:600 16px var(--body);cursor:pointer}
+.coach-op button:first-child{border-radius:12px 0 0 12px}.coach-op button:last-child{border-radius:0 12px 12px 0;border-left:0}.coach-op button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}.coach-op button:last-child[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--surface)}
+.coach-aj button:focus-visible,.coach-aj h3:focus-visible{outline:3px solid var(--accent);outline-offset:2px;position:relative}.coach-aj h3:focus:not(:focus-visible){outline:0}
+#coach-pv{margin-top:12px;max-width:70ch}#coach-hoy p{margin:0}#coach-hoy ul{margin:4px 0 0;padding-left:18px}
+@media(forced-colors:active){.coach-op button[aria-pressed="true"]{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1893,7 +1900,7 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
       <p class="note">Las sugerencias salen de tus propios registros, no del plan. Cuanto más anotes, mejor aprende.</p>
     </div>
 <p class="tip fatix adv" id="fat-idx" hidden></p>
-<p class="tip ok" id="coach-hoy" hidden></p>
+<div class="tip ok" id="coach-hoy" hidden></div>
 <div class="tip ok bev-hoy" id="bev-hoy" hidden><span id="bev-hoy-t"></span> <button class="ghost" type="button" id="bev-hoy-b">Ver el plan</button></div>
 </div>
 <div class="hoy-side">
@@ -3151,11 +3158,12 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
     </div>
 <div class="card" id="coach-card" hidden>
       <h2>Entrenador semanal</h2>
-      <p class="sub">Lee tu semana completa (comidas, pesos, cargas, sueño y análisis) y te propone hasta tres ajustes, cada uno con la ficha teórica que lo respalda. Vos decidís cuáles tomar.</p>
-      <button class="primary" type="button" id="coach-go">Analizar mi semana</button>
-      <p class="note" id="coach-st" hidden></p>
+      <p id="coach-in"></p>
       <div id="coach-out"></div>
-      <ul class="rules" id="coach-hist"></ul>
+      <button class="primary" type="button" id="coach-go">Analizar mi semana</button>
+      <p class="note" id="coach-st" role="status" hidden></p>
+      <p class="ch-cap" id="coach-pv"></p>
+      <details class="more" id="coach-h" hidden><summary>Ver decisiones anteriores</summary><ul class="rules" id="coach-hist"></ul></details>
     </div>
       </div>
     </details>
@@ -4541,7 +4549,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var lfl=cfg.mods.labs?labFlags().flags.filter(function(f){return f.l==="bad"&&f.d&&diff(f.d,k)<=180;}):[],la=$("lab-alert");
     la.hidden=!lfl.length;if(lfl.length)la.textContent="Análisis del "+fd(lfl[0].d)+": "+lfl[0].t+" (Interpretación orientativa, no es un diagnóstico.)";
     var acc=(S.coach||[]).filter(function(x){return x.ok&&diff(x.d,k)<=7;}),chy=$("coach-hoy");
-    chy.hidden=!acc.length;if(acc.length)chy.textContent="Esta semana te comprometiste a: "+acc.map(function(x){return x.a||x.t;}).join(" · ");
+    chy.hidden=!acc.length;chy.textContent="";if(acc.length){chy.appendChild(el("p","Lo que elegiste cambiar esta semana:"));var cul=el("ul");acc.forEach(function(x){cul.appendChild(el("li",x.a||x.t));});chy.appendChild(cul);}
 
     var sp=splitOf(d,k),info=dayInfo(sp),g=d&&d.g&&d.g.s===sp?d.g:null;
     var hechos=info.ex.filter(function(x,i){return exOf(g,i,x[0]).done;}).length;
@@ -7510,7 +7518,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       "Reglas: priorizá lo que más mueve el resultado; si la adherencia es baja, el primer ajuste es de adherencia y no de números. No indiques dosis de medicamentos, hormonas ni fármacos: si algo de los análisis lo pide, decí que lo revise con su médico. No repitas ajustes que la persona descartó hace poco. Cada ajuste cita una ficha de la lista con su título exacto y su nivel.",
       "Respondé solo con JSON, con esta forma exacta:",
       '{"resumen":"dos oraciones sobre cómo fue la semana","ajustes":[{"titulo":"frase corta","accion":"qué hacer exactamente","porque":"qué dato lo justifica","ficha":"título exacto de una ficha","nivel":"nivel de esa ficha"}]}',
-      "","DATOS DE LA SEMANA",summary(),
+      "","DATOS DE LA SEMANA",smSinNom(),
       (trtOn()?"Contexto: usa terapia con testosterona supervisada por su médico. Las reglas de nutrición en déficit son extrapoladas a su caso. Nunca sugieras dosis ni cambios del tratamiento.\n":"")+"Fase: "+t.name+(t.cyc?" (hoy "+(t.cyc>0?"+":"")+t.cyc+" kcal por día de "+(t.cyc>0?"pesas":"descanso")+")":""),
       "Mantenimiento: "+(tr.ok?fmt(r50(tr.tdee))+" kcal medido con sus datos":"estimado "+fmt(r50(mantNow()||t.max))+" kcal (sin datos suficientes para medirlo)"),
       "Series semanales por músculo: "+(mus||"sin rutina"),
@@ -7518,18 +7526,33 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       "Señales de fatiga: "+(fz.sig.length?fz.sig.join("; "):"ninguna"),
       "Análisis de sangre: "+(lf.length?lf.map(function(f){return f.t;}).join(" | "):"sin valores cargados o todos en rango"),
       "","FICHAS DISPONIBLES",fichas,"","DECISIONES ANTERIORES",hist].join("\n");}
+  /* El nombre no hace falta para analizar la semana: no se manda */
+  function smSinNom(){var t=summary(),n=cfg.prof.name?cfg.prof.name+". ":"";return n&&t.indexOf(n)===0?t.slice(n.length):t;}
+  /* Días con comidas en los 7 anteriores a hoy: con menos de 3 no hay semana para analizar */
+  function coachN(){var n=0;for(var i=1;i<=7;i++){var d=days[shift(today(),-i)];if(d&&Array.isArray(d.e)&&d.e.length)n++;}return n;}
+  function coachFi(f){var q=nrm(f||"").trim();return q?THEORY.filter(function(t){return nrm(t[1])===q;})[0]||null:null;}
+  /* v32.41: cada ajuste se elige o se deja, y se puede cambiar de idea. La evidencia que se muestra es la de la ficha de la app, no la que diga la respuesta */
   function renderCoach(){var c=$("coach-card");c.hidden=!SAMPLE;if(!SAMPLE)return;
-    var out=$("coach-out");out.textContent="";var L=S.coachLast;
-    if(L&&L.r){out.appendChild(el("p","Análisis del "+fd(L.d)+". "+(L.r.resumen||""),"sub"));
-      (L.r.ajustes||[]).forEach(function(a,i){var b=el("div",null,"coach-aj"),key=L.id+"#"+i;b.appendChild(el("b",a.titulo));b.appendChild(el("p",a.accion));
-        b.appendChild(el("small",a.porque+(a.ficha?" · Ficha: "+a.ficha+(a.nivel?" (nivel "+a.nivel+")":""):"")));
-        var dz=(S.coach||[]).filter(function(x){return x.r===key;})[0];
-        if(dz){var sp=el("span",dz.ok?"Aceptado":"Descartado","pill "+(dz.ok?"ok":"neu"));b.appendChild(sp);}
-        else{var row=el("div",null,"prod-row"),ok=el("button","Aceptar","ghost"),no=el("button","Descartar","ghost");ok.type="button";no.type="button";
-          ok.addEventListener("click",function(){coachDecide(key,a,true);});no.addEventListener("click",function(){coachDecide(key,a,false);});row.appendChild(ok);row.appendChild(no);b.appendChild(row);}
-        out.appendChild(b);});}
-    var h=$("coach-hist");h.textContent="";(S.coach||[]).slice(-6).reverse().forEach(function(x){h.appendChild(el("li",fd(x.d)+": "+(x.ok?"aceptaste":"descartaste")+" «"+x.t+"»"));});}
-  function coachDecide(key,a,ok){S.coach=(S.coach||[]).filter(function(x){return x.r!==key;});S.coach.push({r:key,d:today(),t:a.titulo,a:a.accion,ok:ok});
+    var L=S.coachLast&&S.coachLast.r?S.coachLast:null,k=today(),ed=L&&DKEY.test(L.d||"")?diff(L.d,k):0,vj=!L||ed>=7,n=coachN(),fal=n<3,b0=$("coach-go"),out=$("coach-out");
+    var ac=document.activeElement,fk=out.contains(ac)&&ac.dataset.f?ac.dataset.f:null;
+    $("coach-in").textContent=L&&!vj?"Elegí uno o dos. Si cambiás todo junto, después no se sabe qué funcionó.":L?"El último análisis es de hace "+ed+" días. Pedí uno nuevo para ver cómo sigue.":"Claude lee tu semana y te propone hasta tres cambios para la que viene. Vos decidís cuáles hacer.";
+    if(fal)$("coach-in").textContent+=" Para analizar hacen falta 3 días con comidas anotadas, sin contar hoy"+(n?": llevás "+n+".":".");
+    b0.textContent=L?"Analizar de nuevo":"Analizar mi semana";b0.className=vj?"primary":"ghost";b0.disabled=fal||coachBusy;
+    var pv=["comidas","peso","sueño","pasos","entrenamiento"];if(cfg.mods.bp)pv.push("presión");if(cfg.mods.waist)pv.push("cintura");if(cfg.mods.labs)pv.push("análisis de sangre");if(spActive().length)pv.push("suplementos");if(cfg.mods.med||trtOn())pv.push("medicación");
+    $("coach-pv").textContent="Al tocar el botón, Claude recibe tus datos de "+pv.slice(0,-1).join(", ")+" y "+pv[pv.length-1]+". Tu nombre no se manda.";
+    out.textContent="";
+    if(L){out.appendChild(el("p","Análisis del "+fd(L.d)+(L.r.resumen?". "+L.r.resumen:"."),"coach-r sens"));
+      if(!(L.r.ajustes||[]).length)out.appendChild(el("p","No propone cambios: seguí igual una semana más."));
+      (L.r.ajustes||[]).forEach(function(a,i){var b=el("section",null,"coach-aj"),key=L.id+"#"+i,h=el("h3",a.titulo),F=coachFi(a.ficha);h.id="coach-t"+i;b.setAttribute("aria-labelledby",h.id);b.appendChild(h);if(a.accion)b.appendChild(el("p",a.accion,"coach-ac"));
+        if(a.porque)b.appendChild(el("p",a.porque,"coach-pq sens"));
+        if(F){var lk=el("button","Leer la ficha «"+F[1]+"»","coach-fi");lk.type="button";lk.dataset.f="f"+i;lk.addEventListener("click",function(){coachVer(F);});b.appendChild(lk);}
+        var dz=(S.coach||[]).filter(function(x){return x.r===key;})[0],row=el("div",null,"coach-op");row.setAttribute("role","group");row.setAttribute("aria-labelledby",h.id);
+        [["Lo hago",true],["Esta vez no",false]].forEach(function(o){var on=!!dz&&dz.ok===o[1],bt=el("button",o[0]);bt.type="button";bt.dataset.f=(o[1]?"s":"n")+i;bt.setAttribute("aria-pressed",on?"true":"false");bt.addEventListener("click",function(){coachDecide(key,a,on?null:o[1]);});row.appendChild(bt);});
+        b.appendChild(row);out.appendChild(b);});}
+    if(fk){var fb=out.querySelector('[data-f="'+fk+'"]');if(fb)fb.focus({preventScroll:true});}
+    var h=$("coach-hist"),H=(S.coach||[]).filter(function(x){return !L||x.r.indexOf(L.id+"#")!==0;}).slice(-6).reverse();h.textContent="";$("coach-h").hidden=!H.length;H.forEach(function(x){h.appendChild(el("li",fd(x.d)+": "+(x.ok?"elegiste":"descartaste")+" «"+x.t+"»"));});}
+  function coachVer(F){$("th-cat").value=F[0];renderTeoria();var x=[].filter.call($("th-list").children,function(y){return y.dataset.t===F[1];})[0];if(x){x.open=true;reveal(x.querySelector("summary"),"mas");}}
+  function coachDecide(key,a,ok){S.coach=(S.coach||[]).filter(function(x){return x.r!==key;});if(ok!==null)S.coach.push({r:key,d:today(),t:a.titulo,a:a.accion,ok:ok});
     if(S.coach.length>40)S.coach=S.coach.slice(-40);saveSalud();}
 
   /* ---------- Informe para la consulta ---------- */
@@ -8055,15 +8078,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* v31.38: los valores de laboratorio borrados van a la papelera (30 días), uno por uno desde la lista de cada marcador */
   function delLab(x){var ix=(S.labv||[]).indexOf(x);if(ix<0)return;S.labv.splice(ix,1);var L=LABDEF.filter(function(y){return y[0]===x.k;})[0],lbl=(LABN[x.k]||x.k)+" "+fv(x.v)+(L?" "+L[2]:"");
     var tid=trashPut("lab",x.d,x,lbl);saveSalud();toast("Borraste "+lbl+" del "+fd(x.d)+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
-  $("coach-go").addEventListener("click",function(){if(!SAMPLE||coachBusy)return;coachBusy=true;var b=$("coach-go"),st=$("coach-st");b.disabled=true;st.hidden=false;
-    st.textContent="Pensando… puede tardar hasta un minuto.";
+  $("coach-go").addEventListener("click",function(){if(!SAMPLE||coachBusy||coachN()<3)return;coachBusy=true;var lis=false;var b=$("coach-go"),st=$("coach-st");b.disabled=true;st.hidden=false;
+    st.textContent="Leyendo tu semana. Puede tardar hasta un minuto.";
     SAMPLE.json(coachPrompt(),{modelTier:"default",onText:function(){st.textContent="Escribiendo los ajustes…";}}).then(function(r){
       if(!r||typeof r!=="object"||!Array.isArray(r.ajustes))throw {code:"bad_json"};
       var aj=r.ajustes.slice(0,3).filter(function(a){return a&&a.titulo;}).map(function(a){return {titulo:String(a.titulo).slice(0,140),accion:String(a.accion||"").slice(0,500),porque:String(a.porque||"").slice(0,500),ficha:String(a.ficha||"").slice(0,160),nivel:String(a.nivel||"").slice(0,10)};});
-      S.coachLast={id:Date.now().toString(36),d:today(),r:{resumen:String(r.resumen||"").slice(0,700),ajustes:aj}};st.hidden=true;saveSalud();
+      S.coachLast={id:Date.now().toString(36),d:today(),r:{resumen:String(r.resumen||"").slice(0,700),ajustes:aj}};st.hidden=true;saveSalud();lis=true;
     }).catch(function(e){var c=e&&e.code;if(c==="not_granted"){SAMPLE=null;renderCoach();return;}
       st.textContent=c==="rate_limited"?"Hay muchas consultas seguidas. Probá en unos minutos.":"No pude analizar la semana ahora. Probá de nuevo más tarde.";
-    }).then(function(){coachBusy=false;b.disabled=false;});});
+    }).then(function(){coachBusy=false;renderCoach();
+      /* El foco sigue a la respuesta solo si la persona no se fue a otra cosa mientras esperaba */
+      var q=lis?$("coach-t0")||$("coach-go"):$("coach-go"),ae=document.activeElement;if((!ae||ae===document.body||ae===$("coach-go"))&&chVis(q)){if(q.tagName==="H3")q.tabIndex=-1;q.focus();}});});
   $("z2").addEventListener("change",function(){var v=parseInt($("z2").value,10);rec().z2=v>0&&v<=600?v:0;save();});
   $("b-add").addEventListener("click",function(){var km=num("b-km"),mn=parseInt($("b-min").value,10);
     var R0=rec(),v0=R0.bike,mal=function(t){$("b-err").textContent=t;$("b-err").hidden=false;};
@@ -8385,7 +8410,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.40";
+  var APPV="32.41";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
