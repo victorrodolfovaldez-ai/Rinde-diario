@@ -1760,11 +1760,8 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 #sm-card .sm-q+.sub{margin-bottom:10px}#sm-g .chbox+.chbox{margin-top:20px}
 @media(max-width:350px){#sm-c td span{font-size:13px;letter-spacing:-.02em}#sm-c tr:last-child td .no{font-size:12px}}@media(min-width:700px){#sm-c td span{font-size:17px}}
 /* v32.40: sueño y dieta, una marca por día */
-#sd-tip{margin-top:10px}#sd-tip p{margin:0;max-width:62ch}#sd-tip .sd-c{font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18;max-width:30ch;text-wrap:balance;margin-bottom:6px}
-#sd-ir{margin-top:14px}#sd-ir[hidden],#sd-g[hidden],#sd-l[hidden],#sd-n[hidden]{display:none}
 .sd-g{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}.sd-g li{display:grid;gap:6px}.sd-g b{font-size:15px;font-weight:600}.sd-t{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sd-m{display:flex;flex-wrap:wrap;gap:4px}.sd-m i{width:14px;height:26px;border-radius:4px;border:1.5px solid var(--accent)}.sd-m i.on{background:var(--accent)}
-#sd-l{margin-top:16px}
 @media(forced-colors:active){.sd-m i.on{background:Highlight;forced-color-adjust:none}}
 /* v32.41: entrenador semanal */
 #coach-in{margin:8px 0 14px;max-width:62ch}#coach-out p{margin:0;max-width:62ch;overflow-wrap:anywhere}#coach-out .coach-r{color:var(--muted)}
@@ -1820,6 +1817,11 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 /* v32.49: calculadora de pliegues. El resultado reserva su lugar para que el botón no se corra al escribir */
 #bc-in,#bc-card .grid2{align-items:start}#bc-in small:empty,#bc-w-n:empty{display:none}.bc-res{display:grid;gap:8px;align-content:start;min-height:8.5em}.bc-res .lv-con{margin-top:4px}#bc-save{width:100%;min-height:48px}#bc-card input[aria-invalid="true"]{border-color:var(--bad)}
 @media(min-width:900px){#bc-card>:not(h2):not(.sub):not(.howto){max-width:640px;width:100%}}
+/* v32.50: sueño y descanso */
+#ch-sueno:empty{display:none}#ch-sueno{max-width:640px}#su-carga{margin-top:14px}#su-carga[hidden],#su-cmp[hidden]{display:none}#su-h{font-size:20px}#su-h[aria-invalid="true"]{border-color:var(--bad)}#su-carga .field{margin:0}
+#su-cmp{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}#su-cmp h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600}
+.su-b{margin-top:18px;max-width:640px}.su-b h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--muted)}.su-b p{margin:0;max-width:62ch;line-height:1.5}.su-b .sd-c{font-size:17px;font-weight:600;line-height:1.35}.su-b details.more{margin-top:4px;border-top:0;padding-top:0}.su-b .sd-g{margin-top:8px}.su-b .ch-cap{margin-top:12px}#su-nota{margin-top:18px}
+@media(min-width:900px){#su-carga{max-width:640px}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3178,7 +3180,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 
 <div class="grp-list">
 <details class="grp" id="grp-sal-tend">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg></span><span class="gt"><b>Tendencias generales</b><small>Lo que muestran tus datos, sueño y dieta, resumen y entrenador semanal</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg></span><span class="gt"><b>Tendencias generales</b><small>Lo que muestran tus datos, sueño, resumen y entrenador semanal</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="ins-card">
       <h2>Lo que muestran tus datos</h2>
@@ -3186,12 +3188,20 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="ins-list" id="ins-list"></div>
     </div>
 <div class="card">
-      <h2>Sueño y dieta</h2>
-      <div id="sd-tip"><p class="sd-c" id="sd-c"></p><p id="sd-y"></p></div>
-      <button class="ghost" type="button" id="sd-ir" hidden>Anotar el sueño</button>
-      <ul class="sd-g" id="sd-g" hidden></ul>
-      <p class="ch-cap" id="sd-l" hidden>Cada marca es uno de los últimos 28 días, y está llena si lo cumpliste: calorías, proteína y pasos. Solo cuentan los que tienen comidas y sueño anotados.</p>
-      <details class="more" id="sd-n" hidden><summary>Ver las últimas 14 noches</summary><div class="chbox" id="ch-sueno"></div></details>
+      <h2>Sueño y descanso</h2>
+      <p class="lv-con" id="su-con"></p>
+      <div class="chbox" id="ch-sueno"></div>
+      <p class="sm-que" id="su-que"></p>
+      <div id="su-carga"><div class="sm-f"><div class="field"><label for="su-h">¿Cuántas horas dormiste anoche?</label><input type="text" id="su-h" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="7,5 o 7:30" aria-describedby="su-err"></div><button class="primary" type="button" id="su-ok">Guardar</button></div><p class="err" id="su-err" role="alert" hidden></p></div>
+      <div id="su-cmp" hidden>
+        <h3>Qué pasa cuando dormís poco</h3>
+        <div class="su-b" id="sd-tip"><h4>Comida</h4><p class="sd-c" id="sd-c"></p><p id="sd-y"></p>
+          <details class="more" id="sd-n"><summary>Ver los días de comida</summary><ul class="sd-g" id="sd-g"></ul><p class="ch-cap" id="sd-l">Cada marca es uno de los últimos 28 días, y está llena si lo cumpliste: calorías, proteína y pasos. Solo cuentan los que tienen comidas y sueño anotados.</p></details></div>
+        <div class="su-b"><h4>Entrenamiento</h4><p class="sd-c" id="se-c"></p><p id="se-y"></p>
+          <details class="more" id="se-n"><summary>Ver los días de entreno</summary><ul class="sd-g" id="se-g"></ul><p class="ch-cap">Cada marca es un día de las últimas 8 semanas en que tu rutina pedía pesas, y está llena si anotaste el entreno.</p></details></div>
+        <div class="su-b"><h4>Peso</h4><p class="sd-c" id="sp-c"></p><p id="sp-y"></p></div>
+        <p class="note" id="su-nota">Que dos cosas pasen juntas no prueba que una cause la otra.</p>
+      </div>
     </div>
 <div class="card" id="sm-card">
       <h2>Resumen de la semana</h2>
@@ -3852,7 +3862,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Déficit","Volumen de mantenimiento","A","Con intensidad alta, la fuerza y el músculo se conservan con mucho menos volumen: en jóvenes alcanzó 1 sesión y 1 serie por ejercicio por semana durante hasta 32 semanas; en mayores, unas 2 sesiones y 2-3 series. En déficit, la masa magra sufre más que la fuerza.","Si la fatiga sube, recortá series de accesorios antes que intensidad de básicos. Mantené el déficit en 500 kcal por día o menos.","Spiering, Mujika, Sharp y Foulis, JSCR (2021); Murphy y Koehler, Scand J Med Sci Sports 32:125-137 (2022)."],
     ["Déficit","Recomposición corporal","B","Ganar músculo y perder grasa a la vez es más probable con más grasa corporal, poca experiencia o un déficit chico. En levantadores avanzados, lo realista en déficit es conservar.","Medí el éxito por fuerza sostenida y perímetros, no por ganar músculo mientras bajás.","Murphy y Koehler (2022); Aragon y Schoenfeld."],
     ["Déficit","Ritmo de pérdida de peso","B","Perder 0,5-1% del peso por semana conserva mejor la masa magra que ir más rápido.","@RATE","Helms, Aragon y Fitschen, JISSN 11:20 (2014); Garthe et al. (2011)."],
-    ["Recuperación","Sueño","B","Una noche sin dormir bajó un 18% la síntesis de proteína muscular al día siguiente, en 13 adultos jóvenes. Es un estudio chico y agudo: no mide hipertrofia a largo plazo.","Protegé 7-9 horas, sobre todo en déficit. Anotá el sueño en Mi día: «Sueño y dieta», en Salud, cruza sueño y cumplimiento.","Lamon et al., Physiological Reports 9:e14660 (2021)."],
+    ["Recuperación","Sueño","B","Una noche sin dormir bajó un 18% la síntesis de proteína muscular al día siguiente, en 13 adultos jóvenes. Es un estudio chico y agudo: no mide hipertrofia a largo plazo.","Protegé 7-9 horas, sobre todo en déficit. Anotá el sueño en Mi día: «Sueño y descanso», en Salud, te dice si te alcanza y lo cruza con tu comida, tus entrenamientos y tu peso.","Lamon et al., Physiological Reports 9:e14660 (2021)."],
     ["Recuperación","Semana de descarga","B","En 9 semanas, una semana sin entrenar a mitad del programa no cambió la hipertrofia y dio algo menos de fuerza que seguir entrenando. No hubo «resensibilización».","Descargá cuando el rendimiento cae o aparece dolor articular, o reducí volumen sin cortar. La descarga fija cada 4 semanas es costumbre de entrenadores, no un hallazgo.","Coleman et al., PeerJ 12:e16777 (2024)."],
     ["Recuperación","MEV, MAV y MRV","C","Volumen de mantenimiento, mínimo efectivo, adaptativo máximo y máximo recuperable. Renaissance Periodization bajó sus cifras por músculo en 2024 respecto de las de 2017.","Usalo como lenguaje para ajustar series según rendimiento y fatiga, no como números fijos.","Israetel, Renaissance Periodization. Modelo práctico: los valores por músculo no salen de experimentos."],
     ["Recuperación","Fatiga neuromuscular (lo que antes se llamaba «del sistema nervioso»)","B","Después de fuerza pesada, saltos o sprints la fatiga tarda hasta 72 h en irse, pero se explica sobre todo por el músculo (periférica), no por el sistema nervioso central. Por eso la app habla de «fatiga neuromuscular estimada» y la calcula con tu rendimiento, tu esfuerzo, tu sueño y tu pulso.","Guiate por el rendimiento y el RPE, no por el miedo al sistema nervioso. El índice de fatiga de la app es una estimación, no un diagnóstico.","Thomas et al., Med Sci Sports Exerc 50:2526 (2018).","Agudo/transitorio"],
@@ -4950,20 +4960,57 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* Diferencia de proporciones con margen (Agresti y Caffo): con pocos días, una casualidad parece un patrón. Devuelve -1, 0 o 1, o null si faltan días */
   function sdCmp(a,b){if(a.n<5||b.n<5)return null;var p=(a.ok+1)/(a.n+2),q=(b.ok+1)/(b.n+2),m=2*Math.sqrt(p*(1-p)/(a.n+2)+q*(1-q)/(b.n+2));return Math.abs(p-q)<=m?0:p<q?-1:1;}
   function renderSD(){var D=sdDatos(),lo=D.G[0],hi=D.G[2],n=lo.n+D.G[1].n+hi.n,c=sdCmp(lo,hi),t,y,dd=function(x){return x===1?"1 día":x+" días";};
-    if(c===-1){t="Los días que dormís poco, cumplís menos.";y="Que las dos cosas pasen juntas no prueba que una cause la otra, pero vale la pena probar una semana acostándote antes.";}
-    else if(c===1){t="Los días que dormís poco, cumplís más.";y="Que las dos cosas pasen juntas no prueba que una cause la otra. Puede haber algo más en esos días, como el trabajo o los horarios.";}
+    if(c===-1){t="Los días que dormís poco, cumplís menos.";y="Vale la pena probar una semana acostándote antes.";}
+    else if(c===1){t="Los días que dormís poco, cumplís más.";y="Puede haber algo más en esos días, como el trabajo o los horarios.";}
     else if(c===0){t="Por ahora, dormir poco no cambia cuánto cumplís.";y="Con estos días no se ve una diferencia clara. Con más días anotados puede aparecer.";}
     else if(!D.no){t="¿Dormir poco te complica la comida?";y="Anotá las horas de sueño cada mañana y las comidas del día. Con 5 días de menos de 6,5 h y 5 de 7 h o más, acá ves la respuesta.";}
     else if(hi.n>=5&&n>=10){t="Casi no tenés noches cortas.";y="Para comparar hacen falta 5 días con menos de 6,5 h de sueño, y en 28 días "+(lo.n?"hay "+lo.n:"no hay ninguno")+". Mejor así.";}
     else if(lo.n>=5&&n>=10){t="Te faltan noches largas.";y="Para comparar hacen falta 5 días con 7 h de sueño o más, y en 28 días "+(hi.n?"hay "+hi.n:"no hay ninguno")+". Probá acostarte antes algunos días.";}
     else{t="Todavía no se puede comparar.";y="Hacen falta 5 días de cada grupo, con comidas y sueño anotados. Llevás "+dd(lo.n)+" con menos de 6,5 h y "+dd(hi.n)+" con 7 h o más.";}
-    $("sd-c").textContent=t;$("sd-y").textContent=y;$("sd-ir").hidden=!!D.no;$("sd-g").hidden=$("sd-l").hidden=!n;$("sd-n").hidden=!D.no;
-    var u=$("sd-g");u.textContent="";D.G.forEach(function(x){if(!x.n)return;var li=el("li"),m=el("span",null,"sd-m");li.appendChild(el("b",x.t));m.setAttribute("aria-hidden","true");for(var i=0;i<x.n;i++)m.appendChild(el("i",null,i<x.ok?"on":""));li.appendChild(m);
-      li.appendChild(el("span","Cumpliste "+x.ok+" de "+x.n+(x.n>=3?", con "+fmt(x.k/x.n)+" kcal en promedio":""),"sd-t"));u.appendChild(li);});}
-  $("sd-ir").addEventListener("click",function(){reveal($("sueno"),"hoy");});
+    $("sd-c").textContent=t;$("sd-y").textContent=y;$("sd-n").hidden=!n;sdMarcas("sd-g",D.G,"Cumpliste ",function(x){return x.n>=3?", con "+fmt(x.k/x.n)+" kcal en promedio":"";});}
+  function sdMarcas(id,G,v,ex){var u=$(id);u.textContent="";G.forEach(function(x){if(!x.n)return;var li=el("li"),m=el("span",null,"sd-m");li.appendChild(el("b",x.t));m.setAttribute("aria-hidden","true");for(var i=0;i<x.n;i++)m.appendChild(el("i",null,i<x.ok?"on":""));li.appendChild(m);
+      li.appendChild(el("span",v+x.ok+" de "+x.n+ex(x),"sd-t"));u.appendChild(li);});}
+  /* v32.50: si dormís lo suficiente. Últimas 14 noches; cada día guarda la noche con la que empezó. Mínimo: 7 h, u 8 h antes de los 18 (AASM) */
+  function suMin(){var a=age();return a!==null&&a<18?8:7;}
+  function suVals(end){var o=[];for(var i=0;i<14;i++){var d=days[shift(end,-i)];if(d&&typeof d.sueno==="number")o.push(d.sueno);}return o;}
+  function suLee(){var k=today(),V=suVals(k),A=suVals(shift(k,-14)),n=V.length,m=suMin(),q=[];
+    if(n<3)return {con:n?"Con "+(3-n)+(n===2?" noche":" noches")+" más te digo tu promedio.":"Anotá cuánto dormís para saber si te alcanza.",que:n?"":"Con tres noches ya aparece tu promedio."};
+    var p=Math.round(avgOf(V)*10)/10,f=Math.max(10,Math.round((m-p)*6)*10),ok=V.filter(function(x){return x>=m;}).length,mn=Math.min.apply(null,V),mx=Math.max.apply(null,V),
+      casi=p<m&&m-p<0.25,con=casi?"Dormís "+dec0(p)+" h por noche: casi llegás a las "+m+".":p<m?"Dormís "+dec0(p)+" h por noche: te faltan unos "+(f>=60?dec0(f/60)+(f===60?" hora":" horas"):f+" minutos")+".":p>9.5&&m===7?"Dormís "+dec0(p)+" h por noche, más de lo habitual.":"Dormís "+dec0(p)+" h por noche: está dentro de lo recomendado.";
+    con=con.replace("unos 1 hora","una hora").replace(/unos (\d+(?:,\d+)? horas)/,"unas $1");
+    q.push("Llegaste a "+m+" h en "+ok+" de "+n+" noches anotadas.");
+    if(A.length>=3){var df=Math.round((p-avgOf(A))*10)/10;if(Math.abs(df)>=0.3)q.push("Es "+dec0(Math.abs(df))+" h "+(df>0?"más":"menos")+" que en las dos semanas anteriores.");}
+    if(p<m&&!casi){var b=/^\d\d:\d\d$/.test(cfg.prof.bed||"")?tmin(cfg.prof.bed):null;if(b!==null){var c=(b-Math.min(60,Math.ceil(f/15)*15)+1440)%1440;q.push("Probá apagar la luz a las "+String(Math.floor(c/60)).padStart(2,"0")+":"+String(c%60).padStart(2,"0")+", en lugar de las "+cfg.prof.bed+".");}else q.push("Probá acostarte "+(f>=30?"media hora":"un rato")+" antes y sostenelo una semana.");
+      if(p<6.5&&cfg.prof.goal==="perder")q.push("Mientras bajás de peso importa más: con poco sueño se pierde más masa magra.");}
+    if(mx-mn>=3)q.push("Varía bastante, entre "+dec0(mn)+" y "+dec0(mx)+" h: ayuda levantarte siempre a la misma hora.");
+    if(p<6)q.push("Si no es por falta de tiempo, sino porque te cuesta dormir, o roncás y te levantás con cansancio, consultalo con tu médico.");
+    else if(p>9.5&&m===7)q.push("Si igual te levantás con cansancio, consultalo con tu médico.");
+    return {con:con,que:q.join(" ")};}
+  function seDatos(){var k=today(),G=[{t:"Menos de 6,5 h",n:0,ok:0},{t:"Entre 6,5 y 7 h",n:0,ok:0},{t:"7 h o más",n:0,ok:0}];for(var i=1;i<=56;i++){var kk=shift(k,-i),d=days[kk];if(!d||typeof d.sueno!=="number"||!trainDay(kk))continue;var b=G[d.sueno<6.5?0:d.sueno<7?1:2];b.n++;if(trainedOn(d))b.ok++;}return G;}
+  function renderSE(){var G=seDatos(),lo=G[0],hi=G[2],n=lo.n+G[1].n+hi.n,he=lo.ok+G[1].ok+hi.ok,c=he?sdCmp(lo,hi):null,t,y="Fuiste a "+lo.ok+" de "+lo.n+" entrenamientos después de dormir menos de 6,5 h, y a "+hi.ok+" de "+hi.n+" después de 7 h o más.";
+    if(c===-1)t="Cuando dormís poco, entrenás menos veces.";else if(c===1)t="Cuando dormís poco, entrenás más veces.";else if(c===0)t="No se ve que dormir poco cambie cuánto entrenás.";
+    else if(!he){t="Todavía no se puede comparar.";y="Hacen falta entrenamientos y noches anotados en los mismos días.";}
+    else if(hi.n>=5&&n>=10){t="Casi no entrenás después de una noche corta.";y="Para comparar hacen falta 5 días de entreno con menos de 6,5 h. En 8 semanas "+(lo.n?"hay "+lo.n:"no hay ninguno")+".";}
+    else{t="Todavía no se puede comparar.";y="Hacen falta 5 días de entreno de cada grupo. Llevás "+lo.n+" con menos de 6,5 h y "+hi.n+" con 7 h o más.";}
+    $("se-c").textContent=t;$("se-y").textContent=y;$("se-n").hidden=!n||!he;sdMarcas("se-g",G,"Entrenaste ",function(){return "";});}
+  /* Peso: cambio del promedio semanal, según cuánto se durmió esa semana. Doce semanas; cada una necesita 4 noches y 3 pesajes, y 3 pesajes en la anterior */
+  function spDatos(){var k=shift(today(),-1),lo=[],hi=[];for(var w=0;w<12;w++){var e=shift(k,-7*w),a=wavg(e,7),b=wavg(shift(e,-7),7),sl=[];for(var i=0;i<7;i++){var d=days[shift(e,-i)];if(d&&typeof d.sueno==="number")sl.push(d.sueno);}if(sl.length<4||a.n<3||b.n<3)continue;(avgOf(sl)<7?lo:hi).push(a.v-b.v);}return {lo:lo,hi:hi};}
+  function renderSP(){var D=spDatos(),a=D.lo,b=D.hi,t,y,va=function(L,m){return L.reduce(function(x,v){return x+(v-m)*(v-m);},0)/(L.length-1);},f=function(v){v=Math.round(v*10)/10;return v===0?"no cambió":(v<0?"bajó ":"subió ")+dec(Math.abs(v))+" kg";};
+    if(a.length<3||b.length<3){t=a.length+b.length>=6?(a.length<3?"Casi no tenés semanas de poco sueño.":"Te faltan semanas de buen sueño."):"Todavía no se puede comparar.";y="Hacen falta 3 semanas con menos de 7 h de promedio y 3 con 7 h o más, con 4 noches y 3 pesajes en cada una. En las últimas 12 llevás "+a.length+" y "+b.length+".";}
+    else{var ma=avgOf(a),mb=avgOf(b),df=ma-mb,mar=Math.max(0.2,2*Math.sqrt(va(a,ma)/a.length+va(b,mb)/b.length));
+      t=Math.abs(df)<=mar?"No se ve que dormir poco cambie tu peso.":"Las semanas que dormís menos, "+(df>0?(mb<0?"bajás menos de peso.":"subís más de peso."):(ma<0?"bajás más de peso.":"subís menos de peso."));
+      y="En las "+a.length+" semanas con menos de 7 h, tu peso "+f(ma)+" por semana. En las "+b.length+" con 7 h o más, "+f(mb)+".";}
+    $("sp-c").textContent=t;$("sp-y").textContent=y;}
+  function renderSU(){var L=suLee(),d=days[today()],hay=false;for(var i=0;i<84&&!hay;i++){var x=days[shift(today(),-i)];hay=!!x&&typeof x.sueno==="number";}
+    $("su-con").textContent=L.con;$("su-que").textContent=L.que;$("su-carga").hidden=!!d&&typeof d.sueno==="number";$("su-cmp").hidden=!hay;if(hay){safe(renderSD);safe(renderSE);safe(renderSP);}}
+  /* «7», «7,5», «7:30» o «7 h 30». Devuelve horas o NaN */
+  function suHoras(t){var m=/^(\d{1,2})(?:[.,](\d{1,2})|\s*(?::|h|hs)\s*([0-5]?\d)(?:\s*m(?:in)?)?)?\s*(?:h|hs|horas?)?$/i.exec(String(t).trim());if(!m)return NaN;var v=m[3]!==undefined?+m[1]+m[3]/60:parseFloat(m[1]+"."+(m[2]||0));return v<=16?Math.round(v*2)/2:NaN;}
+  $("su-ok").addEventListener("click",function(){var v=suHoras($("su-h").value),k=today(),e=$("su-err");if(isNaN(v)){e.textContent="Escribí las horas, de 0 a 16. Por ejemplo: 7,5 o 7:30.";e.hidden=false;$("su-h").setAttribute("aria-invalid","true");$("su-h").focus();return;}
+    e.hidden=true;$("su-h").removeAttribute("aria-invalid");$("su-h").value="";rec().sueno=v;save();toast("Anoté "+dec0(v)+" h de sueño.",{undo:function(){var d=days[k];if(d){d.sueno=null;save();if(k!==today())remoteSet(k);}}});smFoco("su-con");});
+  $("su-h").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("su-ok").click();}});
   function renderSemana(){
     smTxt();
-    var k=today();safe(renderSD);
+    var k=today();safe(renderSU);
 
     var cp=cfg.usePlan===false?null:curPlan(),pr=$("prep"),sh=$("shop");pr.textContent="";sh.textContent="";
     var prx=shopNext(),wk=shopWk(),BC=shopC(wk);$("shop-ctl").hidden=$("cook-card").hidden=!cp;$("shop-plan").hidden=!!cp||cfg.usePlan===false;
@@ -7091,7 +7138,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       act.forEach(function(x){var tr=el("tr");tr.appendChild(el("td",x.n));ks.forEach(function(kk){var dd=days[kk],y=!!(dd&&dd.sp&&dd.sp[x.k]),td=el("td"),c=el("span",y?"✓":"","c"+(y?" y":""));c.title=x.n+", "+fd(kk)+": "+(y?"tomado":"no anotado");td.appendChild(c);tr.appendChild(td);});tb.appendChild(tr);});
       var wr=el("div",null,"tbl");wr.appendChild(tb);box.appendChild(wr);});
     safe(function(){var xs=[],v=[];for(var i=13;i>=0;i--){var kk=shift(k,-i),dd=days[kk];xs.push(dShort(kk));v.push(dd&&typeof dd.sueno==="number"?dd.sueno:0);}
-      put("ch-sueno",[barChart({v:v,x:xs,name:"Sueño",ref:[{y:7,label:"7 h"}],cls:function(i,x){return x<6.5?"ov":"";},lab:function(i,x){return x>0&&x<6.5?"!":"";},unit:" h",aria:"Horas de sueño de las últimas 2 semanas",empty:"Anotá las horas de sueño en Mi día."}),cap("Con ! dormiste menos de 6,5 h.")]);});
+      put("ch-sueno",!v.some(function(x){return x>0;})?null:[barChart({v:v,x:xs,name:"Sueño",ref:[{y:suMin(),label:suMin()+" h"}],cls:function(i,x){return x<6.5?"ov":"";},lab:function(i,x){return x>0&&x<6.5?"!":"";},unit:" h",aria:"Horas de sueño de las últimas 2 semanas",empty:"Anotá las horas de sueño en Mi día."}),cap("Con ! dormiste menos de 6,5 h.")]);});
     safe(function(){var NW=cfg.chW||42,xs=[],raw=[],avg=[],exp=[];for(var i=NW-1;i>=0;i--){var kk=shift(k,-i),dd=days[kk],w7=wavg(kk,7);xs.push(dShort(kk));raw.push(dd&&typeof dd.peso==="number"?dd.peso:null);avg.push(w7.n>=3?w7.v:null);exp.push(expW(kk));}
       var dd0=D(),ref=dd0&&cfg.prof.goal==="perder"?[{y:dd0.wMid,label:"meta"}]:[];
       var lastA=avg.filter(okv).pop(),hp=exp.some(okv);
@@ -8681,7 +8728,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.49";
+  var APPV="32.50";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10167,7 +10214,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#h-ver","Tengo hambre ahora",2,"nutricion"],["#t-nombre","¿Vale la pena?",2,"nutricion"],["#medidas","Medidas sin balanza",2,"nutricion"],["#catalogo","Alimentos de marca",2,"nutricion"],["#fat-idx","Índice de fatiga",3,"hoy"],
     ["#ses-card","Resumen de la sesión",2,"entreno"],["t:Cómo entrenar en déficit","Cómo entrenar en déficit",2,"entreno"],["#z2","Cardio Zona 2",2,"entreno"],["#mus-tip","Series por músculo",2,"entreno"],
     ["#f-lifts","Progreso de fuerza",3,"entreno"],["#ch-carga","Carga de entrenamiento",3,"entreno"],["#dl-go","Semana de descarga",3,"entreno"],
-    ["t:Resumen de la semana","Resumen de la semana",2,"salud"],["t:Sueño y dieta","Sueño y dieta",2,"salud"],["t:Cocinar en dos tandas","Cocinar en dos tandas",2,"nutricion"],["t:Lista de compras","Lista de compras",2,"nutricion"],["#coach-card","Entrenador semanal",2,"salud"],
+    ["t:Resumen de la semana","Resumen de la semana",2,"salud"],["t:Sueño y descanso","Sueño y descanso",2,"salud"],["t:Cocinar en dos tandas","Cocinar en dos tandas",2,"nutricion"],["t:Lista de compras","Lista de compras",2,"nutricion"],["#coach-card","Entrenador semanal",2,"salud"],
     ["#p-ajuste","Peso promedio y esperado",2,"salud"],["t:Las fases","Las fases",2,"nutricion"],["#td-real","Mantenimiento medido",3,"nutricion"],["t:Cuándo ajustar","Cuándo ajustar",3,"nutricion"],["t:Fuerza relativa","Fuerza relativa (DOTS, Wilks, IPF GL)",3,"entreno"],["t:Objetivos a mano","Objetivos a mano",4,"nutricion"],
     ["#isak-card","Evaluaciones de composición corporal",2,"salud"],["#bc-card","Calculadora de composición corporal",2,"salud"],
     ["#kd-card","Cómo leer los números",2,"mas"],["#sp-card","Tus suplementos",2,"salud"],["t:Base teórica","Base teórica",4,"mas"],["t:Autores de referencia","Autores de referencia",4,"mas"],["t:Ruta de estudio","Ruta de estudio",4,"mas"]];
@@ -10232,7 +10279,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#b-titulo",["En salidas de 60 km o más la app sube las calorías del día: no las compenses al día siguiente.","Pasadas las 2 horas, comé 30 a 60 g de carbohidratos por hora."],"Para esfuerzos de 1 a 2,5 horas se recomiendan 30 a 60 g de carbohidratos por hora (Thomas, Erdman y Burke, 2016).","A"],
     ["t:Resumen de la semana",["Revisalo el mismo día cada semana, antes de hacer las compras.","Mirá el promedio de peso, no el pesaje de un día."],"El peso de un día varía 1 a 2 kg por agua, sal y contenido intestinal; el promedio semanal filtra ese ruido.","C"],
     ["#coach-card",["Pedí el análisis una vez por semana, con al menos 5 días anotados.","Elegí 1 o 2 ajustes por semana: si cambiás todo junto, no se sabe qué funcionó."],"El entrenador mira tus últimos 7 días y propone ajustes medibles. Funciona en tu teléfono y sin conexión; si abrís la app desde Claude, el análisis lo hace Claude. A los 7 días te muestra cómo salió lo que elegiste. No reemplaza al médico y nunca indica dosis de medicación.","C"],
-    ["t:Sueño y dieta",["Si dormís menos de 6,5 horas, priorizá la proteína y no recortes más calorías ese día.","Cortá la cafeína a la hora que indica Tus suplementos."],"Con 5,5 horas de sueño en déficit, se perdió 55% menos grasa y 60% más masa magra que con 8,5 horas (Nedeltcheva et al., 2010).","B"],
+    ["t:Sueño y descanso",["Si dormís menos de 6,5 horas, priorizá la proteína y no recortes más calorías ese día.","Cortá la cafeína a la hora que indica Tus suplementos."],"Con 5,5 horas de sueño en déficit, se perdió 55% menos grasa y 60% más masa magra que con 8,5 horas (Nedeltcheva et al., 2010).","B"],
     ["t:Cocinar en dos tandas",["Cociná la proteína y el carbohidrato base dos veces por semana; variá con salsas y verduras.","Porcioná en recipientes al cocinar: la porción ya decidida evita servirse de más."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
     ["t:Lista de compras",["Antes de salir, tildá lo que ya tenés en casa.","El sábado y el domingo muestra la semana que viene, para comprar y cocinar con tiempo."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
     ["#p-fase",["Seguí la fase actual sin saltearla: cada una tiene su meta de peso y su fecha.","Si llegás antes a la meta, la app pasa a la siguiente; no hace falta forzar."],"Bajar entre 0,5 y 1% del peso por semana preserva mejor la masa magra en atletas que ir más rápido (Garthe et al., 2011; Helms et al., 2014).","B"],
