@@ -1768,6 +1768,13 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
 #sm-c td span{font-size:14px;font-weight:600;letter-spacing:-.01em}@media(max-width:699px){.sm-t thead td{width:26%}}#sm-c td .no{background:none;font-weight:600;color:var(--fg)}#sm-c .sr{font-style:normal}
 #sm-card .sm-q+.sub{margin-bottom:10px}#sm-g .chbox+.chbox{margin-top:20px}
 @media(max-width:350px){#sm-c td span{font-size:13px;letter-spacing:-.02em}#sm-c tr:last-child td .no{font-size:12px}}@media(min-width:700px){#sm-c td span{font-size:17px}}
+/* v32.40: sueño y dieta, una marca por día */
+#sd-tip{margin-top:10px}#sd-tip p{margin:0;max-width:62ch}#sd-tip .sd-c{font-family:var(--display);font-size:23px;font-weight:600;line-height:1.18;max-width:30ch;text-wrap:balance;margin-bottom:6px}
+#sd-ir{margin-top:14px}#sd-ir[hidden],#sd-g[hidden],#sd-l[hidden],#sd-n[hidden]{display:none}
+.sd-g{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}.sd-g li{display:grid;gap:6px}.sd-g b{font-size:15px;font-weight:600}.sd-t{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sd-m{display:flex;flex-wrap:wrap;gap:4px}.sd-m i{width:14px;height:26px;border-radius:4px;border:1.5px solid var(--accent)}.sd-m i.on{background:var(--accent)}
+#sd-l{margin-top:16px}
+@media(forced-colors:active){.sd-m i.on{background:Highlight;forced-color-adjust:none}}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -3121,9 +3128,11 @@ button.lift[aria-pressed="true"]{background:var(--chip,rgba(127,127,127,.12));bo
     </div>
 <div class="card">
       <h2>Sueño y dieta</h2>
-      <p class="tip" id="sd-tip"></p>
-      <div class="chbox" id="ch-sueno"></div>
-      <details class="more"><summary>Ver tabla por horas de sueño</summary><div class="tbl"><table><thead><tr><th>Noches</th><th class="num">Días</th><th class="num">Cumplidos</th><th class="num">kcal promedio</th></tr></thead><tbody id="sd-tbl"></tbody></table></div></details>
+      <div id="sd-tip"><p class="sd-c" id="sd-c"></p><p id="sd-y"></p></div>
+      <button class="ghost" type="button" id="sd-ir" hidden>Anotar el sueño</button>
+      <ul class="sd-g" id="sd-g" hidden></ul>
+      <p class="ch-cap" id="sd-l" hidden>Cada marca es uno de los últimos 28 días, y está llena si lo cumpliste: calorías, proteína y pasos. Solo cuentan los que tienen comidas y sueño anotados.</p>
+      <details class="more" id="sd-n" hidden><summary>Ver las últimas 14 noches</summary><div class="chbox" id="ch-sueno"></div></details>
     </div>
 <div class="card" id="sm-card">
       <h2>Resumen de la semana</h2>
@@ -4866,22 +4875,28 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(cfg.mods.med)lines.push(cfg.med.name+": "+(trts.length?trts.join(", "):"sin anotar"));
     return lines.join("\n");
   }
+  /* v32.40: cómo salen los días según lo que dormiste esa noche. Un día sin comidas anotadas no cuenta como incumplido: no se sabe */
+  function sdDatos(){var k=today(),G=[{t:"Menos de 6,5 h",n:0,ok:0,k:0},{t:"Entre 6,5 y 7 h",n:0,ok:0,k:0},{t:"7 h o más",n:0,ok:0,k:0}],no=0;
+    for(var i=1;i<=28;i++){var kk=shift(k,-i),d=days[kk];if(!d||typeof d.sueno!=="number")continue;no++;if(!Array.isArray(d.e)||!d.e.length)continue;
+      var b=G[d.sueno<6.5?0:d.sueno<7?1:2];b.n++;b.k+=sum(d).k;if(dayOk(d,kk))b.ok++;}
+    return {G:G,no:no};}
+  /* Diferencia de proporciones con margen (Agresti y Caffo): con pocos días, una casualidad parece un patrón. Devuelve -1, 0 o 1, o null si faltan días */
+  function sdCmp(a,b){if(a.n<5||b.n<5)return null;var p=(a.ok+1)/(a.n+2),q=(b.ok+1)/(b.n+2),m=2*Math.sqrt(p*(1-p)/(a.n+2)+q*(1-q)/(b.n+2));return Math.abs(p-q)<=m?0:p<q?-1:1;}
+  function renderSD(){var D=sdDatos(),lo=D.G[0],hi=D.G[2],n=lo.n+D.G[1].n+hi.n,c=sdCmp(lo,hi),t,y,dd=function(x){return x===1?"1 día":x+" días";};
+    if(c===-1){t="Los días que dormís poco, cumplís menos.";y="Que las dos cosas pasen juntas no prueba que una cause la otra, pero vale la pena probar una semana acostándote antes.";}
+    else if(c===1){t="Los días que dormís poco, cumplís más.";y="Que las dos cosas pasen juntas no prueba que una cause la otra. Puede haber algo más en esos días, como el trabajo o los horarios.";}
+    else if(c===0){t="Por ahora, dormir poco no cambia cuánto cumplís.";y="Con estos días no se ve una diferencia clara. Con más días anotados puede aparecer.";}
+    else if(!D.no){t="¿Dormir poco te complica la comida?";y="Anotá las horas de sueño cada mañana y las comidas del día. Con 5 días de menos de 6,5 h y 5 de 7 h o más, acá ves la respuesta.";}
+    else if(hi.n>=5&&n>=10){t="Casi no tenés noches cortas.";y="Para comparar hacen falta 5 días con menos de 6,5 h de sueño, y en 28 días "+(lo.n?"hay "+lo.n:"no hay ninguno")+". Mejor así.";}
+    else if(lo.n>=5&&n>=10){t="Te faltan noches largas.";y="Para comparar hacen falta 5 días con 7 h de sueño o más, y en 28 días "+(hi.n?"hay "+hi.n:"no hay ninguno")+". Probá acostarte antes algunos días.";}
+    else{t="Todavía no se puede comparar.";y="Hacen falta 5 días de cada grupo, con comidas y sueño anotados. Llevás "+dd(lo.n)+" con menos de 6,5 h y "+dd(hi.n)+" con 7 h o más.";}
+    $("sd-c").textContent=t;$("sd-y").textContent=y;$("sd-ir").hidden=!!D.no;$("sd-g").hidden=$("sd-l").hidden=!n;$("sd-n").hidden=!D.no;
+    var u=$("sd-g");u.textContent="";D.G.forEach(function(x){if(!x.n)return;var li=el("li"),m=el("span",null,"sd-m");li.appendChild(el("b",x.t));m.setAttribute("aria-hidden","true");for(var i=0;i<x.n;i++)m.appendChild(el("i",null,i<x.ok?"on":""));li.appendChild(m);
+      li.appendChild(el("span","Cumpliste "+x.ok+" de "+x.n+(x.n>=3?", con "+fmt(x.k/x.n)+" kcal en promedio":""),"sd-t"));u.appendChild(li);});}
+  $("sd-ir").addEventListener("click",function(){reveal($("sueno"),"hoy");});
   function renderSemana(){
     smTxt();
-    var k=today(),g={lo:{n:0,ok:0,k:0,c:0},hi:{n:0,ok:0,k:0,c:0}};
-    for(var i=1;i<=28;i++){var kk=shift(k,-i),d=days[kk];if(!d||typeof d.sueno!=="number")continue;
-      var b=d.sueno<6.5?g.lo:d.sueno>=7?g.hi:null;if(!b)continue;b.n++;if(status(kk)==="ok")b.ok++;if(d.e&&d.e.length){b.k+=sum(d).k;b.c++;}}
-    var tb=$("sd-tbl");tb.textContent="";
-    [["Menos de 6,5 h",g.lo],["7 h o más",g.hi]].forEach(function(r){var tr=el("tr");tr.appendChild(el("td",r[0]));tr.appendChild(el("td",String(r[1].n),"num"));
-      tr.appendChild(el("td",r[1].n?Math.round(r[1].ok/r[1].n*100)+"%":"–","num"));tr.appendChild(el("td",r[1].c?fmt(r[1].k/r[1].c):"–","num"));tb.appendChild(tr);});
-    var sd=$("sd-tip");
-    if(g.lo.n>=3&&g.hi.n>=3){var a=g.lo.ok/g.lo.n,b2=g.hi.ok/g.hi.n;
-      if(b2-a>=0.15){sd.className="tip bad";sd.textContent="Los días que dormís poco cumplís la dieta "+Math.round((b2-a)*100)+" puntos menos. Dormir es parte del plan.";}
-      else{sd.className="tip ok";sd.textContent="Por ahora dormir poco no te está rompiendo la dieta. Igual, 7 horas cuidan la masa muscular en déficit.";}}
-    else if(g.lo.n+g.hi.n>=7){var nn=function(n){return n===0?"ninguna noche":n===1?"1 noche":n+" noches";};
-      if(g.lo.n<3){sd.className="tip ok";sd.textContent="Dormiste 7 h o más en "+nn(g.hi.n)+" y menos de 6,5 h en "+nn(g.lo.n)+". Hay muy pocas noches cortas para comparar cómo comés después de dormir mal: buena señal.";}
-      else{sd.className="tip warn";sd.textContent="Dormiste menos de 6,5 h en "+nn(g.lo.n)+" y 7 h o más en "+nn(g.hi.n)+". Faltan noches largas para comparar cómo comés después de dormir bien. Probá acostarte antes algunos días.";}}
-    else{sd.className="tip";sd.textContent="Anotá las horas de sueño cada mañana en Mi día. Con unas semanas de datos, acá vas a ver si dormir poco te hace fallar la dieta.";}
+    var k=today();safe(renderSD);
 
     var cp=cfg.usePlan===false?null:curPlan(),pr=$("prep"),sh=$("shop");pr.textContent="";sh.textContent="";
     var prx=shopNext(),wk=shopWk(),BC=shopC(wk);$("shop-ctl").hidden=$("cook-card").hidden=!cp;$("shop-plan").hidden=!!cp||cfg.usePlan===false;
@@ -6972,7 +6987,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       act.forEach(function(x){var tr=el("tr");tr.appendChild(el("td",x.n));ks.forEach(function(kk){var dd=days[kk],y=!!(dd&&dd.sp&&dd.sp[x.k]),td=el("td"),c=el("span",y?"✓":"","c"+(y?" y":""));c.title=x.n+", "+fd(kk)+": "+(y?"tomado":"no anotado");td.appendChild(c);tr.appendChild(td);});tb.appendChild(tr);});
       var wr=el("div",null,"tbl");wr.appendChild(tb);box.appendChild(wr);});
     safe(function(){var xs=[],v=[];for(var i=13;i>=0;i--){var kk=shift(k,-i),dd=days[kk];xs.push(dShort(kk));v.push(dd&&typeof dd.sueno==="number"?dd.sueno:0);}
-      put("ch-sueno",[barChart({v:v,x:xs,name:"Sueño",ref:[{y:7,label:"7 h"}],cls:function(i,x){return x<6.5?"ov":"";},lab:function(i,x){return x>0&&x<6.5?"!":"";},unit:" h",aria:"Horas de sueño de las últimas 2 semanas",empty:"Anotá las horas de sueño en Mi día."}),cap("Las barras con ! durmieron menos de 6,5 h.")]);});
+      put("ch-sueno",[barChart({v:v,x:xs,name:"Sueño",ref:[{y:7,label:"7 h"}],cls:function(i,x){return x<6.5?"ov":"";},lab:function(i,x){return x>0&&x<6.5?"!":"";},unit:" h",aria:"Horas de sueño de las últimas 2 semanas",empty:"Anotá las horas de sueño en Mi día."}),cap("Con ! dormiste menos de 6,5 h.")]);});
     safe(function(){var NW=cfg.chW||42,xs=[],raw=[],avg=[],exp=[];for(var i=NW-1;i>=0;i--){var kk=shift(k,-i),dd=days[kk],w7=wavg(kk,7);xs.push(dShort(kk));raw.push(dd&&typeof dd.peso==="number"?dd.peso:null);avg.push(w7.n>=3?w7.v:null);exp.push(expW(kk));}
       var dd0=D(),ref=dd0&&cfg.prof.goal==="perder"?[{y:dd0.wMid,label:"meta"}]:[];
       var lastA=avg.filter(okv).pop(),hp=exp.some(okv);
@@ -8370,7 +8385,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.39";
+  var APPV="32.40";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
