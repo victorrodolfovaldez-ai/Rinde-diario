@@ -1805,7 +1805,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 .med-tira{display:flex;gap:4px;max-width:420px}.med-tira i{flex:1;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}.med-tira i.on{background:var(--accent);border-color:var(--accent)}.med-tira.tarde i.on{background:var(--warn);border-color:var(--warn)}
 #med-card>.primary,#med-card>.ghost{width:100%;min-height:48px}#med-esq .lib-btns{margin-top:4px}
 #trt-apps li>span:first-child{overflow-wrap:normal}#med-esq .toggle{min-height:44px;margin:4px 0}
-#trt-sem .pill{min-height:0;padding:1px 9px;font-size:13px;line-height:1.5}
+
 @media(min-width:900px){#med-card>.primary,#med-card>.ghost,#trt-otro,#trt-apps-d,#med-esq,#med-do{max-width:640px;width:100%}}
 @media (forced-colors:active){.med-tira i.on{background:Highlight}}
 /* v32.48: qué cambió entre dos evaluaciones. Una barra a cada lado del centro: a la izquierda baja, a la derecha sube */
@@ -1832,6 +1832,11 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 .te-w{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:0 12px}.te-w legend{padding:0;font-size:14px;color:var(--muted)}.te-w label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.te-w input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--accent)}
 .te-list li>button:not(.te-co){width:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--muted);font:400 22px var(--body);cursor:pointer}
 .te-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.te-b button{min-height:48px;margin:0}#te-av:empty{display:none}#md-medesq{align-self:end;min-height:48px}
+/* v32.55: controles de testosterona, un renglón por estudio y lo urgente arriba */
+.date{display:inline-block;white-space:nowrap}
+.tc{list-style:none;margin:14px 0 0;padding:0;max-width:640px}.tc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}.tc b{font-weight:600;font-size:16px}
+.tc-v{font:600 21px/1.2 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}.tc-e{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--muted)}.tc .bad :is(.tc-v,.tc-e){color:var(--bad)}.tc .warn .tc-v{color:var(--warn)}.tc .bad .tc-e{font-weight:600}
+#trt-carga{margin-top:12px;width:100%;max-width:640px}#trt-falta{margin:4px 0 14px;max-width:640px;font-size:14px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1847,13 +1852,16 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
   </nav>
   <script>
   /* v32.37: el programa está al final de la página. Mientras llega se marca la pestaña pedida y se tapa el contenido, para no mostrar «Mi día» con ceros que no son de nadie. Los nombres tienen que coincidir con VALIAS, DIA, MES y AX() */
+  /* v32.55: la fecha reserva el ancho que ocupa en Barlow 400 (milésimas de em), así lo que sigue no se corre cuando llega la tipografía. Si cambia la fuente de .date, cambian estos números */
+  window.__fecha=function(x){var W={" ":200,0:565,1:350,2:536,3:515,4:551,5:514,6:515,7:473,8:521,9:521,a:511,b:546,c:520,d:546,e:533,f:356,g:535,i:255,j:245,l:230,m:827,n:539,o:545,p:552,r:364,s:481,t:364,u:536,v:475,y:461,"á":510,"é":533},e=document.getElementById("fecha"),n=0;
+    for(var i=0;i<x.length;i++)n+=W[x[i]]||550;e.textContent=x;e.style.width=x?n/1000+"em":"";};
   (function(){var d=document,b=d.body,h=location.hash.slice(1),t;
     h={semana:"salud",analisis:"salud",tendencias:"salud",plan:"nutricion",tildes:"rapido",ya:"rapido"}[h]||h;
     if(["hoy","entreno","nutricion","salud","mas","rapido"].indexOf(h)<0)h="hoy";
     t=d.getElementById("tab-"+h);if(t)t.setAttribute("aria-current","page");
-    t=new Date();d.getElementById("fecha").textContent=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][t.getDay()]+" "+t.getDate()+" de "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][t.getMonth()];
+    t=new Date();window.__fecha(["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][t.getDay()]+" "+t.getDate()+" de "+["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][t.getMonth()]);
     /* Hasta las 4 el día puede seguir siendo el anterior: eso lo decide el programa */
-    if(t.getHours()<4)d.getElementById("fecha").textContent="";
+    if(t.getHours()<4)window.__fecha("");
     try{var a=(JSON.parse(localStorage.getItem("rendicion-config-v2"))||{}).ax||{};if(a.hc)b.classList.add("hc");if(a.big)b.classList.add("big");if(+a.size>=.5&&+a.size<=2&&a.size!=="1")b.style.zoom=a.size;}catch(e){}
     d.documentElement.classList.add("abriendo");
     /* Si el programa no llegó o falló se avisa, y lo que quedó sin armar sigue tapado */
@@ -3072,7 +3080,9 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <h2>Testosterona: controles</h2>
       <p class="lv-con" id="trt-c-next"></p>
       <p class="sm-que" id="trt-c-next-sub"></p>
-      <ul class="rules sem" id="trt-sem"></ul>
+      <button class="ghost" type="button" id="trt-carga">Cargar un análisis</button>
+      <ul class="tc" id="trt-sem"></ul>
+      <p class="note" id="trt-falta" hidden></p>
       <div class="chbox" id="ch-hto"></div>
       <p class="note" id="trt-medio" hidden></p>
       <details class="more"><summary>Qué pedir en cada control</summary><ul class="trt-list" id="trt-labs"></ul></details>
@@ -7664,17 +7674,23 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       for(var i=0;i<pts.length;i++){var dk=addMonths(st,pts[i][0]);if(!last||dk>shift(last,30)){nx=dk;lbl=pts[i][1];break;}}}
     var LE=trEsq(),cbE=LE[LE.length-1].d;
     var ms=st?Math.floor(diff(st,k)/30.44):0,aud=(st?(ts.est?"Cuento desde la primera que anotaste, el "+fdy(st)+". Si empezaste antes, cargá la fecha en Más, en Controles de salud y extras.":"Empezaste el "+fdy(st)+(ms>0?", hace "+ms+(ms===1?" mes.":" meses."):".")):"");
-    $("trt-c-next").textContent=nx?(diff(k,nx)<0?"Tenés atrasado el "+lbl+".":diff(k,nx)===0?"Hoy te toca el "+lbl+".":"El "+lbl+" te toca el "+fdy(nx)+"."):"Cargá cuándo empezaste para calcular tus controles.";
-    $("trt-c-next-sub").textContent=[nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<=cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"Tu último hematocrito es del "+fdy(last)+".":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
+    /* v32.55: un valor que la guía manda consultar va antes que el calendario */
+    var hx=M.hto&&M.hto.v>54,ps=M.psa,up=ps&&ps.p&&Math.abs(diff(ps.p.d,ps.d))<=365?ps.v-ps.p.v:null,px=ps&&(ps.v>4||up>1.4),
+      cal=nx?(diff(k,nx)<0?"Tenés atrasado el "+lbl+".":diff(k,nx)===0?"Hoy te toca el "+lbl+".":"El "+lbl+" te toca el "+fdy(nx)+"."):"";
+    $("trt-c-next").textContent=hx?"Tu hematocrito pasó de 54%.":px?"Tu PSA es para consultar.":nx?(diff(k,nx)<0?"Tenés atrasado el "+lbl+".":diff(k,nx)===0?"Hoy te toca el "+lbl+".":"El "+lbl+" te toca el "+fdy(nx)+"."):"Cargá cuándo empezaste para calcular tus controles.";
+    $("trt-c-next-sub").textContent=[hx?"Hablá con tu médico antes de la próxima aplicación.":"",px?(hx?"Tu PSA también es para consultar: la":"La")+" guía indica ver a urología.":"",hx||px?cal:"",nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<=cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
     /* Punto medio entre aplicaciones: solo orienta la fecha de la muestra, y solo si el intervalo lo permite */
     var im=trInfo(),pm=$("trt-medio"),mk=im.last&&im.ev>=4&&(im.hoy||im.dd>0)?shift(im.last,Math.round(im.ev/2)):"";if(mk&&mk<k)mk="";pm.hidden=!mk;if(mk)pm.textContent="Si te vas a sacar sangre: con enantato o cipionato, el punto medio entre aplicaciones cae "+(mk===k?"hoy":"el "+diaF(mk))+". Confirmalo con tu médico.";
-    var ul=$("trt-sem");ul.textContent="";
-    var row=function(lv,t){var li=el("li");li.appendChild(el("span",lv==="bad"?"Rojo":lv==="warn"?"Amarillo":lv==="ok"?"Verde":lv==="info"?"Dato":"Sin dato","pill "+(lv==="info"?"neu":lv||"neu")));li.appendChild(document.createTextNode(" "+t));ul.appendChild(li);};
-    if(M.hto){var h=M.hto.v;row(h>54?"bad":h>=50?"warn":"ok","Hematocrito "+fv(h)+"% ("+fdy(M.hto.d)+"): verde por debajo de 50, amarillo de 50 a 54, rojo arriba de 54."+(h>54?" Hablá con tu médico antes de la próxima aplicación.":""));}else row(null,"Hematocrito: sin dato.");
-    if(M.psa){var ps=M.psa,up=ps.p&&Math.abs(diff(ps.p.d,ps.d))<=365?ps.v-ps.p.v:null;row(ps.v>4||(up!==null&&up>1.4)?"bad":ps.v>3?"warn":"ok","PSA "+fv(ps.v)+" ng/mL"+(up!==null?" ("+(up>=0?"+":"")+fv(up)+" en el año)":"")+".");}else row(null,"PSA: sin dato"+((age()||0)>=40?"; a tu edad conviene medirlo.":"."));
-    if(M.hdl)row(M.hdl.v<(cfg.prof.sex==="f"?50:40)?"warn":"ok","HDL "+fv(M.hdl.v)+" mg/dL.");else row(null,"Perfil lipídico: sin dato.");
-    var bp=S.bp[S.bp.length-1];if(bp){var c=bpClass(bp.s,bp.di);row(c[0]==="ok"?"ok":c[0],"Presión "+bp.s+"/"+bp.di+" ("+fd(bp.d)+").");}else row(null,"Presión arterial: sin medir"+(cfg.mods.bp?".":"; activala en Más."));
-    if(M.tt)row("info","Testosterona total "+fv(M.tt.v)+" ng/dL ("+fdy(M.tt.d)+"). Recordá: a mitad de camino entre dos aplicaciones.");
+    var F0=[],fa=[],ed=age()||0,row=function(lv,n,v,t){F0.push([lv,n,v,t]);};
+    if(M.hto){var h=M.hto.v;row(h>54?"bad":h>=50?"warn":"ok","Hematocrito",fv(h)+"%",(h>54?"Arriba de 54: la guía indica suspender hasta que baje, y eso lo decide tu médico.":h>=50?"Entre 50 y 54, para vigilar.":"Por debajo de 50.")+" Del "+fdy(M.hto.d)+".");}
+    if(ps)row(px?"bad":ps.v>3?"warn":"ok","PSA",fv(ps.v)+" ng/mL",(ps.v>4?"Arriba de 4, para consultar.":up>1.4?"Subió más de 1,4 en el año, para consultar.":ps.v>3?"Arriba de 3: con riesgo alto, la guía pide consultar.":"No pasa de 3.")+(up!==null&&up!==0?" Cambió "+(up>0?"+":"−")+fv(Math.abs(up))+" en el año.":"")+" Del "+fdy(ps.d)+".");
+    if(M.hdl){var hl=cfg.prof.sex==="f"?50:40;row(M.hdl.v<hl?"warn":"ok","Colesterol HDL",fv(M.hdl.v)+" mg/dL",(M.hdl.v<hl?"Por debajo de "+hl+".":hl+" o más.")+" Del "+fdy(M.hdl.d)+".");}else fa.push("perfil lipídico");
+    var bp=S.bp[S.bp.length-1];if(bp){var c=bpClass(bp.s,bp.di);row(c[0],"Presión arterial",bp.s+"/"+bp.di,c[1].replace(/([^.])$/,"$1.")+" Del "+fdy(bp.d)+".");}else fa.push("presión arterial");
+    if(M.tt)row("info","Testosterona total",fv(M.tt.v)+" ng/dL","Sirve si te la sacaste a mitad de camino entre dos aplicaciones. Del "+fdy(M.tt.d)+".");else fa.push("testosterona total");
+    /* El PSA se pide según la edad que dice la guía, no a todos */
+    var pt="";if(!ps&&cfg.prof.sex!=="f"){if(ed>=55&&ed<=69)fa.unshift("PSA");else if(!ed||ed>=40&&ed<55)pt=" El PSA, la guía lo pide "+(ed?"a tu edad":"de 55 a 69 años, o desde los 40,")+" solo si hay riesgo: antecedentes familiares o ascendencia africana.".replace(ed?"":" solo","");}
+    var ul=$("trt-sem"),OR=["bad","warn","ok","info"];ul.textContent="";F0.sort(function(a,b){return OR.indexOf(a[0])-OR.indexOf(b[0]);}).forEach(function(x){var li=el("li",null,x[0]);li.appendChild(el("b",x[1]));li.appendChild(el("span",x[2],"tc-v"));li.appendChild(el("span",x[3],"tc-e"));ul.appendChild(li);});
+    var fp=$("trt-falta"),off=!cfg.mods.labs||!cfg.mods.bp;fp.textContent=(fa.length?"Te falta cargar: "+fa.join(", ").replace(/, ([^,]*)$/," y $1")+"."+(off?" Si no ves dónde, activalos en Más.":""):"")+pt;fp.hidden=!fp.textContent;$("trt-carga").hidden=!cfg.mods.labs;
     var lb=$("trt-labs");if(!lb.childNodes.length)["Hemograma con hematocrito y hemoglobina","Testosterona total (y libre o SHBG si tu médico la pide)","PSA, de 55 a 69 años, o desde los 40 si hay riesgo","Perfil lipídico, mejor con ApoB","Hepatograma: GOT, GPT y GGT","Creatinina y cistatina C","Estradiol, si hay síntomas","Presión arterial en casa, una vez por semana"].forEach(function(t){lb.appendChild(el("li",t));});}
   /* v32.49: el resultado aparece mientras se carga y cada pliegue se guarda con su nombre */
   var BCS={jpm:["pe","ab","mu"],jpf:["tr","il","mu"],dw:["bi","tr","se","il"]},BCD={pe:"en diagonal, a mitad de camino entre la axila y la tetilla.",ab:"vertical, 2 cm a la derecha del ombligo.",mu:"vertical, adelante, a mitad de camino entre la ingle y la rodilla.",tr:"vertical, atrás del brazo, a mitad de camino entre el hombro y el codo.",bi:"vertical, adelante del brazo, a la misma altura que el del tríceps.",se:"en diagonal, justo debajo de la punta del omóplato.",il:"en diagonal, justo arriba del hueso de la cadera, al costado."};
@@ -8229,7 +8245,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(!h)h=c&&c.querySelector("h2,summary,.label");var nm="Tabla"+(h?": "+txt0(h).slice(0,60):""),k=1;
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
-    var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());$("fecha").textContent=DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()];
+    var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());window.__fecha(DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()]);
     safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(function renderDepLazy(){lazyCards("renderDep",["dp-card"],renderDep);});safe(renderSemana);safe(function renderMovLazy(){lazyCards("renderMov",["sm-card"],renderMov);});safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(function renderRepOpLazy(){lazyCards("renderRepOp",["rep-card"],renderRepOp);});safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!CB.plan)renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["med-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCl);safe(clAuto);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
@@ -8486,6 +8502,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(a.d&&d<=a.d)return mal("El esquema anterior empezó el "+fdy(a.d)+". Elegí una fecha posterior o corregí ese.","te-d");if(z&&d>=z.d)return mal("El siguiente empezó el "+fdy(z.d)+". Elegí una fecha anterior.","te-d");o.d=d;}
     if(i<0){if(trTxt(L[L.length-1])===trTxt(o))return mal("Es igual al esquema que ya tenés.","te-q");L.push(o);}else L[i]=o;
     teCierra();teGuarda(L,i<0?"Anoté el cambio desde el "+fdy(d)+".":"Corregí el esquema.");$("te-av").textContent="Si usás el calendario del teléfono, volvé a agregarlo y borrá el evento anterior.";smFoco("med-con");});
+  $("trt-carga").addEventListener("click",function(){$("lv-panel").open=true;reveal($("lv-panel").querySelector("summary"),"salud");});
   $("med-act").addEventListener("click",function(){cfg.mods.med=true;saveCfg();trSync();$("med-do").open=$("med-esq").open=true;reveal($("tr-name"),"salud");});
   function porFecha(x,y){return x.d<y.d?-1:x.d>y.d?1:0;}
   function salQuita(f,o){var L=S[f],i=L.indexOf(o);if(i<0){var j=JSON.stringify(o);L.forEach(function(x,q){if(JSON.stringify(x)===j)i=q;});}if(i>=0)L.splice(i,1);}
@@ -8788,7 +8805,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.54";
+  var APPV="32.55";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9048,7 +9065,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","trt-falta","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
