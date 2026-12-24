@@ -1,7 +1,7 @@
 /* Rinde Diario: funciona sin conexión.
    La página se pide primero a la red (así llegan las versiones nuevas) y, si no hay conexión, sale de la copia guardada.
    Íconos, fuentes y lectores de PDF y fotos salen de la copia guardada; la app solo sale a otros sitios cuando la persona lo pide (buscar un código de barras en Open Food Facts, ver fotos de un ejercicio en GitHub), y eso no pasa por acá. Los datos de la persona NO pasan por acá: viven en el almacenamiento del navegador. */
-const VERSION = 'rinde-diario-32.46';
+const VERSION = 'rinde-diario-32.47';
 // Lectores de PDF y de fotos y fuentes (carpeta libs/, versiones fijas): se guardan la primera vez para usarlos sin conexión y no se borran al actualizar
 const LIBS = 'rinde-diario-libs-2';
 // Dibujos de los ejercicios (Everkinetic): se guardan la primera vez que se ven y no se borran al cambiar de versión
@@ -82,7 +82,7 @@ async function revisarAviso() {
   if (hoy < a.next || hm < (a.hora || '09:00')) return;
   const key = a.next + '|' + hoy, m = await c.match('./avisado.json');
   if (m) { const x = await m.json().catch(() => ({})); if (x && x.key === key) return; }
-  await self.registration.showNotification(a.disc ? 'Rinde Diario' : 'Te toca la aplicación', { body: a.disc ? 'Tenés un recordatorio. Tocá para verlo.' : (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
+  await self.registration.showNotification(a.disc ? 'Rinde Diario' : 'Te toca ' + (a.cosa || 'la aplicación'), { body: a.disc ? 'Tenés un recordatorio. Tocá para verlo.' : (a.name || 'Testosterona') + (hoy > a.next ? ': atrasada.' : ': hoy.') + ' Tocá para anotarla.', tag: 'rd-trt', icon: 'icons/icon-192.png', badge: 'icons/favicon-32.png', data: { url: './#hoy' } });
   await c.put('./avisado.json', new Response(JSON.stringify({ key })));
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'rd-trt') e.waitUntil(revisarAviso().catch(() => {})); });
