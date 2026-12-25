@@ -8827,7 +8827,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.57";
+  var APPV="32.58";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9437,6 +9437,19 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(VPREV&&VPREV!==h)document.body.dataset.vdir=VIEWS.indexOf(h)>VIEWS.indexOf(VPREV)?"r":"l";VPREV=h;
     VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(!a)return;if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});safe(grpWake);chartsWake();if(h==="rapido")safe(renderRapido);
     if(h0==="analisis"||h0==="semana"||h0==="tendencias"){var th=$("tendencias");if(th){th.setAttribute("tabindex","-1");setTimeout(function(){try{th.scrollIntoView({block:"start"});}catch(e){}th.focus({preventScroll:true});},60);}}}
+  /* v32.58: lo que se toca queda bajo el dedo. Al anotar algo, más arriba puede aparecer o irse un renglón: se corrige la página por esa diferencia.
+     No interviene si el programa lleva a otro lado (scrollTo, scrollIntoView o foco en otro control), si cambia la pestaña ni en los títulos plegables. Tampoco si se agregó mucho: en «Ver más» eso nuevo es lo que se quiere ver */
+  var QTO=null;
+  (function(){var st=window.scrollTo,si=Element.prototype.scrollIntoView;window.scrollTo=function(){QTO=null;return st.apply(window,arguments);};Element.prototype.scrollIntoView=function(){QTO=null;return si.apply(this,arguments);};
+    var fija=function(){var q=QTO;if(!q||location.hash!==q.h)return;var e=q.e,a=document.activeElement;
+      if(!e.isConnected){e=q.id?$(q.id):null;if(!q.id&&q.l)[].forEach.call($("main").querySelectorAll(q.t),function(x){if((x.getAttribute("aria-label")||x.textContent)===q.l&&x.getClientRects().length&&(!e||Math.abs(x.getBoundingClientRect().top-q.y)<Math.abs(e.getBoundingClientRect().top-q.y)))e=x;});}
+      if(!e||!e.getClientRects().length||a&&a!==q.a&&a!==document.body&&a!==e&&!e.contains(a))return;
+      var d=e.getBoundingClientRect().top-q.y;if(Math.abs(d)>1&&d<120&&d>-innerHeight)window.scrollBy({top:d,behavior:"instant"});};
+    var ve=function(ev){if(QTO)return;var c=ev.target.closest&&ev.target.closest("button,input,select,textarea,label");if(!c||!c.closest("#main"))return;
+      QTO={e:c,id:c.id,t:c.tagName,l:c.getAttribute("aria-label")||c.textContent,y:c.getBoundingClientRect().top,h:location.hash,a:document.activeElement};requestAnimationFrame(function(){fija();QTO=null;});};
+    document.addEventListener("click",ve,true);document.addEventListener("change",ve,true);
+    /* En window y al final: corrige en el mismo toque, cuando los demás ya actuaron. El cuadro siguiente es un repaso */
+    window.addEventListener("click",fija);window.addEventListener("change",fija);})();
   window.addEventListener("hashchange",function(){route();try{window.scrollTo({top:0});}catch(e){}});
 
   /* ---------- Anotar alimentos por cantidad ---------- */
