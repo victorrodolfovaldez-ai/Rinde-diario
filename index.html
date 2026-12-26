@@ -3089,7 +3089,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
           </ul>
         </details>
       </details>
-      <p class="note">Anotá la dosis y los días que te indicó tu médico. La app los guarda y te recuerda la fecha: no sugiere dosis ni cambios.</p>
+      <p class="note">Anotá la dosis y los días que te indicó tu médico. La app los guarda y te recuerda la fecha: no sugiere dosis ni cambios. Las fechas también le sirven a tu médico para leer tus análisis.</p>
     </div>
 <div class="card" id="med-off" hidden>
       <h2>Medicación</h2>
@@ -3178,7 +3178,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <details class="more">
         <summary>Cómo llegar al análisis</summary>
         <ul class="trt-list">
-          <li>3 a 7 días sin pesas pesadas: CK, GOT y GPT suben por el músculo varios días después de entrenar.</li>
+          <li>3 a 7 días sin pesas pesadas: CK, GOT y GPT suben por el músculo varios días después de entrenar (Baird et al., 2012).</li>
           <li>3 a 5 días sin creatina si medís creatinina.</li>
           <li>8 a 12 horas de ayuno, bien hidratado, a la mañana.</li>
           <li>Con testosterona inyectable: a mitad de camino entre dos aplicaciones. Sin tratamiento: antes de las 10 de la mañana.</li>
@@ -3188,7 +3188,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
     </div>
 <div class="card" id="obs-card">
       <h2>Observaciones</h2>
-      <p class="sub">Síntomas, cómo te sentiste, una indicación de tu médico o un número que mediste fuera de la app. Quedan con fecha para la próxima consulta. Tipo de dato: «Declarado» es lo que notaste vos; «Medición», un número de un aparato o un análisis; «Indicación médica», lo que te dijo tu médico.</p>
+      <p class="sub">Síntomas, indicaciones de tu médico o números que mediste fuera de la app. Quedan con fecha para la próxima consulta. «Declarado» es lo que notaste vos; «Medición», un número de un aparato o un análisis; «Indicación médica», lo que te dijo tu médico.</p>
       <div class="grid2">
         <div class="field"><label for="obs-d">Fecha</label><input type="date" id="obs-d"></div>
         <div class="field"><label for="obs-k">Tipo de dato</label><select id="obs-k"><option value="dec">Declarado</option><option value="med">Medición</option><option value="ref">Indicación médica</option></select></div>
@@ -3205,7 +3205,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="grp-b">
 <details class="card" id="sp-card">
       <summary>Tus suplementos</summary>
-      <p class="sub">Para cada suplemento, la dosis que conviene según tu peso, tu sexo, tu objetivo, tus días de pesas y tus análisis. Marcá los que tomás y cargá cuánto trae tu producto: la app calcula cuántas cápsulas o medidas son y te los pone en Mi día para tildar.</p>
+      <p class="sub">Marcá los que tomás y cuánto trae tu producto. La app calcula cuántas cápsulas o medidas son, con un tope de seguridad, y te los pone en Mi día para tildar. La dosis sale de tu peso, tu sexo, tu objetivo, tus días de pesas y tus análisis.</p>
       <div id="sp-list"></div>
       <p class="note">Dosis generales para adultos según la evidencia citada. Si tomás medicación o tenés una enfermedad, confirmalas con tu médico.</p>
     </details>
@@ -7276,7 +7276,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var p=phaseOf(k),pr=p?Math.round((p.w1-p.w0)/((diff(p.a,p.b)+1)/7)*100)/100:null,goal=cfg.prof.goal,sg=function(y){return (y>0?"+":y<0?"−":"")+dec(Math.abs(y),2)+" kg";};
       put("ch-ritmo",[el("span","Cuánto cambió el promedio cada semana","label"),divChart({v:v,x:xs,name:"Cambio",fmt:sg,ref:pr?[{y:pr,label:"plan"}]:[],
         cls:function(i,y){return goal==="perder"?(y>0?"ov":""):goal==="ganar"?(y<0?"ov":""):"";},aria:"Cambio semanal del peso promedio",empty:"Con dos pesajes por semana durante dos semanas aparece el ritmo."}),
-        cap((okv(v[v.length-1])?"Esta semana: "+sg(v[v.length-1])+". ":"")+"Cada barra compara tu promedio de 7 días con el de la semana anterior."+(pr?" La línea es lo que pide "+(p.n.indexOf("Fase")===0?"la "+p.n.toLowerCase():"el "+p.n.toLowerCase())+": "+sg(pr)+" por semana.":"")+(goal==="perder"?" Las barras naranjas son semanas en que subió.":goal==="ganar"?" Las barras naranjas son semanas en que bajó.":"")+" El agua y la sal mueven el peso: mirá varias semanas, no una sola.")]);});
+        cap((okv(v[v.length-1])?"Esta semana: "+sg(v[v.length-1])+". ":"")+"Cada barra compara tu promedio de 7 días con el de la semana anterior."+(pr?" La línea es lo que pide "+(p.n.indexOf("Fase")===0?"la "+p.n.toLowerCase():"el "+p.n.toLowerCase())+": "+sg(pr)+" por semana.":"")+(goal==="perder"?" Las barras naranjas son semanas en que subió.":goal==="ganar"?" Las barras naranjas son semanas en que bajó.":"")+" Mirá varias semanas, no una sola.")]);});
     safe(function chMacros(){if(!$("ch-sem-m"))return;var N=cfg.chN||14,xs=[],P=[],C=[],F=[],G={p:[],c:[],f:[]},est=0;
       for(var i=N-1;i>=0;i--){var kk=shift(k,-i),dd=days[kk],s1=dd&&Array.isArray(dd.e)&&dd.e.length?sum(dd):null;xs.push(dShort(kk));
         G.p.push(s1?s1.p:0);G.c.push(s1?s1.c:0);G.f.push(s1?s1.f:0);P.push(s1?s1.p*4:0);C.push(s1?s1.c*4:0);F.push(s1?s1.f*9:0);if(s1&&s1.est)est++;}
@@ -7317,7 +7317,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var sg=function(x){return (x>0?"+":x<0?"−":"")+dec(Math.abs(x))+" kg";},kg=function(x){return dec(x)+" kg";};
       put("ch-comp",[el("span","Masa grasa, kilos","label"),lineChart({x:xs,s:[{v:fat,dots:1,name:"Masa grasa",fmt:kg}],ref:[{y:fGoal,label:"meta"}],h:120,r:40,area:false,aria:"Masa grasa en kilos según tus evaluaciones"}),
         el("span","Masa magra, kilos","label"),lineChart({x:xs,s:[{v:lean,dots:1,name:"Masa magra",fmt:kg}],span:10,h:120,r:40,area:false,aria:"Masa magra en kilos según tus evaluaciones"}),
-        cap("Desde "+(pts[0].ini?"el inicio":fd(pts[0].d))+": grasa "+sg(fat[fat.length-1]-fat[0])+" y masa magra "+sg(L1-lean[0])+". Sale de peso × % de grasa de cada evaluación. La meta es la grasa que tendrías con "+g0+"% manteniendo tu masa magra actual. Los métodos de % de grasa tienen error de 3 a 5 puntos: compará evaluaciones hechas con el mismo método.")]);});
+        cap("Desde "+(pts[0].ini?"el inicio":fd(pts[0].d))+": grasa "+sg(fat[fat.length-1]-fat[0])+" y masa magra "+sg(L1-lean[0])+". Sale de peso × % de grasa de cada evaluación. La meta es la grasa que tendrías con "+g0+"% manteniendo tu masa magra actual. El % de grasa tiene un error de 3 a 5 puntos.")]);});
     safe(function chHab(){if(!$("ch-hab"))return;var xs=[],P0=[],A0=[],Z0=[],has={p:0,a:0,z:0};
       for(var w=7;w>=0;w--){var end=shift(k,-7*w),n=0,na=0,p=0,a=0,z=0,zn=0;for(var i=0;i<7;i++){var kk=shift(end,-i);if(kk>k)continue;var dd=days[kk];if(!dd)continue;/* hoy no terminó: suma lo hecho, pero lo que falta no baja el porcentaje */if(kk<k||dd.steps)n++;if(kk<k||dd.agua)na++;if(dd.steps){p++;has.p=1;}if(dd.agua){a++;has.a=1;}if(typeof dd.sueno==="number"){zn++;has.z=1;if(dd.sueno>=7)z++;}}
         xs.push(w?"−"+w:"esta");P0.push(n?Math.round(p/n*100):null);A0.push(na?Math.round(a/na*100):null);Z0.push(zn?Math.round(z/zn*100):null);}
@@ -7756,7 +7756,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var fp=$("trt-falta"),off=!cfg.mods.labs||!cfg.mods.bp;fp.textContent=(fa.length?"Te falta cargar: "+fa.join(", ").replace(/, ([^,]*)$/," y $1")+"."+(off?" Si no ves dónde, activalos en Más.":""):"")+pt;fp.hidden=!fp.textContent;$("trt-carga").hidden=!cfg.mods.labs;
     /* v32.56: la lista es la del próximo control, según la edad y lo ya cargado. Fuera de rango solo sugiere preguntar si se repite */
     var ul2=$("trt-labs"),yy=function(a){return a.join(", ").replace(/, ([^,]*)$/," y $1");},ult=function(m){return m?"El último, "+fv(m.v)+(m.def[2]==="%"?"%":" "+m.def[2])+", es del "+fdy(m.d)+".":"Todavía no cargaste ninguno.";},pn=["hematocrito (hemograma)","testosterona total"],pp=function(n,t){var li=el("li");li.appendChild(el("b",n));li.appendChild(el("span",t));ul2.appendChild(li);};
-    ul2.textContent="";pp("Hemograma, con hematocrito",ult(M.hto).replace("El último,","Tu último hematocrito,"));pp("Testosterona total","Mejor a mitad de camino entre dos aplicaciones. "+ult(M.tt));
+    ul2.textContent="";pp("Hemograma, con hematocrito",ult(M.hto).replace("El último,","Tu último hematocrito,")+" Llegá bien hidratado: la deshidratación lo sube.");pp("Testosterona total","Mejor a mitad de camino entre dos aplicaciones. "+ult(M.tt));
     if(cfg.prof.sex!=="f"&&(ed>=55&&ed<=69||ps)){pn.push("PSA");pp("PSA",ult(ps));}
     var fr=LABDEF.filter(function(L){var m=M[L[0]],z=L[cfg.prof.sex==="f"?4:3];return m&&z&&["hto","tt","psa"].indexOf(L[0])<0&&(z[0]!==null&&m.v<z[0]||z[1]!==null&&m.v>z[1]);}).map(function(L){return L[1]+" ("+fv(M[L[0]].v)+" "+L[2]+")";});
     $("trt-pide-t").textContent="Qué pedir en "+(lbl&&nx?"el "+lbl:"tu próximo control");
@@ -8109,7 +8109,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var lastBp=bp[0],alr=$("bp-alert"),hot=!!(lastBp&&bpCrisis(lastBp.s,lastBp.di)&&diff(lastBp.d,k)<=1);alr.hidden=!hot;
       if(hot)alr.textContent="Tu última presión es muy alta: "+lastBp.s+"/"+lastBp.di+" ("+fd(lastBp.d)+"). Sentate, descansá 5 minutos y volvé a medir. Si sigue en 180/120 o más, consultá con urgencia a un médico. Si además tenés dolor de pecho, falta de aire, dolor de cabeza fuerte, visión borrosa, debilidad o dificultad para hablar, andá a una guardia o llamá al 107. Esta app no reemplaza la atención médica.";
       var toca=!!lastBp&&diff(lastBp.d,k)>7;$("gs-bp").textContent=!lastBp?"Sin mediciones todavía":toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días":"Última: "+lastBp.s+"/"+lastBp.di+", "+fd(lastBp.d);$("gs-bp").classList.toggle("ojo",toca);
-      $("bp-sub").textContent=(toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días. ":"")+"Medite una vez por semana, después de 5 minutos de reposo, con la espalda apoyada.";}
+      $("bp-sub").textContent=(toca?"Te toca medir: la última fue hace "+diff(lastBp.d,k)+" días. ":"")+"Medite una vez por semana, después de 5 minutos sentado y con la espalda apoyada.";}
     if(M.waist){var wl=$("w-list"),ws=S.waist.slice().reverse(),WL=waLee(),lw=ws[0];wl.textContent="";$("w-con").textContent=WL.con;$("w-que").textContent=WL.que;$("w-mas").hidden=!lw;$("w-mas-t").textContent="Mediciones ("+ws.length+")";
       ws.slice(0,60).forEach(function(x){var li=el("li");li.appendChild(el("span",fdy(x.d)));
         li.appendChild(el("span",dec0(x.v)+" cm","n"));li.appendChild(delBtn("Borrar la cintura del "+fd(x.d),function(){delSal("waist",x,"cintura "+dec0(x.v)+" cm del "+fd(x.d));}));wl.appendChild(li);});
@@ -8895,7 +8895,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.64";
+  var APPV="32.65";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10502,30 +10502,26 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["#ch-carga",["Anotá minutos y esfuerzo (1 a 10) de la sesión unos 30 minutos después de terminar.","Si la semana supera en 30% tu promedio, cuidá el sueño y no sumes volumen."],"Minutos por esfuerzo percibido de la sesión es un método validado y simple para seguir la carga interna (Foster et al., 2001).","A"],
     ["#z2",["Hacelo en días distintos o lejos de las piernas pesadas.","Zona 2: podés hablar en frases completas sin cortarte.","Si buscás fuerza, preferí bici o caminata en pendiente antes que correr."],"El cardio casi no interfiere con la hipertrofia ni con la fuerza máxima; sí algo con la potencia (Schumann et al., 2022). Correr interfiere más que pedalear (Wilson et al., 2012).","A"],
     ["#b-titulo",["En salidas de 60 km o más la app sube las calorías del día: no las compenses al día siguiente.","Pasadas las 2 horas, comé 30 a 60 g de carbohidratos por hora."],"Para esfuerzos de 1 a 2,5 horas se recomiendan 30 a 60 g de carbohidratos por hora (Thomas, Erdman y Burke, 2016).","A"],
-    ["t:Resumen de la semana",["Revisalo el mismo día cada semana, antes de hacer las compras.","Mirá el promedio de peso, no el pesaje de un día."],"El peso de un día varía 1 a 2 kg por agua, sal y contenido intestinal; el promedio semanal filtra ese ruido.","C"],
-    ["#coach-card",["Pedí el análisis una vez por semana, con al menos 5 días anotados.","Elegí 1 o 2 ajustes por semana: si cambiás todo junto, no se sabe qué funcionó."],"El entrenador mira tus últimos 7 días y propone ajustes medibles. Funciona en tu teléfono y sin conexión; si abrís la app desde Claude, el análisis lo hace Claude. A los 7 días te muestra cómo salió lo que elegiste. No reemplaza al médico y nunca indica dosis de medicación.","C"],
+    ["t:Resumen de la semana",["Revisalo el mismo día cada semana, antes de hacer las compras."],"El peso de un día varía 1 a 2 kg por agua, sal y contenido intestinal: por eso acá va el promedio de la semana.","C"],
+    ["#coach-card",["Pedí el análisis una vez por semana, con al menos 5 días anotados.","Elegí 1 o 2 ajustes por semana: si cambiás todo junto, no se sabe qué funcionó."],"A los 7 días te muestra cómo salió lo que elegiste. Si abrís la app desde Claude, el análisis lo hace Claude. Nunca indica dosis de medicación.","C"],
     ["t:Sueño y descanso",["Si dormís menos de 6,5 horas, priorizá la proteína y no recortes más calorías ese día.","Cortá la cafeína a la hora que indica Tus suplementos."],"Con 5,5 horas de sueño en déficit, se perdió 55% menos grasa y 60% más masa magra que con 8,5 horas (Nedeltcheva et al., 2010).","B"],
     ["t:Cocinar en dos tandas",["Cociná la proteína y el carbohidrato base dos veces por semana; variá con salsas y verduras.","Porcioná en recipientes al cocinar: la porción ya decidida evita servirse de más."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
     ["t:Lista de compras",["Antes de salir, tildá lo que ya tenés en casa.","El sábado y el domingo muestra la semana que viene, para comprar y cocinar con tiempo."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
     ["#p-fase",["Seguí la fase actual sin saltearla: cada una tiene su meta de peso y su fecha.","Si llegás antes a la meta, la app pasa a la siguiente; no hace falta forzar."],"Bajar entre 0,5 y 1% del peso por semana preserva mejor la masa magra en atletas que ir más rápido (Garthe et al., 2011; Helms et al., 2014).","B"],
-    ["#p-ajuste",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana.","Compará el promedio de 7 días con el peso esperado, no el número del día."],"El promedio de 7 días filtra las variaciones de agua; la diferencia con lo esperado es lo que decide si hay que ajustar.","C"],
+    ["#p-ajuste",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana."],"El agua mueve el peso de un día para otro: lo que decide si hay que ajustar es el promedio de 7 días contra el peso esperado.","C"],
     ["#td-real",["Anotá todo y pesate seguido: con 10 días anotados y 8 pesajes empieza a calcular.","Si el medido y el estimado difieren más de 150 kcal, confiá en el medido."],"Las fórmulas de gasto aciertan dentro del 10% en la mayoría de las personas, pero pueden errar más en individuos (Frankenfield et al., 2005). El medido sale de tu propio peso y lo que comiste (Hall, 2008).","B"],
     ["t:Las fases",["Planificá pausas a mantenimiento de 1 o 2 semanas cada 6 a 12 semanas de déficit.","En las pausas no recortes entrenamiento: es cuando más rinde."],"Alternar 2 semanas de déficit con 2 de mantenimiento dio más pérdida de grasa que el déficit continuo en hombres con obesidad (Byrne et al., 2018).","B"],
     ["t:Cuándo ajustar",["No ajustes por una semana mala: esperá 2 semanas seguidas de desvío.","Cambiá una sola cosa por vez (calorías o pasos), no las dos."],"Un cambio por vez permite saber qué funcionó; dos semanas filtran el ruido del agua.","C"],
     ["t:Fuerza relativa",["Usá IPF GL si competís en la IPF, DOTS para comparar entre federaciones y Wilks solo con marcas viejas.","La columna «Total para igualar» dice qué total necesitarías en otro peso para el mismo puntaje."],"La fuerza no crece en proporción directa al peso corporal sino más despacio (más o menos con la potencia 2/3, porque depende de la sección del músculo); los coeficientes corrigen eso para comparar.","B"],
     ["t:Objetivos a mano",["Usalo solo si un nutricionista te dio cifras: desactiva el cálculo automático de fases."],"Las cifras a mano no se ajustan solas con tu peso; revisalas cada 4 semanas.","C"],
-    ["#med-card",["Marcá la aplicación el mismo día que la hacés; la app avisa la próxima.","Las fechas sirven para que tu médico relacione análisis y aplicaciones."],"La app registra; no indica ni ajusta dosis.","C"],
-    ["#trt-card",["Hacete los análisis siempre en el mismo momento del ciclo, como te indique tu médico.","Llegá bien hidratado: el hematocrito sube con la deshidratación."],"La guía de la Endocrine Society pide controlar hematocrito y testosterona a los 3-6 meses de empezar y después una vez por año (Bhasin et al., 2018).","A"],
-    ["#bp-card",["Medí sentado tras 5 minutos de reposo, con el brazo a la altura del corazón; hacé 2 tomas separadas por 1 minuto.","Medí a la misma hora y no justo después de entrenar ni de tomar café."],"Es el método de la guía de presión arterial AHA/ACC (Whelton et al., 2018).","A"],
-    ["#w-card",["Medí en el punto medio entre la última costilla y la cresta ilíaca, al final de una espiración normal.","Medí cada dos semanas, a la misma hora."],"Es el protocolo de la OMS (2008). Una cintura menor a la mitad de la altura se asocia a menor riesgo cardiometabólico (Ashwell et al., 2012).","A"],
+    ["#bp-card",["Apoyá el brazo a la altura del corazón y hacé 2 tomas separadas por 1 minuto.","Elegí siempre la misma hora, y no justo después de entrenar ni de tomar café."],"Es el método de la guía de presión arterial AHA/ACC (Whelton et al., 2018).","A"],
+    ["#w-card",["Medite siempre a la misma hora, sin apretar la cinta."],"Es el protocolo de la OMS (2008). Una cintura menor a la mitad de la altura se asocia a menor riesgo cardiometabólico (Ashwell et al., 2012).","A"],
     ["#isak-card",["Pedí las mediciones al mismo evaluador y a la misma hora del día.","Seguí la suma de pliegues: cambia aunque el % de grasa estimado no lo haga."],"El protocolo ISAK estandariza los sitios y las repeticiones; el error baja mucho cuando mide siempre la misma persona.","B"],
-    ["#bc-card",["Tomá cada pliegue 2 o 3 veces y usá el valor del medio.","Usalo para seguir tu cambio más que por el número exacto."],"Los pliegues estiman el % de grasa con un error de 3 a 5 puntos; el cambio en la suma de pliegues es más confiable que el porcentaje (Jackson y Pollock, 1978).","B"],
-    ["#labs-card",["Hacé los análisis en ayunas, bien hidratado y sin entrenar pesado 48 a 72 horas antes.","Cargá todos los valores en la misma planilla: la app compara cada uno con tu análisis anterior."],"CK, GOT y creatinina suben después del ejercicio intenso y pueden tardar días en bajar (Baird et al., 2012).","B"],
+    ["#bc-card",["Tomá cada pliegue 2 o 3 veces y usá el valor del medio."],"Los pliegues estiman el % de grasa con un error de 3 a 5 puntos; el cambio en la suma de pliegues es más confiable que el porcentaje (Jackson y Pollock, 1978).","B"],
     ["#lv-card",["Si sentís que hay demasiada información, tocá «Empezar el recorrido de nuevo»: vuelve a lo esencial sin borrar nada.","Lo bloqueado aparece al final de cada sección con un botón para abrirlo ya."],"Mostrar primero lo esencial y sumar opciones a medida que se usan reduce la carga cognitiva y los errores en interfaces complejas (Nielsen, divulgación progresiva).","C"],
     ["#a11y-card",["En el gimnasio, probá «Botones grandes»: sirve con manos transpiradas.","«Lectura fácil» muestra primero una frase y el resto al tocar."],"Las opciones de accesibilidad no cambian ningún cálculo.","C"],
     ["t:Tu perfil y tus metas",["Actualizá el % de grasa cada 4 a 8 semanas: cambia tu masa magra, y con ella proteína y calorías.","Si cambiás de objetivo, revisá las fases en Nutrición."],"La proteína se calcula sobre la masa magra: en déficit, 2,3 a 3,1 g por kilo magro (Helms et al., 2014).","B"],
     ["#rut-card",["Marcá como básicos los multiarticulares pesados: reciben más descanso, un RIR más conservador y saltos de carga más chicos.","Escribí «superserie» en la nota del día si alternás ejercicios: ajusta los descansos."],"El descanso y el margen al fallo dependen del ejercicio y del objetivo; marcar bien los básicos hace que esas reglas se apliquen.","B"],
-    ["#sp-card",["Marcá solo lo que tomás de verdad: la dosis se calcula por tu peso con un techo de seguridad.","La creatina funciona por acumulación: 3 a 5 g todos los días, también en los de descanso."],"La creatina es el suplemento con más respaldo para fuerza y masa magra; 3 a 5 g por día satura el músculo en 3 o 4 semanas (Kreider et al., 2017).","A"],
     ["#dt-card",["Descargá una copia cifrada una vez por semana y guardala fuera del teléfono.","Antes de importar, revisá la vista previa: si algo no cierra, cancelá."],"La copia cifrada usa AES-GCM de 256 bits; si olvidás la contraseña no se puede recuperar.","C"]];
   var LVL={A:"metaanálisis o guía",B:"estudios o textos de referencia",C:"criterio práctico"};
   function cardOf(sel){if(sel.indexOf("t:")===0){var t=sel.slice(2),hit=null;document.querySelectorAll(".view .card").forEach(function(c){if(hit)return;var h=c.querySelector(":scope > h2, :scope > summary");if(h&&txt0(h)===t)hit=c;});return hit;}
