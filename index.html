@@ -3585,7 +3585,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
     </details>
 <details class="card" id="tr-card">
       <summary>Papelera</summary>
-      <p class="sub">Lo que borrás queda 30 días acá y lo podés recuperar: comidas, mediciones, alimentos y recetas propias, salidas del reloj con su foto, días de rutina y planes de comida. Después se elimina.</p>
+      <p class="sub">Lo que borrás queda 30 días acá y lo podés recuperar: comidas, mediciones, alimentos y recetas propias, salidas del reloj con su foto, rutinas y planes de comida. Después se elimina.</p>
       <ul class="log" id="tr-list"></ul>
       <button class="ghost danger" type="button" id="tr-empty" hidden>Vaciar la papelera</button>
     </details>
@@ -5857,9 +5857,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(LC.length===2&&i<0){libVer("lib-cmp");$("lib-cmp").scrollIntoView({block:"start"});return;}if(LC.length===1&&i<0)toast("Elegiste «"+lName(p)+"». Tocá «Comparar» en otra rutina.");libFoco('.lib-card[data-id="'+p.id+'"] .lib-btns button:last-child');});
     bt.appendChild(vb);bt.appendChild(cb);c.appendChild(bt);if(LOPEN===p.id)c.appendChild(libFicha(p));return c;}
   /* Reemplaza la rutina por un programa de la biblioteca; se puede deshacer */
-  function rutVuelve(antes,fn){return vuelve(function(){return cfg.routine;},function(v){cfg.routine=v;saveCfg();renderRutina();if(fn)fn();},antes);}
-  function usarProg(p){var antes=clone(cfg.routine);cfg.routine={week:p.week.slice(),days:clone(p.days),prog:{id:p.id,n:p.n,note:p.note,src:p.src,o:p.o}};saveCfg();renderRutina();opLog("rutina","Programa nuevo: "+p.n);
-    toast("Tu rutina ahora es «"+lName(p)+"».",{undo:rutVuelve(antes,function(){renderLib();libMsg("Volviste a tu rutina anterior.");})});}
+  /* v32.63: al cambiar toda la rutina, la que sale va a la papelera. No va si es igual a la de ejemplo o a un programa sin cambios: esas se vuelven a elegir */
+  function rutJ(x){var v=vRoutine(clone(x));return v?JSON.stringify([v.week.map(function(w){return v.days[w]?w:"R";}),Object.keys(v.days).sort().map(function(k){return [k,v.days[k]];})]):"";}
+  function rutNom(x){return x.prog&&x.prog.n?lName(x.prog)+(x.prog.id==="combo"?"":", con tus cambios"):"tuya, con "+Object.keys(x.days).sort().map(function(k){return x.days[k].n||"Día "+k;}).join(", ");}
+  function rutSaca(j){var a=trashAll(),b=a.filter(function(x){return x.kind!=="rutina"||!isObj(x.item)||rutJ(x.item)!==j;});if(b.length!==a.length)trashSave(b);}
+  /* Pone la rutina v y devuelve el id de papelera de la que salió, o "". no: una que no hace falta guardar */
+  function rutPon(v,no){var x=cfg.routine,j=rutJ(x),jv=rutJ(v),tid="";cfg.routine=v;if(j&&j!==jv&&j!==no&&Object.keys(x.days).length&&j!==rutJ(DEF_ROUTINE)&&!PROGS.some(function(p){return rutJ({week:p.week,days:p.days})===j;})){rutSaca(j);tid=trashPut("rutina","",x,rutNom(x));}
+    rutSaca(jv);safe(renderTrash);saveCfg();renderRutina();return tid;}
+  /* Cambia la rutina y avisa, con «Deshacer» */
+  function rutCambia(v,txt,fn){var an=clone(cfg.routine),jp=rutJ(v),tid=rutPon(v),un=vuelve(function(){return cfg.routine;},function(z){rutPon(z,jp);if(fn)fn();},an);
+    toast(txt+(tid?" La anterior queda 30 días en la papelera.":""),{ms:12000,undo:function(){if(!TRR[tid])un();}});return tid;}
+  function usarProg(p){opLog("rutina","Programa nuevo: "+p.n);rutCambia({week:p.week.slice(),days:clone(p.days),prog:{id:p.id,n:p.n,note:p.note,src:p.src,o:p.o}},"Tu rutina ahora es «"+lName(p)+"».",function(){renderLib();libMsg("Volviste a tu rutina anterior.");});}
   function libFicha(p){var f=el("div",null,"lib-ficha"),vol=pvol(p),top=MUSCLES.filter(function(m){return vol[m]>0;}).sort(function(a,b){return vol[b]-vol[a];}).slice(0,4),F=libF();
     var kv=el("div",null,"kvs");[["Para quién",p.para],["Cuidado con",p.ct],["Nivel",lNivel(p.l)],["Equipo",LBL.e[p.e].toLowerCase()],["Fase de dieta",lFase(p.c)],["Resultados",p.res]].forEach(function(r){if(!r[1])return;kv.appendChild(el("span",r[0]));kv.appendChild(el("span",r[1].charAt(0).toUpperCase()+r[1].slice(1)));});f.appendChild(kv);
     if(p.c&&F.c&&p.c.indexOf(F.c)<0)f.appendChild(el("p","Ojo: este programa está pensado para "+lFase(p.c)+" y tu fase actual es "+lFase(F.c)+".","tip warn"));
@@ -8642,7 +8650,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("re-addday").addEventListener("click",function(){var free=KEYS.filter(function(x){return !RD()[x];})[0];if(!free){$("re-msg").textContent="Llegaste al máximo de 7 días de rutina.";return;}
     RD()[free]={n:"Día "+free,note:"",ex:[["Ejercicio nuevo","3 × 10",0,"pecho",[]]]};saveCfg();renderRutina();});
   $("re-reset").addEventListener("click",function(){var b=$("re-reset");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Reemplazar tu rutina? Tocá de nuevo";return;}
-    b.dataset.c="";b.textContent="Usar la rutina de ejemplo";var antes=clone(cfg.routine);cfg.routine=clone(DEF_ROUTINE);saveCfg();renderRutina();toast("Tu rutina ahora es la de ejemplo.",{ms:12000,undo:rutVuelve(antes)});});
+    b.dataset.c="";b.textContent="Usar la rutina de ejemplo";rutCambia(clone(DEF_ROUTINE),"Tu rutina ahora es la de ejemplo.");});
   $("pb-sel").addEventListener("change",function(){pbSel=+$("pb-sel").value;pbDay=0;renderPB();});
   $("pb-day").addEventListener("change",function(){pbDay=+$("pb-day").value;renderPB();});
   $("pb-new").addEventListener("click",function(){var n=PL.reduce(function(m,x){return Math.max(m,x.n);},0)+1;PL.push({n:n,f:null,name:"Mi plan "+n,d:[[["Desayuno","Desayuno","",[]]]]});pbSel=n;pbDay=0;cfg.plan=n;saveCfg();savePlanes();renderPB();});
@@ -8864,7 +8872,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.62";
+  var APPV="32.63";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -8874,7 +8882,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     a.slice(-50).reverse().forEach(function(x){var li=el("li"),d=new Date(x.t),w=isNaN(d)?"":d.getDate()+" "+MES[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
       li.appendChild(el("span",(OPN[x.op]||x.op)+": "+x.d));li.appendChild(el("span",w,"n"));ul.appendChild(li);});}
   /* Papelera: borrado lógico con 30 días de retención */
-  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",isak:"Evaluación corporal",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio",lab:"Análisis",trt:"Aplicación del tratamiento",bw:"Salida del reloj",rutdia:"Día de rutina",plan:"Plan de comida",plandia:"Día de un plan"};
+  var TRK={comida:"Comida",bp:"Presión",waist:"Cintura",isak:"Evaluación corporal",obs:"Observación",receta:"Receta propia",alimento:"Alimento propio",lab:"Análisis",trt:"Aplicación del tratamiento",bw:"Salida del reloj",rutina:"Rutina",rutdia:"Día de rutina",plan:"Plan de comida",plandia:"Día de un plan"};
   /* Lo que ya se recuperó desde la lista: así el «Deshacer» del aviso no lo trae dos veces. TRM: aclaración para el aviso */
   var TRR={},TRM="";
   function trashRaw(){var a=null;try{a=JSON.parse(localStorage.getItem(LST)||"[]");}catch(e){}return Array.isArray(a)?a:[];}
@@ -8896,13 +8904,14 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     else if(x.kind==="lab"){var vl=vSalud({labv:[it]});if(!vl||!vl.labv||!vl.labv.length)return false;var y2=vl.labv[0];if(!(S.labv||[]).some(function(z){return z.k===y2.k&&z.d===y2.d&&z.v===y2.v;}))S.labv=(S.labv||[]).concat([y2]);lsSet(LSS,S);remoteSet("salud");}
     else if(x.kind==="trt"){var td=it.d;if(typeof td!=="string"||!DKEY.test(td)||td>today())return false;if(S.trt.indexOf(td)<0){S.trt.push(td);S.trt.sort();}lsSet(LSS,S);remoteSet("salud");try{trSync();}catch(e){}}
     else if(x.kind==="bw"){if(!DKEY.test(x.day))return false;var vb=vDay({e:[],bw:[it]});if(!vb||!vb.bw)return false;var db=recOf(x.day),bb=db.bw||[];if(!bb.some(function(z){return z.id===vb.bw[0].id;})){if(bb.length>=20)return "Ese día ya tiene 20 salidas. Borrá una para poder recuperarla.";db.bw=bb.concat(vb.bw);}lsSet(LS,days);remoteSet(x.day);}
+    else if(x.kind==="rutina"){var vt=vRoutine(sanit(clone(it),0));if(!vt||!Object.keys(vt.days).length)return false;if(vt.prog&&typeof vt.prog.n!=="string")delete vt.prog;TRR[id]=1;if(rutPon(vt))TRM="La que tenías queda 30 días acá.";safe(renderLib);}
     else if(x.kind==="rutdia"){if(typeof it.k!=="string"||!/^\w{1,4}$/.test(it.k))return false;var qd=Object.prototype.hasOwnProperty.call(RD(),it.k)?KEYS.filter(function(z){return !RD()[z];})[0]:it.k,o1={};if(!qd||Object.keys(RD()).length>=7)return "Tu rutina ya tiene 7 días. Borrá uno para poder recuperarlo.";o1[qd]=it.r;var vr=vRoutine({week:["R","R","R","R","R","R","R"],days:o1});if(!vr||!vr.days||!vr.days[qd])return false;
       RD()[qd]=vr.days[qd];var wd=(Array.isArray(it.w)?it.w:[]).filter(function(z){return z>=0&&z<7&&!RD()[cfg.routine.week[z]];});wd.forEach(function(z){cfg.routine.week[z]=qd;});lsSet(LSC,cfg);remoteSet("config");renderRutina();
       TRM=(qd===it.k?"":"Quedó como día "+qd+", porque ya hay otro "+it.k+". ")+(wd.length?"Volvió a tu semana: "+[1,2,3,4,5,6,0].filter(function(z){return wd.indexOf(z)>=0;}).map(function(z){return DIAN[z];}).join(", ")+".":"Falta elegir qué día de la semana le toca.");}
     else if(x.kind==="plan"){var vp=vPlanes({list:[it]}),p1=vp&&vp.list[0];if(!p1)return false;if(PL.length>=200)return "Ya tenés 200 planes. Borrá uno para poder recuperarlo.";if(PL.some(function(z){return z.n===p1.n;}))p1.n=PL.reduce(function(m,z){return Math.max(m,z.n);},0)+1;PL.push(p1);if(PL.length===1){cfg.plan=p1.n;lsSet(LSC,cfg);remoteSet("config");}pbSel=p1.n;pbDay=0;lsSet(LSPL,{list:PL});remoteSet("planes");renderPB();}
     else if(x.kind==="plandia"){var vq=vPlanes({list:[{n:1,d:[it.d]}]}),p2=PL.filter(function(z){return z.n===it.n;})[0];if(!vq||!vq.list.length||!Array.isArray(it.d))return false;if(!p2)return "El plan de ese día ya no está. Si lo borraste, recuperá primero el plan.";if(p2.d.length>=7)return "Ese plan ya tiene 7 días. Borrá uno para poder recuperarlo.";var pi=Math.min(Math.max(0,it.i|0),p2.d.length);p2.d.splice(pi,0,vq.list[0].d[0]);pbSel=p2.n;pbDay=pi;lsSet(LSPL,{list:PL});remoteSet("planes");renderPB();}
     else return false;
-    TRR[id]=1;trashSave(a.filter(function(y){return y.id!==id;}));opLog("recuperar",TRK[x.kind]+": "+x.label);render();safe(renderTrash);return true;}
+    TRR[id]=1;trashSave(trashAll().filter(function(y){return y.id!==id;}));opLog("recuperar",TRK[x.kind]+": "+x.label);render();safe(renderTrash);return true;}
   function renderTrash(){var ul=$("tr-list");if(!ul)return;ul.textContent="";var a=trashAll().slice().reverse();$("tr-empty").hidden=!a.length;
     if(!a.length){ul.appendChild(el("li","La papelera está vacía."));return;}
     a.forEach(function(x){var li=el("li"),left=Math.max(0,30-Math.floor((Date.now()-x.t)/864e5));li.appendChild(el("span",TRK[x.kind]+": "+x.label+(x.day?" · "+fd(x.day):"")));li.appendChild(el("span",left+(left===1?" día":" días"),"n"));
@@ -11342,9 +11351,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     return {week:week,days:days,prog:{id:"combo",n:("Combinada: "+names.join(" + ")).slice(0,90),note:"Semana armada con: "+names.join(", ")+". Si un día llegás muy cansado, recortá series de pesas antes que la técnica.",src:pl.ps.map(function(p){return p.src;}).join(" · ").slice(0,900),parts:pl.ps.map(function(p){return p.id;})}};}
   ["cb-1","cb-2","cb-3","cb-n","cb-off"].forEach(function(id){$(id).addEventListener("change",function(){$("cb-use").dataset.c="";$("cb-use").textContent="Usar esta semana";renderCB();});});
   $("cb-use").addEventListener("click",function(){var b=$("cb-use"),pl=CB.plan;if(!pl||!pl.pick.length)return;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Reemplazar tu rutina por esta semana? Tocá de nuevo";return;}
-    b.dataset.c="";b.textContent="Usar esta semana";var before=clone(cfg.routine);cfg.routine=cbRoutine(pl);saveCfg();renderRutina();opLog("rutina","Semana combinada: "+cfg.routine.prog.n);
-    var m=$("cb-ok");m.hidden=false;m.textContent="Listo: tu rutina ahora es «"+cfg.routine.prog.n+"». Lo anotado antes queda guardado.";setTimeout(function(){m.hidden=true;},7000);
-    toast("Tu rutina ahora es la semana combinada.",{undo:rutVuelve(before)});});
+    b.dataset.c="";b.textContent="Usar esta semana";var nv=cbRoutine(pl);opLog("rutina","Semana combinada: "+nv.prog.n);rutCambia(nv,"Tu rutina ahora es la semana combinada.");
+    var m=$("cb-ok");m.hidden=false;m.textContent="Listo: tu rutina ahora es «"+cfg.routine.prog.n+"». Lo anotado antes queda guardado.";setTimeout(function(){m.hidden=true;},7000);});
 
   /* ---------- Aprender lo que comés y sugerir cómo completar el día ---------- */
   var HB={cache:null,sig:""},HBSL=["Desayuno","Almuerzo","Merienda","Cena"];
