@@ -11,3 +11,6 @@ graphify-out/
 # Serena: solo se sube la configuración del proyecto
 .serena/*
 !.serena/project.yml
+# Excepción: configuración de los revisores de código
+!biome.json
+!.htmlvalidate.json
