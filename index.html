@@ -1866,6 +1866,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 #un-d>*+*{margin-top:12px}#un-ok{min-height:44px}#un-ok:disabled{opacity:.55}#un-p>*+*{margin-top:8px}
 .hoy-sig{margin:8px 0 0}.hoy-cam{margin:10px 0 0;font-size:14px;color:var(--muted)}.hoy-cam b{color:var(--fg);font-weight:600}.hoy-cam ul{margin:4px 0 0;padding-left:18px}.hoy-cam li{overflow-wrap:anywhere}#hoy-fx{width:100%;margin-top:14px}#hoy-fx[hidden],#hoy-rq[hidden]{display:none}.hoy-cons a,#fr-otra{min-height:44px}
 .hoy-ag .ag-row{border-bottom:0;padding:4px 0 0}.hoy-ag .ag-mid{flex:1 1 92px;order:0}.hoy-ag .ag-m{order:-1}.hoy-ag.lista .ag-row{display:none}.hoy-ag .toggle{min-height:44px}#hb-card.aprende{padding:0;border:0;background:none;box-shadow:none}#hb-card.aprende h2,#hb-card.aprende .note{display:none}#hb-card.aprende .sub{margin:0}.hoy-cons[hidden]{display:none}#v-hoy details.more:not([open]){display:block}#hb-mas .grid2+.field{margin-top:12px}
+.cp-b{display:flex;flex-wrap:wrap;gap:8px}.cp-b button{min-height:44px;width:auto}.primero .cp-tip{display:none}.cp-tip.bad{order:-1}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1948,6 +1949,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="ph-p"><p class="note sens" id="ph-u"></p><button class="mini" type="button" id="ph-no">Hoy no me pesé</button></div>
     </section>
 <div class="tip warn tr-tip" id="tr-tip" hidden><span id="tr-tip-t" class="sens"></span><button class="chip" type="button" id="tr-tip-ok">Ya me la apliqué</button></div>
+<div class="tip warn tr-tip cp-tip" id="cp-tip" hidden><span id="cp-t"></span><div class="cp-b"><button class="chip" type="button" id="cp-go">Descargar una copia</button><button class="mini" type="button" id="cp-no">Más tarde</button></div><p id="cp-msg" role="status" hidden></p><p id="cp-err" role="alert" hidden></p><textarea id="cp-txt" rows="4" readonly aria-label="Texto de la copia" hidden></textarea></div>
 <p class="tip bad" id="lab-alert" hidden></p>
 <p class="tip warn" id="sueno-tip" hidden></p>
 <div class="card hoy-res" id="hoy-res">
@@ -4118,7 +4120,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     for(j=i+1;j<A.length;j++){q=en(A[j]);if(q>=0){L.splice(q,0,x);return true;}}
     L.push(x);return true;}
   function dDe(k,f){return {lee:function(){var d=days[k];return isObj(d)?d[f]:null;},pon:function(x){var d=recOf(k);if(x)d[f]=x;else delete d[f];saveDay(k);}};}
-  function toast(msg,o){o=o||{};var box=$("toasts");if(!box)return;var t=el("div",null,"toast-i"+(o.err?" err":""));if(o.err)t.setAttribute("role","alert");t.appendChild(el("span",(o.err?"⚠ ":"")+msg));
+  function toast(msg,o){o=o||{};if(TRNO)msg=msg.replace(/Va a estar 30 días en la papelera(, con su foto)?\./,"No quedó en la papelera: solo lo podés recuperar con «Deshacer».");var box=$("toasts");if(!box)return;var t=el("div",null,"toast-i"+(o.err?" err":""));if(o.err)t.setAttribute("role","alert");t.appendChild(el("span",(o.err?"⚠ ":"")+msg));
     var close=function(){if(!t.parentNode||t.classList.contains("out"))return;if(RMO||document.hidden){t.parentNode.removeChild(t);return;}t.classList.add("out");setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},200);};
     if(o.key){Array.prototype.slice.call(box.childNodes).forEach(function(x){if(x.dataset.key===o.key)box.removeChild(x);});t.dataset.key=o.key;}
     if(o.undo){var b=el("button",o.label||"Deshacer");b.type="button";b.addEventListener("click",function(){close();o.undo();});t.appendChild(b);}
@@ -4190,14 +4192,23 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Datos: validación, persistencia, migraciones ---------- */
   var DASHOK=["peso","adh","semana","salud","entreno","sueno","racha"],QKOK=["comidas","peso","entreno","recetas","descanso","plan","hambre","presion","medicacion","compras","buscar"],MOMS=["Desayuno","Almuerzo","Merienda","Colación","Post entreno","Cena"],DEDUP=0;
   var SCHEMA=3,CORRUPT=[],LSFULL=false,BADK={"__proto__":1,"constructor":1,"prototype":1},DKEY=/^\d{4}-\d{2}-\d{2}$/;
+  /* v32.78: aparta los datos dañados enteros y no pisa lo apartado antes. Si no hay lugar para las dos copias, mueve la original.
+     Si tampoco entra, la original queda en su lugar (NOPISA) y no se guarda encima */
+  var NOPISA={};
+  function apartar(k,raw){var b="rendicion-danado-"+k,q=b,i=2;try{while(localStorage.getItem(q)!==null&&localStorage.getItem(q)!==raw)q=b+"-"+i++;}catch(e){return false;}
+    try{localStorage.setItem(q,raw);localStorage.removeItem(k);return true;}catch(e){}
+    try{localStorage.removeItem(k);localStorage.setItem(q,raw);return true;}catch(e){try{localStorage.setItem(k,raw);}catch(e2){}return false;}}
+  /* Fecha en que se encontraron datos dañados. Se borra al recuperar una copia */
+  function danoPon(v){try{if(v){if(!localStorage.getItem("rendicion-dano"))localStorage.setItem("rendicion-dano",today());}else{localStorage.removeItem("rendicion-dano");CORRUPT.length=0;}}catch(e){}}
+  function danoHay(){try{return localStorage.getItem("rendicion-dano")||(CORRUPT.length?today():"");}catch(e){return "";}}
   function lsGet(k){var raw=null;try{raw=localStorage.getItem(k);}catch(e){return null;}if(raw===null||raw==="")return null;
-    try{return JSON.parse(raw);}catch(e){try{localStorage.setItem("rendicion-danado-"+k,raw.slice(0,2000000));localStorage.removeItem(k);}catch(e2){}CORRUPT.push(k);return null;}}
+    try{return JSON.parse(raw);}catch(e){if(!apartar(k,raw))NOPISA[k]=1;danoPon(1);CORRUPT.push(k);return null;}}
   function lsFull(e){return !!e&&(e.name==="QuotaExceededError"||e.name==="NS_ERROR_DOM_QUOTA_REACHED"||e.code===22||e.code===1014);}
   var SAVEDT=null;var SAVEON=false;setTimeout(function(){SAVEON=true;},1500);function savedPing(){var e=$("saved");if(!e||!SAVEON)return;if(Object.keys(SAVEBAD).length){e.hidden=true;return;}e.hidden=false;e.classList.remove("on");void e.offsetWidth;e.classList.add("on");clearTimeout(SAVEDT);SAVEDT=setTimeout(function(){e.hidden=true;},1600);}
   var SAVEBAD={};
   function saveFailUI(full){var b=$("save-fail");if(!b)return;var bad=Object.keys(SAVEBAD).length>0;b.hidden=!bad;if(!bad)return;if($("saved"))$("saved").hidden=true;
     b.textContent=(full?"No se está guardando: el espacio de este dispositivo está lleno.":"No se está guardando: este navegador no deja guardar datos.")+" Lo que cargues ahora se pierde al cerrar la app. Descargá una copia en Más → Datos y copias de seguridad.";}
-  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SAVEBAD[k]){delete SAVEBAD[k];saveFailUI(false);if(!Object.keys(SAVEBAD).length)LSFULL=false;}if(k===LS||k===LSC||k===LSS||k===LSB||k===LSPL)savedPing();if(k==="rendicion-conflictos"&&Array.isArray(v)&&v.length)opLog("conflicto",v.length+(v.length===1?" versión guardada":" versiones guardadas")+" por conflicto de sincronización");return true;}catch(e){var full=lsFull(e);SAVEBAD[k]=1;saveFailUI(full);if(!LSFULL){LSFULL=true;
+  function lsSet(k,v){if(NOPISA[k]){SAVEBAD[k]=1;saveFailUI(true);return false;}try{localStorage.setItem(k,JSON.stringify(v));if(SAVEBAD[k]){delete SAVEBAD[k];saveFailUI(false);if(!Object.keys(SAVEBAD).length)LSFULL=false;}if(k===LS||k===LSC||k===LSS||k===LSB||k===LSPL)savedPing();if(k==="rendicion-conflictos"&&Array.isArray(v)&&v.length)opLog("conflicto",v.length+(v.length===1?" versión guardada":" versiones guardadas")+" por conflicto de sincronización");return true;}catch(e){var full=lsFull(e);SAVEBAD[k]=1;saveFailUI(full);if(!LSFULL){LSFULL=true;
       setTimeout(function(){toast(full?"No se pudo guardar en este dispositivo: el espacio está lleno. Descargá una copia en Más → Datos y copias de seguridad.":"Este navegador no deja guardar datos en el dispositivo"+(col?"; se guardan en tu cuenta.":". Descargá una copia en Más → Datos y copias de seguridad para no perder lo que cargues."),{err:1,ms:12000});},0);}return false;}}
   function sanit(v,dp){if(dp>14||v===undefined)return undefined;if(v===null)return null;var t=typeof v;
     if(t==="string")return v.length>4000?v.slice(0,4000):v;if(t==="number")return isFinite(v)?v:null;if(t==="boolean")return v;
@@ -4354,7 +4365,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(Array.isArray(c))c.slice().reverse().forEach(function(x,i){var row=el("div",null,"prod-row"),b=el("button","Restaurar","ghost");b.type="button";
       b.addEventListener("click",function(){applyDoc(x.id,x.body);remoteSet(x.id);var all=lsGet("rendicion-conflictos")||[];all.splice(all.length-1-i,1);lsSet("rendicion-conflictos",all);toast("Restauré tu versión de «"+x.id+"».");render();renderRec();});
       row.appendChild(b);row.appendChild(el("span","Tu versión de «"+(DKEY.test(x.id)?fd(x.id):x.id)+"», guardada el "+new Date(x.t).toLocaleString("es-AR")));box.appendChild(row);});
-    dam.forEach(function(k){box.appendChild(el("p","Encontré datos dañados de «"+k.replace("rendicion-danado-","")+"» y los aparté en este navegador para que no se pierdan. Para recuperar cómo estaban, usá una de las Copias automáticas o un archivo de datos que hayas descargado antes.","note"));});
+    dam.forEach(function(k){box.appendChild(el("p","Encontré datos dañados de «"+k.replace("rendicion-danado-","").replace(/(-v\d+)-\d+$/,"$1")+"» y los aparté en este navegador para que no se pierdan. Para recuperar cómo estaban, usá una de las Copias automáticas o un archivo de datos que hayas descargado antes.","note"));});
     if(bk){var bkL=(bk.motivo==="copia"?"Deshacer la vuelta a la copia automática, hecha el ":"Volver a antes de la importación del ")+fd(bk.fecha),r2=el("div",null,"prod-row"),ub=el("button",bkL,"ghost");ub.type="button";ub.addEventListener("click",function(){if(ub.dataset.c!=="1"){ub.dataset.c="1";ub.textContent="¿Seguro? Se pierde lo cargado desde el "+fd(bk.fecha)+". Tocá de nuevo";return;}ub.disabled=true;
       snapTake(true).then(function(ok){if(!ok){ub.disabled=false;ub.dataset.c="";ub.textContent=bkL;toast("No pude guardar antes una copia de cómo están tus datos ahora, así que no volví atrás. Descargá una copia en Tus datos y probá de nuevo.",{err:1,ms:10000});return;}
         restoreChecked(bk,function(ok2){if(ok2){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e){}MEMBK=null;toast("Antes de volver guardé cómo estaban tus datos en Copias automáticas, con fecha de hoy.",{ms:8000});}renderRec();});});});
@@ -6064,11 +6075,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function rutNom(x){return x.prog&&x.prog.n?lName(x.prog)+(x.prog.id==="combo"?"":", con tus cambios"):"tuya, con "+Object.keys(x.days).sort().map(function(k){return x.days[k].n||"Día "+k;}).join(", ");}
   function rutSaca(j){var a=trashAll(),b=a.filter(function(x){return x.kind!=="rutina"||!isObj(x.item)||rutJ(x.item)!==j;});if(b.length!==a.length)trashSave(b);}
   /* Pone la rutina v y devuelve el id de papelera de la que salió, o "". no: una que no hace falta guardar */
-  function rutPon(v,no){var x=cfg.routine,j=rutJ(x),jv=rutJ(v),tid="";cfg.routine=v;if(j&&j!==jv&&j!==no&&Object.keys(x.days).length&&j!==rutJ(DEF_ROUTINE)&&!PROGS.some(function(p){return rutJ({week:p.week,days:p.days})===j;})){rutSaca(j);tid=trashPut("rutina","",x,rutNom(x));}
-    rutSaca(jv);safe(renderTrash);saveCfg();renderRutina();return tid;}
+  var RUTSIN=false;
+  function rutPon(v,no){var x=cfg.routine,j=rutJ(x),jv=rutJ(v),tid="",sin=false;cfg.routine=v;if(j&&j!==jv&&j!==no&&Object.keys(x.days).length&&j!==rutJ(DEF_ROUTINE)&&!PROGS.some(function(p){return rutJ({week:p.week,days:p.days})===j;})){rutSaca(j);tid=trashPut("rutina","",x,rutNom(x));if(TRNO){tid="";sin=true;}}
+    rutSaca(jv);safe(renderTrash);saveCfg();renderRutina();RUTSIN=sin;return tid;}
   /* Cambia la rutina y avisa, con «Deshacer» */
   function rutCambia(v,txt,fn){var an=clone(cfg.routine),jp=rutJ(v),tid=rutPon(v),un=vuelve(function(){return cfg.routine;},function(z){rutPon(z,jp);if(fn)fn();},an);
-    toast(txt+(tid?" La anterior queda 30 días en la papelera.":""),{ms:12000,undo:function(){if(!TRR[tid])un();}});return tid;}
+    toast(txt+(tid?" La anterior queda 30 días en la papelera.":RUTSIN?" No hay lugar en la papelera: la anterior solo vuelve con «Deshacer».":""),{ms:12000,undo:function(){if(!TRR[tid])un();}});return tid;}
   function usarProg(p){opLog("rutina","Programa nuevo: "+p.n);rutCambia({week:p.week.slice(),days:clone(p.days),prog:{id:p.id,n:p.n,note:p.note,src:p.src,o:p.o}},"Tu rutina ahora es «"+lName(p)+"».",function(){renderLib();libMsg("Volviste a tu rutina anterior.");});}
   function libFicha(p){var f=el("div",null,"lib-ficha"),vol=pvol(p),top=MUSCLES.filter(function(m){return vol[m]>0;}).sort(function(a,b){return vol[b]-vol[a];}).slice(0,4),F=libF();
     var kv=el("div",null,"kvs");[["Para quién",p.para],["Cuidado con",p.ct],["Nivel",lNivel(p.l)],["Equipo",LBL.e[p.e].toLowerCase()],["Fase de dieta",lFase(p.c)],["Resultados",p.res]].forEach(function(r){if(!r[1])return;kv.appendChild(el("span",r[0]));kv.appendChild(el("span",r[1].charAt(0).toUpperCase()+r[1].slice(1)));});f.appendChild(kv);
@@ -6691,7 +6703,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     BWF.forEach(function(f){$(f[1]).value=r[f[0]]!=null?r[f[0]]:"";});$("bw-time").value=r.s?bwHms(r.s):"";$("bw-n").value=r.n||"";$("bw-save").textContent="Guardar cambios";$("bw-add-l").hidden=true;bien("bw-err");bwHints();
     bwSt("Editando la salida del "+fd(r.d)+(r.ph?". Si subís otra foto, reemplaza a la anterior.":"."));$("bw-d").scrollIntoView({block:"center"});try{$("bw-km").focus({preventScroll:true});}catch(e){}}
   function bwDel(r,btn){if(BW.del!==r.id){BW.del=r.id;btn.textContent="¿Borrar?";btn.setAttribute("aria-label","Tocá de nuevo para borrar la salida del "+fd(r.d));setTimeout(function(){if(BW.del===r.id){BW.del="";safe(renderBW);}},3000);return;}
-    BW.del="";var d=days[r.d];if(d&&Array.isArray(d.bw)){d.bw=d.bw.filter(function(x){return x.id!==r.id;});if(!d.bw.length)delete d.bw;}BW.sel=BW.sel.filter(function(x){return x!==r.id;});
+    if(!trashCabe("bw",r))return;BW.del="";var d=days[r.d];if(d&&Array.isArray(d.bw)){d.bw=d.bw.filter(function(x){return x.id!==r.id;});if(!d.bw.length)delete d.bw;}BW.sel=BW.sel.filter(function(x){return x!==r.id;});
     if(BW.edit&&BW.edit.id===r.id)bwClear();save();if(r.d!==today())remoteSet(r.d);
     var x=clone(r);delete x.d;delete x.o;var tid=trashPut("bw",r.d,x,[r.km?dec0(r.km)+" km":"",r.s?bwHms(r.s):""].filter(Boolean).join(" en "));
     toast("Borré la salida del "+fd(r.d)+". Va a estar 30 días en la papelera"+(r.ph?", con su foto":"")+". Los km que hayas sumado a la bici de ese día quedan como estaban.",{ms:12000,undo:function(){if(TRR[tid])return;
@@ -8410,7 +8422,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       var fnote=el("div",null,"field"),lnote=el("label","Nota"),inote=el("textarea");inote.rows=2;inote.className="nota-r";inote.id="re-note-"+kx;lnote.htmlFor=inote.id;inote.value=r.note||"";inote.maxLength=300;fnote.classList.add("full");
       inote.addEventListener("change",function(){r.note=inote.value.replace(/\s+/g," ").trim();saveCfg();});fnote.appendChild(lnote);fnote.appendChild(inote);
       var del=el("button","Borrar día","mini del");del.type="button";del.addEventListener("click",function(){if(del.dataset.c!=="1"){del.dataset.c="1";del.textContent="¿Seguro?";return;}
-        var W=cfg.routine.week.map(function(w){return w===kx;});delete RD()[kx];cfg.routine.week=cfg.routine.week.map(function(w){return w===kx?"R":w;});saveCfg();renderRutina();$("re-addday").focus({preventScroll:true});
+        if(!trashCabe("rutdia",r))return;var W=cfg.routine.week.map(function(w){return w===kx;});delete RD()[kx];cfg.routine.week=cfg.routine.week.map(function(w){return w===kx?"R":w;});saveCfg();renderRutina();$("re-addday").focus({preventScroll:true});
         var tid=trashPut("rutdia","",{k:kx,r:r,w:W.map(function(si,wd){return si?wd:-1;}).filter(function(z){return z>=0;})},"día "+kx+(r.n&&r.n!=="Día "+kx?", "+r.n:""));
         toast("Borré el día "+kx+" de la rutina. Va a estar 30 días en la papelera.",{undo:function(){if(TRR[tid])return;var q=RD()[kx]?KEYS.filter(function(z){return !RD()[z];})[0]:kx;if(!q){toast("No entra: ya tenés 7 días de rutina.",{err:true});return;}RD()[q]=r;W.forEach(function(si,wd){if(si&&!RD()[cfg.routine.week[wd]])cfg.routine.week[wd]=q;});saveCfg();renderRutina();trashDrop(tid);if(q!==kx)toast("El día volvió como "+q+", porque ya hay otro "+kx+".");}});});
       top.classList.add("ed-top");top.appendChild(fn);top.appendChild(del);top.appendChild(fnote);box.appendChild(top);
@@ -8559,7 +8571,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       while(document.querySelector('.tbl[aria-label="'+(k>1?nm+" ("+k+")":nm).replace(/"/g,'\\"')+'"]'))k++;t.setAttribute("aria-label",k>1?nm+" ("+k+")":nm);});}
   function render(){applyAX();safe(xLookApply);if(!cfg.cycleFrom){cfg.cycleFrom=today();lsSet(LSC,cfg);}
     var w7=wavg(today(),7);WREF=w7.n?w7.v:null;document.body.classList.toggle("basic",cfg.athlete===false);computePH();safe(renderNoche);var n=parse(today());window.__fecha(DIA[n.getDay()]+" "+n.getDate()+" de "+MES[n.getMonth()]);
-    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(function renderDepLazy(){lazyCards("renderDep",["dp-card"],renderDep);});safe(renderSemana);safe(function renderMovLazy(){lazyCards("renderMov",["sm-card"],renderMov);});safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(function renderRepOpLazy(){lazyCards("renderRepOp",["rep-card"],renderRepOp);});safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!CB.plan)renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["med-card"],renderTR);});safe(renderTrHoy);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCl);safe(clAuto);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
+    safe(renderHoy);safe(function renderMedidasLazy(){lazyCards("renderMedidas",["medidas"],renderMedidas);});safe(function renderEntrenoLazy(){lazy("v-entreno",renderEntreno);});safe(function renderDepLazy(){lazyCards("renderDep",["dp-card"],renderDep);});safe(renderSemana);safe(function renderMovLazy(){lazyCards("renderMov",["sm-card"],renderMov);});safe(renderPlan);safe(fdFavs);safe(renderPosop);safe(nutAv);safe(renderSalud);safe(function renderRepOpLazy(){lazyCards("renderRepOp",["rep-card"],renderRepOp);});safe(renderRep);safe(renderPerfil);safe(renderMods);safe(function renderTeoriaLazy(){lazyCards("renderTeoria",["fm-card"],renderTeoria);});safe(renderCoach);safe(renderSuplHoy);safe(renderSuplMas);safe(renderPG);safe(renderTRT);safe(renderBC);safe(renderChartsLazy);safe(renderFatIdx);safe(renderPDist);safe(function renderRcLazy(){lazyCards("renderRc",["rc-card","rcb-card"],renderRc);});safe(renderQA);safe(renderGreet);safe(renderFrase);safe(renderDash);safe(function renderZonaLazy(){lazyCards("renderZona",["zn-card"],renderZona);});safe(renderHB);safe(renderSalva);safe(function(){if(!CB.plan)renderCB();});safe(function renderTRLazy(){lazyCards("renderTR",["med-card"],renderTR);});safe(renderTrHoy);safe(renderCp);safe(renderWU);safe(function renderInjLazy(){lazyCards("renderInj",["inj-card","fr-card"],renderInj);});safe(renderNA);safe(renderIns);safe(renderObs);safe(renderMR);safe(renderPriv);safe(function renderStoreLazy(){lazy("dt-exp",renderStore);});safe(renderAbout);safe(renderCl);safe(clAuto);safe(renderCua);safe(tblA11y);safe(applyLevels);safe(renderQuick);safe(renderHoyCons);safe(renderDia);safe(renderEntHero);safe(renderNutHero);safe(renderSalHero);safe(renderRapido);safe(function renderBMLazy(){lazyCards("renderBM",["bm-card"],renderBM);});safe(grpSync);if(FX.on)fxLoad(true);if(!$("lib-card").contains(document.activeElement))renderLib();}
 
   /* ---------- Temporizador de descanso ---------- */
   var RT={dur:120,end:0,left:120,run:false,done:false,paused:false},ac=null,wl=null,rtTick=null,rtDoneT=null;
@@ -8754,7 +8766,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("lv-add").addEventListener("click",lvGuarda);
   $("lv-d").addEventListener("change",lvForm);
   /* v31.38: los valores de laboratorio borrados van a la papelera (30 días), uno por uno desde la lista de cada marcador */
-  function delLab(x){var ix=(S.labv||[]).indexOf(x);if(ix<0)return;S.labv.splice(ix,1);var L=LABDEF.filter(function(y){return y[0]===x.k;})[0],lbl=(LABN[x.k]||x.k)+" "+fv(x.v)+(L?" "+L[2]:"");
+  function delLab(x){var ix=(S.labv||[]).indexOf(x);if(ix<0||!trashCabe("lab",x))return;S.labv.splice(ix,1);var L=LABDEF.filter(function(y){return y[0]===x.k;})[0],lbl=(LABN[x.k]||x.k)+" "+fv(x.v)+(L?" "+L[2]:"");
     var tid=trashPut("lab",x.d,x,lbl);saveSalud();toast("Borraste "+lbl+" del "+fd(x.d)+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
   $("coach-go").addEventListener("click",function(){if(coachBusy||coachN()<3)return;if(!SAMPLE){S.coachLast={id:Date.now().toString(36),d:today(),r:coachLocal()};$("coach-st").hidden=true;saveSalud();var h0=$("coach-t0")||$("coach-out").querySelector("p");if(h0){h0.tabIndex=-1;h0.focus();}return;}
     coachBusy=true;var lis=false;var b=$("coach-go"),st=$("coach-st");b.disabled=true;st.hidden=false;
@@ -8813,7 +8825,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Eventos: Salud ---------- */
   /* Anota una fecha y deja deshacer. Devuelve false si no sirve */
   function trPon(d,h){if(S.trt.indexOf(d)>=0)return false;if(!h&&d===today()&&trEn(d).h)h=trAhora();if(!trSet(d,h))return false;toast("Anoté la "+(d===today()?"de hoy":"del "+fdy(d))+(h?" a las "+trHv(h):"")+".",{undo:function(){S.trt=S.trt.filter(function(x){return x!==d;});trHpon(d,"");saveSalud();trSync();}});return true;}
-  function trBorra(d){var h=trHr(d);S.trt=S.trt.filter(function(y){return y!==d;});trHpon(d,"");var tid=trashPut("trt",d,h?{d:d,h:h}:{d:d},"del "+fd(d));saveSalud();trSync();toast("Borraste la "+(d===today()?"de hoy":"del "+fdy(d))+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
+  function trBorra(d){var h=trHr(d);if(!trashCabe("trt",{d:d,h:h}))return;S.trt=S.trt.filter(function(y){return y!==d;});trHpon(d,"");var tid=trashPut("trt",d,h?{d:d,h:h}:{d:d},"del "+fd(d));saveSalud();trSync();toast("Borraste la "+(d===today()?"de hoy":"del "+fdy(d))+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
   $("trt-hoy").addEventListener("click",function(){if(trPon(today()))smFoco("med-con");});
   $("trt-undo").addEventListener("click",function(){trBorra(today());smFoco("med-con");});
   $("trt-f-ok").addEventListener("click",function(){var d=$("trt-f").value,ph=!!trEn(today()).h,h=ph?$("trt-h").value:"",ya=S.trt.indexOf(d)>=0,m=!DKEY.test(d)?"Elegí la fecha.":d>today()?"La fecha no puede ser futura.":ya&&!ph?"Esa fecha ya está anotada.":"",mh=m||!ph?"":!TRH.test(h)?"Poné a qué hora fue.":trMs(d,h)>Date.now()?"La hora no puede ser futura.":ya&&trHr(d)===h?"Ya está anotada a esa hora.":"";if(m||mh){falta("trt-err",m?"trt-f":"trt-h",m||mh);return;}bien("trt-err");
@@ -8918,9 +8930,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("pb-new").addEventListener("click",function(){var n=PL.reduce(function(m,x){return Math.max(m,x.n);},0)+1;PL.push({n:n,f:null,name:"Mi plan "+n,d:[[["Desayuno","Desayuno","",[]]]]});pbSel=n;pbDay=0;cfg.plan=n;saveCfg();savePlanes();renderPB();});
   $("pb-addday").addEventListener("click",function(){var pl=pbPlan();if(!pl||pl.d.length>=7)return;pl.d.push(clone(pl.d[pbDay]||[]));pbDay=pl.d.length-1;savePlanes();renderPB();});
   $("pb-delday").addEventListener("click",function(){var pl=pbPlan(),b=$("pb-delday");if(!pl||pl.d.length<=1)return;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";return;}
-    b.dataset.c="";b.textContent="Borrar este día";var qd=pbDay,A=pl.d.slice(),xd=pl.d.splice(qd,1)[0];pbDay=0;savePlanes();renderPB();var nm=pl.name||"Plan "+pl.n,tid=trashPut("plandia","",{n:pl.n,i:qd,d:xd},"día "+(qd+1)+" de "+nm),un=pbMete(pl.d,A,xd,function(){pbSel=pl.n;pbDay=pl.d.indexOf(xd);trashDrop(tid);});toast("Borré el día "+(qd+1)+" de «"+nm+"». Va a estar 30 días en la papelera.",{undo:function(){if(!TRR[tid])un();}});});
+    if(!trashCabe("plandia",pl.d[pbDay]))return;b.dataset.c="";b.textContent="Borrar este día";var qd=pbDay,A=pl.d.slice(),xd=pl.d.splice(qd,1)[0];pbDay=0;savePlanes();renderPB();var nm=pl.name||"Plan "+pl.n,tid=trashPut("plandia","",{n:pl.n,i:qd,d:xd},"día "+(qd+1)+" de "+nm),un=pbMete(pl.d,A,xd,function(){pbSel=pl.n;pbDay=pl.d.indexOf(xd);trashDrop(tid);});toast("Borré el día "+(qd+1)+" de «"+nm+"». Va a estar 30 días en la papelera.",{undo:function(){if(!TRR[tid])un();}});});
   $("pb-del").addEventListener("click",function(){var pl=pbPlan(),b=$("pb-del");if(!pl)return;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";return;}
-    b.dataset.c="";b.textContent="Borrar este plan";var A=PL.slice(),us=cfg.plan;PL=PL.filter(function(x){return x!==pl;});pbSel=null;pbDay=0;savePlanes();renderPB();var tid=trashPut("plan","",pl,pl.name||"Plan "+pl.n);toast("Borré el plan «"+(pl.name||"Plan "+pl.n)+"». Va a estar 30 días en la papelera.",{ms:12000,undo:function(){if(TRR[tid])return;if(PL.indexOf(pl)<0){if(PL.some(function(x){return x.n===pl.n;}))pl.n=PL.reduce(function(m,x){return Math.max(m,x.n);},0)+1;else if(us===pl.n){cfg.plan=us;saveCfg();}mete(PL,A,pl);}pbSel=pl.n;pbDay=0;savePlanes();renderPB();trashDrop(tid);}});});
+    if(!trashCabe("plan",pl))return;b.dataset.c="";b.textContent="Borrar este plan";var A=PL.slice(),us=cfg.plan;PL=PL.filter(function(x){return x!==pl;});pbSel=null;pbDay=0;savePlanes();renderPB();var tid=trashPut("plan","",pl,pl.name||"Plan "+pl.n);toast("Borré el plan «"+(pl.name||"Plan "+pl.n)+"». Va a estar 30 días en la papelera.",{ms:12000,undo:function(){if(TRR[tid])return;if(PL.indexOf(pl)<0){if(PL.some(function(x){return x.n===pl.n;}))pl.n=PL.reduce(function(m,x){return Math.max(m,x.n);},0)+1;else if(us===pl.n){cfg.plan=us;saveCfg();}mete(PL,A,pl);}pbSel=pl.n;pbDay=0;savePlanes();renderPB();trashDrop(tid);}});});
   $("pb-name").addEventListener("change",function(){var pl=pbPlan();if(!pl)return;pl.name=$("pb-name").value.trim()||("Plan "+pl.n);savePlanes();renderPB();});
   $("pb-addmeal").addEventListener("click",function(){var pl=pbPlan();if(!pl)return;pl.d[pbDay].push(["Almuerzo","","",[]]);savePlanes();renderPB();});
   ["med","bp","waist","isak","labs","bike"].forEach(function(f){$("md-"+f).addEventListener("change",function(){cfg.mods[f]=$("md-"+f).checked;if(f==="bike"&&cfg.mods.bike&&!cfg.bikeGoal)cfg.bikeGoal=100;saveCfg();if(f==="med")trSync();});});
@@ -9029,7 +9041,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       toast(ok?"Volví a tus datos de antes de importar ("+nd+(nd===1?" día":" días")+"). Comprobado.":"Restauré la copia, pero el número de días no coincide. Revisá Tus datos.",ok?{}:{err:1});if(done)done(ok);};
     verifyBk(bk).then(function(st){if(st==="bad"){toast("La copia de recuperación está dañada (su huella no coincide). No la restauré para no empeorar tus datos.",{err:1,ms:10000});if(done)done(false);return;}go();});}
   function restoreAll(o,lbl){opLog("restaurar",(lbl||"Volví a la copia guardada antes de importar")+" ("+Object.keys(o&&o.dias||{}).length+" días)");var gone=Object.keys(days).filter(function(k){return !(o.dias&&o.dias[k]);});cfg=cfgDefaults();loadCfg(o.cfg);S={trt:[],bp:[],waist:[],lab:{},isak:[],labv:[],coach:[],coachLast:null,obs:[],rep:null};loadSalud(o.salud);PL=[];loadPlanes(o.planes);if(o.compras)loadShop(o.compras);days=vDays(o.dias);
-    lsSet(LS,days);lsSet(LSS,S);lsSet(LSPL,{list:PL});lsSet(LSC,cfg);lsSet(LSB,B);["config","salud","planes","compras"].concat(Object.keys(days),gone).forEach(function(id){remoteSet(id);});render();renderRutina();renderPB();renderCatalog();}
+    if([lsSet(LS,days),lsSet(LSS,S),lsSet(LSPL,{list:PL}),lsSet(LSC,cfg),lsSet(LSB,B)].indexOf(false)<0){danoPon(0);if(typeof o.dano==="string"&&DKEY.test(o.dano))try{localStorage.setItem("rendicion-dano",o.dano);}catch(e){}}["config","salud","planes","compras"].concat(Object.keys(days),gone).forEach(function(id){remoteSet(id);});render();renderRutina();renderPB();renderCatalog();}
   var IMP=null,MEMBK=null;
   function importBackup(){return lsGet("rendicion-respaldo-import")||MEMBK;}
   function importSummary(o){var dd=vDays(o.dias),ks=Object.keys(dd),dup=ks.filter(function(k){return days[k];}).length,sal=vSalud(o.salud)||{},pl=vPlanes(o.planes);
@@ -9099,12 +9111,17 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   safe(renderLastExp);
   $("cu-go").addEventListener("click",function(){signObj(exportObj()).then(function(t){saveFile("rinde-diario-"+today()+".json",t,{pf:"cu",ok:"Copia descargada. Guardala fuera del teléfono.",done:markExp});opLog("exportar","Copia completa con huella SHA-256");});});
   $("cu-op").addEventListener("click",function(e){e.preventDefault();$("dt-que").open=$("dt-cif").open=true;reveal($("dt-exp"),"mas");});
-  setTimeout(function(){try{var l=lastExp(),n=localStorage.getItem(LSXN)||"",k=today();if(Object.keys(days).length<14)return;if(l&&diff(l,k)<30)return;if(DKEY.test(n)&&diff(n,k)<7)return;
-    localStorage.setItem(LSXN,k);toast(l?"Tu última copia completa es del "+fd(l)+". Hacé otra en Más → Datos y copias de seguridad y guardala fuera del teléfono.":"Todavía no guardaste una copia de tus datos fuera del teléfono. Está en Más → Datos y copias de seguridad.",{ms:9000});}catch(e){}},6000);
+  /* v32.78: aviso fijo en Mi día si hace un mes que no hay copia fuera del teléfono, o si aparecieron datos dañados. «Más tarde» lo guarda 7 días */
+  function renderCp(){var b=$("cp-tip"),k=today(),l=lastExp(),n="",dn=danoHay(),nd="",acc=!!col&&!SYNC.fail&&!Object.keys(SYNC.pend).length;try{n=localStorage.getItem(LSXN)||"";nd=localStorage.getItem("rendicion-aviso-dano")||"";}catch(e){}
+    if(dn&&DKEY.test(nd)&&diff(nd,k)<7)dn="";var falta=!acc&&!(l&&diff(l,k)<30)&&Object.keys(days).filter(function(q){return dayHas(days[q]);}).length>=14;b.hidden=!dn&&(!falta||DKEY.test(n)&&diff(n,k)<7);if(b.hidden)return;b.dataset.d=dn?"1":"";b.classList.toggle("bad",!!dn);b.classList.toggle("warn",!dn);
+    $("cp-t").textContent=dn?"El "+fd(dn)+" encontré datos dañados y los aparté. Podés volver a una copia automática de antes.":l?"Hace "+diff(l,k)+" días que no guardás una copia fuera de este teléfono.":"Tus datos están solo en este teléfono. Guardá una copia por si se rompe o lo perdés.";$("cp-go").textContent=dn?"Ver las copias":"Descargar una copia";}
+  $("cp-go").addEventListener("click",function(){if($("cp-tip").dataset.d){reveal($("snap-now"),"mas");return;}
+    signObj(exportObj()).then(function(t){saveFile("rinde-diario-"+today()+".json",t,{pf:"cp",ok:"Copia descargada. Pasala a Drive, a tu mail o a una computadora.",done:function(){markExp();renderCp();}});opLog("exportar","Copia completa con huella SHA-256");});});
+  $("cp-no").addEventListener("click",function(){var an=null,q=$("cp-tip").dataset.d?"rendicion-aviso-dano":LSXN;try{an=localStorage.getItem(q);localStorage.setItem(q,today());}catch(e){}renderCp();$("cp-tip").hidden=true;var h=$("hoy-hero");h.tabIndex=-1;h.focus({preventScroll:true});toast("Te lo recuerdo en una semana.",{undo:function(){try{if(an)localStorage.setItem(q,an);else localStorage.removeItem(q);}catch(e){}renderCp();}});});
   try{if(navigator.storage&&navigator.storage.persist&&navigator.storage.persisted)navigator.storage.persisted().then(function(ok){if(!ok)return navigator.storage.persist();}).catch(function(){});}catch(e){}
   function signBackup(o){if(!(window.crypto&&crypto.subtle))return;signObj(o).then(function(t){if(MEMBK===o)try{localStorage.setItem("rendicion-respaldo-import",t);}catch(e){}});}
   function importData(o,opt){if(!o||o.app!=="rendicion-diaria")throw new Error("formato");opt=Object.assign({cfg:true,sal:true,salRep:false,dup:false,plRep:false,shop:true},opt||{});
-    MEMBK=exportObj();try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(MEMBK));}catch(e){}signBackup(MEMBK);
+    MEMBK=exportObj();if(danoHay())MEMBK.dano=danoHay();try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(MEMBK));}catch(e){}signBackup(MEMBK);
     try{return importApply(o,opt);}catch(e){if(e&&e.espacio&&MEMBK){try{localStorage.removeItem("rendicion-respaldo-import");}catch(e3){}var bk=MEMBK;MEMBK=null;putBack(bk);}else reloadStored();try{render();}catch(e2){}throw e;}}
   function putBack(o){cfg=cfgDefaults();loadCfg(o.cfg);S={trt:[],bp:[],waist:[],lab:{},isak:[],labv:[],coach:[],coachLast:null,obs:[],rep:null};loadSalud(o.salud);PL=[];loadPlanes(o.planes);B={w:"",c:{}};if(o.compras)loadShop(o.compras);days=vDays(o.dias);
     lsSet(LS,days);lsSet(LSS,S);lsSet(LSPL,{list:PL});lsSet(LSC,cfg);lsSet(LSB,B);}
@@ -9118,6 +9135,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var newDays=Object.keys(o.dias);newDays.forEach(function(k){days[k]=o.dias[k];});
     var wr=[lsSet(LS,days),lsSet(LSS,S),lsSet(LSPL,{list:PL}),lsSet(LSC,cfg),lsSet(LSB,B)];
     if(wr.indexOf(false)>=0){var ex=new Error("no hay espacio en este dispositivo para guardar lo importado");ex.espacio=true;throw ex;}
+    if(!o.parcial&&newDays.length)danoPon(0);
     remoteSet("config");remoteSet("salud");remoteSet("planes");remoteSet("compras");newDays.forEach(function(k){remoteSet(k);});
     opLog("importar",newDays.length+" días nuevos o reemplazados"+(o.cfg?"; perfil y ajustes":"")+(o.salud?(opt.salRep?"; salud reemplazada":"; salud: "+salN+" registros sumados"):"")+(vp?"; "+plN+" de "+vp.list.length+" planes":""));
     render();renderRutina();renderPB();renderCatalog();return newDays.length;}
@@ -9135,7 +9153,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.77";
+  var APPV="32.78";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9151,13 +9169,20 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trashRaw(){var a=null;try{a=JSON.parse(localStorage.getItem(LST)||"[]");}catch(e){}return Array.isArray(a)?a:[];}
   function trashAll(){var a=trashRaw(),lim=Date.now()-30*864e5;return a.filter(function(x){return isObj(x)&&typeof x.t==="number"&&x.t>lim&&TRK[x.kind]&&typeof x.id==="string";});}
   /* La foto de una salida borrada sigue en el teléfono mientras la salida está en la papelera. Se va con ella, salvo que la salida haya vuelto */
-  function trashSave(a){a=a.slice(-500);var an=trashRaw();try{localStorage.setItem(LST,JSON.stringify(a));}catch(e){return;}
-    var hay={};a.forEach(function(x){hay[x.id]=1;});an.forEach(function(x){if(!isObj(x)||x.kind!=="bw"||hay[x.id]||!isObj(x.item)||!x.item.ph)return;var i=x.item.id;if(a.some(function(y){return y.kind==="bw"&&y.item&&y.item.id===i;})||bwAll().some(function(y){return y.id===i;}))return;bwTx("readwrite",function(st){return st.delete(i);}).catch(function(){});});}
+  function trashSave(a){a=a.slice(-500);var an=trashRaw();try{localStorage.setItem(LST,JSON.stringify(a));}catch(e){return false;}
+    var hay={};a.forEach(function(x){hay[x.id]=1;});an.forEach(function(x){if(!isObj(x)||x.kind!=="bw"||hay[x.id]||!isObj(x.item)||!x.item.ph)return;var i=x.item.id;if(a.some(function(y){return y.kind==="bw"&&y.item&&y.item.id===i;})||bwAll().some(function(y){return y.id===i;}))return;bwTx("readwrite",function(st){return st.delete(i);}).catch(function(){});});return true;}
   function trashVence(){if(trashAll().length!==trashRaw().length)trashSave(trashAll());}
-  function trashPut(kind,day,item,label){var a=trashAll(),id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({id:id,t:Date.now(),kind:kind,day:day||"",item:clone(item),label:String(label||"").slice(0,120)});trashSave(a);
+  /* v32.78: TRMEM guarda lo borrado que no entró en la papelera, solo mientras la app está abierta, para que «Deshacer» ande igual */
+  var TRMEM={},TRNO=false,TRSI={k:"",t:0};
+  /* Antes de borrar: si no entra en la papelera, avisa y pide otro toque */
+  function trashCabe(kind,item){var an=null,ok=false,q=kind+JSON.stringify(item);try{an=localStorage.getItem(LST);var a=trashAll();a.push({id:"t"+Date.now(),t:Date.now(),kind:kind,day:today(),item:item,label:new Array(121).join("x")});localStorage.setItem(LST,JSON.stringify(a.slice(-500)));ok=true;}catch(e){}
+    if(ok)try{if(an===null)localStorage.removeItem(LST);else localStorage.setItem(LST,an);}catch(e){}
+    if(ok||TRSI.k===q&&Date.now()-TRSI.t<60000){TRSI={k:"",t:0};return true;}
+    TRSI={k:q,t:Date.now()};toast("No hay lugar en la papelera. Si lo borrás, después no lo vas a poder recuperar. No borré nada: para borrarlo igual, volvé a tocar borrar.",{err:1,ms:12000,key:"papelera"});return false;}
+  function trashPut(kind,day,item,label){var a=trashAll(),id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({id:id,t:Date.now(),kind:kind,day:day||"",item:clone(item),label:String(label||"").slice(0,120)});TRNO=!trashSave(a);if(TRNO)TRMEM[id]=a[a.length-1];
     opLog("borrar",TRK[kind]+": "+label+(day?" ("+fd(day)+")":""));safe(renderTrash);return id;}
   function trashDrop(id){trashSave(trashAll().filter(function(x){return x.id!==id;}));safe(renderTrash);}
-  function trashRestore(id){var a=trashAll(),x=a.find(function(y){return y.id===id;});if(!x||!isObj(x.item))return false;var it=x.item;
+  function trashRestore(id){var a=trashAll(),x=a.find(function(y){return y.id===id;})||TRMEM[id];if(!x||!isObj(x.item))return false;var it=x.item;
     if(x.kind==="comida"){if(!DKEY.test(x.day))return false;var d=days[x.day];if(!isObj(d))d=days[x.day]={v:3,e:[],res:0,steps:false,peso:null};if(!Array.isArray(d.e))d.e=[];
       var y=vDay({e:[it]});if(!y||!y.e.length)return false;if(!d.e.some(function(z){return z.id===y.e[0].id;}))d.e.push(y.e[0]);lsSet(LS,days);remoteSet(x.day);}
     else if(x.kind==="bp"||x.kind==="waist"||x.kind==="obs"){var tmp={};tmp[x.kind]=[it];var v=vSalud(tmp);if(!v||!v[x.kind]||!v[x.kind].length)return false;S[x.kind]=(S[x.kind]||[]).concat(v[x.kind]).sort(function(p,q){return p.d<q.d?-1:p.d>q.d?1:0;});lsSet(LSS,S);remoteSet("salud");}
@@ -9183,7 +9208,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("tr-empty").addEventListener("click",function(){var b=$("tr-empty");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Se borra para siempre. Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Vaciar la papelera";},5000);return;}
     var n=trashAll().length;trashSave([]);b.dataset.c="";b.textContent="Vaciar la papelera";opLog("vaciar",n+(n===1?" elemento eliminado":" elementos eliminados")+" para siempre");renderTrash();});
   function delBtn(lbl,fn){var b=el("button","×");b.type="button";b.setAttribute("aria-label",lbl);b.addEventListener("click",fn);return b;}
-  function delSal(kind,x,label){var L=S[kind],ix=L.indexOf(x);if(ix<0)return;L.splice(ix,1);lsSet(LSS,S);remoteSet("salud");var tid=trashPut(kind,"",x,label);render();
+  function delSal(kind,x,label){var L=S[kind],ix=L.indexOf(x);if(ix<0||!trashCabe(kind,x))return;L.splice(ix,1);lsSet(LSS,S);remoteSet("salud");var tid=trashPut(kind,"",x,label);render();
     toast("Borraste "+label+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
 
   /* Indicadores de Mi día */
@@ -9355,7 +9380,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       li.appendChild(delBtn("Quitar "+FT[it.i][0],function(){var A=MR.items.slice();MR.items.splice(ix,1);renderMR(true);var q=$("mr-q");if(q)q.focus();toast("Quité "+FT[it.i][0]+" de la receta.",{undo:function(){mete(MR.items,A,it);renderMR(true);boGuarda();}});}));ul.appendChild(li);});}
     mrTot();var L=$("mr-list");L.textContent="";var R=cfg.myrec||[];if(!R.length)L.appendChild(el("li","Todavía no armaste recetas propias."));
     R.forEach(function(r){var li=el("li"),m=recMacro(r.items.map(function(x){return {i:x[0],g:x[1]};}));li.appendChild(el("span",r.t+" · "+Object.keys(r.mom).join(", ")));li.appendChild(el("span",fmt(m.k)+" kcal · "+fmt(m.p)+" g","n"));
-      li.appendChild(delBtn("Borrar la receta "+r.t,function(){var prev=(cfg.myrec||[]).slice();cfg.myrec=prev.filter(function(y){return y.id!==r.id;});lsSet(LSC,cfg);remoteSet("config");var tid=trashPut("receta","",r,r.t);render();
+      li.appendChild(delBtn("Borrar la receta "+r.t,function(){if(!trashCabe("receta",r))return;var prev=(cfg.myrec||[]).slice();cfg.myrec=prev.filter(function(y){return y.id!==r.id;});lsSet(LSC,cfg);remoteSet("config");var tid=trashPut("receta","",r,r.t);render();
         toast("Borraste la receta «"+r.t+"». Va a estar 30 días en la papelera.",{undo:function(){cfg.myrec=(cfg.myrec||[]).slice();mete(cfg.myrec,prev,r);lsSet(LSC,cfg);remoteSet("config");trashDrop(tid);render();}});}));L.appendChild(li);});}
   function mrTot(){var ok=MR.items.filter(function(x){return x.g>0;});if(!ok.length){$("mr-tot").textContent="Agregá ingredientes con el buscador.";return;}var m=recMacro(ok);
     $("mr-tot").textContent="Total: "+fmt(m.k)+" kcal · "+fmt(m.p)+" g prot. · "+fmt(m.c)+" g carb. · "+fmt(m.fa)+" g grasa (con la tabla de la app; estimación).";}
@@ -9378,7 +9403,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function snapBackBtn(o,d,box,imp){var b=el("button","Volver a como estaba el "+fd(d),"ghost");b.type="button";b.id="dt-snapback";
     box.appendChild(el("p","Importar suma la copia a lo que tenés ahora. Volver a ese día deja tus datos exactamente como estaban el "+fd(d)+", y lo que cargaste después se va. Antes de hacerlo guardo cómo están ahora, y podés deshacerlo en Tus datos → Recuperación durante 7 días.","note"));box.appendChild(b);
     b.addEventListener("click",function(){if(b.disabled)return;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo para volver al "+fd(d);return;}b.disabled=true;if(imp)imp.disabled=true;
-      var bk=exportObj(),kept=false;bk.motivo="copia";MEMBK=bk;try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(bk));kept=true;}catch(e){}signBackup(bk);
+      var bk=exportObj(),kept=false;bk.motivo="copia";if(danoHay())bk.dano=danoHay();MEMBK=bk;try{localStorage.setItem("rendicion-respaldo-import",JSON.stringify(bk));kept=true;}catch(e){}signBackup(bk);
       (d!==today()?snapTake(true):Promise.resolve(false)).then(function(ok){
         if(!kept&&!ok){MEMBK=null;b.disabled=false;b.dataset.c="";b.textContent="Volver a como estaba el "+fd(d);if(imp)imp.disabled=false;toast("No pude guardar antes cómo están tus datos ahora, así que no volví atrás. Descargá una copia en Tus datos y probá de nuevo.",{err:1,ms:10000});return;}
         try{restoreAll(o,"Volví a la copia automática del "+fd(d));}catch(e){reloadStored();try{render();}catch(e2){}toast("No pude volver a esa copia. Tus datos quedaron como estaban.",{err:1,ms:10000});return;}
@@ -9395,17 +9420,26 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     rm.addEventListener("click",function(){if(rm.disabled)return;if(rm.dataset.c!=="1"){rm.dataset.c="1";rm.textContent="¿Seguro? Fijate que el archivo esté en Descargas. Tocá de nuevo";return;}
       var n=0;ks.forEach(function(k){try{localStorage.removeItem(k);n++;}catch(e){}});opLog("copia","Borré "+n+(n===1?" copia vieja":" copias viejas")+" de actualizaciones");toast(n===1?"Borré la copia vieja.":"Borré "+n+" copias viejas.");renderOldBk();});
     row.appendChild(dl);row.appendChild(rm);box.appendChild(row);}
-  function snapTake(force){return idbTx("readonly",function(st){return st.getAllKeys();}).then(function(keys){keys=(keys||[]).slice().sort();if(!force&&keys.indexOf(today())>=0)return false;
-      var data=exportData(),rec0={d:today(),t:Date.now(),n:Object.keys(days).length,size:data.length,data:data,appv:APPV},drop=keys.filter(function(x){return x!==today();});drop=drop.slice(0,Math.max(0,drop.length-6));
-      return (window.crypto&&crypto.subtle?sha256(data).then(function(h){rec0.h=h;},function(){}):Promise.resolve()).then(function(){return idbTx("readwrite",function(st){st.put(rec0);drop.forEach(function(x){st.delete(x);});return null;});}).then(function(){opLog("copia","Copia del "+fd(today())+(force?", hecha a mano":"")+" ("+rec0.n+" días)");return true;});})
+  /* v32.78: una copia vacía o hecha después de un daño nunca ocupa el lugar de una buena.
+     snapPeor: la nueva (b) vale menos que la que ya estaba (a). snapBuena: la última con más días y sin daño; no se borra nunca */
+  function snapPeor(a,b){return !!b.inc&&!a.inc||a.n>0&&b.n<a.n/2;}
+  function snapBuena(L){var g=L.filter(function(x){return !x.inc;}),m=(g.length?g:L).reduce(function(z,x){return Math.max(z,x.n||0);},0);return (g.length?g:L).filter(function(x){return (x.n||0)>=m*0.5;}).pop();}
+  function snapTake(force){return idbTx("readonly",function(st){return st.getAllKeys();}).then(function(keys){if(!force&&(keys||[]).indexOf(today())>=0)return false;
+      return idbTx("readonly",function(st){return st.getAll();}).then(function(L){L=(L||[]).sort(function(x,y){return x.d<y.d?-1:1;});
+      var data=exportData(),rec0={d:today(),t:Date.now(),n:Object.keys(days).length,size:data.length,data:data,appv:APPV},hoy=L.filter(function(x){return x.d===today();})[0];if(danoHay())rec0.inc=true;
+      if(!force&&!rec0.n&&L.some(function(x){return x.n>0;}))return false;
+      /* La de hoy era mejor: la nueva se guarda al lado */
+      if(hoy&&snapPeor(hoy,rec0))rec0.d=today()+"b";
+      var otras=L.filter(function(x){return x.d!==rec0.d;}),bu=snapBuena(otras.concat([rec0])),drop=otras.slice(0,Math.max(0,otras.length-6)).filter(function(x){return x!==bu;}).map(function(x){return x.d;});
+      return (window.crypto&&crypto.subtle?sha256(data).then(function(h){rec0.h=h;},function(){}):Promise.resolve()).then(function(){return idbTx("readwrite",function(st){st.put(rec0);drop.forEach(function(x){st.delete(x);});return null;});}).then(function(){opLog("copia","Copia del "+fd(today())+(force?", hecha a mano":"")+" ("+rec0.n+" días)");return true;});});})
     .then(function(r){SNAP.err="";safe(renderSnap);return r;},function(e){SNAP.err=String(e&&e.message||e);safe(renderSnap);return false;});}
   function renderSnap(){safe(renderOldBk);var ul=$("snap-list");if(!ul)return;if(SNAP.err){$("snap-st").textContent="No se pudieron guardar copias automáticas: "+SNAP.err+". Descargá copias desde Tus datos.";ul.textContent="";return;}
     idbTx("readonly",function(st){return st.getAll();}).then(function(a){a=(a||[]).sort(function(x,y){return x.d<y.d?1:-1;});ul.textContent="";$("snap-st").textContent=a.length?a.length+(a.length===1?" copia guardada":" copias guardadas")+" en este navegador.":"Todavía no hay copias automáticas.";
-      a.forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d)+" · "+x.n+(x.n===1?" día":" días")));li.appendChild(el("span",fmt(x.size/1024)+" KB","n"));var b=el("button","Revisar","chip");b.type="button";b.setAttribute("aria-label","Revisar la copia del "+fd(x.d)+" antes de restaurarla");
+      a.forEach(function(x){var li=el("li");li.appendChild(el("span",fd(x.d.slice(0,10))+" · "+x.n+(x.n===1?" día":" días")+(x.inc?", después del daño":"")));li.appendChild(el("span",fmt(x.size/1024)+" KB","n"));var b=el("button","Revisar","chip");b.type="button";b.setAttribute("aria-label","Revisar la copia del "+fd(x.d.slice(0,10))+(x.inc?", hecha después del daño,":"")+" antes de restaurarla");
         b.addEventListener("click",function(){snapOpen(x.d);});li.appendChild(b);ul.appendChild(li);});},function(e){$("snap-st").textContent="No se pudieron leer las copias: "+(e&&e.message||e)+".";});}
   function snapOpen(d){idbTx("readonly",function(st){return st.get(d);}).then(function(r){if(!r||typeof r.data!=="string")throw 0;var o=JSON.parse(r.data);if(!isObj(o)||o.app!=="rendicion-diaria")throw 0;
-      return (typeof r.h==="string"&&window.crypto&&crypto.subtle?sha256(r.data).then(function(h){return h===r.h?"ok":"bad";},function(){return "na";}):Promise.resolve("none")).then(function(integ){$("dt-card").open=true;showImport(sanit(o,0),{src:"snap",integ:integ,d:d});
-      opLog("copia","Abrí la copia del "+fd(d)+" para revisarla");reveal($("dt-prev"),"mas");});}).catch(function(){toast("No se pudo abrir esa copia.",{err:1});});}
+      return (typeof r.h==="string"&&window.crypto&&crypto.subtle?sha256(r.data).then(function(h){return h===r.h?"ok":"bad";},function(){return "na";}):Promise.resolve("none")).then(function(integ){$("dt-card").open=true;showImport(sanit(o,0),{src:"snap",integ:integ,d:d.slice(0,10)});
+      opLog("copia","Abrí la copia del "+fd(d.slice(0,10))+" para revisarla");reveal($("dt-prev"),"mas");});}).catch(function(){toast("No se pudo abrir esa copia.",{err:1});});}
   $("snap-now").addEventListener("click",function(){snapTake(true).then(function(ok){toast(ok?"Copia guardada en este navegador.":"No se pudo guardar la copia.",ok?{}:{err:1});});});
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
@@ -9871,7 +9905,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var k1=qaDia();qaSuma(k1,[it],"Agregué "+x.n+qaEn(k1)+": "+fmt(m.k)+" kcal y "+dec0(m.p)+" g de proteína.");qaDias(today());
     $("qa-txt").value="";FD.sel=null;$("fd-sel").hidden=true;$("fd-st").value="t";fdSearch();$("qa-txt").focus();});
   $("fd-del").addEventListener("click",function(){var x=FD.sel;if(!x||!x.own)return;var b=$("fd-del");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Borrar este alimento propio";},4000);return;}
-    var gone=cfg.foods.find(function(y){return y.id===x.own;}),af=cfg.foods.slice();cfg.foods=cfg.foods.filter(function(y){return y.id!==x.own;});b.dataset.c="";b.textContent="Borrar este alimento propio";fdClose();saveCfg();
+    if(!trashCabe("alimento",x))return;var gone=cfg.foods.find(function(y){return y.id===x.own;}),af=cfg.foods.slice();cfg.foods=cfg.foods.filter(function(y){return y.id!==x.own;});b.dataset.c="";b.textContent="Borrar este alimento propio";fdClose();saveCfg();
     var tid=gone?trashPut("alimento","",gone,gone.n):null;toast("Borraste «"+x.n+"». Va a estar 30 días en la papelera.",{undo:function(){if(gone)mete(cfg.foods,af,gone);saveCfg();if(tid)trashDrop(tid);}});});
   $("fo-save").addEventListener("click",function(){var er=$("fo-err"),n=$("fo-n").value.trim(),base=+$("fo-base").value,v=function(id){var t=$(id).value.trim();return t===""?0:+t;};
     var k=v("fo-k"),p=v("fo-p"),c=v("fo-c"),f=v("fo-f"),un=$("fo-un").value.trim(),ug=+$("fo-ug").value||null;bien(er);
@@ -11378,8 +11412,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         row.appendChild(ok);row.appendChild(no);if(x.w)f.appendChild(el("p","Se leyó: «"+x.w+"».","note"));f.appendChild(g);f.appendChild(er);f.appendChild(row);li.appendChild(f);$(uid+"-k").focus();});
       li.appendChild(eb);
       var b=el("button","×");b.type="button";b.setAttribute("aria-label","Quitar "+x.n);
-      b.addEventListener("click",function(){var r=recOf(k),A=r.e.slice(),ix=r.e.findIndex(function(y){return y.id===x.id;});if(ix<0)return;var gone=r.e.splice(ix,1)[0];saveDay(k);var tid=trashPut("comida",k,gone,gone.n);
-        toast("Borraste «"+gone.n+"».",{undo:function(){var r2=recOf(k);mete(r2.e,A,gone);saveDay(k);trashDrop(tid);}});});
+      b.addEventListener("click",function(){var r=recOf(k),A=r.e.slice(),ix=r.e.findIndex(function(y){return y.id===x.id;});if(ix<0||!trashCabe("comida",r.e[ix]))return;var gone=r.e.splice(ix,1)[0];saveDay(k);var tid=trashPut("comida",k,gone,gone.n);
+        toast("Borraste «"+gone.n+"»."+(TRNO?" No quedó en la papelera: solo lo podés recuperar con «Deshacer».":""),{undo:function(){var r2=recOf(k);mete(r2.e,A,gone);saveDay(k);trashDrop(tid);}});});
       li.appendChild(b);return li;}
   var RDK=null;
   /* Cantidades poco creíbles en un solo registro: más de 2.000 kcal, o 1 a 3 g en lo que se anotó escribiendo */
@@ -11810,7 +11844,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("tr-ics").addEventListener("click",function(){var i=trInfo();if(!i.next)return;trDownload((trtOn()?"aplicacion-":"medicacion-")+trName().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-")+".ics",trIcs(i));});
   $("tr-gcal2").addEventListener("click",function(){$("tr-cal-st").textContent="Se abre Google Calendar con la parte 2 lista para guardar.";});
   $("tr-gcal").addEventListener("click",function(e){if($("tr-gcal").getAttribute("aria-disabled")==="true")e.preventDefault();else $("tr-cal-st").textContent="Se abre Google Calendar con el evento listo para guardar.";});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden){safe(renderTrHoy);if(trEn(today()).h)safe(renderMed);trNotifyCheck();}});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden){safe(renderTrHoy);safe(renderCp);if(trEn(today()).h)safe(renderMed);trNotifyCheck();}});
   setInterval(function(){if(!document.hidden)trNotifyCheck();},300000);
   setTimeout(function(){trSync();trNotifyCheck();},2500);
 
@@ -12147,7 +12181,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(Object.keys(snap0).length){try{localStorage.setItem("rendicion-respaldo-v"+v,JSON.stringify(snap0));}catch(e){}}
       try{localStorage.setItem("rendicion-schema",String(SCHEMA));}catch(e){}if(v>0)opLog("migrar","Datos del esquema "+v+" al "+SCHEMA+"; copia previa guardada");}})();
   days=vDays(lsGet(LS));loadCfg(lsGet(LSC)||lsGet("rendicion-config-v1"));loadSalud(lsGet(LSS));loadShop(lsGet(LSB));loadPlanes(lsGet(LSPL));
-  if(CORRUPT.length)setTimeout(function(){toast("Encontré datos dañados en este dispositivo ("+CORRUPT.join(", ")+"). Los aparté sin borrarlos; mirá Más → Datos y copias de seguridad.",{err:1,ms:12000});renderRec();},300);
+  if(CORRUPT.length)setTimeout(function(){toast("Encontré datos dañados en este dispositivo ("+CORRUPT.join(", ")+"). Los aparté sin borrarlos; mirá Más → Datos y copias de seguridad.",{err:1,ms:12000,label:"Ver las copias",undo:function(){reveal($("snap-now"),"mas");}});renderRec();},300);
   if(DEDUP)opLog("deduplicar","Quité "+DEDUP+(DEDUP===1?" comida repetida":" comidas repetidas")+" (mismo id y mismo contenido)");
   route();render();document.documentElement.classList.remove("abriendo");$("ini").hidden=true;
   renderRutina();renderPB();renderCatalog();rtRender();renderRec();syncUI();safe(buildHowto);safe(markSens);safe(trashVence);safe(renderTrash);safe(renderLog);safe(renderFormulas);safe(boAbre);
