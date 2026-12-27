@@ -1869,6 +1869,9 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 /* v32.80: análisis: se toca todo el renglón, también a los costados de la casilla */
 .lab label{position:relative;display:flex;align-items:center;min-height:44px}.lab label::before{content:"";position:absolute;inset:0 0 0 -38px}.lab{padding:2px 0 8px}.lab input[type=checkbox]{position:relative;z-index:1}
 #dt-imp,#dt-imp::file-selector-button{min-height:44px}#bs-card .chseg button{min-width:44px}
+/* v32.81: tarjetas que se pliegan dentro de los grupos largos; el título sigue siendo un encabezado */
+.card.pl>summary{min-height:44px;padding-block:8px}.card.pl>summary>h2{display:inline;margin:0;font:inherit;color:inherit}
+.lib-tags .glos{position:relative}.lib-tags .glos::after{content:"";position:absolute;inset:-11px}.lib-tags:has(.glos){row-gap:18px;margin-block:10px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -2182,8 +2185,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 <details class="grp" id="grp-ent-prog">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span><span class="gt"><b>Progreso y estadísticas</b><small id="gs-ep">Mapa del cuerpo, series por músculo, fuerza estimada, carga y DOTS</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
-<div class="card" id="rec-card">
-      <h2>Tus récords</h2>
+<details class="card pl" id="rec-card">
+      <summary><h2>Tus récords</h2></summary>
       <p class="sub">Tu mejor serie de cada ejercicio y cuánto podrías levantar una sola vez (1RM estimado).</p>
       <div id="rec-mk"></div>
       <div class="tbl"><table class="rec-tb"><caption class="sr">Récords por ejercicio</caption><thead><tr><th>Ejercicio</th><th class="num">1RM est.</th><th>Mejor serie</th></tr></thead><tbody id="rec-tb"></tbody></table></div>
@@ -2199,24 +2202,24 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <div id="un-p" role="status"></div>
         <button class="ghost" type="button" id="un-ok" disabled>Unir</button>
       </details>
-    </div>
-<div class="card adv">
-      <h2>Progreso de fuerza<span class="kd kd-est">Estimación</span></h2>
+    </details>
+<details class="card pl adv">
+      <summary><h2>Progreso de fuerza<span class="kd kd-est">Estimación</span></h2></summary>
       <p class="sub">Cuánto podrías levantar una vez, según tu mejor serie de cada semana, y cuánto cambió en 8 semanas. Tocá un ejercicio para ver su curva. Incluye los básicos que hiciste fuera de tu rutina.</p>
       <div id="f-lifts"></div>
       <div class="chbox" id="ch-fza"></div>
       <div class="chbox" id="ch-ton"></div>
       <p class="tip" id="f-tip"></p>
       <details class="more"><summary>Cómo se calcula</summary><p class="note">Suma las repeticiones en reserva a las hechas y usa la tabla RPE de Tuchscherer hasta 12 repeticiones totales (Epley más arriba). Solo cuenta series de 10 repeticiones o menos. En dominadas y fondos suma tu peso al lastre.</p></details>
-    </div>
-<div class="card" id="frec-card">
-      <h2>Frecuencia e historial</h2>
+    </details>
+<details class="card pl" id="frec-card">
+      <summary><h2>Frecuencia e historial</h2></summary>
       <p class="sub">Días con al menos un ejercicio hecho o con kilos anotados, por semana (−1 es la semana pasada). La línea marca los días que pide tu rutina.</p>
       <div class="chbox" id="ch-frec"></div>
       <details class="more"><summary>Ver las últimas sesiones</summary><ul class="log ses-hist" id="ses-hist"></ul></details>
-    </div>
-<div class="card" id="re-card">
-      <h2>Entrenamientos anteriores</h2>
+    </details>
+<details class="card pl" id="re-card">
+      <summary><h2>Entrenamientos anteriores</h2></summary>
       <p class="sub">Corregí o completá los kilos, las repeticiones y el RIR de otro día.</p>
       <div class="rd-nav"><button class="ghost" type="button" id="re-prev" aria-label="Entreno del día anterior">‹</button><div class="field"><label for="re-d">Fecha del entreno</label><input type="date" id="re-d"></div><button class="ghost" type="button" id="re-next" aria-label="Entreno del día siguiente">›</button></div>
       <h3 id="re-t" tabindex="-1" aria-live="polite"></h3>
@@ -2229,9 +2232,9 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       </div>
       <details class="more" id="re-mv"><summary>Pasar este entreno a otro día</summary><p class="note">Se lleva los ejercicios, la duración y el esfuerzo. Si ese día ya tiene parte de la misma rutina, se juntan.</p><div class="field"><label for="re-mv-d">Día al que lo pasás</label><input type="date" id="re-mv-d"></div><p class="err" id="re-mv-e" role="alert" hidden></p><button class="ghost" type="button" id="re-mv-ok">Pasar entreno</button></details>
       </details>
-    </div>
-<div class="card" id="bm-card">
-      <h2>Mapa del cuerpo<span class="kd kd-est">Estimación</span></h2>
+    </details>
+<details class="card pl" id="bm-card">
+      <summary><h2>Mapa del cuerpo<span class="kd kd-est">Estimación</span></h2></summary>
       <p class="sub" id="bm-sub">Lo que entrenaste en los últimos 7 días, sobre el mismo dibujo que usás para marcar una molestia.</p>
       <div class="chseg bm-seg" role="group" aria-label="Qué mostrar en el mapa" id="bm-seg"><button type="button" data-m="ser" aria-pressed="true">Series de la semana</button><button type="button" data-m="rec" aria-pressed="false">Recuperación</button></div>
       <div class="bmap bm-map" id="bm-map"></div>
@@ -2239,7 +2242,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <p class="tip" id="bm-tip" hidden></p>
       <details class="more" id="bm-det"><summary>Ver músculo por músculo</summary><ul class="bm-list" id="bm-list"></ul>
       <p class="note">Cuenta las series que anotaste, o las del plan si solo marcaste el ejercicio: 1 para el músculo principal y 0,5 para el secundario. La recuperación es una regla simple: después de un entreno, la fatiga tarda hasta 72 horas en irse (Thomas et al., 2018). Más series ese día, más tiempo.</p></details>
-    </div>
+    </details>
 <div class="card adv">
       <h2>Series por músculo</h2>
       <p class="sub">Series fraccionales por semana según tu rutina: la serie del músculo principal cuenta 1 y la del secundario, 0,5. Para hipertrofia sirven 10-20; por encima de unas 31 no se ve ventaja extra (Pelland et al., 2026).</p>
@@ -2248,15 +2251,15 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <details class="more" id="dosis-det"><summary>Cuánto suma cada serie</summary><div class="chbox" id="ch-dosis"></div></details>
       <details class="more"><summary>Ver detalle por músculo</summary><div class="tbl"><table><thead><tr><th>Músculo</th><th class="num">Plan</th><th class="num">Hechas, 7 días</th><th class="num">Nivel</th></tr></thead><tbody id="mus-tbl"></tbody></table></div></details>
     </div>
-<div class="card adv">
-      <h2>Carga de entrenamiento</h2>
+<details class="card pl adv">
+      <summary><h2>Carga de entrenamiento</h2></summary>
       <p class="sub">Carga de sesión (Foster, 2001): minutos por esfuerzo percibido de 1 a 10. El cardio suave cuenta como esfuerzo 3. Cada fila suma 7 días.</p>
       <button class="ghost" type="button" id="dp-ir">Anotar otro deporte</button>
       <div class="chbox" id="ch-carga"></div>
       <details class="more"><summary>Ver semana por semana</summary><div class="tbl"><table><thead><tr><th>Semana</th><th class="num">Pesas</th><th class="num">Cardio</th><th class="num">Otro</th><th class="num">Total</th></tr></thead><tbody id="carga-tbl"></tbody></table></div></details>
       <p class="tip" id="carga-tip"></p>
       <p class="note" id="carga-mono"></p>
-    </div>
+    </details>
 <button class="ghost adv" type="button" id="dl-go">Empezar una semana de descarga</button>
 <details class="card adv">
       <summary>Fuerza relativa<span class="kd kd-est">Estimación</span></summary>
@@ -2302,13 +2305,13 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 <details class="grp" id="grp-ent-cardio">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8h-6M13.5 5.5H16"/></svg></span><span class="gt"><b>Cardio, bici y deportes</b><small id="gs-ec">Zona 2 y salidas largas</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
-<div class="card">
-      <h2>Cardio Zona 2</h2>
+<details class="card pl">
+      <summary><h2>Cardio Zona 2</h2></summary>
       <p class="sub" id="z2-sub"></p>
       <div class="field"><label for="z2">Minutos de cardio suave hoy</label><input type="number" id="z2" inputmode="numeric" min="0" max="600" placeholder="0"><small>Sin contar la bici: esos minutos se suman solos.</small></div>
       <p class="tip" id="z2-tip"></p>
       <div class="chbox" id="ch-z2"></div>
-    </div>
+    </details>
 <div class="card" id="bike-card">
       <h2 id="b-titulo">Salidas largas en bici</h2>
       <div class="grid2">
@@ -2389,8 +2392,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <li>Las calorías son la estimación de tu reloj. La app las muestra para comparar, pero no las usa para tu meta del día.</li>
       </ul></details>
     </details>
-<div class="card" id="dp-card">
-      <h2>Otros deportes</h2>
+<details class="card pl" id="dp-card">
+      <summary><h2>Otros deportes</h2></summary>
       <p class="sub" id="dp-sub"></p>
       <ul class="log dp-l" id="o-list"></ul>
       <div class="dp-f" id="o-f" role="group" aria-labelledby="o-ft"><h3 id="o-ft">Anotar un deporte</h3>
@@ -2407,7 +2410,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <p class="sub" id="dp-tot" aria-live="polite"></p><ul class="dp-r" id="dp-r"></ul></div>
       <p class="note">El esfuerzo sirve para tu carga de entrenamiento: sin él, los minutos se guardan pero no suman ahí.</p>
       <datalist id="dp-n"></datalist>
-    </div>
+    </details>
 <details class="card" id="bx-card">
       <summary>Entrenos de bolsa</summary>
       <p class="sub">Rounds guiados en la bolsa: la app te marca el tiempo, el descanso y la combinación a tirar. Alcanza con guantes y la bolsa: no hace falta ningún otro elemento.</p>
@@ -2715,8 +2718,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="lib-btns"><button class="primary" type="button" id="h-ver">Tengo hambre ahora</button><button class="ghost" type="button" id="sv-open">Cómo cerrar el día</button></div>
       <div class="answer" id="h-resp" hidden><h3 id="h-titulo"></h3><ul id="h-lista"></ul></div>
     </div>
-<div class="card" id="rcb-card">
-      <h2 id="rc-book-s">Recetario</h2>
+<details class="card pl" id="rcb-card">
+      <summary><h2 id="rc-book-s">Recetario</h2></summary>
       <p class="sub" id="rcb-sub">Tocá una para ver los ingredientes, con la porción ajustada a lo que te queda hoy. Los pesos son en crudo.</p>
       <div class="grid2">
         <div class="field"><label for="rc-q">Buscar en recetas</label><input type="search" id="rc-q" autocomplete="off" placeholder="Omelette, milanesa, atún…"></div>
@@ -2743,7 +2746,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <span class="label">Tus recetas</span>
         <ul class="log" id="mr-list"></ul>
       </details>
-    </div>
+    </details>
 <div class="card" id="zn-card">
       <h2>Comidas de la zona y para salir<span class="kd kd-est">Estimación</span></h2>
       <p class="sub">Para cuando salís del plan. Son valores de referencia por unidad: si la pesás, anotala por gramos, que es más exacto.</p>
@@ -2767,8 +2770,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <p class="note">Fuentes de otros ingredientes, cada 100 g: harina de maíz 363 kcal, 8,5 g de proteína (USDA 20017); maíz blanco 365 kcal, 9,4 g (FDC 168920); poroto blanco seco 333 kcal, 23,4 g (USDA 16049); chorizo de cerdo crudo 296 kcal, 13,6 g (USDA 07019); grasa de cerdo 902 kcal (FDC 171401); muzzarella 299 kcal, 22,2 g (FDC 170845); harina de trigo común 364 kcal, 10,3 g (USDA 20081); pan de hamburguesa o pancho 279 kcal, 9,8 g (FDC 172796); salchicha 290 kcal, 10,3 g (FDC 172968); Argenfoods (UNLu): batata (61), repollo (104), perejil (91), riñón (236), peceto (514), paleta de cordero (219), costilla y panceta de cerdo (213 y 217), dulce de leche (549), dulce de batata (351), queso cremoso (315), queso Tafí (329), chocolatín (353), almidón de mandioca (108), vainillas (21), galleta marinera (23), galletitas de agua (24), galletitas dulces (28), oblea (30), grisines (31), pan criollo (39), pan de Viena (40), galleta de campo (22), pan de maíz (17); alfajores envasados y bebidas: etiquetas argentinas en Open Food Facts, rótulo oficial de Cindor y notas de prensa que transcriben el rótulo (Levité, Aquarius); facturas y medialunas: UADE, publicado por La Nación (2017); gaseosas: etiquetas oficiales de coca-cola.com/ar (Coca-Cola, Sprite, Fanta) y etiquetas argentinas cargadas en Open Food Facts (7Up, Paso de los Toros, Manaos light); Manaos común, Fitia (no oficial); tahini 595 kcal, 17 g (FDC 168604); garbanzo cocido 164 kcal, 8,9 g (FDC 173757); chivo 109 kcal, 20,6 g (FDC 175303); hoja de parra 93 kcal, 5,6 g (FDC 168575); maní 567 kcal, 25,8 g (FDC 172430); azúcar 387 kcal (FDC 169655); leche entera 61 kcal, 3,2 g (FDC 171265); miel de caña, calculada como melaza, 290 kcal (FDC 168820); grasa vacuna 899 kcal (Argenfoods, código 160); lomo 116 kcal, 20 g, y asado 170 kcal, 18,4 g (Argenfoods, carnes). Recetas: El Tribuno y Cocineros Argentinos para el kepi; Saberes y sabores norteños (Ministerio de Desarrollo Social, 2010) para los platos del norte. En las frituras y las papas fritas, el aceite absorbido es estimado. Los 79 alimentos sumados en las versiones 31.89, 31.90 y 31.96 (nuggets, sidra, surubí, waffle, mazamorra y otros) llevan valores orientativos de un producto o receta típica, no de un rótulo: si tenés el envase, usá esos números.</p>
       </details>
     </div>
-<div class="card">
-      <h2>¿Vale la pena?</h2>
+<details class="card pl">
+      <summary><h2>¿Vale la pena?</h2></summary>
       <p class="sub">Consultalo antes de comer algo que no está en el plan.</p>
       <span class="label">Antojos</span>
       <div class="chips" id="presets-a"></div>
@@ -2791,7 +2794,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
           <button class="ghost" type="button" id="r-si">Lo como y lo anoto</button>
         </div>
       </div>
-    </div>
+    </details>
       </div>
     </details>
 <details class="grp" id="grp-nut-obj">
@@ -3028,8 +3031,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="chbox" id="ch-w"></div>
       <details class="more" id="w-mas"><summary id="w-mas-t">Mediciones</summary><ul class="log" id="w-list"></ul></details>
     </div>
-<div class="card" id="isak-card">
-      <h2>Evaluaciones de composición corporal</h2>
+<details class="card pl" id="isak-card">
+      <summary><h2>Evaluaciones de composición corporal</h2></summary>
       <p class="lv-con" id="is-con"></p>
       <div class="is-dif" id="is-dif" hidden></div>
       <p class="sm-que" id="is-que"></p>
@@ -3068,9 +3071,9 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <details class="more" id="is-evo"><summary>Evolución</summary><div class="chbox" id="ch-isak"></div><div class="chbox" id="ch-comp"></div></details>
       <details class="more" id="is-det"><summary>Pliegues, músculo y somatotipo</summary><div class="isak-pl" id="isak-pl" hidden></div><div class="soma-w" id="soma-w" hidden></div></details>
       <details class="more" id="is-mas"><summary id="is-mas-t">Evaluaciones</summary><ul class="log" id="isak-list"></ul></details>
-    </div>
-<div class="card" id="bc-card">
-      <h2>Calculadora de composición corporal<span class="kd kd-est">Estimación</span></h2>
+    </details>
+<details class="card pl" id="bc-card">
+      <summary><h2>Calculadora de composición corporal<span class="kd kd-est">Estimación</span></h2></summary>
       <p class="sub">Medí con plicómetro, del lado derecho. Usa el sexo, la edad y la altura de tu perfil.</p>
       <div class="field"><label for="bc-m">Método</label><select id="bc-m"><option value="jp">Jackson-Pollock, 3 pliegues</option><option value="dw">Durnin-Womersley, 4 pliegues</option></select></div>
       <div class="grid2" id="bc-in"></div>
@@ -3081,7 +3084,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <button class="primary" type="button" id="bc-save" disabled>Guardar la evaluación</button>
       <details class="more" id="bc-mas"><summary>Más números</summary><div class="kvs" id="bc-out"></div><p class="note" id="bc-note"></p></details>
       <p class="okmsg" id="bc-ok" hidden></p>
-    </div>
+    </details>
       </div>
     </details>
     </div>
@@ -3231,8 +3234,8 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       </details>
       <p class="note">Los rangos son generales para adultos (MedlinePlus y guías citadas): el de tu informe manda. La lectura cruza cada valor con tus entrenamientos, tu proteína y tus otros análisis. No es un diagnóstico y nunca indica cambiar una dosis.</p>
     </div>
-<div class="card" id="obs-card">
-      <h2>Observaciones</h2>
+<details class="card pl" id="obs-card">
+      <summary><h2>Observaciones</h2></summary>
       <p class="sub">Síntomas, indicaciones de tu médico o números que mediste fuera de la app. Quedan con fecha para la próxima consulta. «Declarado» es lo que notaste vos; «Medición», un número de un aparato o un análisis; «Indicación médica», lo que te dijo tu médico.</p>
       <div class="grid2">
         <div class="field"><label for="obs-d">Fecha</label><input type="date" id="obs-d"></div>
@@ -3242,7 +3245,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <p class="err" id="obs-err" role="alert" hidden></p>
       <button class="ghost" type="button" id="obs-add">Guardar observación</button>
       <ul class="log obs-l" id="obs-list"></ul>
-    </div>
+    </details>
       </div>
     </details>
 <details class="grp" id="grp-sal-sup">
@@ -3282,13 +3285,13 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 <details class="grp" id="grp-sal-tend">
       <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg></span><span class="gt"><b>Tendencias generales</b><small>Lo que muestran tus datos, sueño, resumen y entrenador semanal</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
-<div class="card" id="ins-card">
-      <h2>Lo que muestran tus datos</h2>
+<details class="card pl" id="ins-card">
+      <summary><h2>Lo que muestran tus datos</h2></summary>
       <div id="ins-lead"></div>
       <div class="ins-list" id="ins-list"></div>
-    </div>
-<div class="card">
-      <h2>Sueño y descanso</h2>
+    </details>
+<details class="card pl">
+      <summary><h2>Sueño y descanso</h2></summary>
       <p class="lv-con" id="su-con"></p>
       <div class="chbox" id="ch-sueno"></div>
       <p class="sm-que" id="su-que"></p>
@@ -3302,7 +3305,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <div class="su-b"><h4>Peso</h4><p class="sd-c" id="sp-c"></p><p id="sp-y"></p></div>
         <p class="note" id="su-nota">Que dos cosas pasen juntas no prueba que una cause la otra.</p>
       </div>
-    </div>
+    </details>
 <div class="card" id="sm-card">
       <h2>Resumen de la semana</h2>
       <div class="rd-nav"><button class="ghost" type="button" id="sm-prev" aria-label="7 días antes">‹</button><div class="field"><label for="sm-d">Semana hasta el</label><input type="date" id="sm-d"></div><button class="ghost" type="button" id="sm-next" aria-label="7 días después">›</button></div>
@@ -3318,15 +3321,15 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <details class="more" id="res-d"><summary>Ver el texto del resumen</summary><textarea id="res-txt" readonly aria-label="Resumen de los últimos 7 días"></textarea></details>
       <details class="more" id="sm-g"><summary>Ver gráficos de comidas</summary><div class="chbox" id="ch-sem-k"></div><div class="chbox" id="ch-sem-p"></div><div class="chbox" id="ch-sem-m"></div><div class="chbox" id="ch-slot"></div><div class="chbox" id="ch-supl"></div></details>
     </div>
-<div class="card" id="coach-card" hidden>
-      <h2>Entrenador semanal</h2>
+<details class="card pl" id="coach-card" hidden>
+      <summary><h2>Entrenador semanal</h2></summary>
       <p id="coach-in"></p>
       <div id="coach-out"></div>
       <button class="primary" type="button" id="coach-go">Analizar mi semana</button>
       <p class="note" id="coach-st" role="status" hidden></p>
       <p class="ch-cap" id="coach-pv"></p>
       <details class="more" id="coach-h" hidden><summary>Ver decisiones anteriores</summary><ul class="rules" id="coach-hist"></ul></details>
-    </div>
+    </details>
       </div>
     </details>
     </div>
@@ -9155,7 +9158,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.80";
+  var APPV="32.81";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10978,7 +10981,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(tg.low){var liv=book.filter(function(r){return !r.tipica&&(!fast||r.quick)&&r.k>=30&&r.k<=250&&r.p>=5;});if(liv.length)ranked=liv.map(function(r){return {r:r,sc:null,e:-(r.p*4/r.k)+(recent[nrm(r.t)]?0.2:0)+(moms.some(function(m){return r.mom[m];})?0:0.15)};}).sort(function(a,b){return a.e-b.e;});}
     var start=(RCX.off*3)%Math.max(1,ranked.length),show=ranked.slice(start,start+3);if(show.length<3)show=show.concat(ranked.slice(0,3-show.length));
     var ob=$("rc-opts");ob.textContent="";
-    show.forEach(function(o){ob.appendChild(rcOption(o.r,o.sc,s.n,tg,1));});
+    /* v32.81: la primera a la vista; las otras, plegadas. RCX.mas: si las abriste, siguen abiertas al redibujar */
+    var mas=null;show.forEach(function(o,i){if(i===1){mas=el("details",null,"more rc-otras");mas.open=!!RCX.mas;mas.appendChild(el("summary","Ver otras "+(show.length-1)));mas.addEventListener("toggle",function(){if(this.isConnected)RCX.mas=this.open;});ob.appendChild(mas);}(mas||ob).appendChild(rcOption(o.r,o.sc,s.n,tg,1));});
     $("rc-more").textContent=ranked.length>3?"Ver otras opciones ("+ranked.length+(tg.low?" livianas)":" para "+s.n.toLowerCase()+")"):"Ver otras opciones";
     var sc0=cfg.sched||{};setIf("rc-wake",sc0.wake||"07:00");setIf("rc-bed",cfg.prof.bed||"23:00");setIf("rc-train",sc0.train||"");
     $("rc-why").textContent="Por qué este horario: la proteína repartida en 4 comidas o más, de unos 0,4 g por kilo cada una, aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018). Una comida con carbohidratos 1 a 3 horas antes de entrenar ayuda al rendimiento, y después de entrenar hay un margen amplio: pesa más el total del día que el minuto exacto (Kerksick et al., 2017; Schoenfeld, Aragon y Krieger, 2013). La cena queda unas 2 horas y media antes de dormir, con proteína: tomarla antes de dormir sumó músculo y fuerza durante un programa de entrenamiento (Snijders et al., 2015). Las comidas solo se reparten así: el total diario sigue siendo el de tu fase.";
@@ -11236,7 +11240,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* v32.27: además de funciones, busca en la rutina propia, los alimentos y la biblioteca. Un resultado por destino */
   function cmdIndex(){var out=[],por={};CMDX.forEach(function(x){var e=$(x[1]),v=e&&viewOf(e)||x[2];if(e&&shown(e,$("v-"+v))){var o={t:x[0],v:v,el:e,kw:x[3]};out.push(o);if(!por[x[1]])por[x[1]]=o;}});
     VIEWS.forEach(function(v){if(v==="rapido")return;var sec=$("v-"+v);out.push({t:VNAME[v],v:v,el:null,kw:"seccion pestaña"});
-      sec.querySelectorAll(".card h2:not(.solo), .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;
+      sec.querySelectorAll(".card h2:not(.solo):not(summary > h2), .card > details:not(.howto):not(.more) > summary, details.card > summary, .view > details > summary, details.grp > summary").forEach(function(h){var g=h.parentNode.classList.contains("grp"),t=g?txt0(h.querySelector("b")):txt0(h);if(!t||t.length>80||!shown(h,sec))return;
         var cd=!g&&h.closest(".card"),ya=cd&&cd.id&&por[cd.id];if(ya){ya.kw+=" "+t;return;}
         out.push({t:t,v:v,el:h,kw:g?nrm(txt0(h.querySelector("small")))+" apartado":"",grp:g});});});
     return out;}
@@ -11350,10 +11354,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var cur=$("cmd-o-"+CMD.sel);if(CMD.sel&&cur)try{cur.scrollIntoView({block:"nearest"});}catch(e){}else ul.scrollTop=0;}
   function cmdOpen(){CMD.ret=document.activeElement;CMD.all=cmdIndex();CMD.sel=0;$("cmd").hidden=false;$("cmd-q").value="";cmdRender();$("cmd-q").focus();}
   function cmdClose(back){$("cmd").hidden=true;if(back!==false&&CMD.ret&&CMD.ret.focus)CMD.ret.focus();}
-  function reveal(target,v){if(target&&target.closest&&target.closest("#dash-card")){ESTOK=true;$("v-hoy").classList.remove("estreno");}var vv=target&&target.closest?viewOf(target):null;if(vv)v=vv;var go=function(){if(!target){$("main").focus();return;}for(var a0=target;a0;a0=a0.parentNode){if(a0.tagName==="DETAILS")a0.open=true;}if(target.tagName==="SUMMARY")target.parentNode.open=true;
+  function reveal(target,v){if(target&&target.closest&&target.closest("#dash-card")){ESTOK=true;$("v-hoy").classList.remove("estreno");}var vv=target&&target.closest?viewOf(target):null;if(vv)v=vv;var go=function(){if(!target){$("main").focus();return;}for(var a0=target;a0;a0=a0.parentNode){if(a0.tagName==="DETAILS")a0.open=true;}if(target.tagName==="SUMMARY")target.parentNode.open=true;else if(target.classList&&target.classList.contains("card")&&target.tagName==="DETAILS")target.open=true;
       var card=target.closest(".card")||target;try{card.scrollIntoView({block:"start",behavior:"auto"});}catch(e){}
       card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
-      var f=/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(target.tagName)?target:(card.querySelector("h2")||target);if(f.tagName==="H2"&&!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true});
+      var f=/^(INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY)$/.test(target.tagName)?target:(card.querySelector(":scope>summary")||card.querySelector("h2")||target);if(f.tagName==="H2"&&!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true});
       /* En una tarjeta larga el campo puede quedar más abajo de lo que entra en la pantalla */
       var fr=f.getBoundingClientRect();if(fr.bottom>innerHeight-90||fr.top<0)f.scrollIntoView({block:"center",behavior:"auto"});};
     if(location.hash!=="#"+v){location.hash=v;setTimeout(go,80);}else go();}
