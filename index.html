@@ -2795,7 +2795,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <h2>Cuándo ajustar</h2>
       <p class="tip" id="aj-now"></p>
       <ul class="rules">
-        <li>Dos semanas sin que baje el promedio: quitá 150 kcal de carbohidratos o sumá 2.000 pasos. Una sola de las dos.</li>
+        <li>Dos semanas sin que baje el promedio, con el registro completo y durmiendo bien: quitá 150 kcal de carbohidratos o sumá 2.000 pasos. Una sola de las dos, así sabés cuál funcionó.<span id="aj-min"></span></li>
         <li>Bajás más de 1% de tu peso por semana durante dos semanas: sumá 150 kcal (Helms, Aragon y Fitschen, 2014).</li>
         <li>El déficit no debería pasar de unas 500 kcal por día: más grande compromete la masa magra (Murphy y Koehler, 2022).<span id="aj-def"></span></li>
         <li>Perdés fuerza en los básicos dos semanas seguidas: adelantá la semana de pausa.</li>
@@ -2804,7 +2804,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
     </div>
 <details class="card">
       <summary>Objetivos a mano</summary>
-      <p class="sub">Por defecto los objetivos cambian solos con cada fase. Fijalos a mano solo si un profesional te da otros números.</p>
+      <p class="sub">Por defecto los objetivos cambian solos con cada fase. Fijalos a mano solo si un profesional te da otros números: dejan de ajustarse con tu peso, así que revisalos cada 4 semanas.</p>
       <label class="toggle" for="c-cycle">Repartir calorías: un poco más los días de pesas y menos los de descanso, con el mismo total semanal<input type="checkbox" id="c-cycle"></label>
       <label class="toggle" for="c-custom">Usar objetivos a mano<input type="checkbox" id="c-custom"></label>
       <div id="c-man" hidden><div class="row3">
@@ -2866,7 +2866,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="prep" id="prep"></div>
       <ul class="rules">
         <li>Pollo y carne a la plancha o al horno, sin salsas: se condimentan al servir.</li>
-        <li>Separá en táperes por comida y pesá una sola vez.</li>
+        <li>Separá en táperes por comida y pesá una sola vez: con la porción ya decidida, es más fácil no servirse de más.</li>
         <li>Dejá huevos duros listos para el hambre de la tarde.</li>
       </ul>
     </div>
@@ -2931,7 +2931,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <p class="sub">Rótulos de marcas que se venden en Argentina. Comparalos con el envase que compraste: las fórmulas cambian.</p>
       <span class="label">Proteína más barata, cada 10 g</span>
       <div class="tbl"><table><tbody id="cat-top"></tbody></table></div>
-      <p class="note">Los precios de referencia son de sitios online, de noviembre de 2026. Cargá el precio de tu súper y la app recalcula todo.</p>
+      <p class="note">Los precios de referencia son de sitios online, de noviembre de 2026. Cargá el de tu súper, que en la góndola figura por kilo o por litro, y la app recalcula todo.</p>
       <div class="grid2">
         <div class="field"><label for="cat-f">Mostrar</label><select id="cat-f"><option value="all">Todo</option><option value="lac">Lácteos</option><option value="hue">Huevos</option><option value="lat">Latas</option><option value="fia">Fiambres</option><option value="pan">Panes y cereales</option><option value="sup">Suplementos</option><option value="ant">Antojos</option><option value="beb">Bebidas</option><option value="trap">Trampas</option></select></div>
         <div class="field"><label for="cat-sort">Ordenar por</label><select id="cat-sort"><option value="p100">Proteína cada 100 kcal</option><option value="cost">Costo de la proteína</option><option value="name">Nombre</option></select></div>
@@ -3941,7 +3941,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Déficit","Pausas de dieta","B","En hombres con obesidad, alternar 2 semanas de dieta y 2 a mantenimiento hizo perder más grasa (MATADOR). En personas entrenadas, 3 semanas de dieta y 1 de pausa dio el mismo resultado que la dieta continua, pero con menos hambre y menos abandonos.","Las fases de la app ya traen una semana a mantenimiento cada 6. El kilo que sube esa semana es agua y glucógeno, no grasa.","Byrne et al., Int J Obes 42:129 (2018); Peos et al., Med Sci Sports Exerc (2021)."],
     ["Déficit","El mito de las 7.700 kcal","A","Perder 1 kg no siempre cuesta 7.700 kcal: depende de cuánta grasa tenés. La fracción grasa del peso perdido es F/(10,4 + F), con F la masa grasa en kg (Forbes). La grasa rinde unas 9.440 kcal por kg y el tejido magro unas 1.816. Además, el gasto baja al bajar de peso: proyectar en línea recta exagera la pérdida.","Nutrición calcula tu mantenimiento real con esa densidad. Cada 100 kJ (24 kcal) diarios de cambio sostenido mueven tu peso final cerca de 1 kg, la mitad en el primer año.","Hall, Int J Obes 32:573 (2008); Hall et al., Lancet 378:826 (2011)."],
     ["Déficit","Sueño en déficit","B","En 14 días de déficit, dormir 5,5 h en vez de 8,5 h hizo que la grasa perdida bajara 55% y la masa magra perdida subiera 60%. Es un ensayo chico, de 10 personas, pero va en la misma línea que el resto.","Si promediás menos de 6,5 h, Nutrición te sugiere dormir más antes de bajar calorías.","Nedeltcheva et al., Ann Intern Med 153:435 (2010)."],
-    ["Nutrición","Grasa mínima y testosterona","B","Pasar de dietas con 40% de grasa a 20% bajó la testosterona total 10-15% en 6 estudios (206 hombres). Un metaanálisis de 2025 con 11 ensayos no encontró efecto: el piso es prudencia, no certeza. Con testosterona de afuera pesa menos, pero la grasa sigue haciendo falta para las vitaminas liposolubles.","La app pone la grasa en al menos 0,7 g por kilo o 25% de las calorías, y te avisa si a la noche venís muy bajo.","Whittaker y Wu, J Steroid Biochem Mol Biol 210:105878 (2021); Soltani et al., J Food Sci (2025)."],
+    ["Nutrición","Grasa mínima y testosterona","B","Pasar de dietas con 40% de grasa a 20% bajó la testosterona total 10-15% en 6 estudios (206 hombres). Un metaanálisis de 2025 con 11 ensayos no encontró efecto: el piso es prudencia, no certeza. Con testosterona de afuera pesa menos, pero la grasa sigue haciendo falta para las vitaminas liposolubles.","La app apunta a 0,7 g por kilo o 25% de las calorías, lo que sea más. Si así quedan muy pocos carbohidratos, baja hasta 0,6 g por kilo. Te avisa si a la noche venís muy bajo.","Whittaker y Wu, J Steroid Biochem Mol Biol 210:105878 (2021); Soltani et al., J Food Sci (2025)."],
     ["Nutrición","Carbohidratos y reparto por día","C","Los carbohidratos son lo que queda después de la proteína y la grasa. Con mucho volumen de pesas, 3-5 g por kilo es razonable; los días de descanso pueden bajar.","La app reparte un poco más de calorías los días de pesas, con el mismo total semanal.","Práctica de nutricionistas deportivos; Jeukendrup y Gleeson, Sport Nutrition (2019)."],
     ["Salud y TRT","Hematocrito con testosterona","A","La testosterona estimula la fabricación de glóbulos rojos. Con hematocrito por encima de 54%, la guía de la Endocrine Society indica que el médico suspenda el tratamiento hasta que baje y que se busque apnea del sueño. Un valor inicial mayor a 48% es contraindicación relativa para empezar.","Medilo a los 3-6 meses, a los 12 y después una vez por año. La app lo pone en verde, amarillo (50-54%) o rojo y te avisa en Mi día.","Bhasin et al., J Clin Endocrinol Metab 103:1715 (2018)."],
     ["Salud y TRT","PSA y próstata","A","Con testosterona el PSA puede subir. La guía deriva a urología si pasa de 4 ng/mL, de 3 con riesgo alto, o si sube más de 1,4 en 12 meses.","Cargá cada PSA en «Análisis de sangre», en Salud: la app lo compara con el del año anterior.","Bhasin et al. (2018)."],
@@ -5144,6 +5144,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function dots(t,w,s){var c=DOTSC[s];w=Math.min(Math.max(w,40),s==="m"?210:150);var den=c[0]*Math.pow(w,4)+c[1]*Math.pow(w,3)+c[2]*w*w+c[3]*w+c[4];return t*500/den;}
   function gl(t,w,s){var c=(GLX[s]||GLX.m)[cfg.glCat||"cl"]||GLC[s];return t*100/(c[0]-c[1]*Math.exp(-c[2]*w));}
   var PLANAB=false;
+  /* v32.67: antes de sugerir un recorte mira lo mismo que el entrenador semanal, para no dar dos consejos distintos */
+  function quietoTxt(t,d){var k=today(),n=0,kc=0,mn=0,mx=0,sl=[],ed=age();for(var i=1;i<=7;i++){var q=shift(k,-i),x=days[q];if(!x)continue;if(typeof x.sueno==="number")sl.push(x.sueno);if(Array.isArray(x.e)&&x.e.length){var o=tgt(q);n++;kc+=sum(x).k;mn+=o.min;mx+=o.max;}}
+    var sla=sl.length>=3?avgOf(sl):null;
+    if(puMenor()||ed!==null&&ed>0&&ed<18)return ["",". Con menos de 18 años, hablalo con un profesional de la salud antes de cambiar la comida."];
+    if(n&&kc/n<mn/n-KMAR&&n>=4)return ["warn",", y anotaste menos que tu mínimo de calorías. No recortes más: revisá si faltan comidas o porciones."];
+    if(sla!==null&&sla<6.5)return ["warn",", y dormís "+dec(sla)+" h de promedio. Antes de sacar comida, priorizá el sueño."];
+    if(n<5)return ["warn",", pero "+(n?"anotaste "+n+" de los últimos 7 días":"no anotaste comidas en los últimos 7 días")+". Completá el registro antes de recortar."];
+    if(kc/n>mx/n+KMAR)return ["warn",", y tu promedio anotado, "+fmt(kc/n)+" kcal, pasa tu tope de "+fmt(mx/n)+". Primero volvé a tu tope."];
+    if(t.max-150<(d?d.floor:1200))return ["warn",". Sumá 2.000 pasos por día y no saques más comida: ya estás cerca de tu mínimo."];
+    return ["bad",". Quitá 150 kcal de carbohidratos o sumá 2.000 pasos por día. Solo una de las dos."];}
   function nutAv(){$("nut-av").hidden=["p-posop","p-alerta","p-sueno"].every(function(q){return $(q).hidden;});}
   function renderPlan(){
     var k=today(),t=tgt(k),p=phaseOf(k),d=D(),sx=cfg.prof.sex==="f"?"f":"m";
@@ -5166,7 +5176,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       if(W0)pj.textContent="A largo plazo (Hall et al., 2011): si seguís comiendo "+fmt(trd.intake)+" kcal por día, "+(Math.abs(dW)<1?"tu peso se mantendría cerca de "+dec(W0)+" kg.":"a un año estarías cerca de "+dec(W0+dW/2)+" kg y después tu peso se estabilizaría cerca de "+dec(W0+dW)+" kg. Al principio cambia más rápido; después el gasto se acomoda y el ritmo se frena.");}
     else{$("td-tip").className="tip";$("td-tip").textContent="Hacen falta 10 días de comidas completas y 8 pesajes en las últimas 3 semanas. Llevás "+trd.kn+" y "+trd.wn+".";$("td-use").hidden=true;}
     $("gs-obj").textContent=cfg.custom?"Objetivos a mano: "+fmt(cfg.min)+" a "+fmt(cfg.max)+" kcal y "+cfg.prot+" g de proteína":tdk?"Gastás unas "+fmt(r50(trd.tdee))+" kcal por día. Fases, cuándo ajustar y objetivos a mano":"Mantenimiento medido, fases, cuándo ajustar y objetivos a mano";
-    $("aj-card").hidden=cfg.prof.goal!=="perder";$("aj-def").textContent=dfc>0?" En tu fase de hoy es de unas "+fmt(r50(dfc))+".":"";
+    $("aj-card").hidden=cfg.prof.goal!=="perder";var e18=age();$("aj-min").parentNode.hidden=!!(p&&p.posop)||puMenor()||e18!==null&&e18>0&&e18<18;$("aj-min").textContent=d?" Si estás cerca de tu mínimo, de "+fmt(d.floor)+" kcal, solo los pasos.":"";$("aj-def").textContent=dfc>0?" En tu fase de hoy es de unas "+fmt(r50(dfc))+".":"";
     $("aj-fat").parentNode.hidden=!!(p&&p.posop);$("aj-fat").textContent=WREF||cfg.prof.w0?" Para vos son unos "+Math.round(0.6*(WREF||cfg.prof.w0))+" g.":"";
     var al=$("p-alerta");
     if(dfc>520){al.hidden=false;al.className="tip warn";al.textContent="Tu déficit es de unas "+fmt(r50(dfc))+" kcal por día. Por encima de 500 la masa magra sufre más (Murphy y Koehler, 2022): considerá subir un poco las calorías.";}
@@ -5185,7 +5195,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("gs-fase").textContent=t.name+(p?", quedan "+Math.max(0,diff(k,p.b))+" días":"")+": "+fmt(t.max)+" kcal y "+t.prot+" g de proteína";
     var tp=$("p-ajuste"),w1=wavg(shift(k,-7),7),w2=wavg(shift(k,-14),7),lossPct=w.n&&w1.n?(w1.v-w.v)/w1.v*100:0,lossPct2=w1.n&&w2.n?(w2.v-w1.v)/w2.v*100:0;
     if(p&&p.posop){tp.className="tip";tp.textContent="En las etapas después de la cirugía no hay que recortar calorías, aunque el peso no baje. Seguí lo que te indicó tu cirujano.";}
-    else if(w.n>=3&&w1.n>=3&&w2.n>=3&&w.v>=w1.v-0.1&&w1.v>=w2.v-0.1&&!(p&&(p.pause||p.maint))&&cfg.prof.goal==="perder"){tp.className="tip bad";tp.textContent="Dos semanas sin bajar. Quitá 150 kcal de carbohidratos o sumá 2.000 pasos por día. Solo una de las dos.";}
+    else if(w.n>=3&&w1.n>=3&&w2.n>=3&&w.v>=w1.v-0.1&&w1.v>=w2.v-0.1&&!(p&&(p.pause||p.maint))&&cfg.prof.goal==="perder"){var qt=quietoTxt(t,d);tp.className="tip "+qt[0];tp.textContent="Dos semanas sin bajar"+qt[1];}
     else if(w.n>=3&&w1.n>=3&&w2.n>=3&&lossPct>1&&lossPct2>1){tp.className="tip warn";tp.textContent="Estás bajando más del 1% de tu peso por semana. Sumá 150 kcal para no perder músculo (Helms, Aragon y Fitschen, 2014).";}
     /* Cerca del plan hoy, pero bajando a menos de la mitad de lo previsto hace dos semanas: no es «en línea» */
     else if(w.n>=3&&w2.n>=3&&ex&&cfg.prof.goal==="perder"&&!(p&&(p.pause||p.maint))&&Math.abs(w.v-ex)<=0.8&&w.v-ex>0.2&&expW(shift(k,-14))-ex>0.3&&w2.v-w.v<(expW(shift(k,-14))-ex)*0.5){tp.className="tip warn";
@@ -7295,7 +7305,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
         ks=Object.keys(sa).sort(function(a,b){var x=ord.indexOf(a),y=ord.indexOf(b);return (x<0?99:x)-(y<0?99:y);}),sh={"Antes de entrenar":"Pre entreno","Después de entrenar":"Post entreno","Colacion":"Colación"};
       if(!ks.length){put("ch-slot",null);return;}var Wk=WREF||cfg.prof.w0||0;
       put("ch-slot",[el("span","Calorías promedio por comida, últimos 60 días","label"),hbarChart({rows:ks.map(function(x){return {l:sh[x]||x,v:sa[x].k};}),unit:" kcal",aria:"Calorías promedio de cada comida del día"}),
-        cap("Proteína promedio: "+ks.map(function(x){return (sh[x]||x).toLowerCase()+" "+sa[x].p+" g";}).join(", ")+". Cuenta solo los días en que comiste en ese momento (al menos 3)."+(Wk?" Para aprovechar la proteína sirve repartir unos "+Math.round(Wk*0.4)+" g (0,4 g por kilo) en 3 o 4 comidas (Schoenfeld y Aragon, 2018).":""))]);});
+        cap("Proteína promedio: "+ks.map(function(x){return (sh[x]||x).toLowerCase()+" "+sa[x].p+" g";}).join(", ")+". Cuenta solo los días en que comiste en ese momento (al menos 3)."+(Wk?" Para aprovechar la proteína sirve repartir unos "+Math.round(Wk*0.4)+" g (0,4 g por kilo) en 4 comidas o más (Schoenfeld y Aragon, 2018).":""))]);});
     safe(function chCal(){if(!$("ch-cal"))return;var hm=heatChart({weeks:16,st:status,pick:hmPick,aria:"Constancia de las últimas 16 semanas"});
       put("ch-cal",[hm,legend([["hm-ok","cumplido"],["hm-bad","no cumplido"],["hm-miss","sin anotar"]])]);
       if(HMSEL&&hm.__sel)hm.__sel(HMSEL);else $("ch-cal-sel").textContent="Tocá un día para ver qué comiste y cuánto te faltó.";});
@@ -8297,7 +8307,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       it.appendChild(el("b",f[2]));
       it.appendChild(el("small",f[3]+" · "+fmt(f[5])+" kcal · "+dec0(f[6])+" g de proteína · "+dec(per100(f))+" g cada 100 kcal"));
       var p=priceOf(f),c=costPer10(f);
-      it.appendChild(el("small",p?"$"+fmt(p.v)+" por "+unitLabel(f)+" ("+p.src+")"+(c!==null?" · 10 g de proteína: $"+fmt(c):""):"Sin precio todavía. La góndola muestra el precio por "+unitLabel(f)+"."));
+      it.appendChild(el("small",p?"$"+fmt(p.v)+" por "+unitLabel(f)+" ("+p.src+")"+(c!==null?" · 10 g de proteína: $"+fmt(c):""):"Sin precio por "+unitLabel(f)+" todavía."));
       if(f[11])it.appendChild(el("p",f[11],"tip bad"));
       var row=el("div",null,"prod-row"),b=el("button","Anotar 1 porción","ghost");b.type="button";
       b.addEventListener("click",function(){var en=FOODCF[f[0]]?{c:FOODCF[f[0]][0],f:FOODCF[f[0]][1]}:{};rec().e.push(Object.assign({id:Date.now().toString(36)+f[0],n:f[2]+", "+f[3],k:f[5],p:f[6],m:0},en));save();
@@ -8907,7 +8917,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.66";
+  var APPV="32.67";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10142,8 +10152,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Milanesa de carne con polenta al horno", "A1N1", "Nalga rebozada en huevo y harina de maíz, 5 g de aceite.", [[90, 150], [34, 25], [99, 25], [1, 5]], "1 milanesa", "casa"],
     ["Milanesa de carne con polenta frita", "A1N1", "La misma, frita: unos 15 g de aceite absorbido (estimado).", [[90, 150], [34, 25], [99, 25], [1, 15]], "1 milanesa", "casa"],
     ["Milanesa de pollo con polenta al horno", "A1N1", "Pollo rebozado en huevo y harina de maíz, 5 g de aceite.", [[65, 150], [34, 25], [99, 25], [1, 5]], "1 milanesa", "casa"],
-    ["Milanesa napolitana de carne al horno", "A1N1", "Milanesa al horno con muzzarella y tomate. Faltan datos de el jamón, si lleva: el valor real es algo mayor.", [[90, 150], [62, 30], [34, 25], [1, 3], [104, 40], [81, 30]], "1 milanesa", "casa"],
-    ["Milanesa napolitana de pollo al horno", "A1N1", "Milanesa de pollo al horno con muzzarella y tomate. Faltan datos de el jamón, si lleva: el valor real es algo mayor.", [[65, 150], [62, 30], [34, 25], [1, 3], [104, 40], [81, 30]], "1 milanesa", "casa"],
+    ["Milanesa napolitana de carne al horno", "A1N1", "Milanesa al horno con muzzarella y tomate. Falta el dato del jamón, si lleva: el valor real es algo mayor.", [[90, 150], [62, 30], [34, 25], [1, 3], [104, 40], [81, 30]], "1 milanesa", "casa"],
+    ["Milanesa napolitana de pollo al horno", "A1N1", "Milanesa de pollo al horno con muzzarella y tomate. Falta el dato del jamón, si lleva: el valor real es algo mayor.", [[65, 150], [62, 30], [34, 25], [1, 3], [104, 40], [81, 30]], "1 milanesa", "casa"],
     ["Ñoquis de papa", "A1N1", "Papa, harina y huevo, sin salsa.", [[63, 250], [105, 60], [34, 15]], "1 plato", "casa"],
     ["Ñoquis con salsa de tomate", "A1N1", "Los mismos ñoquis con salsa de tomate, cebolla y aceite.", [[63, 250], [105, 60], [34, 15], [81, 120], [1, 8], [17, 20]], "1 plato", "casa"],
     ["Pastel de papa", "A1N1", "Puré con leche y manteca sobre carne picada a cuchillo con cebolla y huevo.", [[63, 250], [91, 120], [17, 50], [117, 50], [43, 10], [34, 25]], "1 porción", "casa"],
@@ -10498,10 +10508,9 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var HOWTO=[
     ["#h-ver",["Tocalo antes de picar algo: te propone opciones según lo que te queda del día.","Si tenés hambre siempre a la misma hora, pasá proteína o verdura a esa comida."],"La proteína y los alimentos con mucho volumen y fibra son los que más sacian por caloría (Holt et al., 1995; Leidy et al., 2015).","B"],
     ["#t-nombre",["Usalo con antojos puntuales: compara el costo en calorías con lo que te queda y con la proteína que aporta.","Si decidís comerlo, tocá «Lo como y lo anoto»: lo que no se anota distorsiona el mantenimiento medido."],"El control flexible de la dieta (permitirse algo planificado) se asocia con menos atracones y menor peso que el control rígido de todo o nada (Westenhoefer et al., 1999).","B"],
-    ["#rc-card",["Cargá en «Tu horario» a qué hora te levantás, entrenás y te acostás: los horarios de las comidas salen de ahí.","Elegí una de las 3 opciones y tocá «Anotar»: ya trae la cantidad ajustada a lo que te queda del día.","En el recetario podés buscar por ingrediente («atún», «avena») y ver la porción para la comida elegida."],"Repartir la proteína en 4 comidas o más aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018); el total del día pesa más que el horario exacto (Schoenfeld, Aragon y Krieger, 2013).","B"],
     ["#qa-txt",["Pesá en crudo cuando puedas: la tabla está en crudo y lo cocido cambia de peso por el agua.","Cargá como alimento propio lo que comés seguido, con su etiqueta: aparece primero en la búsqueda.","Anotá antes de comer, no a la noche: el registro en el momento es más preciso."],"Anotar lo que se come es la conducta más asociada a bajar de peso y sostenerlo (Burke et al., 2011). Aun así, sin pesar se subestima mucho lo que se come: en un estudio clásico, casi la mitad (Lichtman et al., 1992).","A"],
-    ["#comidas",["Tocá cada comida cuando la comas: suma sus calorías y macros exactos.","Con «Adaptar las porciones» activado, las cantidades siguen tu fase; no recalcules a mano.","Si cambiás un alimento, anotá el reemplazo en Anotar alimentos y no marques esa comida."],"Repartir la proteína en 3 a 5 comidas de unos 0,4 g por kilo aprovecha mejor la síntesis muscular a lo largo del día (Schoenfeld y Aragon, 2018).","B"],
-    ["#cv-palmas",["Calibrá tu palma y tu puño una vez con balanza.","Usalo para comer afuera; en casa, la balanza es más precisa."],"Estimar con la mano es menos preciso que pesar, pero sirve de referencia cuando no hay balanza (Gibson et al., 2016).","B"],
+    ["#comidas",["Si cambiás un alimento, anotá el reemplazo en Anotar alimentos y no marques esa comida."],"Repartir la proteína en 4 comidas o más, de unos 0,4 g por kilo cada una, aprovecha mejor la síntesis muscular (Schoenfeld y Aragon, 2018).","B"],
+    ["#cv-palmas",["Usalo para comer afuera; en casa, la balanza es más precisa."],"Estimar con la mano sirve de referencia cuando no hay balanza (Gibson et al., 2016).","B"],
     ["#catalogo",["Usá «Anotar 1 porción» con productos que ya están cargados.","Si tu marca no está, creala en Anotar alimentos desde la etiqueta."],"Las etiquetas son una estimación: en EE. UU., por ejemplo, la FDA acepta que las calorías reales superen hasta 20% a las declaradas.","B"],
     ["#pasos",["Marcá pasos, agua y suplementos aunque no llegues a todo: el registro honesto alimenta las alertas.","En déficit, sostené la meta de pasos aunque cueste: es el gasto que más baja sin que lo notes."],"La actividad cotidiana fuera del entrenamiento varía mucho entre personas (Levine et al., 1999) y baja en déficit como parte de la termogénesis adaptativa (Rosenbaum y Leibel, 2010). Una meta diaria de pasos sostiene ese gasto.","B"],
     ["#rt-card",["Usá el botón de descanso de cada ejercicio, no el general: trae el tiempo calculado para ese caso.","Si la serie siguiente sale con 2 repeticiones menos con el mismo peso, el descanso fue corto: sumá 30 a 60 segundos.","En superseries, descansá después del par, no entre los dos ejercicios."],"En hipertrofia, descansar más de 60 segundos da una pequeña ventaja y más de 90 casi no suma (Singer et al., 2024). En básicos pesados, 3 minutos o más dan más fuerza (Schoenfeld et al., 2016; Grgic et al., 2018).","A"],
@@ -10517,15 +10526,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["t:Resumen de la semana",["Revisalo el mismo día cada semana, antes de hacer las compras."],"El peso de un día varía 1 a 2 kg por agua, sal y contenido intestinal: por eso acá va el promedio de la semana.","C"],
     ["#coach-card",["Pedí el análisis una vez por semana, con al menos 5 días anotados.","Elegí 1 o 2 ajustes por semana: si cambiás todo junto, no se sabe qué funcionó."],"A los 7 días te muestra cómo salió lo que elegiste. Si abrís la app desde Claude, el análisis lo hace Claude. Nunca indica dosis de medicación.","C"],
     ["t:Sueño y descanso",["Si dormís menos de 6,5 horas, priorizá la proteína y no recortes más calorías ese día.","Cortá la cafeína a la hora que indica Tus suplementos."],"Con 5,5 horas de sueño en déficit, se perdió 55% menos grasa y 60% más masa magra que con 8,5 horas (Nedeltcheva et al., 2010).","B"],
-    ["t:Cocinar en dos tandas",["Cociná la proteína y el carbohidrato base dos veces por semana; variá con salsas y verduras.","Porcioná en recipientes al cocinar: la porción ya decidida evita servirse de más."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
-    ["t:Lista de compras",["Antes de salir, tildá lo que ya tenés en casa.","El sábado y el domingo muestra la semana que viene, para comprar y cocinar con tiempo."],"Comprar con lista reduce las compras impulsivas, que suelen ser los alimentos más calóricos.","C"],
+    ["t:Lista de compras",["Antes de salir, tildá lo que ya tenés en casa.","El sábado y el domingo muestra la semana que viene, para comprar y cocinar con tiempo."],"Planificar las comidas se asocia con una dieta de mejor calidad y menos obesidad (Ducrot et al., 2017).","B"],
     ["#p-fase",["Seguí la fase actual sin saltearla: cada una tiene su meta de peso y su fecha.","Si llegás antes a la meta, la app pasa a la siguiente; no hace falta forzar."],"Bajar entre 0,5 y 1% del peso por semana preserva mejor la masa magra en atletas que ir más rápido (Garthe et al., 2011; Helms et al., 2014).","B"],
     ["#p-ajuste",["Pesate en ayunas, después de ir al baño, al menos 3 veces por semana."],"El agua mueve el peso de un día para otro: lo que decide si hay que ajustar es el promedio de 7 días contra el peso esperado.","C"],
-    ["#td-real",["Anotá todo y pesate seguido: con 10 días anotados y 8 pesajes empieza a calcular.","Si el medido y el estimado difieren más de 150 kcal, confiá en el medido."],"Las fórmulas de gasto aciertan dentro del 10% en la mayoría de las personas, pero pueden errar más en individuos (Frankenfield et al., 2005). El medido sale de tu propio peso y lo que comiste (Hall, 2008).","B"],
-    ["t:Las fases",["Planificá pausas a mantenimiento de 1 o 2 semanas cada 6 a 12 semanas de déficit.","En las pausas no recortes entrenamiento: es cuando más rinde."],"Alternar 2 semanas de déficit con 2 de mantenimiento dio más pérdida de grasa que el déficit continuo en hombres con obesidad (Byrne et al., 2018).","B"],
-    ["t:Cuándo ajustar",["No ajustes por una semana mala: esperá 2 semanas seguidas de desvío.","Cambiá una sola cosa por vez (calorías o pasos), no las dos."],"Un cambio por vez permite saber qué funcionó; dos semanas filtran el ruido del agua.","C"],
+    ["#td-real",["Anotá todo y pesate seguido: con 10 días anotados y 8 pesajes empieza a calcular.","Si anotaste todo y el medido difiere más de 150 kcal del estimado, usá el medido. Con comidas sin anotar da más bajo que el real."],"Las fórmulas de gasto aciertan dentro del 10% en la mayoría de las personas, pero pueden errar más en individuos (Frankenfield et al., 2005). El medido sale de tu propio peso y lo que comiste (Hall, 2008).","B"],
+    ["t:Las fases",["Las semanas de pausa ya están en el plan: no las saltees aunque vengas bien.","En las pausas no recortes entrenamiento: es cuando más rinde."],"Alternar 2 semanas de déficit con 2 de mantenimiento dio más pérdida de grasa que el déficit continuo en hombres con obesidad (Byrne et al., 2018).","B"],
     ["t:Fuerza relativa",["Usá IPF GL si competís en la IPF, DOTS para comparar entre federaciones y Wilks solo con marcas viejas.","La columna «Total para igualar» dice qué total necesitarías en otro peso para el mismo puntaje."],"La fuerza no crece en proporción directa al peso corporal sino más despacio (más o menos con la potencia 2/3, porque depende de la sección del músculo); los coeficientes corrigen eso para comparar.","B"],
-    ["t:Objetivos a mano",["Usalo solo si un nutricionista te dio cifras: desactiva el cálculo automático de fases."],"Las cifras a mano no se ajustan solas con tu peso; revisalas cada 4 semanas.","C"],
     ["#bp-card",["Apoyá el brazo a la altura del corazón y hacé 2 tomas separadas por 1 minuto.","Elegí siempre la misma hora, y no justo después de entrenar ni de tomar café."],"Es el método de la guía de presión arterial AHA/ACC (Whelton et al., 2018).","A"],
     ["#w-card",["Medite siempre a la misma hora, sin apretar la cinta."],"Es el protocolo de la OMS (2008). Una cintura menor a la mitad de la altura se asocia a menor riesgo cardiometabólico (Ashwell et al., 2012).","A"],
     ["#isak-card",["Pedí las mediciones al mismo evaluador y a la misma hora del día.","Seguí la suma de pliegues: cambia aunque el % de grasa estimado no lo haga."],"El protocolo ISAK estandariza los sitios y las repeticiones; el error baja mucho cuando mide siempre la misma persona.","B"],
