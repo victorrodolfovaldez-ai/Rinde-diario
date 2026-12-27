@@ -9153,7 +9153,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.78";
+  var APPV="32.79";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9847,9 +9847,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ck.hidden=!fdCooked();if(fdCooked())ck.textContent=fmt(+$("fd-cant").value)+" g cocido ≈ "+fmt(m.g)+" g en crudo: "+cf.t+" (estimación).";
     $("fd-fav").setAttribute("aria-pressed",(cfg.fav||[]).indexOf(FD.sel.n)>=0?"true":"false");$("fd-fav").textContent=(cfg.fav||[]).indexOf(FD.sel.n)>=0?"★ Favorito":"☆ Favorito";$("fd-k").textContent=fmt(m.k);$("fd-p").textContent=dec0(m.p);$("fd-c").textContent=dec0(m.c);$("fd-f").textContent=dec0(m.f);$("fd-add").disabled=!(m.g>0&&m.g<=5000);fdQuick();}
   /* Últimos alimentos anotados (30 días), sin repetir y sin los favoritos */
-  function fdRecent(){var L=foodList(),out=[],seen={},fav=cfg.fav||[],k=today();for(var j=0;j<30&&out.length<8;j++){var d=days[shift(k,-j)];if(!d||!Array.isArray(d.e))continue;
-      for(var i=d.e.length-1;i>=0&&out.length<8;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw,best=null;
-        L.forEach(function(x){if(nm.indexOf(x.n+" ")===0&&(!best||x.n.length>best.n.length))best=x;});if(best&&!seen[best.n]&&fav.indexOf(best.n)<0){seen[best.n]=1;out.push(best);}}}return out;}
+  /* v32.79: FDM recuerda, mientras la app está abierta, a qué alimento corresponde cada nombre anotado (su lugar en foodList, o -1). Si cambian los alimentos propios, se borra */
+  var FDM=null,FDMK="";
+  function fdRecent(){var L=foodList(),mk=JSON.stringify(cfg.foods||[]);if(!FDM||FDMK!==mk){FDM=new Map();FDMK=mk;}var out=[],seen={},fav=cfg.fav||[],k=today();for(var j=0;j<30&&out.length<8;j++){var d=days[shift(k,-j)];if(!d||!Array.isArray(d.e))continue;
+      for(var i=d.e.length-1;i>=0&&out.length<8;i--){var raw=String(d.e[i].n||""),nm=raw.indexOf(" · ")>0&&MEALX[raw.split(" · ")[0]]?raw.split(" · ").slice(1).join(" · "):raw,ix=FDM.get(nm);
+        if(ix===undefined){ix=-1;L.forEach(function(x,q){if(nm.indexOf(x.n+" ")===0&&(ix<0||x.n.length>L[ix].n.length))ix=q;});FDM.set(nm,ix);}var best=ix<0?null:L[ix];if(best&&!seen[best.n]&&fav.indexOf(best.n)<0){seen[best.n]=1;out.push(best);}}}return out;}
   function fdRecs(){var w=$("fd-rec-w"),box=$("fd-rec");if(!w)return;box.textContent="";if($("qa-txt").value.trim()||FD.sel){w.hidden=true;return;}var F0=[].map.call($("qa-freq").querySelectorAll("button"),function(b){return b.textContent.replace(/^＋ /,"");}),R=fdRecent().filter(function(x){return !F0.some(function(n){return n.indexOf(x.n+" ")===0;});}).slice(0,4);w.hidden=!R.length;
     R.forEach(function(x){var b=el("button",x.n,"chip");b.type="button";b.addEventListener("click",function(){fdPick(x);});box.appendChild(b);});}
   function fdFavs(){if(!FD||!$("qa-txt"))return;fdRecs();var w=$("fd-favs-w"),box=$("fd-favs");if(!w)return;box.textContent="";var q=$("qa-txt").value.trim(),L=(cfg.fav||[]).filter(function(n){return foodList().some(function(x){return x.n===n;});});
