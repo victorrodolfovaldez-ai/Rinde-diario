@@ -894,7 +894,6 @@ details.more[open] > summary::after{transform:rotate(225deg);margin-top:4px}
 .res-top .left{flex:1;border:0;min-width:0}
 .ring-k{width:110px;height:110px}
 #l-mac{grid-template-columns:repeat(3,minmax(0,1fr))}
-.res-row{display:flex;flex-wrap:wrap;gap:8px}
 .ag-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0 12px;border-bottom:1px solid var(--line)}.ag-row button{min-height:44px;min-width:44px;flex:none}.ag-mid{flex:1 1 100%;order:-1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:14px;font-variant-numeric:tabular-nums}
 .ag-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ag-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
 @media (prefers-reduced-motion: no-preference){.ag-bar i{transition:width .3s ease}}
@@ -1395,7 +1394,7 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
 @media (max-width:480px){#off-list li{flex-direction:column;align-items:flex-start;gap:2px}#off-list li > span:first-child{flex:none}#rep-card .grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:350px){#l-mac{gap:8px}#l-mac .label{font-size:10.5px;letter-spacing:0}}
 /* Accesibilidad (31.98): letra más separada o más grande, y modo de alto contraste del sistema */
-#hoy-agua{white-space:normal;text-align:left;max-width:100%}#hoy-agua span{min-width:0;overflow-wrap:anywhere}#th-list .ac{overflow-wrap:anywhere}
+#th-list .ac{overflow-wrap:anywhere}
 @media (forced-colors:active){
 .hero,.toast-i,.primary,.hero-btn{border:2px solid ButtonText}.hero,.toast-i{border-color:CanvasText}
 .primary:disabled,.hero-btn:disabled{border-color:GrayText}
@@ -1493,7 +1492,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 #l-p-bar:not(.over){background:var(--m-p)}#l-c-bar:not(.over){background:var(--m-c)}#l-f-bar:not(.over){background:var(--m-f)}
 .hoy-side .grid2{align-items:end}#dash small{display:block;overflow:visible;-webkit-line-clamp:none;line-clamp:none}
 #l-mac .label{letter-spacing:0;font-size:12px}
-#hoy-res .res-row{gap:6px}#hoy-res .pill{padding-inline:12px}
+
 #hb-sub:empty{display:none}
 .hb-top.more{margin-top:0;gap:8px}
 .dash{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
@@ -1560,7 +1559,7 @@ h2.sect{font-family:var(--display);font-size:21px;color:var(--fg)}
 .grp-b{padding-top:4px;padding-bottom:16px}
 @media (forced-colors:active){.cu-g i{background:GrayText}.cu-g i.ok{background:CanvasText;forced-color-adjust:none}.cu-g i.sin{border-color:CanvasText}}
 /* Primer uso (32.8) */
-.primero #hoy-hero,.primero #hoy-res,.primero #dia-act,.primero #ahora,.primero .fr-card,.primero #dash-card,.primero #lk-hoy,.primero #hb-card{display:none!important}
+.primero #hoy-hero,.primero #hoy-res>:not(.hoy-ag),.primero #dia-act,.primero #ahora,.primero .fr-card,.primero #dash-card,.primero #lk-hoy,.primero #hb-card{display:none!important}
 .hero.pu{min-height:0;padding:20px 16px 16px}.pu[hidden],.pu-m[hidden]{display:none}
 .pu h2:focus{outline:none}
 .pu-bar{position:relative;display:flex;align-items:center;gap:5px;height:84px;margin:10px -16px 14px;padding-left:52px}
@@ -1866,6 +1865,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 .lf-h{font-size:14px;margin:16px 0 4px}
 #un-d>*+*{margin-top:12px}#un-ok{min-height:44px}#un-ok:disabled{opacity:.55}#un-p>*+*{margin-top:8px}
 .hoy-sig{margin:8px 0 0}.hoy-cam{margin:10px 0 0;font-size:14px;color:var(--muted)}.hoy-cam b{color:var(--fg);font-weight:600}.hoy-cam ul{margin:4px 0 0;padding-left:18px}.hoy-cam li{overflow-wrap:anywhere}#hoy-fx{width:100%;margin-top:14px}#hoy-fx[hidden],#hoy-rq[hidden]{display:none}.hoy-cons a,#fr-otra{min-height:44px}
+.hoy-ag .ag-row{border-bottom:0;padding:4px 0 0}.hoy-ag .ag-mid{flex:1 1 92px;order:0}.hoy-ag .ag-m{order:-1}.hoy-ag.lista .ag-row{display:none}.hoy-ag .toggle{min-height:44px}#hb-card.aprende{padding:0;border:0;background:none;box-shadow:none}#hb-card.aprende h2,#hb-card.aprende .note{display:none}#hb-card.aprende .sub{margin:0}.hoy-cons[hidden]{display:none}#v-hoy details.more:not([open]){display:block}#hb-mas .grid2+.field{margin-top:12px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1962,7 +1962,10 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div><span class="label">Carbohidratos</span><span class="mv" id="l-c">–</span><div class="bar" aria-hidden="true"><i id="l-c-bar"></i></div></div>
       <div><span class="label">Grasa</span><span class="mv" id="l-f">–</span><div class="bar" aria-hidden="true"><i id="l-f-bar"></i></div></div>
     </div>
-<div class="res-row"><button type="button" class="pill" id="hoy-agua" aria-pressed="false"><svg aria-hidden="true" focusable="false"><use href="#ic-gota"/></svg><span id="hoy-agua-t">Agua</span></button><button type="button" class="pill" id="hoy-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button></div>
+<div class="hoy-ag" id="hoy-ag" role="group" aria-label="Agua de hoy">
+      <label class="toggle" for="agua"><span id="agua-t">Tomé 3 litros de agua</span><input type="checkbox" id="agua"></label>
+      <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span id="ag-txt" aria-live="polite">0 ml</span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
+</div>
 <p class="hoy-cons" id="hoy-cons"><span id="hoy-cons-t"></span> <a href="#nutricion" data-go="reg-card">Ver lo anotado</a></p>
 <details class="more"><summary>Ver detalle del día</summary><p class="note adv" id="l-mac-note" hidden></p><p class="note adv" id="l-pdist" hidden></p><div class="chbox" id="ch-kcal"></div></details>
     </div>
@@ -2002,16 +2005,16 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 <div class="card">
       <h2>Hábitos de hoy</h2>
       <label class="toggle" for="pasos"><span id="pasos-label">Hice mis pasos</span><input type="checkbox" id="pasos"></label>
-      <label class="toggle" for="agua"><span id="agua-t">Tomé 3 litros de agua</span><input type="checkbox" id="agua"></label>
-      <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span id="ag-txt" aria-live="polite">0 ml</span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
       <label class="toggle" for="supl" id="supl-l">Tomé creatina y suplementos<input type="checkbox" id="supl"></label>
       <div class="sp-hoy" id="sp-hoy" hidden></div>
       <p class="note" id="sp-hint" hidden>Elegí tus suplementos en <a href="#salud" data-go="sp-card">Suplementación</a> para tildarlos uno por uno, con la dosis que te conviene.</p>
+      <details class="more" id="hb-mas" open><summary id="hb-mas-s">Sueño y peso</summary>
       <div class="grid2">
         <div class="field"><label for="sueno">Horas que dormiste anoche</label><input type="number" id="sueno" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7"></div>
         <div class="field"><label for="peso">Peso en ayunas, kg</label><input type="number" id="peso" inputmode="decimal" step="0.1" min="30" max="300"></div>
       </div>
       <div class="field adv"><label for="fc">Pulso al despertar, latidos por minuto (opcional)</label><input type="number" id="fc" inputmode="numeric" min="30" max="130"></div>
+      </details>
       <button class="mini" type="button" id="hb-otro">Corregir otro día</button>
     </div>
 <div class="card" id="dash-card">
@@ -4897,7 +4900,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
     $("pasos-label").textContent=t.steps?"Hice "+fmt(t.steps)+" pasos o más":"Pasos (hoy no cuentan para cumplir)";
     $("agua-t").textContent="Tomé "+aguaTxt()+" de agua";
-    $("pasos").checked=!!(d&&d.steps);$("agua").checked=!!(d&&d.agua);aguaRow(d);$("supl").checked=!!(d&&d.supl);
+    hbMasTxt(d);if(d&&!d.agua)$("hoy-ag").classList.remove("lista");$("pasos").checked=!!(d&&d.steps);$("agua").checked=!!(d&&d.agua);aguaRow(d);$("supl").checked=!!(d&&d.supl);
     setIf("peso",d&&typeof d.peso==="number"?d.peso:"");setIf("sueno",d&&typeof d.sueno==="number"?d.sueno:"");setIf("fc",d&&typeof d.fc==="number"?d.fc:"");
     safe(renderPH);if(dd&&!$("peso").value)$("peso").placeholder=dec(cfg.prof.w0);
 
@@ -9132,7 +9135,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.76";
+  var APPV="32.77";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9763,9 +9766,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   /* ---------- Pestañas y arranque ---------- */
   var VIEWS=["hoy","entreno","nutricion","salud","mas","rapido"],VALIAS={semana:"salud",analisis:"salud",tendencias:"salud",plan:"nutricion",tildes:"rapido",ya:"rapido"};
   var VPREV=null;
+  /* v32.77: al entrar a Mi día se pliega lo que ya está anotado. Mientras la estás usando no se mueve nada */
+  function hbMasTxt(d){var s=d&&typeof d.sueno==="number",p=d&&typeof d.peso==="number";$("hb-mas-s").textContent=s||p?(s?"Sueño "+dec0(d.sueno)+" h":"Falta el sueño")+(p?", peso "+fk(d.peso)+" kg":", falta el peso"):"Sueño y peso";}
+  function hoyPliega(){var d=days[today()],v=$("v-hoy"),a=document.activeElement;if(a&&v.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;$("hoy-ag").classList.toggle("lista",!!(d&&d.agua));$("hb-mas").open=!(d&&typeof d.sueno==="number");}
   function route(){var h=location.hash.slice(1),h0=h;if(VALIAS[h]){try{history.replaceState(null,"","#"+VALIAS[h]);}catch(e){}h=VALIAS[h];}if(VIEWS.indexOf(h)<0)h="hoy";
     if(VPREV&&VPREV!==h)document.body.dataset.vdir=VIEWS.indexOf(h)>VIEWS.indexOf(VPREV)?"r":"l";VPREV=h;
-    VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(!a)return;if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});safe(grpWake);chartsWake();if(h==="rapido")safe(renderRapido);
+    VIEWS.forEach(function(v){$("v-"+v).hidden=v!==h;var a=$("tab-"+v);if(!a)return;if(v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});safe(grpWake);chartsWake();if(h==="hoy")safe(hoyPliega);if(h==="rapido")safe(renderRapido);
     if(h0==="analisis"||h0==="semana"||h0==="tendencias"){var th=$("tendencias");if(th){th.setAttribute("tabindex","-1");setTimeout(function(){try{th.scrollIntoView({block:"start"});}catch(e){}th.focus({preventScroll:true});},60);}}}
   /* v32.58: lo que se toca queda bajo el dedo. Al anotar algo, más arriba puede aparecer o irse un renglón: se corrige la página por esa diferencia.
      No interviene si el programa lleva a otro lado (scrollTo, scrollIntoView o foco en otro control), si cambia la pestaña ni en los títulos plegables. Tampoco si se agregó mucho: en «Ver más» eso nuevo es lo que se quiere ver */
@@ -11529,10 +11535,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     if(full&&DIAFULL!==k){DIAFULL=k;var h=$("hoy-hero");h.classList.remove("cele");void h.offsetWidth;h.classList.add("cele");}
     // anillo de calorías y barra de proteína (mismos números que el resto de Mi día)
     countTo($("kcal-in"),Math.round(s0.k),fmt);var so=sinObj();$("kcal-of").textContent=so?"kcal":"de "+fmt(t.max)+" kcal";setRing("kcal-ring",t.max&&!so?s0.k/t.max:0);$("kcal-ring").classList.toggle("over",!so&&s0.k>t.max);
-    $("l-p").textContent=fmt(s0.p)+(so?"":" de "+fmt(t.prot))+" g";var pb=$("l-p-bar");pb.style.width=(t.prot&&!so?Math.min(100,s0.p/t.prot*100):0)+"%";
-    var ab=$("hoy-agua"),aml=typeof d.aml==="number"?d.aml:0;ab.setAttribute("aria-pressed",d.agua?"true":"false");$("hoy-agua-t").textContent=aml&&!d.agua?"Agua: "+mlTxt(aml)+" de "+aguaTxt():"Tomé "+aguaTxt()+" de agua";ab.querySelector("use").setAttribute("href",d.agua?"#ic-ok":"#ic-gota");}
-  $("hoy-agua").addEventListener("click",function(){$("agua").click();});
-  $("hoy-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-bot").addEventListener("click",function(){aguaAdd(500);});$("ag-menos").addEventListener("click",function(){aguaAdd(-250);});
+    $("l-p").textContent=fmt(s0.p)+(so?"":" de "+fmt(t.prot))+" g";var pb=$("l-p-bar");pb.style.width=(t.prot&&!so?Math.min(100,s0.p/t.prot*100):0)+"%";}
+  $("ag-vaso").addEventListener("click",function(){aguaAdd(250);});$("ag-bot").addEventListener("click",function(){aguaAdd(500);});$("ag-menos").addEventListener("click",function(){aguaAdd(-250);});
   /* Pila de placas: una columna por ejercicio, en orden, y una placa por serie. Las hechas se pintan de abajo hacia arriba. */
   function pila(H){var b=$("eh-pila"),sg=H.map(function(x){return x.n+x.t;}).join("|"),nx=H.findIndex(function(x){return !x.ok;});b.hidden=!H.length;
     if(b.__sg!==sg){b.__sg=sg;b.textContent="";H.forEach(function(x,i){var c=el("button",null,"pc");c.type="button";var t=el("span",null,"pc-t");t.setAttribute("aria-hidden","true");for(var q=0;q<x.t;q++)t.appendChild(el("i"));c.appendChild(t);var nn=el("span",String(i+1),"pc-n");nn.setAttribute("aria-hidden","true");c.appendChild(nn);
@@ -11986,8 +11990,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderHB(){var c=$("hb-card");if(!c)return;if(!(cfg.setup&&D())){c.hidden=true;return;}var k=today(),d=days[k],t=tgt(k),s=sum(d),st=hbStats(),hh=horaDia();
     var regular=st.list.filter(function(o){return o.n>=2;});c.hidden=false;var ul=$("hb-list"),fq=$("hb-freq");ul.textContent="";fq.textContent="";
     if(!regular.length&&Object.keys(days).filter(comio).length<3){c.hidden=true;return;}
-    if(regular.length<3){$("hb-title").textContent="Estoy aprendiendo lo que comés";$("hb-sub").textContent="Cuando tengas unos días anotados (con «Anotar rápido», por gramos o con foto), te voy a sugerir cómo completar el día con tus comidas de siempre. Por ahora reconozco "+regular.length+(regular.length===1?" comida que repetís.":" comidas que repetís.");$("hb-top").hidden=true;return;}
-    $("hb-top").hidden=false;var sn=hbSlotNow(d,hh),left=t.max-s.k,pF=Math.max(0,t.prot-s.p);
+    if(regular.length<3){c.classList.add("aprende");$("hb-title").textContent="";$("hb-sub").textContent="Cuando repitas algunas comidas, acá te sugiero cómo completar el día con ellas.";$("hb-top").hidden=true;return;}
+    c.classList.remove("aprende");$("hb-top").hidden=false;var sn=hbSlotNow(d,hh),left=t.max-s.k,pF=Math.max(0,t.prot-s.p);
     regular.slice(0,10).forEach(function(o){var li=el("li"),sp=el("span");sp.appendChild(el("b",o.name));sp.appendChild(el("small",o.n+" veces, "+fmt(o.k)+" kcal y "+o.p+" g de proteína"+(Object.keys(o.slots).length?", casi siempre en "+Object.keys(o.slots).sort(function(a,b){return o.slots[b]-o.slots[a];})[0].toLowerCase():"")));li.appendChild(sp);
       var b=el("button","Repetir","chip");b.type="button";b.setAttribute("aria-label","Repetir "+o.name);b.addEventListener("click",function(){hbAdd(sn.slot,[o],"Repetido");});li.appendChild(b);fq.appendChild(li);});
     if(svOn()||left<=100){$("hb-title").textContent="Tus comidas de siempre";$("hb-sub").textContent="";return;}
@@ -12062,7 +12066,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     for(var p=t;p&&p.nodeType===1&&!p.classList.contains("view");p=p.parentNode){if(p.hidden){toast("«"+QK[q][0]+"» está apagado. Activalo en Más → Rutina, planes y controles.",{label:"Ir",undo:function(){reveal($("md-card").querySelector("summary"),"mas");}});return;}}
     reveal(t,viewOf(t)||"hoy");}
   function renderHoyCons(){var e=$("hoy-cons-t");if(!e)return;var d=days[today()],n=d&&Array.isArray(d.e)?d.e.length:0;
-    e.textContent=n?n+(n===1?" alimento anotado.":" alimentos anotados."):"Todavía no anotaste comidas hoy.";}
+    $("hoy-cons").hidden=!n;e.textContent=n+(n===1?" alimento anotado.":" alimentos anotados.");}
   function renderQuick(){var nav=document.querySelector("nav.quick"),on=Array.isArray(cfg.qk)&&cfg.qk.length?cfg.qk:["comidas","peso","entreno","recetas"],sig=on.join(",");
     if(nav&&nav.dataset.sig!==sig){nav.dataset.sig=sig;nav.textContent="";nav.style.setProperty("--qn",on.length);
       on.forEach(function(q){var b=el("button",null);b.type="button";b.dataset.q=q;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+QK[q][1]+'</svg>';b.appendChild(el("span",QK[q][0]));nav.appendChild(b);});}
