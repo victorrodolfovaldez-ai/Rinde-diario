@@ -1865,6 +1865,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 .or-v h3,.or-v p{margin:0}.fj-l{list-style:none;margin:0;padding:0;width:100%;border-top:1px solid var(--line)}.fj-l:empty{display:none}.fj-l li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.fj-l span{min-width:0;overflow-wrap:anywhere}.fj-l button{flex:none}
 .lf-h{font-size:14px;margin:16px 0 4px}
 #un-d>*+*{margin-top:12px}#un-ok{min-height:44px}#un-ok:disabled{opacity:.55}#un-p>*+*{margin-top:8px}
+.hoy-sig{margin:8px 0 0}.hoy-cam{margin:10px 0 0;font-size:14px;color:var(--muted)}.hoy-cam b{color:var(--fg);font-weight:600}.hoy-cam ul{margin:4px 0 0;padding-left:18px}.hoy-cam li{overflow-wrap:anywhere}#hoy-fx{width:100%;margin-top:14px}#hoy-fx[hidden],#hoy-rq[hidden]{display:none}.hoy-cons a,#fr-otra{min-height:44px}
 </style>
 
 <a class="skip" href="#main" id="skip">Saltar al contenido</a>
@@ -1935,6 +1936,12 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
         <button type="button" class="hero-btn" id="hoy-1a" hidden>Anotar tu primera comida</button>
       </div>
     </section>
+<nav class="quick" aria-label="Accesos rápidos">
+      <button type="button" data-q="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 21V3c-2 0-3.5 2.5-3.5 6v4h3.5"/></svg><span>Comida</span></button>
+      <button type="button" data-q="peso"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16.5" rx="3"/><path d="M8.5 9a5 5 0 0 1 7 0L12 12.5"/></svg><span>Peso y sueño</span></button>
+      <button type="button" data-q="entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entrenar</span></button>
+      <button type="button" data-q="recetas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8h6"/></svg><span>Recetas</span></button>
+    </nav>
 <section class="card ph-c" id="ph" aria-label="Tu peso de hoy" hidden>
       <div class="sm-f"><div class="field"><label for="ph-kg">Tu peso en ayunas, kg</label><input type="text" id="ph-kg" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="ph-u ph-err"></div><button class="primary" type="button" id="ph-ok">Anotar</button></div>
       <p class="err" id="ph-err" role="alert" hidden></p>
@@ -1962,14 +1969,11 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 <div class="card dia-act" id="dia-act">
       <h2>Entreno de hoy</h2>
 <a class="workout act-ent" href="#entreno" id="hoy-entreno"><span><b id="hoy-split"></b><br><small id="hoy-split-sub"></small></span><span>Abrir</span></a>
-<a class="ghost act-rq" href="#rapido">Entrenar con la pantalla simple</a>
+<p class="hoy-sig" id="hoy-sig" hidden></p>
+<div class="hoy-cam" id="hoy-cam" hidden><b>Cambios de hoy</b><ul id="hoy-cam-l"></ul></div>
+<button type="button" class="primary" id="hoy-fx" hidden>Empezar a entrenar</button>
+<a class="ghost act-rq" id="hoy-rq" href="#rapido">Entrenar con la pantalla simple</a>
     </div>
-<nav class="quick" aria-label="Accesos rápidos">
-      <button type="button" data-q="comidas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16.5 21V3c-2 0-3.5 2.5-3.5 6v4h3.5"/></svg><span>Comida</span></button>
-      <button type="button" data-q="peso"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16.5" rx="3"/><path d="M8.5 9a5 5 0 0 1 7 0L12 12.5"/></svg><span>Peso y sueño</span></button>
-      <button type="button" data-q="entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entrenar</span></button>
-      <button type="button" data-q="recetas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8h6"/></svg><span>Recetas</span></button>
-    </nav>
 <div class="now" id="ahora" data-state="open">
       <span class="label">Ahora</span>
       <p id="ahora-texto">Anotá cada comida antes de comerla, no después.</p>
@@ -2002,7 +2006,7 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
       <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span id="ag-txt" aria-live="polite">0 ml</span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
       <label class="toggle" for="supl" id="supl-l">Tomé creatina y suplementos<input type="checkbox" id="supl"></label>
       <div class="sp-hoy" id="sp-hoy" hidden></div>
-      <p class="note" id="sp-hint" hidden>Elegí tus suplementos en <a href="#salud" data-go="sp-card">Salud → Suplementación</a> para tildarlos uno por uno, con la dosis que te conviene.</p>
+      <p class="note" id="sp-hint" hidden>Elegí tus suplementos en <a href="#salud" data-go="sp-card">Suplementación</a> para tildarlos uno por uno, con la dosis que te conviene.</p>
       <div class="grid2">
         <div class="field"><label for="sueno">Horas que dormiste anoche</label><input type="number" id="sueno" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7"></div>
         <div class="field"><label for="peso">Peso en ayunas, kg</label><input type="number" id="peso" inputmode="decimal" step="0.1" min="30" max="300"></div>
@@ -4864,6 +4868,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var hechos=info.ex.filter(function(x,i){return exOf(g,i,x[0]).done;}).length;
     $("hoy-split").textContent=info.n;
     $("hoy-split-sub").textContent=info.ex.length?rutEj()?info.ex.length+" ejercicios, de una rutina de ejemplo":hechos+" de "+info.ex.length+" ejercicios hechos":"Sin pesas hoy";
+    if(info.ex.length===1&&!rutEj())$("hoy-split-sub").textContent=hechos?"1 ejercicio, hecho":"1 ejercicio";hoyEnt(sp,info,g,hechos);
 
     var hidP=cfg.usePlan===false&&!!curPlan(),cp=cfg.usePlan===false?null:curPlan();$("plan-hid").hidden=!hidP;$("plan-on").hidden=!cp;$("plan-off").hidden=!!cp||hidP;
     if(cp){var on=cfg.adapt!==false,pd=planIdx(d,cp),sel=$("plan-n");
@@ -5893,6 +5898,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     I=fxInfo();var g=days[I.k].g,j=I.info.ex.findIndex(function(z,i){return i>=i0&&!exOf(g,i,z[0]).done;});FX.i=j<0?i0:j;fxLoad();$("fx-n").focus({preventScroll:true});});
   $("fx-sw").addEventListener("toggle",function(){if(!$("fx-sw").open)return;var I=fxInfo(),x=I.info.ex[FX.i];if(x)swBox($("fx-sw-b"),x,FX.i,I.sp,I.info,function(){fxLoad();if(FX.on)$("fx-n").focus({preventScroll:true});});});
   function fxTodo(I){var d=days[I.k],g=d&&d.g&&d.g.s===I.sp?d.g:null;return I.info.ex.length>0&&rqNext(I.info,g,0)<0;}
+  /* La tarjeta de Entreno en Mi día: qué sigue, los cambios de hoy y el botón para arrancar */
+  function hoyEnt(sp,info,g,hechos){var n=info.ex.length,k=today(),ej=rutEj(),fin=n>0&&hechos===n,sg=$("hoy-sig"),cb=$("hoy-cam"),ul=$("hoy-cam-l"),b=$("hoy-fx"),alg=n>0&&gHas(g);
+    var i=ej||fin||!n?-1:rqNext(info,g,0),x=i>=0?info.ex[i]:null,p=x?prevSet(x[0],k):null;sg.hidden=!x;sg.textContent=x?(alg?"Sigue ":"Empezás con ")+x[0]+", "+x[1]+"."+(p&&p.kg>0?" La última vez, "+fk(p.kg)+" kg"+(p.r?" × "+p.r:"")+".":""):"";
+    var L=[];info.ex.forEach(function(y){if(y.o)L.push(y[0]+" en lugar de "+y.o);});info.ex.forEach(function(y){if(y.xt&&sp!=="R")L.push("Sumaste "+y[0]);});if(info.or)L.push("Otro orden");cb.hidden=!L.length;ul.textContent="";L.forEach(function(t){ul.appendChild(el("li",t));});
+    b.hidden=!n;b.textContent=fin?"Ver el resumen":alg?"Seguir entrenando":"Empezar a entrenar";b.dataset.fin=fin?"1":"";$("hoy-rq").hidden=!n||fin;}
+  $("hoy-fx").addEventListener("click",function(){if($("hoy-fx").dataset.fin)sesVer();else fxOpen();});
   function sesVer(){fxClose();reveal($("ses-card"),"entreno");}
   function fxLoad(keep){var I=fxInfo();if(!I.info.ex.length){fxClose();return;}if(FX.i>=I.info.ex.length)FX.i=I.info.ex.length-1;var x=I.info.ex[FX.i];var d=days[I.k],g=d&&d.g&&d.g.s===I.sp?d.g:null,e=exOf(g,FX.i,x[0]),p=prevSet(x[0],I.k);
     keep=keep===true&&FX.nm===x[0];FX.nm=x[0];if(!keep){var bs=rqBase(x,FX.i,g,I.k);FX.kg=bs.kg;FX.r=typeof e.r==="number"?e.r:bs.r;FX.rir=typeof e.rir==="number"?e.rir:Math.min(4,rirOf(x));FX.taps=[];FX.ty="n";}
@@ -9121,7 +9132,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.75";
+  var APPV="32.76";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10028,9 +10039,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
   /* ---------- Personalización: nombre y saludo ---------- */
   function greetText(h,name,mode){if(mode==="no")return "";var g=mode==="hola"?"Hola":h>=5&&h<12?"Buen día":h>=12&&h<20?"Buenas tardes":"Buenas noches";return g+(name?", "+name:"")+".";}
+  function greetEnt(sp,info,d){var n=info.ex.length,g=d&&d.g&&d.g.s===sp?d.g:null,fin=n>0&&info.ex.every(function(x,i){return exOf(g,i,x[0]).done;});
+    if(sp==="R")return !n?"Hoy es día de descanso: caminá y dormí bien.":fin?"Hoy es día de descanso y ya hiciste lo que sumaste.":"Hoy es día de descanso, con "+(n===1?"un ejercicio que sumaste.":n+" ejercicios que sumaste.");
+    return fin?"Ya entrenaste "+info.n+".":"Hoy toca "+info.n+".";}
   function renderGreet(){var mode=cfg.greet||"hora",name=(cfg.prof.name||"").trim(),k=today(),h=new Date().getHours(),box=$("greet");
     box.hidden=mode==="no";if(mode!=="no"){$("greet-t").textContent=greetText(h,name,mode);var sp=splitOf(days[k],k),info=infoDe(days[k],sp);
-      $("greet-s").textContent=sp==="R"?"Hoy es día de descanso: caminá y dormí bien.":"Hoy toca "+info.n+".";$("greet-set").hidden=!!name;}
+      $("greet-s").textContent=greetEnt(sp,info,days[k]);$("greet-set").hidden=!!name;}
     setIf("px-name",name);setIf("px-greet",mode);$("px-prev").textContent=mode==="no"?"(sin saludo)":greetText(h,name,mode)+" "+$("greet-s").textContent;}
   function setName(v){v=String(v||"").replace(/\s+/g," ").trim().slice(0,40);cfg.prof=Object.assign({},cfg.prof,{name:v});saveCfg();}
   $("px-name").addEventListener("change",function(){var an=cfg.prof.name;setName($("px-name").value);var n=$("px-name").value.trim();if(n)toast("Listo, "+n+".");else if(an)toast("Quité tu nombre.",{undo:function(){setName(an);}});});
