@@ -2,3 +2,4 @@
 # html-validate: no revisa librerías ni el mapa de Graphify
 libs/
 graphify-out/
+.claude/skills/impeccable/
