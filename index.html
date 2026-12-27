@@ -1797,10 +1797,10 @@ details.sm-o{border-top:0;padding-top:0}#bp-list .pill{min-height:0;padding:1px 
 @media(min-width:900px){#bp-card>.row3,#bp-card>#bp-add,#bp-otro,.sm-f,#w-otro,#ch-bp,#ch-w,#bp-mas,#w-mas{max-width:640px;width:100%}}
 /* v32.47: medicación. Un casillero por día del intervalo */
 .med-tira{display:flex;gap:4px;max-width:420px}.med-tira i{flex:1;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}.med-tira i.on{background:var(--accent);border-color:var(--accent)}.med-tira.tarde i.on{background:var(--warn);border-color:var(--warn)}
-#med-card>.primary,#med-card>.ghost{width:100%;min-height:48px}#med-esq .lib-btns{margin-top:4px}
+.med-fila{display:flex;gap:8px;max-width:640px;width:100%}.med-fila>button{flex:1 1 0;min-width:0;min-height:52px;margin:0}.med-fila>[hidden],#trt-otro[hidden],.tc[hidden]{display:none}#med-esq .lib-btns{margin-top:4px}
 #trt-apps li>span:first-child{overflow-wrap:normal}#med-esq .toggle{min-height:44px;margin:4px 0}
 
-@media(min-width:900px){#med-card>.primary,#med-card>.ghost,#trt-otro,#trt-apps-d,#med-esq,#med-do{max-width:640px;width:100%}}
+@media(min-width:900px){#trt-otro,#trt-apps-d,#med-esq,#med-do{max-width:640px;width:100%}}
 @media (forced-colors:active){.med-tira i.on{background:Highlight}}
 /* v32.48: qué cambió entre dos evaluaciones. Una barra a cada lado del centro: a la izquierda baja, a la derecha sube */
 .is-dif{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;max-width:640px;margin:4px 0}.is-dif[hidden]{display:none}.is-dif b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
@@ -1930,6 +1930,10 @@ details.more:not([open])+details.more{margin-top:-10px}
 .ex-ed.fl::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 #g-lista .ex:not(.fold):not(.esp)>.ex-ed{grid-column:1/-1;justify-self:end;position:relative;margin-top:-44px}#g-lista .ex:not(.fold):not(.esp)>.mas[open]+.ex-ed{margin-top:0}
 #g-lista .ex.fold>label{cursor:pointer}
+/* v32.85: Salud más corta */
+.hero.hero-sal{padding-block:14px 12px}
+:is(#peso-mas,#med-mas,#trt-mas)>details.more:first-of-type,:is(#peso-mas)>.howto{border-top:0}
+#med-pun{margin-bottom:-4px}#trt-sem2{margin-top:0}#trt-sem2>li:first-child{border-top:0}
 /* v32.84: Nutrición más corta */
 .hero.hero-nut{padding-block:14px 16px}.hero-nut .nh-row{margin:6px 0 0}.hero-nut .plato{width:124px}.plato text{font-size:22px}
 #qa-mid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}#qa-mid>.field{flex:1 1 96px;min-width:0}#qa-mid>.field:first-child{flex:1.3 1 124px}#qa-mid select{padding-left:10px;text-overflow:ellipsis}#qa-go{padding-inline:8px}
@@ -3079,11 +3083,13 @@ details.more:not([open])+details.more{margin-top:-10px}
       <div class="trackl"><span id="tl-0"></span><span id="tl-1"></span><span id="tl-2"></span></div>
       <p class="tip" id="p-ajuste"></p>
       <div class="chbox" id="ch-peso"></div>
+      <details class="more" id="peso-mas"><summary>Ritmo, semanas y ayuda</summary>
       <details class="more" id="p-ritmo"><summary>Ver ritmo y fecha estimada</summary>
       <div class="chbox" id="ch-ritmo"></div>
       <p class="note p-eta" id="p-eta" hidden></p>
       </details>
       <details class="more"><summary>Ver semana por semana</summary><div class="tbl"><table><thead><tr><th>Semana</th><th class="num">Promedio</th><th class="num">Esperado</th><th class="num">Pesajes</th></tr></thead><tbody id="p-semanas"></tbody></table></div></details>
+      </details>
     </div>
 <div class="grp-list">
 <details class="grp" id="grp-sal-cuerpo">
@@ -3166,12 +3172,14 @@ details.more:not([open])+details.more{margin-top:-10px}
       <p class="lv-con" id="med-con"></p>
       <div class="med-tira" id="med-tira" aria-hidden="true" hidden></div>
       <p class="sm-que" id="med-que"></p>
-      <button class="primary" type="button" id="trt-hoy">Anotar la de hoy</button>
-      <button class="ghost" type="button" id="trt-undo" hidden>Borrar la de hoy</button>
-      <details class="more sm-o" id="trt-otro"><summary id="trt-otro-s">Fue otro día</summary>
+      <div class="med-fila"><button class="primary" type="button" id="trt-hoy">Anotar la de hoy</button>
+      <button class="ghost" type="button" id="trt-undo" hidden>Borrar la de hoy</button><button class="ghost" type="button" id="trt-otro-s" aria-expanded="false" aria-controls="trt-otro">Fue otro día</button></div>
+      <div id="trt-otro" hidden>
         <div class="sm-f"><div class="field"><label for="trt-f">Qué día fue</label><input type="date" id="trt-f"></div><div class="field" id="trt-hf" hidden><label for="trt-h">A qué hora</label><input type="time" id="trt-h"></div><button class="ghost" type="button" id="trt-f-ok">Anotar ese día</button></div>
         <p class="err" id="trt-err" role="alert" hidden></p>
-      </details>
+      </div>
+      <details class="more" id="med-mas"><summary>Historial, dosis y avisos</summary>
+      <p class="sm-que" id="med-pun"></p>
       <details class="more" id="trt-apps-d"><summary id="trt-apps-s">Historial</summary>
         <div class="chbox" id="ch-med"></div>
         <ul class="log" id="trt-apps"></ul>
@@ -3209,7 +3217,9 @@ details.more:not([open])+details.more{margin-top:-10px}
           </ul>
         </details>
       </details>
-      <p class="note">Anotá la dosis y los días que te indicó tu médico. La app los guarda y te recuerda la fecha: no sugiere dosis ni cambios. Las fechas también le sirven a tu médico para leer tus análisis.</p>
+      <p class="note">Anotá la dosis y los días que te indicó tu médico. Las fechas también le sirven a tu médico para leer tus análisis.</p>
+      </details>
+      <p class="note">La app te recuerda la fecha: no sugiere dosis ni cambios.</p>
     </div>
 <div class="card" id="med-off" hidden>
       <h2>Medicación</h2>
@@ -3220,11 +3230,13 @@ details.more:not([open])+details.more{margin-top:-10px}
       <h2>Testosterona: controles</h2>
       <p class="lv-con" id="trt-c-next"></p>
       <p class="sm-que" id="trt-c-next-sub"></p>
-      <button class="ghost" type="button" id="trt-carga">Cargar un análisis</button>
       <ul class="tc" id="trt-sem"></ul>
       <p class="note" id="trt-falta" hidden></p>
-      <div class="chbox" id="ch-hto"></div>
       <p class="note" id="trt-medio" hidden></p>
+      <button class="ghost" type="button" id="trt-carga">Cargar un análisis</button>
+      <details class="more" id="trt-mas"><summary id="trt-mas-s">Evolución y guía</summary>
+      <ul class="tc" id="trt-sem2"></ul>
+      <div class="chbox" id="ch-hto"></div>
       <details class="more" id="trt-pide"><summary id="trt-pide-t">Qué pedir en tu próximo control</summary>
         <ul class="pide" id="trt-labs"></ul>
         <p class="sm-que" id="trt-labs-m"></p>
@@ -3239,7 +3251,9 @@ details.more:not([open])+details.more{margin-top:-10px}
         <li>Estradiol: se mira con síntomas (sensibilidad en el pecho, retención). No se corrige por cuenta propia.</li>
       </ul>
       </details>
-      <p class="note">Fuente: Bhasin et al., guía de la Endocrine Society, J Clin Endocrinol Metab 103:1715 (2018). La app informa y avisa; las decisiones sobre el tratamiento son de tu médico.</p>
+      <p class="note">Fuente: Bhasin et al., guía de la Endocrine Society, J Clin Endocrinol Metab 103:1715 (2018).</p>
+      </details>
+      <p class="note">La app informa y avisa; las decisiones sobre el tratamiento son de tu médico.</p>
     </div>
 <div class="tip bad" id="bp-alert" role="alert" tabindex="-1" hidden></div>
 <div class="grp-list">
@@ -8065,7 +8079,8 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderMed(){var i=trInfo(),k=today(),ca=trCada(i.q)+(i.q.q?", "+i.q.q:""),co=i.q.q?",":"",T=(S.trt||[]).filter(function(x){return x<=k;}).sort().slice(-9),iv=[];for(var q=1;q<T.length;q++)iv.push(trPar(T[q-1],T[q]));
     var ok=iv.filter(function(x){return x.ok;}).length,mg=iv.some(function(x){return x.e>=5;}),sg=i.last?i.next:"",al=i.q.h&&i.hm?" a las "+i.hm:"",ta=i.q.h?(Date.now()-i.nt)/36e5:0,mh=iv.length&&iv.every(function(x){return x.h;})?iv.some(function(x){return x.h>=48;})?"medio día":"6 horas":"";$("med-titulo").textContent=trName();
     $("med-con").textContent=!i.last?"Anotá la última para saber cuándo toca la próxima.":i.hoy?"La de hoy ya está. La próxima, el "+diaF(sg)+al+".":i.dd===0?(!i.q.h?"Te toca hoy.":ta<0?"Te toca hoy"+al+".":ta<1?"Te toca ahora.":"Te tocaba hoy"+al+", hace "+Math.floor(ta)+(ta<2?" hora.":" horas.")):i.dd<0?"Te tocaba el "+diaF(i.next)+al+", hace "+(-i.dd)+(i.dd===-1?" día.":" días."):i.dd===1?"Te toca mañana, "+diaF(i.next)+al+".":"Te toca el "+diaF(i.next)+al+", en "+i.dd+" días.";
-    $("med-que").textContent=(!i.last?"Va "+ca+".":i.dd<0?"Va "+ca+co+" y la última fue el "+fdy(i.last)+". Si ya la hiciste, anotala con su fecha. Si te la salteaste, preguntale a tu médico cómo seguir y no dupliques la dosis.":"Va "+ca+(i.hoy?".":co+" y la última fue el "+fdy(i.last)+"."))+(i.fuera?" La última no cayó en uno de tus días: si no sabés cuándo va la próxima, preguntale a tu médico.":"")+(i.dd>=0&&iv.length>=3?" De las últimas "+iv.length+", "+(ok===iv.length?"todas":ok)+(ok===1?" salió":" salieron")+" en fecha"+(mh?", con "+mh+" de margen.":mg?", con un día de margen.":"."):"")+(i.sinH?" No anotaste a qué hora fue la última, así que cuento desde las "+trHora()+". Cargá su hora en «Fue otro día u otra hora».":"");
+    $("med-que").textContent=(!i.last?"Va "+ca+".":i.dd<0?"Va "+ca+co+" y la última fue el "+fdy(i.last)+". Si ya la hiciste, anotala con su fecha. Si te la salteaste, preguntale a tu médico cómo seguir y no dupliques la dosis.":"Va "+ca+(i.hoy?".":co+" y la última fue el "+fdy(i.last)+"."))+(i.fuera?" La última no cayó en uno de tus días: si no sabés cuándo va la próxima, preguntale a tu médico.":"")+(i.sinH?" No anotaste a qué hora fue la última, así que cuento desde las "+trHora()+". Cargá su hora en «Fue otro día u otra hora».":"");
+    $("med-pun").textContent=(i.dd>=0&&iv.length>=3?"De las últimas "+iv.length+", "+(ok===iv.length?"todas":ok)+(ok===1?" salió":" salieron")+" en fecha"+(mh?", con "+mh+" de margen.":mg?", con un día de margen.":"."):"");
     $("trt-otro-s").textContent=i.q.h?"Fue otro día u otra hora":"Fue otro día";$("trt-hf").hidden=!i.q.h;
     var ti=$("med-tira"),n=i.last?diff(i.last,k):0;ti.textContent="";ti.hidden=!i.last||i.ev<3||i.ev>31;ti.classList.toggle("tarde",i.dd<0);if(!ti.hidden)for(var z=0;z<i.ev;z++)ti.appendChild(el("i",null,z<n?"on":""));
     var h=$("trt-hoy"),due=!i.last||i.dd<=0;h.hidden=i.hoy;h.textContent=trtOn()?"Me la apliqué hoy":"Anotar la de hoy";h.className=due?"primary":"ghost";$("trt-undo").hidden=!i.hoy;$("trt-f").max=k;safe(renderTrtApps);safe(renderTE);}
@@ -8082,15 +8097,18 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("trt-c-next-sub").textContent=[hx?"Hablá con tu médico antes de la próxima aplicación.":"",px?(hx?"Tu PSA también es para consultar: la":"La")+" guía indica ver a urología.":"",hx||px?cal:"",nx&&diff(k,nx)<0?"Te tocaba el "+fdy(nx)+".":"",cbE&&(!last||last<=cbE)?"Cambiaste el esquema el "+fdy(cbE)+" y no hay un hematocrito posterior: preguntale a tu médico cuándo repetir los análisis.":"",last?"":"Todavía no cargaste un hematocrito.",aud||"La fecha se carga en Más, en Controles de salud y extras."].filter(Boolean).join(" ");
     /* Punto medio entre aplicaciones: solo orienta la fecha de la muestra, y solo si el intervalo lo permite */
     var im=trInfo(),pm=$("trt-medio"),me=im.q.h&&im.last&&im.nt?new Date(im.nt-im.q.h*18e5):null,mk=me?(im.q.h>=72&&(im.hoy||im.dd>0)&&key(me)>im.last?key(me):""):im.last&&im.ev>=4&&(im.hoy||im.dd>0)?shift(im.last,Math.round(im.ev/2)):"";if(mk&&mk<k)mk="";pm.hidden=!mk;if(mk)pm.textContent="Si te vas a sacar sangre: con enantato o cipionato, el punto medio entre aplicaciones cae "+(mk===k?"hoy":"el "+diaF(mk))+(me?" cerca de las "+trHm(me):"")+". Confirmalo con tu médico.";
-    var F0=[],fa=[],ed=age()||0,row=function(lv,n,v,t){F0.push([lv,n,v,t]);};
-    if(M.hto){var h=M.hto.v;row(h>54?"bad":h>=50?"warn":"ok","Hematocrito",fv(h)+"%",(h>54?"Arriba de 54: la guía indica suspender hasta que baje, y eso lo decide tu médico.":h>=50?"Entre 50 y 54, para vigilar.":"Por debajo de 50.")+" Del "+fdy(M.hto.d)+".");}
+    var F0=[],fa=[],ed=age()||0,row=function(lv,n,v,t,ve){F0.push([lv,n,v,t,ve]);},fue=function(q){return !!M[q]&&F.st(q)!==0;};
+    if(M.hto){var h=M.hto.v;row(h>54?"bad":h>=50?"warn":"ok","Hematocrito",fv(h)+"%",(h>54?"Arriba de 54: la guía indica suspender hasta que baje, y eso lo decide tu médico.":h>=50?"Entre 50 y 54, para vigilar.":"Por debajo de 50.")+" Del "+fdy(M.hto.d)+".",fue("hto"));}
     if(ps)row(px?"bad":ps.v>3?"warn":"ok","PSA",fv(ps.v)+" ng/mL",(ps.v>4?"Arriba de 4, para consultar.":up>1.4?"Subió más de 1,4 en el año, para consultar.":ps.v>3?"Arriba de 3: con riesgo alto, la guía pide consultar.":"No pasa de 3.")+(up!==null&&up!==0?" Cambió "+(up>0?"+":"−")+fv(Math.abs(up))+" en el año.":"")+" Del "+fdy(ps.d)+".");
     if(M.hdl){var hl=cfg.prof.sex==="f"?50:40;row(M.hdl.v<hl?"warn":"ok","Colesterol HDL",fv(M.hdl.v)+" mg/dL",(M.hdl.v<hl?"Por debajo de "+hl+".":hl+" o más.")+" Del "+fdy(M.hdl.d)+".");}else fa.push("perfil lipídico");
-    var bp=S.bp[S.bp.length-1];if(bp){var c=bpClass(bp.s,bp.di);row(c[0],"Presión arterial",bp.s+"/"+bp.di,c[1].replace(/([^.])$/,"$1.")+" Del "+fdy(bp.d)+".");}else fa.push("presión arterial");
-    if(M.tt)row("info","Testosterona total",fv(M.tt.v)+" ng/dL","Sirve si te la sacaste a mitad de camino entre dos aplicaciones. Del "+fdy(M.tt.d)+".");else fa.push("testosterona total");
+    var bp=S.bp[S.bp.length-1];if(bp){var c=bpClass(bp.s,bp.di);row(c[0],"Presión arterial",bp.s+"/"+bp.di,c[1].replace(/([^.])$/,"$1.")+" Del "+fdy(bp.d)+".",c[1]==="Baja");}else fa.push("presión arterial");
+    if(M.tt)row("info","Testosterona total",fv(M.tt.v)+" ng/dL","Sirve si te la sacaste a mitad de camino entre dos aplicaciones. Del "+fdy(M.tt.d)+".",fue("tt"));else fa.push("testosterona total");
     /* El PSA se pide según la edad que dice la guía, no a todos */
     var pt="";if(!ps&&cfg.prof.sex!=="f"){if(ed>=55&&ed<=69)fa.unshift("PSA");else if(!ed||ed>=40&&ed<55)pt=" El PSA, la guía lo pide "+(ed?"a tu edad":"de 55 a 69 años, o desde los 40,")+" solo si hay riesgo: antecedentes familiares o ascendencia africana.".replace(ed?"":" solo","");}
-    var ul=$("trt-sem"),OR=["bad","warn","ok","info"];ul.textContent="";F0.sort(function(a,b){return OR.indexOf(a[0])-OR.indexOf(b[0]);}).forEach(function(x){var li=el("li",null,x[0]);li.appendChild(el("b",x[1]));li.appendChild(el("span",x[2],"tc-v"));li.appendChild(el("span",x[3],"tc-e"));ul.appendChild(li);});
+    /* v32.85: lo que hay que vigilar o consultar queda siempre a la vista; el resto, plegado */
+    var ul=$("trt-sem"),us=$("trt-sem2"),no=0,OR=["bad","warn","ok","info"];ul.textContent=us.textContent="";F0.sort(function(a,b){return OR.indexOf(a[0])-OR.indexOf(b[0]);}).forEach(function(x){var li=el("li",null,x[0]);li.appendChild(el("b",x[1]));li.appendChild(el("span",x[2],"tc-v"));li.appendChild(el("span",x[3],"tc-e"));if(x[4]||OR.indexOf(x[0])<2)ul.appendChild(li);else{no++;us.appendChild(li);}});
+    ul.hidden=!ul.children.length;us.hidden=!no;var to=no===F0.length?["Tu valor","Tus "+no+" valores"]:["Otro valor","Otros "+no+" valores"];
+    $("trt-mas-s").textContent=(no?to[no>1?1:0]+(M.hto?", evolución":""):M.hto?"Evolución":"Qué pedir")+" y guía";
     var fp=$("trt-falta"),off=!cfg.mods.labs||!cfg.mods.bp;fp.textContent=(fa.length?"Te falta cargar: "+fa.join(", ").replace(/, ([^,]*)$/," y $1")+"."+(off?" Si no ves dónde, activalos en Más.":""):"")+pt;fp.hidden=!fp.textContent;$("trt-carga").hidden=!cfg.mods.labs;
     /* v32.56: la lista es la del próximo control, según la edad y lo ya cargado. Fuera de rango solo sugiere preguntar si se repite */
     var ul2=$("trt-labs"),yy=function(a){return a.join(", ").replace(/, ([^,]*)$/," y $1");},ult=function(m){return m?"El último, "+fv(m.v)+(m.def[2]==="%"?"%":" "+m.def[2])+", es del "+fdy(m.d)+".":"Todavía no cargaste ninguno.";},pn=["hematocrito (hemograma)","testosterona total"],pp=function(n,t){var li=el("li");li.appendChild(el("b",n));li.appendChild(el("span",t));ul2.appendChild(li);};
@@ -8920,9 +8938,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function trPon(d,h){if(S.trt.indexOf(d)>=0)return false;if(!h&&d===today()&&trEn(d).h)h=trAhora();if(!trSet(d,h))return false;toast("Anoté la "+(d===today()?"de hoy":"del "+fdy(d))+(h?" a las "+trHv(h):"")+".",{undo:function(){S.trt=S.trt.filter(function(x){return x!==d;});trHpon(d,"");saveSalud();trSync();}});return true;}
   function trBorra(d){var h=trHr(d);if(!trashCabe("trt",{d:d,h:h}))return;S.trt=S.trt.filter(function(y){return y!==d;});trHpon(d,"");var tid=trashPut("trt",d,h?{d:d,h:h}:{d:d},"del "+fd(d));saveSalud();trSync();toast("Borraste la "+(d===today()?"de hoy":"del "+fdy(d))+". Va a estar 30 días en la papelera.",{undo:function(){trashRestore(tid);}});}
   $("trt-hoy").addEventListener("click",function(){if(trPon(today()))smFoco("med-con");});
+  function trOtro(v){$("trt-otro").hidden=!v;$("trt-otro-s").setAttribute("aria-expanded",v?"true":"false");}
+  $("trt-otro-s").addEventListener("click",function(){trOtro($("trt-otro").hidden);});
   $("trt-undo").addEventListener("click",function(){trBorra(today());smFoco("med-con");});
   $("trt-f-ok").addEventListener("click",function(){var d=$("trt-f").value,ph=!!trEn(today()).h,h=ph?$("trt-h").value:"",ya=S.trt.indexOf(d)>=0,m=!DKEY.test(d)?"Elegí la fecha.":d>today()?"La fecha no puede ser futura.":ya&&!ph?"Esa fecha ya está anotada.":"",mh=m||!ph?"":!TRH.test(h)?"Poné a qué hora fue.":trMs(d,h)>Date.now()?"La hora no puede ser futura.":ya&&trHr(d)===h?"Ya está anotada a esa hora.":"";if(m||mh){falta("trt-err",m?"trt-f":"trt-h",m||mh);return;}bien("trt-err");
-    $("trt-f").value="";$("trt-h").value="";$("trt-otro").open=false;
+    $("trt-f").value="";$("trt-h").value="";trOtro(false);
     if(ya){var an=trHr(d);trHpon(d,h);saveSalud();trSync();toast("La del "+fdy(d)+" fue a las "+h+".",{undo:function(){if(S.trt.indexOf(d)>=0){trHpon(d,an);saveSalud();trSync();}}});}else trPon(d,h);smFoco("med-con");});
   [1,2,3,4,5,6,0].forEach(function(v){var l=el("label"),c=el("input");c.type="checkbox";c.value=String(v);c.id="te-w"+v;l.appendChild(c);l.appendChild(el("span",cap1(DIA[v])));$("te-w").appendChild(l);});
   $("te-cam").addEventListener("click",function(){teAbre(-1);});$("te-m").addEventListener("change",teModo);$("te-h").addEventListener("input",teDias);
@@ -9246,7 +9266,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.84";
+  var APPV="32.85";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9537,7 +9557,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   $("snap-card").addEventListener("toggle",function(){if($("snap-card").open)renderSnap();});
 
   /* Privacidad visual */
-  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","trt-falta","trt-labs","trt-labs-m","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
+  var SENS=["dash","gs-bp","ch-peso","td-real","td-est","med-con","med-que","med-tira","te-list","trt-apps","trt-c-next","trt-c-next-sub","trt-sem","trt-sem2","med-pun","trt-falta","trt-labs","trt-labs-m","ch-med","is-con","is-dif","is-que","isak-pl","soma-w","bc-con","bc-que","bc-out","bc-in","bp-list","ch-bp","bp-con","bp-que","w-con","w-que","ch-w","w-list","ch-hto","obs-list","p-semanas","res-txt","rep-q","rep-doc"];
   function markSens(){SENS.forEach(function(id){var e=$(id);if(!e)return;var t=e.tagName==="TBODY"?(e.closest(".tbl")||e):e;t.classList.add("sens");});
     ["labs-card","isak-card","bc-card"].forEach(function(id){var c=$(id);if(c)c.querySelectorAll(".tbl,.big,.log,.chbox").forEach(function(x){x.classList.add("sens");});});}
   var IDLE={t:null,last:Date.now()};
@@ -11218,9 +11238,11 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   var LVL={A:"metaanálisis o guía",B:"estudios o textos de referencia",C:"criterio práctico"};
   function cardOf(sel){if(sel.indexOf("t:")===0){var t=sel.slice(2),hit=null;document.querySelectorAll(".view .card").forEach(function(c){if(hit)return;var h=c.querySelector(":scope > h2, :scope > summary");if(h&&txt0(h)===t)hit=c;});return hit;}
     var e=$(sel.slice(1));return e?(e.classList.contains("card")?e:e.closest(".card")):null;}
-  function buildHowto(){HOWTO.forEach(function(h){var c=cardOf(h[0]);if(!c||c.querySelector(":scope > .howto,#fd-own-d > .howto"))return;var d=el("details",null,"howto"),sm=el("summary","Cómo sacarle provecho");d.appendChild(sm);
+  /* En estas tarjetas la guía va dentro del desplegable que ya tienen */
+  var HOWIN={"fd-card":"fd-own-d","peso-card":"peso-mas"};
+  function buildHowto(){HOWTO.forEach(function(h){var c=cardOf(h[0]),w=c&&($(HOWIN[c.id]||"")||c);if(!w||w.querySelector(":scope > .howto"))return;var d=el("details",null,"howto"),sm=el("summary","Cómo sacarle provecho");d.appendChild(sm);
     var ul=el("ul");h[1].forEach(function(t){ul.appendChild(el("li",t));});d.appendChild(ul);
-    var p=el("p",null,"hw-why");p.appendChild(el("b","Por qué. "));p.appendChild(document.createTextNode(h[2]+" "));p.appendChild(el("span","Nivel "+h[3]+": "+LVL[h[3]]+".","ac"));d.appendChild(p);(c.id==="fd-card"?$("fd-own-d"):c).appendChild(d);});}
+    var p=el("p",null,"hw-why");p.appendChild(el("b","Por qué. "));p.appendChild(document.createTextNode(h[2]+" "));p.appendChild(el("span","Nivel "+h[3]+": "+LVL[h[3]]+".","ac"));d.appendChild(p);w.appendChild(d);});}
 
   /* ---------- 32.19: a qué hora conviene entrenar según el pronóstico (Open-Meteo) ----------
      Apagado hasta que se elige una ciudad. La zona y el pronóstico quedan en este teléfono: no van a la copia ni a la cuenta. */
@@ -11319,7 +11341,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
     ["Somatotipo: somatocarta y cambio entre evaluaciones","is-det","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
     ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","is-det","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
-    ["Corregir comidas, peso, sueño, pasos o agua de otro día","rd-card","nutricion","ayer dia anterior pasado olvide corregir editar completar fecha"],["Otros deportes: anotar y ver cuánto hiciste de cada uno","dp-card","entreno","deporte futbol bolsa boxeo correr natacion tenis padel yoga sesiones minutos esfuerzo total"],["Corregir la bici, la bolsa u otro deporte de otro día","rd-mv-t","nutricion","ayer dia anterior pasado olvide corregir editar minutos kilometros salida cardio esfuerzo"],["Sumar un ejercicio extra solo por hoy","xt-d","entreno","agregar abdominales suelto descanso adicional otro ejercicio"],["Dejar fijo en la rutina un cambio de hoy","g-titulo","entreno","pasar guardar permanente reemplazo extra orden siempre"],["Unir dos ejercicios repetidos del historial","rec-card","entreno","mismo ejercicio nombre distinto juntar fusionar duplicado renombrar"],["Cambiar el orden de los ejercicios solo por hoy","g-titulo","entreno","mover subir bajar dejar para el final despues maquina ocupada reordenar"],["Cambiar un ejercicio solo por hoy","g-titulo","entreno","maquina ocupada reemplazar sustituir otro ejercicio equipo alternativa"],["Corregir el entreno de otro día","re-card","entreno","ayer dia anterior pasado olvide corregir editar kilos repeticiones rir fecha"],["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT y medicación: cada cuántos días y aviso","med-esq","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y constancia de las últimas semanas","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","peso-card","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
+    ["Corregir comidas, peso, sueño, pasos o agua de otro día","rd-card","nutricion","ayer dia anterior pasado olvide corregir editar completar fecha"],["Otros deportes: anotar y ver cuánto hiciste de cada uno","dp-card","entreno","deporte futbol bolsa boxeo correr natacion tenis padel yoga sesiones minutos esfuerzo total"],["Corregir la bici, la bolsa u otro deporte de otro día","rd-mv-t","nutricion","ayer dia anterior pasado olvide corregir editar minutos kilometros salida cardio esfuerzo"],["Sumar un ejercicio extra solo por hoy","xt-d","entreno","agregar abdominales suelto descanso adicional otro ejercicio"],["Dejar fijo en la rutina un cambio de hoy","g-titulo","entreno","pasar guardar permanente reemplazo extra orden siempre"],["Unir dos ejercicios repetidos del historial","rec-card","entreno","mismo ejercicio nombre distinto juntar fusionar duplicado renombrar"],["Cambiar el orden de los ejercicios solo por hoy","g-titulo","entreno","mover subir bajar dejar para el final despues maquina ocupada reordenar"],["Cambiar un ejercicio solo por hoy","g-titulo","entreno","maquina ocupada reemplazar sustituir otro ejercicio equipo alternativa"],["Corregir el entreno de otro día","re-card","entreno","ayer dia anterior pasado olvide corregir editar kilos repeticiones rir fecha"],["Acerca de: versión y espacio usado","ab-card","mas","version almacenamiento espacio info"],["Usar la app sin conexión: qué está guardado en el teléfono","off-card","mas","sin conexion offline sin internet modo avion lectores pdf fotos guardar descargar"],["Instalar la app en el teléfono o la computadora","pwa-card","mas","instalar aplicacion pantalla de inicio pwa sin conexion offline"],["Cargar análisis: pegar el informe o leer una captura","lp-box","salud","analisis laboratorio resultados pegar informe captura foto valores sangre hemograma ionograma hepatograma"],["Entrenos de bolsa","bx-card","entreno","bolsa saco boxeo rounds combinaciones golpes guantes programa técnica profe vendas"],["Salidas con el reloj","bw-card","entreno","reloj foto garmin strava salida bici comparar pulso velocidad archivo gpx tcx exportar actividad"],["Subir archivos","up-card","mas","subir archivo foto pdf dieta plan medidas cargar importar reconocer documento"],["Tus récords","rec-card","entreno","récord record marca máximo 1rm mejor serie"],["Entrenos de bici","bs-card","entreno","bici bicicleta ciclismo entreno intervalos zona 2 rodillo fondo"],["Preparar una salida en bici","bs-ev-box","entreno","salida bici fecha preparar plan descarga km evento"],["Calculadora de discos","pl-card","entreno","discos barra cargar kilos por lado calculadora placas"],["Intentos para competir","att-card","entreno","competencia intentos apertura primer segundo tercer intento torneo"],["Ocultar el plan del nutricionista","plan-hide","nutricion","plan nutricionista ocultar no sigo el plan dieta"],["Mostrar el plan del nutricionista","plan-show","nutricion","plan nutricionista mostrar volver al plan dieta"],["Completar el día con lo que solés comer","hb-card","hoy","habitos comidas habituales lo que como aprender sugerir completar dia repetir frecuentes no sigo el plan"],["Combinar rutinas para entrenar 6 días","cb-card","entreno","combinar mezclar juntar rutinas programas 6 dias semana armar"],["Rutinas para boxeo: fuerza, potencia y rounds","lib-card","entreno","boxeo box golpe pegar mas fuerte rounds bolsa sparring combate potencia"],["TRT y medicación: cada cuántos días y aviso","med-esq","salud","trt testosterona aplicacion inyeccion aviso recordatorio notificacion calendario cada cuantos dias"],["Salvar el día: cómo cerrar las calorías y la proteína que faltan","sv-open","hoy","salvar dia noche faltan calorias proteina me pase revertir cerrar el dia cena"],["Kepi, hummus y comidas árabes, del norte y caseras","zn-card","nutricion","alfajor maicena medialuna factura panaderia pan galletitas pepsi levite aquarius gatorade speed monster cindor gaseosa coca cola sprite fanta 7up manaos paso de los toros sin azucar light zero kepi kepe hummus falafel niños envueltos tabule lajmayin fatay empanada salteña locro carbonada cabrito milanesa ñoquis puchero fernet cerveza mcdonalds mostaza"],["Accesos rápidos de Mi día","qk-card","mas","atajos botones inicio personalizar accesos rapidos"],["Evolución del peso: promedio, esperado y semanas","peso-card","salud","peso balanza promedio tendencia grafico"],["Racha y constancia de las últimas semanas","s-racha","nutricion","racha cumplido constancia dias seguidos historial"],["Tendencias y análisis: entrenamiento, nutrición, cuerpo y salud","tendencias","salud","analisis tendencias graficos estadisticas evolucion progreso resumen"],["Exportar solo una parte de mis datos","dt-parts","mas","exportar parcial seleccionar copia"],["Mapa del cuerpo: series de la semana y recuperación","bm-card","entreno","mapa cuerpo musculos musculo recuperacion recuperado series semana volumen fatiga descanso dibujo"],["Fecha estimada para llegar a la meta de peso","p-ritmo","salud","fecha meta peso cuando llego llegar estimacion estimada proyeccion tendencia objetivo"]];
   var CMD={items:[],sel:0,ret:null};
   function nrm(t){return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");}
   function shown(node,stop){for(var p=node;p&&p!==stop;p=p.parentNode){if(p.nodeType===1&&(p.hidden||getComputedStyle(p).display==="none"))return false;}return true;}
