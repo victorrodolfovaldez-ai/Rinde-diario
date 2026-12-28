@@ -1551,7 +1551,7 @@ h2.sect{font-family:var(--display);font-size:20px;color:var(--fg)}
 .grp-b{padding-top:4px;padding-bottom:16px}
 @media (forced-colors:active){.cu-g i{background:GrayText}.cu-g i.ok{background:CanvasText;forced-color-adjust:none}.cu-g i.sin{border-color:CanvasText}}
 /* Primer uso (32.8) */
-.primero #hoy-hero,.primero #hoy-res>:not(.hoy-ag),.primero #dia-act,.primero #ahora,.primero .fr-card,.primero #dash-card,.primero #lk-hoy,.primero #hb-card{display:none!important}
+.primero #hoy-hero,.primero #hoy-res,.primero #dia-act,.primero #ahora,.primero .fr-card,.primero #dash-card,.primero #lk-hoy,.primero #hb-card{display:none!important}
 .hero.pu{min-height:0;padding:20px 16px 16px}.pu[hidden],.pu-m[hidden]{display:none}
 .pu h2:focus{outline:none}
 .pu-bar{position:relative;display:flex;align-items:center;gap:5px;height:84px;margin:10px -16px 14px;padding-left:52px}
@@ -1930,6 +1930,12 @@ details.more:not([open])+details.more{margin-top:-10px}
 .ex-ed.fl::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 #g-lista .ex:not(.fold):not(.esp)>.ex-ed{grid-column:1/-1;justify-self:end;position:relative;margin-top:-44px}#g-lista .ex:not(.fold):not(.esp)>.mas[open]+.ex-ed{margin-top:0}
 #g-lista .ex.fold>label{cursor:pointer}
+/* v32.88: lo de todos los días, con menos vueltas */
+.card.hoy-ag{padding:9px 10px 9px 16px}.card.hoy-ag.lista{display:none}.hoy-ag .ag-row{padding:0;gap:8px}.hoy-ag .ag-m{order:0}.hoy-ag .ag-mid{flex:1 1 112px;font-size:15px}.hoy-ag .ag-row button{padding-inline:11px}
+.ph-c .sm-f:has(#ph-sf:not([hidden]))>.primary,.ph-c .sm-f>.err{grid-column:1/-1}
+.qa-bar{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:12px;margin:8px -16px 0;padding:10px 16px;background:var(--surface);border-top:1px solid var(--line)}.qa-bar[hidden]{display:none}.qa-bar>span{flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--muted)}.qa-bar>span>*{display:block}.qa-bar b{font-size:17px;color:var(--fg)}.qa-bar .primary{width:auto;margin:0;min-height:50px;padding-inline:20px;flex:none}
+@media (max-width:959px){.qa-bar{bottom:calc(64px + env(safe-area-inset-bottom,0px))}body.rt-on .qa-bar{bottom:calc(142px + env(safe-area-inset-bottom,0px))}body.typing .qa-bar{bottom:0}body:has(#v-nutricion:not([hidden]) #qa-bar:not([hidden])) .toasts{bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:350px){.hoy-ag .ag-mid{flex-basis:100%;order:-1}.hoy-ag .ag-row button{flex:1}.qa-bar .primary{padding-inline:14px}}
 /* v32.87: «Más» más corta */
 .qk-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px}.qk-l .toggle{margin:0;min-height:46px}
 #guia>summary{min-height:44px;margin-block:-8px;display:flex;align-items:center}#off-list li>b{font-size:14px;font-weight:500;text-align:right}
@@ -2036,11 +2042,14 @@ details.more:not([open])+details.more{margin-top:-10px}
       <button type="button" data-q="entreno"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>Entrenar</span></button>
       <button type="button" data-q="recetas"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5M9 8h6"/></svg><span>Recetas</span></button>
     </nav>
-<section class="card ph-c" id="ph" aria-label="Tu peso de hoy" hidden>
-      <div class="sm-f"><div class="field"><label for="ph-kg">Tu peso en ayunas, kg</label><input type="text" id="ph-kg" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="ph-u ph-err"></div><button class="primary" type="button" id="ph-ok">Anotar</button></div>
+<section class="card ph-c" id="ph" aria-label="Tu peso y tu sueño de hoy" hidden>
+      <div class="sm-f"><div class="field"><label for="ph-kg">Peso en ayunas, kg</label><input type="text" id="ph-kg" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="ph-u ph-err"></div><div class="field" id="ph-sf"><label for="ph-s">Horas que dormiste</label><input type="text" id="ph-s" inputmode="decimal" autocomplete="off" maxlength="8"></div><button class="primary" type="button" id="ph-ok">Anotar</button></div>
       <p class="err" id="ph-err" role="alert" hidden></p>
       <div class="ph-p"><p class="note sens" id="ph-u"></p><button class="mini" type="button" id="ph-no">Hoy no me pesé</button></div>
     </section>
+<div class="card hoy-ag" id="hoy-ag" role="group" aria-label="Agua de hoy">
+      <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span class="ag-l">Agua: <span id="ag-txt" aria-live="polite">0 ml</span></span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
+</div>
 <div class="tip warn tr-tip" id="tr-tip" hidden><span id="tr-tip-t" class="sens"></span><button class="chip" type="button" id="tr-tip-ok">Ya me la apliqué</button></div>
 <div class="tip warn tr-tip cp-tip" id="cp-tip" hidden><span id="cp-t"></span><div class="cp-b"><button class="chip" type="button" id="cp-go">Descargar una copia</button><button class="mini" type="button" id="cp-no">Más tarde</button></div><p id="cp-msg" role="status" hidden></p><p id="cp-err" role="alert" hidden></p><textarea id="cp-txt" rows="4" readonly aria-label="Texto de la copia" hidden></textarea></div>
 <p class="tip bad" id="lab-alert" hidden></p>
@@ -2057,10 +2066,6 @@ details.more:not([open])+details.more{margin-top:-10px}
       <div><span class="label">Carbohidratos</span><span class="mv" id="l-c">–</span><div class="bar" aria-hidden="true"><i id="l-c-bar"></i></div></div>
       <div><span class="label">Grasa</span><span class="mv" id="l-f">–</span><div class="bar" aria-hidden="true"><i id="l-f-bar"></i></div></div>
     </div>
-<div class="hoy-ag" id="hoy-ag" role="group" aria-label="Agua de hoy">
-      <label class="toggle" for="agua"><span id="agua-t">Tomé 3 litros de agua</span><input type="checkbox" id="agua"></label>
-      <div class="ag-row"><button type="button" class="ghost ag-m" id="ag-menos" aria-label="Quitar un vaso de agua (250 ml)">−</button><div class="ag-mid"><span id="ag-txt" aria-live="polite">0 ml</span><div class="ag-bar" aria-hidden="true"><i id="ag-fill"></i></div></div><button type="button" class="chip" id="ag-vaso" aria-label="Sumar un vaso de agua (250 ml)">+ Vaso</button><button type="button" class="chip" id="ag-bot" aria-label="Sumar 500 ml de agua (una botella)">+ 500 ml</button></div>
-</div>
 <p class="hoy-cons" id="hoy-cons"><span id="hoy-cons-t"></span> <a href="#nutricion" data-go="reg-card">Ver lo anotado</a></p>
 <details class="more"><summary>Ver detalle del día</summary><p class="note adv" id="l-mac-note" hidden></p><p class="note adv" id="l-pdist" hidden></p><div class="chbox" id="ch-kcal"></div></details>
     </div>
@@ -2097,14 +2102,15 @@ details.more:not([open])+details.more{margin-top:-10px}
 <div class="hoy-side">
 <div class="card">
       <h2>Hábitos de hoy</h2>
+      <label class="toggle" for="agua"><span id="agua-t">Tomé 3 litros de agua</span><input type="checkbox" id="agua"></label>
       <label class="toggle" for="pasos"><span id="pasos-label">Hice mis pasos</span><input type="checkbox" id="pasos"></label>
       <label class="toggle" for="supl" id="supl-l">Tomé creatina y suplementos<input type="checkbox" id="supl"></label>
       <div class="sp-hoy" id="sp-hoy" hidden></div>
       <p class="note" id="sp-hint" hidden><a href="#salud" data-go="sp-card">Elegir mis suplementos</a></p>
       <details class="more" id="hb-mas" open><summary id="hb-mas-s">Sueño y peso</summary>
       <div class="grid2">
-        <div class="field"><label for="sueno">Horas que dormiste anoche</label><input type="number" id="sueno" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7"></div>
-        <div class="field"><label for="peso">Peso en ayunas, kg</label><input type="number" id="peso" inputmode="decimal" step="0.1" min="30" max="300"></div>
+        <div class="field"><label for="sueno">Horas que dormiste anoche</label><input type="text" id="sueno" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="7"></div>
+        <div class="field"><label for="peso">Peso en ayunas, kg</label><input type="text" id="peso" inputmode="decimal" autocomplete="off" maxlength="12"></div>
       </div>
       <div class="field adv"><label for="fc">Pulso al despertar, latidos por minuto (opcional)</label><input type="number" id="fc" inputmode="numeric" min="30" max="130"></div>
       <button class="mini" type="button" id="hb-otro">Corregir otro día</button>
@@ -2645,7 +2651,8 @@ details.more:not([open])+details.more{margin-top:-10px}
         <p class="note" id="qa-st" aria-live="polite"></p>
         <img class="qa-img" id="qa-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Foto que cargaste" hidden>
         <div class="qa-res" id="qa-res"></div>
-        <div class="lib-btns" id="qa-act" hidden><button class="primary" type="button" id="qa-add">Agregar a hoy</button><button class="ghost" type="button" id="qa-ai" hidden>Que lo interprete Claude</button><button class="ghost" type="button" id="qa-clr">Borrar</button></div>
+        <div class="qa-bar" id="qa-bar" hidden><span id="qa-sum" aria-hidden="true"></span><button class="primary" type="button" id="qa-add">Agregar a hoy</button></div>
+        <div class="lib-btns" id="qa-act" hidden><button class="ghost" type="button" id="qa-ai" hidden>Que lo interprete Claude</button><button class="ghost" type="button" id="qa-clr">Borrar</button></div>
       </div>
       <div id="qa-atajos">
         <div id="qa-freq-w" hidden><span class="label" id="qa-freq-l">Lo que más anotás</span><div class="qa-freq" id="qa-freq"></div></div>
@@ -4217,6 +4224,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function faltaVer(e){var f=e._f;if(!f||e.hidden)return;var v=window.visualViewport,h=v?v.height+v.offsetTop:innerHeight,kb=h<innerHeight-120,c=f.closest("fieldset,.field")||f,a=c.getBoundingClientRect().top-(kb?12:80),b=e.getBoundingClientRect().bottom-(h-(kb?12:96));if(b<=0&&a>=0)return;window.scrollBy({top:b>0?Math.min(b+(kb?0:60),a):a,behavior:"instant"});}
   if(window.visualViewport)visualViewport.addEventListener("resize",function(){var f=document.activeElement;if(f&&f.getAttribute("aria-invalid")==="true")document.querySelectorAll("p.err:not([hidden])").forEach(function(e){if(e._f===f)requestAnimationFrame(function(){faltaVer(e);});});});
   function num(id){return parseFloat(String($(id).value).replace(",","."));}
+  function numTx(v){return typeof v==="number"?String(v).replace(".",","):"";}
   function clone(o){return JSON.parse(JSON.stringify(o));}
   /* v32.61: «Deshacer» sin perder lo que vino después.
      vuelve: para lo que se reemplaza entero. Se llama con el cambio ya hecho; si al deshacer había algo más nuevo, avisa y ofrece recuperarlo.
@@ -5018,7 +5026,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     $("pasos-label").textContent=t.steps?"Hice "+fmt(t.steps)+" pasos o más":"Pasos (hoy no cuentan para cumplir)";
     $("agua-t").textContent="Tomé "+aguaTxt()+" de agua";
     hbMasTxt(d);if(d&&!d.agua)$("hoy-ag").classList.remove("lista");$("pasos").checked=!!(d&&d.steps);$("agua").checked=!!(d&&d.agua);aguaRow(d);$("supl").checked=!!(d&&d.supl);
-    setIf("peso",d&&typeof d.peso==="number"?d.peso:"");setIf("sueno",d&&typeof d.sueno==="number"?d.sueno:"");setIf("fc",d&&typeof d.fc==="number"?d.fc:"");
+    setIf("peso",d?numTx(d.peso):"");setIf("sueno",d?numTx(d.sueno):"");setIf("fc",d&&typeof d.fc==="number"?d.fc:"");
     safe(renderPH);if(dd&&!$("peso").value)$("peso").placeholder=dec(cfg.prof.w0);
 
     var rch=streak();$("s-racha").textContent=rch?"Llevás "+rch+(rch===1?" día cumplido.":" días seguidos cumplidos."):"Hoy no hay una racha en curso.";
@@ -8800,27 +8808,50 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   document.addEventListener("change",function(ev){var e=ev.target,r=rngOf(e);if(!r)return;var raw=e.value.trim(),bad=e.validity&&e.validity.badInput;if(!raw&&!bad)return;
     var v=parseFloat(raw.replace(",","."));if(!bad&&v>=r[1]&&v<=r[2]){e._prev=e.value;return;}
     ev.stopPropagation();e.value=e._prev||"";toast((bad?"Eso no es un número. ":"")+r[3]+". No lo cambié.",{err:true});},true);
+  /* v32.88: peso y sueño escritos a mano: coma o punto, con o sin la unidad. NaN si no se entiende */
+  function leeNum(id,un){var t=$(id).value.trim().replace(un,"").replace(",",".").trim();return !t?null:/^\d{1,3}(\.\d*)?$/.test(t)?+t:NaN;}
+  function leeKg(id){var v=leeNum(id,/(kg|kilos?)\.?$/i);return v===null||v>=30&&v<=300?v:NaN;}
+  function leeHs(id){var v=leeNum(id,/(hs?|horas?)\.?$/i);return v===null||v>=0&&v<=16?v:NaN;}
   $("peso").addEventListener("change",function(){var r=rec(),prev=typeof r.peso==="number"?r.peso:null;
     /* vacío borra; fuera de rango avisa y deja el valor anterior (antes se borraba sin aviso) */
     if(!$("peso").value.trim()){r.peso=null;save();return;}
-    var p=num("peso");if(!(p>=30&&p<=300)){$("peso").value=prev!==null?String(prev):"";toast("El peso tiene que estar entre 30 y 300 kg. No lo cambié.",{err:true});return;}
+    var p=leeKg("peso");if(!(p>=30)){$("peso").value=numTx(prev);toast("El peso tiene que estar entre 30 y 300 kg. No lo cambié.",{err:true});return;}
     pesoPon(p);});
   /* si: avisa siempre; si no, solo cuando el número se aparta mucho del promedio */
-  function pesoPon(p,si){var k=today(),r=rec(),prev=typeof r.peso==="number"?r.peso:null,a=wavg(shift(k,-1),7),lejos;r.peso=Math.round(p*10)/10;lejos=a.n>=3&&Math.abs(r.peso-a.v)>=4;save();
-    if(lejos||si)toast("Anoté "+dec(r.peso,1)+" kg"+(lejos?": "+dec(Math.abs(r.peso-a.v),1)+" kg "+(r.peso>a.v?"más":"menos")+" que tu promedio de la semana. Si fue un error al tipear, deshacelo.":" de peso."),{ms:lejos?10000:8000,undo:function(){recOf(k).peso=prev;saveDay(k);}});}
+  function pesoPon(p,si,su){var k=today(),r=rec(),prev=typeof r.peso==="number"?r.peso:null,a=wavg(shift(k,-1),7),lejos;r.peso=Math.round(p*10)/10;lejos=a.n>=3&&Math.abs(r.peso-a.v)>=4;save();
+    if(lejos||si)toast("Anoté "+dec(r.peso,1)+" kg"+(su?" y "+dec0(r.sueno)+" h de sueño":"")+(lejos?": "+(su?"el peso es ":"")+dec(Math.abs(r.peso-a.v),1)+" kg "+(r.peso>a.v?"más":"menos")+" que tu promedio de la semana. Si fue un error al tipear, deshacelo.":su?".":" de peso."),{ms:lejos?10000:8000,undo:function(){var o=recOf(k);o.peso=prev;if(su)o.sueno=su.prev;saveDay(k);}});}
   /* v32.64: el peso arriba en «Mi día» hasta que se anota o se dice que hoy no. «Hoy no» queda solo en este teléfono */
   var PHK="rendicion-peso-hoy-no";
-  function renderPH(){var c=$("ph"),k=today(),d=days[k],no="";try{no=localStorage.getItem(PHK);}catch(e){}c.hidden=!(cfg.setup&&D())||!!(d&&typeof d.peso==="number")||no===k;if(c.hidden)return;
+  /* Lo que la tarjeta guardó sola al salir de la app: sigue abierta para terminar de cargarla */
+  var PHA=null;
+  function renderPH(){var c=$("ph"),k=today(),d=days[k],no="";try{no=localStorage.getItem(PHK);}catch(e){}if(PHA&&PHA.k!==k)PHA=null;c.hidden=!(cfg.setup&&D())||!PHA&&!!(d&&typeof d.peso==="number")||no===k;if(c.hidden)return;
+    var hs=!PHA&&!!(d&&typeof d.sueno==="number");if(hs)$("ph-s").value="";$("ph-sf").hidden=hs;
     var u=Object.keys(days).filter(function(x){return x<k&&days[x]&&typeof days[x].peso==="number";}).sort().pop();$("ph-u").textContent=u?"El último: "+dec(days[u].peso,1)+" kg, "+(u===shift(k,-1)?"ayer":"el "+fd(u))+".":"Al levantarte, después de ir al baño y antes de desayunar.";}
-  function phFin(){$("ph-kg").value="";bien("ph-err");var h=$("hoy-hero");h.tabIndex=-1;h.focus({preventScroll:true});}
-  $("ph-ok").addEventListener("click",function(){var t=$("ph-kg").value.trim().replace(/\s*(kg|kilos?)\.?$/i,"").replace(",","."),p=/^\d{1,3}(\.\d+)?$/.test(t)?+t:NaN;
-    if(!(p>=30&&p<=300)){falta("ph-err","ph-kg",t?"Revisá el peso: va de 30 a 300 kg. Por ejemplo: 82,5.":"Escribí tu peso. Por ejemplo: 82,5.");return;}phFin();pesoPon(p,true);});
-  $("ph-kg").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("ph-ok").click();}});
-  $("ph-no").addEventListener("click",function(){var k=today();try{localStorage.setItem(PHK,k);}catch(e){}phFin();renderPH();toast("Listo, por hoy no lo muestro más arriba.",{undo:function(){try{localStorage.removeItem(PHK);}catch(e){}renderPH();}});});
+  function phFin(){PHA=null;$("ph-kg").value="";$("ph-s").value="";bien("ph-err");var h=$("hoy-hero");h.tabIndex=-1;h.focus({preventScroll:true});}
+  /* Vuelve a lo que había antes de que la tarjeta se guardara sola */
+  function phAntes(){if(!PHA)return;var r=recOf(PHA.k);r.peso=PHA.peso;r.sueno=PHA.sueno;PHA=null;}
+  $("ph-ok").addEventListener("click",function(){var p=leeKg("ph-kg"),s=$("ph-sf").hidden?null:leeHs("ph-s"),k=today(),r,prev;
+    if(p!==p||p===null&&s===null){falta("ph-err","ph-kg",p!==p?"Revisá el peso: va de 30 a 300 kg. Por ejemplo: 82,5.":"Escribí tu peso. Por ejemplo: 82,5.");return;}
+    if(s!==s){falta("ph-err","ph-s","Revisá las horas de sueño: van de 0 a 16. Por ejemplo: 7,5.");return;}
+    phAntes();r=rec();prev=typeof r.sueno==="number"?r.sueno:null;if(s!==null)r.sueno=Math.round(s*2)/2;phFin();
+    if(p!==null){pesoPon(p,true,s!==null?{prev:prev}:null);return;}
+    save();toast("Anoté "+dec0(r.sueno)+" h de sueño.",{undo:function(){recOf(k).sueno=prev;saveDay(k);}});});
+  $("ph-kg").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!$("ph-sf").hidden&&$("ph-kg").value.trim()&&!$("ph-s").value.trim())$("ph-s").focus();else $("ph-ok").click();}});
+  $("ph-s").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("ph-ok").click();}});
+  /* Salir de la app con el teclado abierto no dispara «change»: lo escrito se guarda igual, si ya es un valor posible. Un campo vacío no borra nada */
+  function guardaYa(){var a=document.activeElement,id=a&&a.id,r;
+    if(!$("ph").hidden){var p=leeKg("ph-kg"),s=$("ph-sf").hidden?null:leeHs("ph-s"),hp=p!==null&&p===p,hs=s!==null&&s===s;if(!hp&&!hs)return guardaCampo(id);
+      r=rec();if(!PHA)PHA={k:today(),peso:typeof r.peso==="number"?r.peso:null,sueno:typeof r.sueno==="number"?r.sueno:null};
+      if(hp)r.peso=Math.round(p*10)/10;if(hs)r.sueno=Math.round(s*2)/2;save();return;}
+    guardaCampo(id);}
+  function guardaCampo(id){var r,v;if(id==="peso"){v=leeKg(id);if(v>=30&&rec().peso!==Math.round(v*10)/10)pesoPon(v);}
+    else if(id==="sueno"){v=leeHs(id);r=rec();if(v!==null&&v>=0&&r.sueno!==Math.round(v*2)/2){r.sueno=Math.round(v*2)/2;save();}}}
+  document.addEventListener("visibilitychange",function(){if(document.hidden)guardaYa();});window.addEventListener("pagehide",guardaYa);
+  $("ph-no").addEventListener("click",function(){var k=today();try{localStorage.setItem(PHK,k);}catch(e){}if(PHA){phAntes();phFin();save();}else{phFin();renderPH();}toast("Listo, por hoy no lo muestro más arriba.",{undo:function(){try{localStorage.removeItem(PHK);}catch(e){}renderPH();}});});
   $("fc").addEventListener("change",function(){var r=rec();if(!$("fc").value.trim()){r.fc=null;save();return;}var v=parseInt($("fc").value,10);
     if(!(v>=30&&v<=130)){$("fc").value=typeof r.fc==="number"?String(r.fc):"";toast("El pulso al despertar va de 30 a 130 latidos por minuto. No lo cambié.",{err:true});return;}r.fc=v;save();});
   $("sueno").addEventListener("change",function(){var r=rec();if(!$("sueno").value.trim()){r.sueno=null;save();return;}
-    var v=num("sueno");if(!(v>=0&&v<=16)){$("sueno").value=typeof r.sueno==="number"?String(r.sueno):"";toast("Las horas de sueño van de 0 a 16. No las cambié.",{err:true});return;}
+    var v=leeHs("sueno");if(!(v>=0)){$("sueno").value=numTx(r.sueno);toast("Las horas de sueño van de 0 a 16. No las cambié.",{err:true});return;}
     r.sueno=Math.round(v*2)/2;save();});
   ["cv-palmas","cv-punos"].forEach(function(id){$(id).addEventListener("input",renderMedidas);});
   $("cv-add").addEventListener("click",function(){var r=plate();if(!r.pa&&!r.pu)return;var n=[];
@@ -9284,7 +9315,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.87";
+  var APPV="32.88";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -10365,6 +10396,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function qaPaso(it){return it.c.t==="r"?0.5:it.g>=300?50:it.g>=100?25:it.g>=30?10:5;}
   function qaTot(){var p=$("qa-tot");if(!p)return;if(!QA.items.length){p.hidden=true;return;}var t={k:0,p:0,c:0,f:0};QA.items.forEach(function(it){var m=qaMac(it);t.k+=m.k;t.p+=m.p;t.c+=m.c;t.f+=m.f;});
     var qk=qaDia(),s0=sum(days[qk]),mx=tgt(qk).max,kk=Math.round(s0.k+t.k),q=mx-kk;p.hidden=false;p.textContent="";
+    var qs=$("qa-sum");qs.textContent="";qs.appendChild(el("b",fmt(t.k)+" kcal"));qs.appendChild(el("span",dec0(t.p)+" g de proteína"));
     p.appendChild(el("b","Total: "+fmt(t.k)+" kcal · "+dec0(t.p)+" g de proteína"));p.appendChild(el("span",dec0(t.c)+" g de carbohidratos · "+dec0(t.f)+" g de grasa"));
     p.appendChild(el("span",(qk===today()?"Hoy":dayTxt(qk).replace(/^./,function(c){return c.toUpperCase();}))+" quedaría en "+fmt(kk)+(sinObj()?"":" de "+fmt(mx))+" kcal"+(sinObj()?".":q>0?": "+(qk===today()?"te quedan ":"faltan ")+fmt(q)+".":q<0?": "+fmt(-q)+" de más.":".")));
     p.appendChild(el("small","Los valores son en crudo; revisá las cantidades antes de agregar."));}
@@ -10387,12 +10419,12 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
       x.addEventListener("click",function(){var L=QA.items,A=L.slice();L.splice(ix,1);toast("Quité «"+(it.raw||it.c.n)+"».",{undo:function(){if(QA.items!==L){toast("Esa lista ya no está. Volvé a escribirlo.",{err:true});return;}mete(L,A,it);again("qa-g-"+L.indexOf(it));}});again(QA.items.length?"qa-x-"+Math.min(ix,QA.items.length-1):"qa-txt");});pinta();box.appendChild(row);});
     res.miss.forEach(function(mx){var p=el("p",null,"tip warn");p.appendChild(document.createTextNode("No reconocí «"+mx+"». "));var b=el("button","Buscarlo","mini");b.type="button";b.addEventListener("click",function(){$("qa-txt").value=qaQty(mx).rest||mx;fdSearch();$("qa-txt").focus();});p.appendChild(b);box.appendChild(p);});
     var pt=el("p",null,"tip qa-tot");pt.id="qa-tot";box.appendChild(pt);qaTot();
-    $("qa-act").hidden=!res.items.length&&!res.miss.length;$("qa-add").hidden=!res.items.length;$("qa-ai").hidden=!SAMPLE||!$("qa-txt").value.trim();}
+    $("qa-act").hidden=!res.items.length&&!res.miss.length;$("qa-bar").hidden=!res.items.length;$("qa-ai").hidden=!SAMPLE||!$("qa-txt").value.trim();}
   function qaMomDefault(){var h=horaDia();return h<5?"Colación":h<11?"Desayuno":h<15?"Almuerzo":h<19?"Merienda":"Cena";}
   $("qa-go").addEventListener("click",function(){var t=$("qa-txt").value.trim();if(!t){$("qa-st").textContent="Escribí qué comiste, por ejemplo «2 huevos y 1 pan francés».";$("qa-txt").focus();return;}
     fdOff();QA.img=null;$("qa-img").hidden=true;var r=qaParse(t);$("qa-st").textContent=r.items.length?"Revisá cada alimento: podés cambiarlo de la lista o corregir la cantidad.":!r.miss.length?"No hay nada para anotar.":"No reconocí nada."+(SAMPLE?" Probá «Que lo interprete Claude».":" Probá escribirlo distinto o buscar un solo alimento.");qaRender(r);});
   $("qa-txt").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("qa-go").click();}});
-  $("qa-clr").addEventListener("click",function(){$("qa-txt").value="";QA.items=[];QA.img=null;$("qa-img").hidden=true;$("qa-res").textContent="";$("qa-act").hidden=true;$("qa-st").textContent="";fdClose();});
+  $("qa-clr").addEventListener("click",function(){$("qa-txt").value="";QA.items=[];QA.img=null;$("qa-img").hidden=true;$("qa-res").textContent="";$("qa-act").hidden=$("qa-bar").hidden=true;$("qa-st").textContent="";fdClose();});
   function qaNm(it){return it.c.t==="r"?it.c.r.t+((it.por||1)!==1?" ×"+dec0(it.por):""):it.c.t==="o"?it.c.o.n+" "+fmt(it.g)+" g":it.c.t==="x"?it.c.n+(it.g?" "+fmt(it.g)+" g":""):FT[it.c.i][0]+" "+fmt(it.g)+" g";}
   $("qa-add").addEventListener("click",function(){if(!QA.items.length)return;var mom=$("qa-mom").value,qk=qaDia(),r=recOf(qk),ids=[];
     QA.items.forEach(function(it){var m=qaMac(it),nm=qaNm(it);
@@ -12229,7 +12261,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     medicacion:["Medicación",'<rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="m9.7 8.7 4.6 6.6"/>',"med-card"],
     compras:["Compras",'<path d="M3 4.5h2.2l2.3 10.5h10l2.2-7.5H6.4"/><circle cx="9" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>',"shop-sub"],
     buscar:["Buscar",'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',null]};
-  function qkGo(q){if(q==="buscar"){cmdOpen();return;}var t=$(QK[q][2]);if(!t)return;
+  function qkGo(q){if(q==="buscar"){cmdOpen();return;}
+    /* Entrenar: si hoy toca y falta algo, directo al paso a paso. La lista sigue en Entreno */
+    if(q==="entreno"&&!$("hoy-fx").hidden&&!$("hoy-fx").dataset.fin){fxOpen();return;}
+    var t=q==="peso"&&!$("ph").hidden?$("ph-kg"):$(QK[q][2]);if(!t)return;
     for(var p=t;p&&p.nodeType===1&&!p.classList.contains("view");p=p.parentNode){if(p.hidden){toast("«"+QK[q][0]+"» está apagado. Activalo en Más → Rutina, planes y controles.",{label:"Ir",undo:function(){reveal($("md-card").querySelector("summary"),"mas");}});return;}}
     reveal(t,viewOf(t)||"hoy");}
   function renderHoyCons(){var e=$("hoy-cons-t");if(!e)return;var d=days[today()],n=d&&Array.isArray(d.e)?d.e.length:0;
