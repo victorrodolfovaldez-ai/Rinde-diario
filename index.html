@@ -1383,7 +1383,7 @@ td.tv{white-space:normal;color:var(--muted);text-align:left}
 /* Textos pegados o partidos en teléfonos (31.97) */
 .log.ses-hist li{flex-direction:column;align-items:flex-start;gap:2px}.log.ses-hist li > span:first-child{flex:none;font-weight:600}
 .tile small{overflow-wrap:break-word}
-@media (max-width:480px){#off-list li{flex-direction:column;align-items:flex-start;gap:2px}#off-list li > span:first-child{flex:none}#rep-card .grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){#rep-card .grid2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:350px){#l-mac{gap:8px}#l-mac .label{font-size:10.5px;letter-spacing:0}}
 /* Accesibilidad (31.98): letra más separada o más grande, y modo de alto contraste del sistema */
 #th-list .ac{overflow-wrap:anywhere}
@@ -1930,6 +1930,10 @@ details.more:not([open])+details.more{margin-top:-10px}
 .ex-ed.fl::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px}
 #g-lista .ex:not(.fold):not(.esp)>.ex-ed{grid-column:1/-1;justify-self:end;position:relative;margin-top:-44px}#g-lista .ex:not(.fold):not(.esp)>.mas[open]+.ex-ed{margin-top:0}
 #g-lista .ex.fold>label{cursor:pointer}
+/* v32.87: «Más» más corta */
+.qk-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px}.qk-l .toggle{margin:0;min-height:46px}
+#guia>summary{min-height:44px;margin-block:-8px;display:flex;align-items:center}#off-list li>b{font-size:14px;font-weight:500;text-align:right}
+#pf-todo:has(>#pf-calc2:empty):not(:has(>.howto)){display:none}:is(#pf-todo,#lv-mas)>.howto{border-top:0;padding-top:0}
 /* v32.86: «Mi día» más corto */
 .hero-hoy .barra{margin-top:-6px}
 .hoy-res .left{grid-template-columns:1.3fr 1fr}.hoy-res .left>div{flex-flow:row wrap;align-items:baseline;align-content:start;gap:2px 5px}.hoy-res .left .label{flex:0 0 100%}
@@ -3451,7 +3455,7 @@ details.more:not([open])+details.more{margin-top:-10px}
     </section>
 <div class="card" id="up-card">
       <h2>Subir archivos</h2>
-      <p class="sub">La hoja de medidas, la dieta nueva, los análisis o la captura del reloj, todo junto. Antes de guardar ves qué va a cargar.</p>
+      <p class="sub">Medidas, dieta, análisis o captura del reloj. Ves todo antes de guardarlo.</p>
       <div class="bw-ph"><label class="qa-photo" id="up-l">Elegir archivos<input type="file" id="up-in" multiple accept="image/*,application/pdf,.pdf,.txt,.csv,.md,.json,text/plain,text/csv,application/json"></label><label class="qa-photo" id="up-cam-l">Sacar foto<input type="file" id="up-cam" accept="image/*" capture="environment"></label></div>
       <p class="note" id="up-note"></p>
       <ul class="up-list" id="up-list" aria-live="polite"></ul>
@@ -3513,6 +3517,7 @@ details.more:not([open])+details.more{margin-top:-10px}
       <div class="kvs" id="pf-calc"></div>
       <p class="tip warn" id="pf-custom" hidden></p>
       <button class="ghost" type="button" id="pf-recalc" hidden>Recalcular las fases con mi perfil</button>
+      <details class="more" id="pf-todo"><summary>Todo el cálculo y ayuda</summary><div class="kvs" id="pf-calc2"></div></details>
     </div>
 <div class="card" id="pd-card">
       <h2>Sueño y agua</h2>
@@ -3525,13 +3530,15 @@ details.more:not([open])+details.more{margin-top:-10px}
 <div class="card" id="lv-card">
       <h2>Tu nivel</h2>
       <div class="field"><label for="pf-athlete">Nivel de detalle</label><select id="pf-athlete"><option value="atleta">Completo: RIR, macros, cargas y coeficientes</option><option value="basico">Básico: calorías, proteína y pasos</option></select></div>
+      <p class="note" id="lv-next"></p>
+      <label class="toggle" for="lv-all">Mostrar todas las herramientas ahora<input type="checkbox" id="lv-all"></label>
+      <details class="more" id="lv-mas"><summary>Cómo funciona y volver a empezar</summary>
       <p class="sub">Las herramientas aparecen de a poco, a medida que cargás datos. Así ves solo lo que ya te sirve y no todo de golpe.</p>
       <div class="lv-steps" id="lv-steps" role="img"></div>
       <p id="lv-now"></p>
-      <p class="note" id="lv-next"></p>
-      <label class="toggle" for="lv-all">Mostrar todas las herramientas ahora<input type="checkbox" id="lv-all"></label>
       <button class="ghost" type="button" id="lv-reset">Empezar el recorrido de nuevo</button>
       <p class="note">«Empezar de nuevo» no borra datos: oculta otra vez lo avanzado y cuenta tu progreso desde hoy.</p>
+      </details>
     </div>
       </div>
     </details>
@@ -3540,7 +3547,7 @@ details.more:not([open])+details.more{margin-top:-10px}
       <div class="grp-b">
 <div class="card" id="qk-card">
       <h2>Tu inicio</h2>
-      <p class="sub">Elegí hasta cuatro accesos rápidos para Mi día. Los indicadores del resumen se eligen desde la misma pantalla.</p>
+      <p class="sub">Elegí hasta cuatro para «Mi día».</p>
       <fieldset class="qk-f"><legend class="label">Accesos rápidos</legend><div class="qk-l" id="qk-l"></div></fieldset>
       <p class="note" id="qk-n" aria-live="polite"></p>
       <button class="ghost" type="button" id="qk-dash">Elegir los indicadores de Mi día</button>
@@ -3555,10 +3562,9 @@ details.more:not([open])+details.more{margin-top:-10px}
       <div class="field"><label for="px-fr">Frases para seguir la dieta y el entrenamiento</label><select id="px-fr">
         <option value="mixto">Mixto: duras para entrenar y caminar, motivadoras para la comida</option>
         <option value="m">Motivadoras</option><option value="d">Duras (estilo entrenador exigente)</option><option value="no">Sin frases</option></select></div>
-      <p class="note" id="px-fr-n"></p>
-      <details>
-        <summary>Por qué las frases son así</summary>
-        <p class="sub" style="margin-top:8px">Las duras apuntan a la excusa y a la conducta, nunca al cuerpo ni a tu valor como persona, y siempre terminan en una acción concreta. La vergüenza por el cuerpo aumentó lo que se comía después en un experimento (Schvey, Puhl y Brownell, 2011). Después de «romper» la dieta, un mensaje comprensivo redujo el atracón posterior (Adams y Leary, 2007). Por eso, cuando te pasás de calorías la app corta el «ya fue» y te devuelve al plan en la próxima comida, sin castigos ni compensaciones.</p>
+      <details class="more" id="px-mas"><summary>Sobre las frases</summary>
+        <p class="note" id="px-fr-n"></p>
+        <p class="sub">Las duras apuntan a la excusa y a la conducta, nunca al cuerpo ni a tu valor como persona, y siempre terminan en una acción concreta. La vergüenza por el cuerpo aumentó lo que se comía después en un experimento (Schvey, Puhl y Brownell, 2011). Después de «romper» la dieta, un mensaje comprensivo redujo el atracón posterior (Adams y Leary, 2007). Por eso, cuando te pasás de calorías la app corta el «ya fue» y te devuelve al plan en la próxima comida, sin castigos ni compensaciones.</p>
         <p class="sub">Hablarse de «vos» fortaleció las intenciones de hacer ejercicio más que el «yo» (Dolcos y Albarracín, 2014). El diálogo interno entrenado mejora el rendimiento deportivo (Hatzigeorgiadis et al., 2011). Los planes «si pasa X, entonces hago Y» son la herramienta más barata con mejor respaldo (Gollwitzer y Sheeran, 2006). Y el tono que elegís vos sostiene la constancia mejor que el impuesto (Teixeira et al., 2012).</p>
         <p class="sub">Las citas de atletas y filósofos son solo las que tienen fuente verificada o muy probable; la fuente aparece debajo de cada una.</p>
       </details>
@@ -3567,7 +3573,7 @@ details.more:not([open])+details.more{margin-top:-10px}
       </div>
     </details>
 <details class="grp" id="grp-mas-acc">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="gt"><b>Accesibilidad y privacidad</b><small id="gs-macc">Letra grande, contraste, lectura fácil y modo discreto</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="gt"><b>Accesibilidad y privacidad</b><small id="gs-macc">Letra, contraste y modo discreto</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <div class="card" id="a11y-card">
       <h2>Accesibilidad</h2>
@@ -3585,7 +3591,8 @@ details.more:not([open])+details.more{margin-top:-10px}
       <h2>Privacidad en pantalla</h2>
       <label class="toggle" for="pv-blur">Modo discreto: difuminar peso y datos de salud<input type="checkbox" id="pv-blur"></label>
       <div class="field"><label for="pv-idle">Tapar la pantalla después de</label><select id="pv-idle"><option value="0">No taparla</option><option value="1">1 minuto sin usarla</option><option value="2">2 minutos sin usarla</option><option value="5">5 minutos sin usarla</option><option value="10">10 minutos sin usarla</option></select></div>
-      <p class="note">Las dos opciones son privacidad visual: evitan que alguien lea tus números por encima del hombro. No cifran nada ni bloquean el acceso; quien tenga tu teléfono puede tocar la pantalla o desactivarlas. Con el modo discreto, tocá una tarjeta para ver sus números 15 segundos. Para proteger una copia, usá la copia cifrada de Tus datos.</p>
+      <p class="note">Solo tapan la pantalla: no cifran nada ni bloquean el acceso.</p>
+      <details class="more" id="pv-mas"><summary>Cómo funciona y cómo proteger una copia</summary><p class="note">Las dos opciones son privacidad visual: evitan que alguien lea tus números por encima del hombro. No cifran nada ni bloquean el acceso; quien tenga tu teléfono puede tocar la pantalla o desactivarlas. Con el modo discreto, tocá una tarjeta para ver sus números 15 segundos. Para proteger una copia, usá la copia cifrada de Tus datos.</p></details>
     </div>
       </div>
     </details>
@@ -3749,7 +3756,7 @@ details.more:not([open])+details.more{margin-top:-10px}
       </div>
     </details>
 <details class="grp" id="grp-mas-cien">
-      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 4 8v8l8 4.5 8-4.5V8z"/><path d="M12 12 4 8M12 12l8-4M12 12v8.5"/></svg></span><span class="gt"><b>Ciencia y método</b><small>Cómo leer los números, fórmulas, base teórica y autores</small></span><span class="gc" aria-hidden="true"></span></summary>
+      <summary><span class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5 4 8v8l8 4.5 8-4.5V8z"/><path d="M12 12 4 8M12 12l8-4M12 12v8.5"/></svg></span><span class="gt"><b>Ciencia y método</b><small>Fórmulas, base teórica y autores</small></span><span class="gc" aria-hidden="true"></span></summary>
       <div class="grp-b">
 <details class="card" id="kd-card">
       <summary>Cómo leer los números</summary>
@@ -3818,8 +3825,10 @@ details.more:not([open])+details.more{margin-top:-10px}
 <div class="card" id="ab-card">
       <h2>Acerca de Rinde Diario</h2>
       <ul class="log" id="ab-list"></ul>
+      <details class="more" id="ab-mas"><summary>Créditos y cómo se guarda</summary>
       <p class="note">Los dibujos de los ejercicios que se ven en «Técnica del ejercicio» son de <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a> (everkinetic.com, de Greg Priday), con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Se adaptaron para la app: se les sacó el fondo blanco y se juntaron las dos posiciones en un archivo. Los dibujos adaptados se comparten con la misma licencia.</p>
       <p class="note">Rinde Diario funciona sin conexión y guarda todo en este navegador. Si abrís la app desde claude.ai con tu cuenta, además se sincroniza con tu espacio privado. Desde la página publicada (por ejemplo, en GitHub Pages) se puede instalar como app y funciona sin conexión; dentro de Claude se usa como página.</p>
+      </details>
     </div>
       </div>
     </details>
@@ -8500,14 +8509,16 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function pfDraft(f){var id=pfId(f),v=pfVal(f);if($(id).value===v)delete PFD[id];else if(!(id in PFD))PFD[id]=v;pfDirty();}
   function renderPerfil(){var p=cfg.prof;
     PF.forEach(function(f){var id=pfId(f),v=pfVal(f);if(PFD[id]===v)return;delete PFD[id];setIf(id,v);});pfDirty();pfGoalUI();
-    var d=D(),c=$("pf-calc");c.textContent="";
+    var d=D(),c=$("pf-calc"),c2=$("pf-calc2");c.textContent="";c2.textContent="";
     if(d){var a=age(),rows=[["Edad",a!==null?a+" años":"–"],["Masa magra",dec(d.ffm)+" kg"],["Mantenimiento",fmt(d.mant)+" kcal"+(cfg.prof.mant>0?" (el tuyo)":" (estimado)")],
         ["Proteína",d.prot+" g por día ("+dec(d.prot/cfg.prof.w0)+" g/kg)"],["Piso de calorías",fmt(d.floor)+" kcal"]];
       var bf=cfg.prof.bf0,fem=cfg.prof.sex==="f",rs=bf>(fem?30:20)?"1%":bf<(fem?23:15)?"0,5%":"0,75%";
       if(cfg.prof.goal==="perder"){rows.push(["Ritmo máximo sugerido",rs+" del peso por semana, por tu % de grasa (Helms et al., 2014)"]);
         var f1=genPhases()[0];if(f1&&!f1.maint){var df=Math.max(0,Math.round(d.mant-f1.max)),pd=cfg.prof.w0*(cfg.prof.rate||0.6)/100*7700/7;rows.push(["Ritmo de tu plan","unos "+fmt(Math.round(df*7/7.7/10)*10)+" g por semana, con "+fmt(df)+" kcal menos por día"+(f1.max<=d.floor&&pd-df>40?" (lo limita tu piso de calorías)":pd>540?" (500 es el máximo que usa la app)":"")]);}}
       if(cfg.prof.goal==="perder")rows.push(["Meta intermedia",dec(d.wMid)+" kg ("+dec0(cfg.prof.bfMid)+"% de grasa)"],["Meta final",dec(d.wGoal)+" kg ("+dec0(cfg.prof.bfGoal)+"% de grasa)"],["Grasa a perder",dec(cfg.prof.w0-d.wGoal)+" kg"]);
-      rows.forEach(function(r){c.appendChild(el("span",r[0]));c.appendChild(el("span",r[1]));});}
+      /* A la vista, lo que se usa; el ritmo máximo sube si el elegido lo supera */
+      var ver=["Mantenimiento","Proteína","Ritmo de tu plan","Meta final"];if((cfg.prof.rate||0.6)>parseFloat(rs.replace(",",".")))ver.push("Ritmo máximo sugerido");
+      rows.forEach(function(r){var k=ver.indexOf(r[0])<0?c2:c;k.appendChild(el("span",r[0]));k.appendChild(el("span",r[1]));});}
     setIf("pf-athlete",cfg.athlete===false?"basico":"atleta");setIf("pf-bed",cfg.prof.bed||"23:00");setIf("pf-agua",String(aguaL()));setIf("pf-anim",cfg.anim||"on");
     var cu=cfg.phases&&cfg.phases.length;$("pf-custom").hidden=!cu;$("pf-recalc").hidden=!cu;
     if(cu)$("pf-custom").textContent="Tus fases vienen de tu archivo de datos y no se recalculan al cambiar el perfil.";}
@@ -9273,7 +9284,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
 
 
   /* ---------- v31: indicadores de Mi día, lecturas, papelera, registro, copias automáticas, privacidad, fórmulas ---------- */
-  var APPV="32.86";
+  var APPV="32.87";
   function viewOf(n){var sc=n&&n.closest?n.closest("section.view"):null;return sc?sc.id.slice(2):null;}
   var LST="rendicion-papelera",LSO="rendicion-oplog";
   function opLog(op,d){try{var a=JSON.parse(localStorage.getItem(LSO)||"[]");if(!Array.isArray(a))a=[];a.push({t:new Date().toISOString(),op:String(op).slice(0,30),d:String(d||"").slice(0,200)});if(a.length>300)a=a.slice(-300);localStorage.setItem(LSO,JSON.stringify(a));}catch(e){}safe(renderLog);}
@@ -9606,7 +9617,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     Promise.all(OFFP.map(offCount)).then(function(cnt){ul.innerHTML="";var falta=false;
       OFFP.forEach(function(g,i){var li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("b"),ok=cnt[i]===g.u.length;
         if(g.lec&&cnt[i]<g.u.length)falta=true;
-        a.textContent=g.n;b.textContent=ok?"Guardado":(cnt[i]?"En parte":(g.lec?"Sin guardar":"Se guarda al abrir con internet"));b.style.color=ok?"var(--ok)":"var(--muted)";
+        a.textContent=g.n;b.textContent=ok?"Guardado":(cnt[i]?"En parte":(g.lec?"Sin guardar":"Se guarda con internet"));b.style.color=ok?"var(--ok)":"var(--muted)";
         li.appendChild(a);li.appendChild(b);ul.appendChild(li);});
       go.hidden=!falta&&!OFFB;go.disabled=OFFB;}).catch(function(){});}
   function offSave(){if(OFFB)return;if(!navigator.onLine){toast("Para guardar los lectores hace falta internet. Probá con wifi.");return;}
@@ -9621,10 +9632,10 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function renderMasGs(){var d=D(),p=cfg.prof,x=AX(),pv=cfg.priv||{},l=lastExp(),on=[];
     $("gs-mper").textContent=!cfg.setup||!d?"Completá tus datos para calcular tus objetivos":(p.goal==="perder"?"Bajar grasa hasta "+dec0(p.bfGoal)+"%":p.goal==="ganar"?"Ganar músculo":"Mantener")+", con "+fmt(d.prot)+" g de proteína por día";
     if(+x.size>1)on.push(+x.size>1.2?"texto muy grande":"texto grande");if(x.hc)on.push("alto contraste");if(x.big)on.push("botones grandes");if(x.easy)on.push("lectura fácil");if(x.son)on.push("gráficos con sonido");if(x.voice)on.push("voz en el modo foco");if(pv.blur)on.push("modo discreto");if(pv.idle)on.push("pantalla que se tapa sola");
-    $("gs-macc").textContent=on.length?"Activado: "+on.join(", "):"Letra grande, contraste, animaciones y modo discreto";
-    var n=[0,1,2,3,4,5,6].filter(function(w){var q=RD()[cfg.routine.week[w]];return q&&q.ex.length;}).length;$("gs-mrut").textContent=(n?n+(n===1?" día":" días")+" de entreno por semana. ":"")+"Tu rutina, tus planes de comida y los controles de salud";
-    $("gs-mdat").textContent=(l?"Última copia: "+fd(l):"Todavía sin copia en archivo")+". Exportar, importar y papelera";
-    $("gs-minf").textContent="Versión "+APPV+". Dónde está cada cosa y uso sin conexión";}
+    $("gs-macc").textContent=on.length?"Activado: "+on.join(", "):"Letra, contraste y modo discreto";
+    var n=[0,1,2,3,4,5,6].filter(function(w){var q=RD()[cfg.routine.week[w]];return q&&q.ex.length;}).length;$("gs-mrut").textContent=(n?n+(n===1?" día":" días")+" de entreno por semana":"Tu rutina y tus planes");
+    $("gs-mdat").textContent=(l?"Última copia: "+fd(l):"Todavía sin copia en archivo");
+    $("gs-minf").textContent="Versión "+APPV+" y uso sin conexión";}
   function renderAbout(){safe(renderMasGs);var ul=$("ab-list");if(!ul)return;var tot=0,parts=[];try{for(var i=0;i<localStorage.length;i++){var kk=localStorage.key(i);if(/^(rendicion|rd-)/.test(kk)){var n=(localStorage.getItem(kk)||"").length*2;tot+=n;}}}catch(e){}
     var rows=[["Versión",APPV+", diciembre de 2026"],["Guardado en este navegador",tot?fmt(tot/1024)+" KB":"no disponible"],["Días con registros",fmt(Object.keys(days).length)],
       ["Papelera",trashAll().length+(trashAll().length===1?" elemento":" elementos")],["Sincronización",SYNC&&SYNC.state==="online"?"activa con tu cuenta":SYNC&&SYNC.state==="local"?"solo este dispositivo":"ver Tus datos"],["Unidades","métricas (kg, g, cm, kcal); sin conversión a libras"]];
@@ -11199,7 +11210,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     var stp=$("lv-steps");stp.textContent="";stp.setAttribute("aria-label","Nivel "+L+" de 4: "+LVN[L]);for(var i=1;i<=4;i++){var dv=el("div",i+". "+LVN[i],(i<=L?"on":"")+(i===L?" cur":""));stp.appendChild(dv);}
     var open=FEAT.filter(function(f){return all||cfg.unlocked.indexOf(f[0])>=0;}).length;
     $("lv-now").textContent="Nivel "+L+" de 4: "+LVN[L]+". Tenés "+open+" de "+FEAT.length+" herramientas avanzadas a la vista"+(all?" (mostrando todo)":"")+". Llevás "+st.food+(st.food===1?" día":" días")+" con comidas, "+st.wt+(st.wt===1?" pesaje":" pesajes")+" y "+st.wk+(st.wk===1?" entrenamiento":" entrenamientos")+(cfg.lvFrom?" desde el "+fd(cfg.lvFrom):"")+".";
-    $("lv-next").textContent=lvNeed(st,L);$("lv-all").checked=all;}
+    $("lv-next").textContent=lvNeed(st,L);$("lv-next").hidden=L>3;$("lv-all").checked=all;}
   $("lv-all").addEventListener("change",function(){cfg.levels=$("lv-all").checked?"todo":"auto";saveCfg();toast($("lv-all").checked?"Se muestran todas las herramientas.":"Volviste al modo por niveles.");});
   $("lv-reset").addEventListener("click",function(){var b=$("lv-reset");if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="¿Seguro? Tocá de nuevo";setTimeout(function(){b.dataset.c="";b.textContent="Empezar el recorrido de nuevo";},4000);return;}
     var prev={u:(cfg.unlocked||[]).slice(),f:cfg.lvFrom,l:cfg.levels};b.dataset.c="";b.textContent="Empezar el recorrido de nuevo";cfg.unlocked=[];cfg.lvFrom=today();cfg.levels="auto";cfg.lvSeen=true;
@@ -11247,7 +11258,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
   function cardOf(sel){if(sel.indexOf("t:")===0){var t=sel.slice(2),hit=null;document.querySelectorAll(".view .card").forEach(function(c){if(hit)return;var h=c.querySelector(":scope > h2, :scope > summary");if(h&&txt0(h)===t)hit=c;});return hit;}
     var e=$(sel.slice(1));return e?(e.classList.contains("card")?e:e.closest(".card")):null;}
   /* En estas tarjetas la guía va dentro del desplegable que ya tienen */
-  var HOWIN={"#pasos":"hb-mas","fd-card":"fd-own-d","peso-card":"peso-mas"};
+  var HOWIN={"#lv-card":"lv-mas","#perfil-card":"pf-todo","perfil-card":"pf-todo","#pasos":"hb-mas","fd-card":"fd-own-d","peso-card":"peso-mas"};
   function buildHowto(){HOWTO.forEach(function(h){var c=cardOf(h[0]),w=c&&($(HOWIN[h[0]]||HOWIN[c.id]||"")||c);if(!w||w.querySelector(":scope > .howto"))return;var d=el("details",null,"howto"),sm=el("summary","Cómo sacarle provecho");d.appendChild(sm);
     var ul=el("ul");h[1].forEach(function(t){ul.appendChild(el("li",t));});d.appendChild(ul);
     var p=el("p",null,"hw-why");p.appendChild(el("b","Por qué. "));p.appendChild(document.createTextNode(h[2]+" "));p.appendChild(el("span","Nivel "+h[3]+": "+LVL[h[3]]+".","ac"));d.appendChild(p);w.appendChild(d);});}
@@ -11345,7 +11356,7 @@ var FT=[["Aceite de coco",884,0,"F","Otros",null,null,0,100],["Aceite de girasol
     ["Tu resumen: elegir los indicadores de Mi día","dash-edit","hoy","panel tablero indicadores widgets resumen personalizar"],["Tu semana de comidas: objetivo contra lo que comiste","na-card","nutricion","adherencia analisis semanal nutricion macros inconsistencias"],
     ["Entrenador semanal: qué cambiar la semana que viene","coach-card","salud","entrenador semanal ajustes cambios consejos analizar semana mejorar propuesta"],["A qué hora conviene entrenar según el clima","cl-card","entreno","clima tiempo temperatura calor frio lluvia tormenta viento uv horario hora pronostico salir correr bici"],["Calentamiento para la rutina de hoy","wu-d","entreno","calentar entrada en calor movilidad aproximacion series previas lesion"],["Tirón o molestia: adaptar el entreno","inj-z","entreno","tiron lesion desgarro dolor contractura molestia lumbar isquio hombro rodilla tobillo aquiles codo cuerpo dibujo mapa"],["Comidas de la zona: empanadas, humita, tamal, locro, milanesa","zn-card","nutricion","tucumana empanada humita tamal locro sanguche milanesa choripan asado guiso regional norte"],["Sanguchería y pizzería: lomito, hamburguesa, pancho, pizza","zn-card","nutricion","lomito hamburguesa pancho superpancho tostado miga pizza fugazzeta napolitana faina papas fritas salir comer afuera delivery"],["Tu horario de comidas","rc-sched-d","nutricion","horario comidas levanto acuesto entreno hora"],["Comidas rápidas para salir del paso","rc-fast","nutricion","rapido rapida apurado bife pollo ensalada sandwich para llevar"],["Crear un alimento propio","fd-own-d","nutricion","crear alimento propio etiqueta codigo barras nuevo"],["Mis recetas: crear una receta propia","mr-n","nutricion","receta propia crear editor ingredientes"],["Lo que muestran tus datos","ins-card","analisis","insights lecturas tendencia correlacion analisis estadistica"],
     ["Observaciones de salud","obs-t","salud","nota sintoma observacion consulta medico"],["Imprimir el informe para el médico","rep-go","salud","pdf imprimir informe reporte medico nutricionista consulta turno resumen salud"],["Privacidad: modo discreto y tapar la pantalla","pv-blur","mas","privacidad ocultar difuminar inactividad"],
-    ["Papelera: recuperar lo que borré","tr-card","mas","borrar borre borrado recuperar eliminar deshacer papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
+    ["Nivel de detalle y volver a empezar el recorrido","lv-card","mas","nivel herramientas avanzadas mostrar todo recorrido empezar basico completo"],["Animaciones de los ejercicios: en movimiento o quietas","pf-anim","mas","animacion movimiento quieta dibujos"],["Todo el cálculo de tu perfil","pf-todo","mas","piso calorias ritmo maximo meta intermedia masa magra grasa a perder edad"],["Créditos de los dibujos","ab-mas","mas","licencia everkinetic autores dibujos creditos"],["Papelera: recuperar lo que borré","tr-card","mas","borrar borre borrado recuperar eliminar deshacer papelera"],["Registro de operaciones","log-card","mas","historial auditoria cambios log"],
     ["Copias automáticas del navegador","snap-card","mas","respaldo indexeddb recuperacion"],["Fórmulas que usa la app","fm-card","mas","formula calculo ecuacion fuente dots wilks e1rm"],
     ["Somatotipo: somatocarta y cambio entre evaluaciones","is-det","salud","somatotipo somatocarta endomorfia mesomorfia ectomorfia heath carter isak"],
     ["Pliegues uno por uno: cambio por sitio y tronco contra brazos y piernas","is-det","salud","pliegues subescapular supraespinal abdominal triceps muslo pantorrilla isak masa muscular tronco"],
